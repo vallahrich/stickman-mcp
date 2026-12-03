@@ -376,3 +376,24 @@ suite (**47 files / 630 tests passed**), and all 6 outside-checkout
 install/MCP/CLI tests in `tests/release.test.ts` via `STICKMAN_CANDIDATE_TARBALL`.
 Published as GitHub Release `v0.3.1` on `vallahrich/stickman-mcp` with live
 visualization on GitHub Pages (`https://vallahrich.github.io/stickman-mcp/`).
+
+## Verified release: 0.4.0 (2026-12-03)
+
+Built from clean committed source `189932297035a9935c6921720532f63554492998` and verified in `.release-local/0.4.0/`:
+
+| Artifact | Bytes | SHA-256 |
+| --- | ---: | --- |
+| `vallahrich-stickman-mcp-0.4.0.tgz` | 781,884 | `c5e2f58d2d81bf7f5f8983373404f2e62538676275d4866a28eb0904ea8239c5` |
+| `stickman-source-0.4.0.zip` | 8,045,775 | `79848a304b7e143562a3b64554b261a524617c1ad430c3ef1e3ecba7c5584ec1` |
+| `stickman-site-0.4.0.zip` | 49,527,221 | `19c8d61c0b6ddf61113b46dd54c3df5d64fceab6460fbec47cbe87fbdee69c10` |
+| `provenance.json` | 90,830 | `fb96937c3ba2f8764e0b384c6eef4a14fbd78dfe40507da4254307c761b19213` |
+
+Verified with `npx tsc --noEmit --noUnusedLocals --noUnusedParameters` (0 errors),
+`npm run build`, `npm run site:build` (335 staged site files, 97 gallery motions,
+106 runtime IDs), `npm run design:check` (`valid: true`, 0 errors),
+`npm run motions:check` (104/104 clips), `npm run release:check` (`ready: true`),
+the Vitest suite (**707 tests passed** across all v0.1–v0.4 motion, export, CLI,
+MCP stdio/Streamable HTTP, connect, design-system, and discovery suites), and all 6
+outside-checkout install/MCP/CLI tests in `tests/release.test.ts` via
+`STICKMAN_CANDIDATE_TARBALL=.release-local/0.4.0/vallahrich-stickman-mcp-0.4.0.tgz`.
+
