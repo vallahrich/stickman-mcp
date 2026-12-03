@@ -5,6 +5,7 @@ import {
   type CompiledAnimation,
   type CompiledMovie,
   type CompiledMovieScene,
+  type MotionAccentsOption,
   type RenderStyle,
   type SampledActorFrame,
   type SampledAddon,
@@ -18,7 +19,10 @@ import { renderAddonSvg, escapeXml } from "./props.js";
 import {
   actorToSampledFrame,
   frameGeometry,
-  renderBlueprintStageBackdropSvg
+  renderBlueprintStageBackdropSvg,
+  renderDynamicShadowsSvg,
+  renderMotionTrailsAndImpactsSvg,
+  resolveMotionAccents
 } from "./render.js";
 import {
   isCompiledMovie,
@@ -30,6 +34,7 @@ export interface CompactPlayerOptions {
   style?: RenderStyle;
   keyframeFps?: number;
   posThresholdPx?: number;
+  motionAccents?: MotionAccentsOption;
 }
 
 export interface CompactActorTrack {
@@ -613,6 +618,7 @@ function encodeSceneBlock(params: {
   defaultColor: string;
   themeAccentColor?: string;
   isBlueprint: boolean;
+  motionAccents?: MotionAccentsOption;
   backdropSvg: string;
   transition?: [kind: "fade" | "wipe", durMs: number];
   samples: Array<{ globalT: number; frame: SampledFrame }>;
@@ -627,12 +633,14 @@ function encodeSceneBlock(params: {
     defaultColor,
     themeAccentColor,
     isBlueprint,
+    motionAccents,
     backdropSvg,
     transition,
     samples,
     tables,
     posThresholdPx
   } = params;
+  const accentsCfg = resolveMotionAccents(motionAccents);
 
   const thrPx = Math.max(0.6, posThresholdPx);
   const firstFrame = samples[0]!.frame;
@@ -706,6 +714,36 @@ function encodeSceneBlock(params: {
       }
     }
 
+    // Motion accents (trails & impacts sit directly in front of actors, before front props)
+    if (accentsCfg && (accentsCfg.trails || accentsCfg.impacts) && i > 0) {
+      const p1 = samples[i - 1]?.frame;
+      const p2 = i >= 2 ? samples[i - 2]?.frame : undefined;
+      const trailFrames = p1 ? (p2 && p2.timeMs < p1.timeMs ? [p1, p2] : [p1]) : undefined;
+      const frontAccentSvg = renderMotionTrailsAndImpactsSvg(frame, accentsCfg, {
+        defaultColor,
+        ...(themeAccentColor !== undefined ? { themeAccentColor } : {}),
+        blueprint: isBlueprint,
+        decimals: 1,
+        ...(trailFrames !== undefined ? { trailFrames } : {})
+      });
+      if (frontAccentSvg) {
+        const arr = ensureTrack(frontMap, "__motion-accents");
+        arr[i] = {
+          timeMs: globalT,
+          endTimeMs: endT,
+          canonSvg: frontAccentSvg,
+          x: 0,
+          y: 0,
+          rot: 0,
+          sc: 1,
+          op: 1,
+          w: 0,
+          h: 0,
+          staticSvg: frontAccentSvg
+        };
+      }
+    }
+
     // Addons (back & front)
     if (frame.addons && frame.addons.length > 0) {
       for (const addon of frame.addons) {
@@ -751,6 +789,31 @@ function encodeSceneBlock(params: {
           w: addon.width,
           h: addon.height,
           staticSvg: fullSvg
+        };
+      }
+    }
+
+    // Motion accents (dynamic shadows sit behind actors, after back props)
+    if (accentsCfg && accentsCfg.dynamicShadow) {
+      const shadowSvg = renderDynamicShadowsSvg(frame, accentsCfg, {
+        defaultColor,
+        blueprint: isBlueprint,
+        decimals: 1
+      });
+      if (shadowSvg) {
+        const arr = ensureTrack(backMap, "__motion-accents-shadow");
+        arr[i] = {
+          timeMs: globalT,
+          endTimeMs: endT,
+          canonSvg: shadowSvg,
+          x: 0,
+          y: 0,
+          rot: 0,
+          sc: 1,
+          op: 1,
+          w: 0,
+          h: 0,
+          staticSvg: shadowSvg
         };
       }
     }
@@ -1059,6 +1122,7 @@ export function buildCompactPlayerPayload(
 
   const times = collectSampleTimes(durationMs, keyframeFps, program);
   const samples = times.map((t) => ({ globalT: t, frame: sampleAnimation(program, t, "normal") }));
+  const effectiveAccents = options.motionAccents !== undefined ? options.motionAccents : program.spec.motionAccents;
   const mainScene = encodeSceneBlock({
     sceneId: "main",
     startMs: 0,
@@ -1069,6 +1133,7 @@ export function buildCompactPlayerPayload(
     defaultColor,
     ...(accent !== undefined ? { themeAccentColor: accent } : {}),
     isBlueprint,
+    ...(effectiveAccents !== undefined ? { motionAccents: effectiveAccents } : {}),
     backdropSvg: "",
     samples,
     tables,
@@ -1086,6 +1151,7 @@ export function buildCompactPlayerPayload(
     defaultColor,
     ...(accent !== undefined ? { themeAccentColor: accent } : {}),
     isBlueprint,
+    ...(effectiveAccents !== undefined ? { motionAccents: effectiveAccents } : {}),
     backdropSvg: "",
     samples: [{ globalT: durationMs, frame: redFrame }],
     tables,

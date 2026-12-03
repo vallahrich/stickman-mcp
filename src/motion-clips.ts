@@ -615,13 +615,8 @@ export function sampleClipMotion(library: MotionClipLibrary, request: ClipMotion
         const minClear = clip.poseKeys?.length ? Math.max(lift * (1 - held), held > 0.01 && held < 0.99 ? 0.85 : 0) : lift * (1 - held);
         const low = Math.min(leg.footA.y, leg.footB.y, leg.ankle.y) - plant(side);
         if (low < minClear) {
-          if (clip.poseKeys?.length) {
-            const liftedTarget = { x: leg.ankle.x, y: plant(side) + minClear };
-            leg = solveTwoBone(pelvis, liftedTarget, leg.knee, rig.thigh, rig.shin, rig.foot, kneeSide(side), false);
-          } else {
-            const dy = minClear - low;
-            leg.knee.y += dy; leg.ankle.y += dy; leg.footA.y += dy; leg.footB.y += dy;
-          }
+          const liftedTarget = { x: leg.ankle.x, y: plant(side) + minClear };
+          leg = solveTwoBone(pelvis, liftedTarget, leg.knee, rig.thigh, rig.shin, rig.foot, kneeSide(side), false);
         }
       }
       if (side === "r") rLeg = leg; else lLeg = leg;

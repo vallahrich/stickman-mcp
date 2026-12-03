@@ -5,15 +5,121 @@ import {
   type CompileResult,
   type CompiledAnimation,
   type Diagnostic,
+  type MotionLayerSpec,
   type PlaybackMode,
+  type Point2D,
+  type SampledActorFrame,
   type SampledFrame,
   type Segment,
   type ValidationResult
 } from "./contract.js";
+import {
+  validateLivingMotionOption,
+  validateLookAtSpec,
+  validateMotionAccentsOption,
+  validateMotionLayers,
+  validateTransitionMode
+} from "./contract-schema.js";
 import { compileV2Animation, sampleAnimationV2, validateV2Animation } from "./choreograph.js";
-import { sampleClipMotion } from "./motion-clips.js";
+import { sampleClipMotion, type MotionClipLibrary } from "./motion-clips.js";
 import { markerEvents } from "./events.js";
 import { RUNTIME_ACTION_NAMES, RUNTIME_MOTION_LIBRARY, getMotionMeta } from "./motion-library.js";
+import {
+  applyProceduralLookAt,
+  blendActorFramesMasked,
+  blendTransitionFrames,
+  computeLayerWeight
+} from "./motion-layers.js";
+import {
+  applyLivingMotion,
+  applyLivingMotionToActor,
+  resolveLivingMotionConfig
+} from "./secondary-motion.js";
+
+function sampleOverlayActorForLayer(
+  library: MotionClipLibrary,
+  layer: MotionLayerSpec,
+  baseActor: SampledActorFrame,
+  timeMs: number,
+  durationMs: number,
+  effectiveScale: number
+): { overlay: SampledActorFrame; weight: number } | null {
+  const startMs = layer.startMs ?? 0;
+  const endMs = layer.endMs ?? durationMs;
+  const spanMs = Math.max(0, endMs - startMs);
+  if (spanMs <= 0) return null;
+
+  const maxWeight = layer.weight ?? 1;
+  const blendInMs = layer.blendInMs ?? Math.min(120, spanMs * 0.2);
+  const blendOutMs = layer.blendOutMs ?? Math.min(120, spanMs * 0.2);
+  const rawWeight = computeLayerWeight(timeMs, startMs, endMs, maxWeight, blendInMs, blendOutMs);
+  if (rawWeight <= 1e-9) return null;
+
+  const amplitude = layer.amplitude ?? 1;
+  const effWeight = Math.max(0, Math.min(1, rawWeight * Math.min(1, amplitude)));
+  if (effWeight <= 1e-9) return null;
+
+  const speed = layer.speed ?? 1;
+  const clipDef = library.clips[layer.action];
+  const naturalDurMs = clipDef
+    ? Math.max(200, (clipDef.frames.length / Math.max(1, clipDef.fps || 24)) * 1000)
+    : Math.max(300, spanMs);
+  const shouldLoop = layer.loop === true || (layer.loop === undefined && Boolean(clipDef?.loop));
+  const localElapsedMs = Math.max(0, timeMs - startMs) * speed;
+  const progress = shouldLoop
+    ? (localElapsedMs % naturalDurMs) / naturalDurMs
+    : Math.max(0, Math.min(1, localElapsedMs / Math.max(1, spanMs)));
+
+  const baseFacing: -1 | 1 = (baseActor.facing ?? 1) < -0.05 ? -1 : 1;
+  const layerFacing: -1 | 1 = layer.mirrored ? (-baseFacing as -1 | 1) : baseFacing;
+
+  const clip = sampleClipMotion(library, {
+    action: layer.action,
+    clipId: layer.action,
+    progress,
+    durationMs: naturalDurMs,
+    startX: baseActor.x,
+    endX: baseActor.x,
+    groundY: baseActor.groundY,
+    facing: layerFacing,
+    scale: effectiveScale,
+    speed: 1
+  });
+  if (!clip.headPoint || !clip.segments) return null;
+
+  let segments = clip.segments;
+  if (layer.mirrored && layer.mask === "leftArm") {
+    const swapId = (id: string): string => {
+      if (id.startsWith("left-")) return `right-${id.slice(5)}`;
+      if (id.startsWith("right-")) return `left-${id.slice(6)}`;
+      return id;
+    };
+    segments = segments.map((s) => ({ ...s, id: swapId(s.id) }));
+  }
+
+  const overlay: SampledActorFrame = {
+    ...baseActor,
+    action: layer.action,
+    x: clip.rootX,
+    groundY: baseActor.groundY,
+    head: clip.headPoint,
+    segments,
+    facing: clip.facing ?? layerFacing,
+    ...(clip.articulated ? { articulated: true } : {})
+  };
+  return { overlay, weight: effWeight };
+}
+
+interface StickmanV04Helpers {
+  applyLivingMotion: typeof applyLivingMotion;
+  applyLivingMotionToActor: typeof applyLivingMotionToActor;
+  resolveLivingMotionConfig: typeof resolveLivingMotionConfig;
+  applyProceduralLookAt: typeof applyProceduralLookAt;
+  blendActorFramesMasked: typeof blendActorFramesMasked;
+  blendTransitionFrames: typeof blendTransitionFrames;
+  computeLayerWeight: typeof computeLayerWeight;
+  sampleOverlayActorForLayer: typeof sampleOverlayActorForLayer;
+}
 
 const actionNames = new Set<string>(RUNTIME_ACTION_NAMES);
 const hexColor = /^#[0-9a-fA-F]{6}$/;
@@ -22,10 +128,21 @@ const motionGlobal = globalThis as typeof globalThis & {
   __stickmanMotionLibrary?: typeof RUNTIME_MOTION_LIBRARY;
   __stickmanSampleV2?: typeof sampleAnimationV2;
   __stickmanSampleClipMotion?: typeof sampleClipMotion;
+  __stickmanV04?: StickmanV04Helpers;
 };
 motionGlobal.__stickmanMotionLibrary = RUNTIME_MOTION_LIBRARY;
 motionGlobal.__stickmanSampleV2 = sampleAnimationV2;
 motionGlobal.__stickmanSampleClipMotion = sampleClipMotion;
+motionGlobal.__stickmanV04 = {
+  applyLivingMotion,
+  applyLivingMotionToActor,
+  resolveLivingMotionConfig,
+  applyProceduralLookAt,
+  blendActorFramesMasked,
+  blendTransitionFrames,
+  computeLayerWeight,
+  sampleOverlayActorForLayer
+};
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
@@ -89,8 +206,19 @@ export function validateAnimation(input: unknown): ValidationResult {
   const diagnostics: Diagnostic[] = [];
   if (!isRecord(input)) return { valid: false, diagnostics: [{ path: "$", code: "invalid_type", message: "Animation must be a JSON object." }] };
   if (input.version === CONTRACT_VERSION_V2) return validateV2Animation(input);
-  hasOnlyKeys(input, ["version", "canvas", "durationMs", "actor", "targets", "prop", "actions"], "$", diagnostics);
+  hasOnlyKeys(
+    input,
+    ["version", "canvas", "durationMs", "actor", "targets", "prop", "actions", "livingMotion", "transitionMode", "layers", "lookAt", "motionAccents"],
+    "$",
+    diagnostics
+  );
   if (input.version !== CONTRACT_VERSION) diagnostics.push({ path: "$.version", code: "unsupported_version", message: `Expected "${CONTRACT_VERSION}" or "${CONTRACT_VERSION_V2}".` });
+
+  if (input.livingMotion !== undefined) validateLivingMotionOption(input.livingMotion, "$.livingMotion", diagnostics);
+  if (input.transitionMode !== undefined) validateTransitionMode(input.transitionMode, "$.transitionMode", diagnostics);
+  if (input.layers !== undefined) validateMotionLayers(input.layers, "$.layers", diagnostics, (name) => actionNames.has(name));
+  if (input.lookAt !== undefined) validateLookAtSpec(input.lookAt, "$.lookAt", diagnostics);
+  if (input.motionAccents !== undefined) validateMotionAccentsOption(input.motionAccents, "$.motionAccents", diagnostics);
 
   const canvas = input.canvas;
   if (!isRecord(canvas)) {
@@ -113,7 +241,7 @@ export function validateAnimation(input: unknown): ValidationResult {
   if (input.actor !== undefined) {
     if (!isRecord(input.actor)) diagnostics.push({ path: "$.actor", code: "invalid_type", message: "actor must be an object." });
     else {
-      hasOnlyKeys(input.actor, ["x", "groundY", "color"], "$.actor", diagnostics);
+      hasOnlyKeys(input.actor, ["x", "groundY", "color", "livingMotion", "transitionMode", "layers", "lookAt"], "$.actor", diagnostics);
       for (const key of ["x", "groundY"] as const) {
         if (input.actor[key] !== undefined && !finiteNumber(input.actor[key])) diagnostics.push({ path: `$.actor.${key}`, code: "invalid_number", message: `${key} must be a finite number.` });
         else if (finiteNumber(input.actor[key]) && ((key === "x" && (input.actor[key] < 0 || input.actor[key] > width)) || (key === "groundY" && (input.actor[key] < 0 || input.actor[key] > height)))) {
@@ -123,6 +251,10 @@ export function validateAnimation(input: unknown): ValidationResult {
       if (input.actor.color !== undefined && (typeof input.actor.color !== "string" || !hexColor.test(input.actor.color))) {
         diagnostics.push({ path: "$.actor.color", code: "invalid_color", message: "Use a six-digit hex color such as #202124." });
       }
+      if (input.actor.livingMotion !== undefined) validateLivingMotionOption(input.actor.livingMotion, "$.actor.livingMotion", diagnostics);
+      if (input.actor.transitionMode !== undefined) validateTransitionMode(input.actor.transitionMode, "$.actor.transitionMode", diagnostics);
+      if (input.actor.layers !== undefined) validateMotionLayers(input.actor.layers, "$.actor.layers", diagnostics, (name) => actionNames.has(name));
+      if (input.actor.lookAt !== undefined) validateLookAtSpec(input.actor.lookAt, "$.actor.lookAt", diagnostics);
     }
   }
 
@@ -185,7 +317,9 @@ export function validateAnimation(input: unknown): ValidationResult {
         diagnostics.push({ path, code: "invalid_type", message: "Each action must be an object." });
         continue;
       }
-      hasOnlyKeys(action, ["action", "startMs", "durationMs", "target", "speed", "blendMs"], path, diagnostics);
+      hasOnlyKeys(action, ["action", "startMs", "durationMs", "target", "speed", "blendMs", "transitionMode", "lookAt"], path, diagnostics);
+      if (action.transitionMode !== undefined) validateTransitionMode(action.transitionMode, `${path}.transitionMode`, diagnostics);
+      if (action.lookAt !== undefined) validateLookAtSpec(action.lookAt, `${path}.lookAt`, diagnostics);
       if (typeof action.action !== "string" || !actionNames.has(action.action)) {
         const supplied = typeof action.action === "string" ? action.action : "";
         diagnostics.push({ path: `${path}.action`, code: "unsupported_action", message: `Unsupported action "${supplied}". Did you mean ${closestActions(supplied).join(", ")}? Supported actions: ${[...actionNames].join(", ")}.` });
@@ -425,10 +559,21 @@ function validateMotion(spec: AnimationSpec, diagnostics: Diagnostic[]): void {
   inspect(sampleAnimation(program, spec.durationMs));
   for (const { item } of routes) {
     if (item.action !== "push") continue;
+    const basePushProgram: CompiledAnimation =
+      spec.livingMotion !== undefined || spec.actor?.livingMotion !== undefined
+        ? {
+            contractVersion: CONTRACT_VERSION,
+            spec: {
+              ...spec,
+              livingMotion: "none",
+              ...(spec.actor ? { actor: { ...spec.actor, livingMotion: "none" } } : {})
+            }
+          }
+        : program;
     let nearError = 0;
     let farError = 0;
     for (const fraction of [0.32, 0.4, 0.5, 0.6, 0.7, 0.8, 0.82]) {
-      const frame = sampleAnimation(program, item.startMs + item.durationMs * fraction);
+      const frame = sampleAnimation(basePushProgram, item.startMs + item.durationMs * fraction);
       inspect(frame);
       for (const id of ["left-forearm", "right-forearm"]) {
         const hand = frame.segments.find((segment) => segment.id === id)!;
@@ -1801,9 +1946,43 @@ export function sampleAnimation(
     };
   };
 
+  const v04 = (globalThis as typeof globalThis & { __stickmanV04?: StickmanV04Helpers }).__stickmanV04;
+  const toSyntheticActor = (f: SampledFrame): SampledActorFrame => ({
+    id: "primary",
+    action: f.action,
+    x: f.x,
+    groundY: f.groundY,
+    head: f.head,
+    segments: f.segments,
+    color: spec.actor?.color ?? "#202124",
+    scale,
+    zIndex: 0,
+    ...(f.facing !== undefined ? { facing: f.facing } : {}),
+    ...(f.gazeDir !== undefined ? { gazeDir: f.gazeDir } : {}),
+    ...(f.articulated !== undefined ? { articulated: f.articulated } : {})
+  });
+  const applyActorToFrame = (f: SampledFrame, actorFrame: SampledActorFrame, outTimeMs: number): SampledFrame => ({
+    ...f,
+    timeMs: outTimeMs,
+    x: actorFrame.x,
+    groundY: actorFrame.groundY,
+    head: actorFrame.head,
+    segments: actorFrame.segments,
+    ...(actorFrame.facing !== undefined ? { facing: actorFrame.facing } : {}),
+    ...(actorFrame.gazeDir !== undefined ? { gazeDir: actorFrame.gazeDir } : {}),
+    ...(actorFrame.articulated ? { articulated: true } : {})
+  });
+
   const sampleAt = (evalTime: number, depth: number): SampledFrame => {
     const { frame, active, previous, nextAction } = sampleRaw(evalTime);
     if (depth >= 2) return frame;
+    const effectiveTransitionMode =
+      active !== undefined
+        ? (active.transitionMode ?? spec.actor?.transitionMode ?? spec.transitionMode)
+        : previous !== undefined
+          ? (previous.transitionMode ?? spec.actor?.transitionMode ?? spec.transitionMode)
+          : undefined;
+    const useCustomTransition = Boolean(v04 && effectiveTransitionMode && effectiveTransitionMode !== "linear");
     let boundaryMs = 0;
     let effectiveBlendMs = 0;
     if (active !== undefined) {
@@ -1817,17 +1996,47 @@ export function sampleAnimation(
         ) {
           const cap = active.action === "push" ? Math.floor(active.durationMs * 0.18) : Math.floor(active.durationMs * 0.35);
           effectiveBlendMs = Math.min(140, cap);
+        } else if (useCustomTransition) {
+          const cap = active.action === "push" ? Math.floor(active.durationMs * 0.18) : Math.floor(active.durationMs * 0.35);
+          effectiveBlendMs = Math.min(180, cap);
         }
       }
     } else if (previous !== undefined) {
       boundaryMs = previous.startMs + previous.durationMs;
-      if (boundaryMs > 0 && (useClipEngine || usesClipForAction(previous.action))) {
+      if (boundaryMs > 0 && (useClipEngine || usesClipForAction(previous.action) || useCustomTransition)) {
         const idleSpan = (nextAction ? nextAction.startMs : spec.durationMs) - boundaryMs;
-        effectiveBlendMs = Math.min(140, Math.max(0, idleSpan));
+        effectiveBlendMs = Math.min(useCustomTransition ? 180 : 140, Math.max(0, idleSpan));
       }
     }
     if (effectiveBlendMs > 0 && evalTime >= boundaryMs && evalTime < boundaryMs + effectiveBlendMs) {
       const u = clamp01((evalTime - boundaryMs) / effectiveBlendMs);
+      if (useCustomTransition && v04 && effectiveTransitionMode) {
+        const priorFrame = sampleAt(Math.max(0, boundaryMs - 1e-5), depth + 1);
+        const dtPrev = Math.min(20, boundaryMs);
+        let prevVel: { vx: number; vy: number } | undefined;
+        if (dtPrev > 1) {
+          const earlier = sampleAt(Math.max(0, boundaryMs - dtPrev), depth + 1);
+          const p1 = priorFrame.segments.find((s) => s.id === "torso");
+          const p0 = earlier.segments.find((s) => s.id === "torso");
+          if (p1 && p0) {
+            const maxTan = 48 * scale;
+            prevVel = {
+              vx: Math.max(-maxTan, Math.min(maxTan, ((p1.x1 - p0.x1) / dtPrev) * effectiveBlendMs)),
+              vy: Math.max(-maxTan, Math.min(maxTan, ((p1.y1 - p0.y1) / dtPrev) * effectiveBlendMs))
+            };
+          }
+        }
+        const blendedActor = v04.blendTransitionFrames(
+          toSyntheticActor(priorFrame),
+          toSyntheticActor(frame),
+          u,
+          effectiveTransitionMode,
+          prevVel,
+          undefined,
+          { nextIsMoving: true }
+        );
+        return applyActorToFrame(frame, blendedActor, evalTime);
+      }
       const w = 1 - (3 * u * u - 2 * u * u * u);
       if (w > 1e-9) {
         const priorFrame = sampleAt(Math.max(0, boundaryMs - 1e-5), depth + 1);
@@ -1838,7 +2047,83 @@ export function sampleAnimation(
     return frame;
   };
 
-  return sampleAt(playheadT, 0);
+  const effectiveLayers = spec.actor?.layers ?? spec.layers;
+  const hasLayers = Boolean(v04 && effectiveLayers && effectiveLayers.length > 0);
+  const hasLookAt = Boolean(v04 && (spec.lookAt || spec.actor?.lookAt || spec.actions.some((a) => a.lookAt !== undefined)));
+  const livingOption = spec.actor?.livingMotion !== undefined ? spec.actor.livingMotion : spec.livingMotion;
+  const hasLivingMotion = Boolean(v04 && v04.resolveLivingMotionConfig(livingOption));
+
+  if (!hasLayers && !hasLookAt && !hasLivingMotion) {
+    return sampleAt(playheadT, 0);
+  }
+
+  const sampleBasePipeline = (evalTime: number): SampledFrame => {
+    let outFrame = sampleAt(evalTime, 0);
+    if (!v04) return outFrame;
+
+    if (hasLayers && effectiveLayers) {
+      let actorFrame = toSyntheticActor(outFrame);
+      for (const layer of effectiveLayers) {
+        const sampledOverlay = v04.sampleOverlayActorForLayer(
+          runtimeLibrary,
+          layer,
+          actorFrame,
+          evalTime,
+          spec.durationMs,
+          scale
+        );
+        if (sampledOverlay) {
+          actorFrame = v04.blendActorFramesMasked(actorFrame, sampledOverlay.overlay, layer.mask, sampledOverlay.weight);
+        }
+      }
+      outFrame = applyActorToFrame(outFrame, actorFrame, evalTime);
+    }
+
+    if (hasLookAt) {
+      const activeAction = spec.actions.find(
+        (item) => evalTime >= item.startMs && (evalTime < item.startMs + item.durationMs || (evalTime === spec.durationMs && item.startMs + item.durationMs === spec.durationMs))
+      );
+      const lookAtSpec = activeAction?.lookAt ?? spec.actor?.lookAt ?? spec.lookAt;
+      if (lookAtSpec) {
+        let targetPoint: Point2D | null = null;
+        if (lookAtSpec.target.kind === "point") {
+          targetPoint = { x: lookAtSpec.target.x, y: lookAtSpec.target.y };
+        } else if (lookAtSpec.target.kind === "prop") {
+          if (outFrame.prop && outFrame.prop.id === lookAtSpec.target.propId) {
+            targetPoint = {
+              x: outFrame.prop.x + outFrame.prop.width / 2,
+              y: outFrame.prop.y + outFrame.prop.height / 2
+            };
+          }
+        } else if (lookAtSpec.target.kind === "actor") {
+          const torsoSeg = outFrame.segments.find((s) => s.id === "torso");
+          const rFore = outFrame.segments.find((s) => s.id === "right-forearm");
+          if (lookAtSpec.target.part === "hips" && torsoSeg) {
+            targetPoint = { x: torsoSeg.x1, y: torsoSeg.y1 };
+          } else if (lookAtSpec.target.part === "hand" && rFore) {
+            targetPoint = { x: rFore.x2, y: rFore.y2 };
+          } else {
+            targetPoint = outFrame.head;
+          }
+        }
+        if (targetPoint) {
+          const looked = v04.applyProceduralLookAt(toSyntheticActor(outFrame), targetPoint, {
+            ...(lookAtSpec.weight !== undefined ? { weight: lookAtSpec.weight } : {}),
+            ...(lookAtSpec.headTrack !== undefined ? { headTrack: lookAtSpec.headTrack } : {}),
+            ...(lookAtSpec.torsoTrack !== undefined ? { torsoTrack: lookAtSpec.torsoTrack } : {})
+          });
+          outFrame = applyActorToFrame(outFrame, looked, evalTime);
+        }
+      }
+    }
+
+    return outFrame;
+  };
+
+  if (hasLivingMotion && v04) {
+    return v04.applyLivingMotion(sampleBasePipeline, playheadT, spec.durationMs, livingOption);
+  }
+  return sampleBasePipeline(playheadT);
 }
 
 export function getFinalFrame(program: CompiledAnimation, mode: "reduced" | "static" = "static"): SampledFrame {

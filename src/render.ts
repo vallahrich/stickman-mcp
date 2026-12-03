@@ -1,7 +1,9 @@
 import {
   CONTRACT_VERSION_V2,
+  type AnimationSpec,
   type AnimationSpecV2,
   type CompiledAnimation,
+  type MotionAccentsOption,
   type PlaybackMode,
   type Point2D,
   type RenderStyle,
@@ -38,15 +40,21 @@ function number(value: number, decimals = 3): string {
 }
 
 export function frameGeometry(frame: SampledFrame) {
-  const torso = frame.segments.find(segment => segment.id === "torso");
-  const leftUpperArm = frame.segments.find(segment => segment.id === "left-upper-arm");
-  const rightUpperArm = frame.segments.find(segment => segment.id === "right-upper-arm");
-  const leftThigh = frame.segments.find(segment => segment.id === "left-thigh");
-  const rightThigh = frame.segments.find(segment => segment.id === "right-thigh");
-  const leftShin = frame.segments.find(segment => segment.id === "left-shin");
-  const rightShin = frame.segments.find(segment => segment.id === "right-shin");
-  const leftForearm = frame.segments.find(segment => segment.id === "left-forearm");
-  const rightForearm = frame.segments.find(segment => segment.id === "right-forearm");
+  // Serialized via .toString() into standalone HTML previews — keep self-contained.
+  const segs: Record<string, (typeof frame.segments)[number]> = Object.create(null);
+  for (let i = 0; i < frame.segments.length; i++) {
+    const seg = frame.segments[i]!;
+    segs[seg.id] = seg;
+  }
+  const torso = segs["torso"];
+  const leftUpperArm = segs["left-upper-arm"];
+  const rightUpperArm = segs["right-upper-arm"];
+  const leftThigh = segs["left-thigh"];
+  const rightThigh = segs["right-thigh"];
+  const leftShin = segs["left-shin"];
+  const rightShin = segs["right-shin"];
+  const leftForearm = segs["left-forearm"];
+  const rightForearm = segs["right-forearm"];
   if (!torso || !leftUpperArm || !rightUpperArm || !leftThigh || !rightThigh || !leftShin || !rightShin || !leftForearm || !rightForearm) throw new Error("Pose is missing required torso or limb segments.");
   const scale = Math.hypot(torso.x2 - torso.x1, torso.y2 - torso.y1) / 30;
   if (!Number.isFinite(scale) || scale <= 0) throw new Error("Pose has an invalid torso length.");
@@ -54,7 +62,20 @@ export function frameGeometry(frame: SampledFrame) {
   const strokeWidth = Math.max(1.25, 2.97 * Math.pow(scale / 1.5, 0.75));
   const torsoDirection = frame.facing ?? (torso.x2 - torso.x1);
   const kneeDirection = (leftThigh.x2 + rightThigh.x2) / 2 - torso.x1;
-  const direction = Math.abs(torsoDirection) > 0.1 * scale ? torsoDirection : kneeDirection;
+  let direction: number;
+  if (Math.abs(torsoDirection) > 0.1 * scale) {
+    direction = torsoDirection;
+  } else if (Math.abs(kneeDirection) > 0.1 * scale) {
+    direction = kneeDirection;
+  } else if (frame.gazeDir && Number.isFinite(frame.gazeDir.x) && Math.abs(frame.gazeDir.x) > 0.15) {
+    direction = frame.gazeDir.x;
+  } else if (Math.abs(rightUpperArm.x1 - leftUpperArm.x1) > 0.5 * scale) {
+    direction = rightUpperArm.x1 - leftUpperArm.x1;
+  } else if (Math.abs(rightThigh.x1 - leftThigh.x1) > 0.5 * scale) {
+    direction = rightThigh.x1 - leftThigh.x1;
+  } else {
+    direction = kneeDirection;
+  }
   const dirSign = direction < 0 ? -1 : 1;
   const nearSide = direction < 0 ? "left" : "right";
   const farSide = nearSide === "left" ? "right" : "left";
@@ -72,41 +93,36 @@ export function frameGeometry(frame: SampledFrame) {
   };
   const path = (x1: number, y1: number, x2: number, y2: number): string =>
     `M${format(x1)} ${format(y1)}L${format(x2)} ${format(y2)}`;
-  const curve = (
-    root: { x: number; y: number }, joint: { x: number; y: number }, end: { x: number; y: number }
+  const limbPath = (
+    rx: number, ry: number, jx: number, jy: number, ex: number, ey: number, articulated: boolean
   ): string => {
-    const dx = end.x - root.x;
-    const dy = end.y - root.y;
+    const dx = ex - rx;
+    const dy = ey - ry;
     const length = Math.hypot(dx, dy);
-    if (length <= 1e-6) return path(root.x, root.y, end.x, end.y);
-    const signedDistance = ((joint.x - root.x) * dy - (joint.y - root.y) * dx) / length;
-    if (Math.abs(signedDistance) < 0.85 * scale) return path(root.x, root.y, end.x, end.y);
+    if (length <= 1e-6) return path(rx, ry, ex, ey);
+    const signedDistance = ((jx - rx) * dy - (jy - ry) * dx) / length;
+    if (Math.abs(signedDistance) < 0.85 * scale) return path(rx, ry, ex, ey);
+    if (articulated) {
+      const l1 = Math.hypot(jx - rx, jy - ry);
+      const l2 = Math.hypot(ex - jx, ey - jy);
+      if (l1 <= 1e-6 || l2 <= 1e-6) return path(rx, ry, ex, ey);
+      const r = Math.min(l1, l2) * 0.22;
+      const ax = jx + (rx - jx) * r / l1;
+      const ay = jy + (ry - jy) * r / l1;
+      const bx = jx + (ex - jx) * r / l2;
+      const by = jy + (ey - jy) * r / l2;
+      return `M${format(rx)} ${format(ry)}L${format(ax)} ${format(ay)}Q${format(jx)} ${format(jy)} ${format(bx)} ${format(by)}L${format(ex)} ${format(ey)}`;
+    }
     const limitedDistance = Math.max(-0.15 * length, Math.min(0.15 * length, signedDistance));
-    const midX = (root.x + end.x) / 2;
-    const midY = (root.y + end.y) / 2;
+    const midX = (rx + ex) / 2;
+    const midY = (ry + ey) / 2;
     const cx = midX + dy / length * limitedDistance * 2;
     const cy = midY - dx / length * limitedDistance * 2;
-    return `M${format(root.x)} ${format(root.y)}Q${format(cx)} ${format(cy)} ${format(end.x)} ${format(end.y)}`;
-  };
-  // Passes through the real joint with a softly rounded corner, so deep knee/elbow bends stay readable.
-  const jointed = (
-    root: { x: number; y: number }, joint: { x: number; y: number }, end: { x: number; y: number }
-  ): string => {
-    const l1 = Math.hypot(joint.x - root.x, joint.y - root.y), l2 = Math.hypot(end.x - joint.x, end.y - joint.y);
-    const dx = end.x - root.x, dy = end.y - root.y, length = Math.hypot(dx, dy);
-    if (l1 <= 1e-6 || l2 <= 1e-6 || length <= 1e-6) return path(root.x, root.y, end.x, end.y);
-    const signedDistance = ((joint.x - root.x) * dy - (joint.y - root.y) * dx) / length;
-    if (Math.abs(signedDistance) < 0.85 * scale) return path(root.x, root.y, end.x, end.y);
-    const r = Math.min(l1, l2) * 0.22;
-    const a = { x: joint.x + (root.x - joint.x) * r / l1, y: joint.y + (root.y - joint.y) * r / l1 };
-    const b = { x: joint.x + (end.x - joint.x) * r / l2, y: joint.y + (end.y - joint.y) * r / l2 };
-    return `M${format(root.x)} ${format(root.y)}L${format(a.x)} ${format(a.y)}Q${format(joint.x)} ${format(joint.y)} ${format(b.x)} ${format(b.y)}L${format(end.x)} ${format(end.y)}`;
+    return `M${format(rx)} ${format(ry)}Q${format(cx)} ${format(cy)} ${format(ex)} ${format(ey)}`;
   };
   const limb = (id: string, upper: typeof leftUpperArm, lower: typeof leftForearm, kind: "arm" | "leg", near: boolean) => ({
     id, kind, near,
-    d: frame.articulated
-      ? jointed({ x: upper.x1, y: upper.y1 }, { x: upper.x2, y: upper.y2 }, { x: lower.x2, y: lower.y2 })
-      : curve({ x: upper.x1, y: upper.y1 }, { x: upper.x2, y: upper.y2 }, { x: lower.x2, y: lower.y2 })
+    d: limbPath(upper.x1, upper.y1, upper.x2, upper.y2, lower.x2, lower.y2, Boolean(frame.articulated))
   });
   const torsoDx = torso.x2 - torso.x1;
   const torsoDy = torso.y2 - torso.y1;
@@ -231,6 +247,7 @@ export function frameGeometry(frame: SampledFrame) {
 export interface RenderStyleOptions {
   style?: RenderStyle;
   transparent?: boolean;
+  motionAccents?: MotionAccentsOption;
 }
 
 export interface SceneRenderOptions {
@@ -241,6 +258,235 @@ export interface SceneRenderOptions {
   compact?: boolean;
   blueprint?: boolean;
   hatchPatternId?: string;
+  motionAccents?: MotionAccentsOption;
+  trailFrames?: readonly SampledFrame[];
+}
+
+export interface ResolvedMotionAccents {
+  trails: boolean;
+  impacts: boolean;
+  dynamicShadow: boolean;
+  intensity: number;
+}
+
+export function resolveMotionAccents(option?: MotionAccentsOption): ResolvedMotionAccents | null {
+  if (!option) return null;
+  if (option === true) {
+    return { trails: true, impacts: true, dynamicShadow: true, intensity: 1 };
+  }
+  const intensity =
+    typeof option.intensity === "number" && Number.isFinite(option.intensity)
+      ? Math.max(0, Math.min(2, option.intensity))
+      : 1;
+  const trails = option.trails ?? true;
+  const impacts = option.impacts ?? true;
+  const dynamicShadow = option.dynamicShadow ?? true;
+  if ((!trails && !impacts && !dynamicShadow) || intensity <= 1e-6) return null;
+  return { trails, impacts, dynamicShadow, intensity };
+}
+
+function frameActorsOrPrimary(frame: SampledFrame, defaultColor: string): SampledActorFrame[] {
+  if (frame.actors && frame.actors.length > 0) return frame.actors;
+  const torso = frame.segments.find((s) => s.id === "torso");
+  const scale = torso ? Math.max(0.2, Math.hypot(torso.x2 - torso.x1, torso.y2 - torso.y1) / 45) : 1;
+  return [
+    {
+      id: "actor",
+      action: frame.action,
+      x: frame.x,
+      groundY: frame.groundY,
+      head: frame.head,
+      segments: frame.segments,
+      ...(frame.facing !== undefined ? { facing: frame.facing } : {}),
+      ...(frame.gazeDir !== undefined ? { gazeDir: frame.gazeDir } : {}),
+      ...(frame.articulated ? { articulated: true } : {}),
+      color: defaultColor,
+      scale,
+      zIndex: 0
+    }
+  ];
+}
+
+export function renderDynamicShadowsSvg(
+  frame: SampledFrame,
+  config: ResolvedMotionAccents,
+  options: { defaultColor: string; blueprint: boolean; decimals: number }
+): string {
+  if (!config.dynamicShadow) return "";
+  const n = (v: number): string => number(v, options.decimals);
+  const actors = frameActorsOrPrimary(frame, options.defaultColor);
+  const shadowFill = options.blueprint ? "#1e3a5f" : "#0f172a";
+  const parts: string[] = [];
+
+  for (const actor of actors) {
+    const torso = actor.segments.find((s) => s.id === "torso");
+    const lShin = actor.segments.find((s) => s.id === "left-shin");
+    const rShin = actor.segments.find((s) => s.id === "right-shin");
+    if (!torso || !lShin || !rShin) continue;
+
+    const rigScale = Math.max(0.2, Math.hypot(torso.x2 - torso.x1, torso.y2 - torso.y1) / 30);
+    const footMidX = (lShin.x2 + rShin.x2) / 2;
+    const comX = torso.x1 * 0.6 + footMidX * 0.4;
+    const footSpread = Math.abs(lShin.x2 - rShin.x2);
+    const minFootClearance = Math.max(0, Math.min(actor.groundY - lShin.y2, actor.groundY - rShin.y2));
+    const elevFactor = Math.max(0, Math.min(1, minFootClearance / (55 * rigScale)));
+
+    const rx = Math.max(6, (15 * rigScale + footSpread * 0.22) * (1 - 0.4 * elevFactor));
+    const ry = Math.max(1.6, 2.9 * rigScale * (1 - 0.32 * elevFactor));
+    const actorOpacity = actor.opacity !== undefined ? actor.opacity : 1;
+    const opacity = Math.min(0.32, 0.14 * (1 - 0.55 * elevFactor) * config.intensity * actorOpacity);
+    if (opacity <= 0.005) continue;
+
+    parts.push(
+      `<ellipse data-part="dynamic-shadow" data-actor="${xml(actor.id)}" cx="${n(comX)}" cy="${n(actor.groundY)}" rx="${n(rx)}" ry="${n(ry)}" fill="${shadowFill}" fill-opacity="${n(opacity)}" stroke="none"/>`
+    );
+  }
+  return parts.length > 0 ? `<g data-layer="motion-accents-shadow">${parts.join("")}</g>` : "";
+}
+
+export function renderMotionTrailsAndImpactsSvg(
+  frame: SampledFrame,
+  config: ResolvedMotionAccents,
+  options: {
+    defaultColor: string;
+    themeAccentColor?: string;
+    blueprint: boolean;
+    decimals: number;
+    trailFrames?: readonly SampledFrame[];
+  }
+): string {
+  if (!config.trails && !config.impacts) return "";
+  const trailFrames = options.trailFrames;
+  if (!trailFrames || trailFrames.length === 0) return "";
+  const prev1 = trailFrames[0];
+  if (!prev1) return "";
+  const prev2 = trailFrames[1];
+  const dt1Sec = (frame.timeMs - prev1.timeMs) / 1000;
+  if (!Number.isFinite(dt1Sec) || dt1Sec <= 0.004 || dt1Sec > 0.25) return "";
+
+  const n = (v: number): string => number(v, options.decimals);
+  const actorsNow = frameActorsOrPrimary(frame, options.defaultColor);
+  const actorsPrev1 = frameActorsOrPrimary(prev1, options.defaultColor);
+  const actorsPrev2 = prev2 ? frameActorsOrPrimary(prev2, options.defaultColor) : [];
+  const parts: string[] = [];
+
+  for (const actor of actorsNow) {
+    const p1Actor = actorsPrev1.find((a) => a.id === actor.id);
+    if (!p1Actor) continue;
+    const p2Actor = actorsPrev2.find((a) => a.id === actor.id);
+    const torso = actor.segments.find((s) => s.id === "torso");
+    if (!torso) continue;
+
+    const rigScale = Math.max(0.2, Math.hypot(torso.x2 - torso.x1, torso.y2 - torso.y1) / 30);
+    const strokeW = Math.max(1.0, 2.97 * Math.pow(rigScale / 1.5, 0.75));
+    const accentStroke = options.blueprint
+      ? "#1e3a5f"
+      : xml(actor.accentColor ?? options.themeAccentColor ?? actor.color);
+    const actorOpacity = actor.opacity !== undefined ? actor.opacity : 1;
+
+    const segEnd = (a: SampledActorFrame | undefined, id: string): Point2D | null => {
+      const s = a?.segments.find((seg) => seg.id === id);
+      return s ? { x: s.x2, y: s.y2 } : null;
+    };
+
+    if (config.trails) {
+      const speedThreshold = 150 * rigScale;
+      const tracked: Array<{ name: string; p0: Point2D | null; p1: Point2D | null; p2: Point2D | null }> = [
+        { name: "left-hand", p0: segEnd(actor, "left-forearm"), p1: segEnd(p1Actor, "left-forearm"), p2: segEnd(p2Actor, "left-forearm") },
+        { name: "right-hand", p0: segEnd(actor, "right-forearm"), p1: segEnd(p1Actor, "right-forearm"), p2: segEnd(p2Actor, "right-forearm") },
+        { name: "left-foot", p0: segEnd(actor, "left-shin"), p1: segEnd(p1Actor, "left-shin"), p2: segEnd(p2Actor, "left-shin") },
+        { name: "right-foot", p0: segEnd(actor, "right-shin"), p1: segEnd(p1Actor, "right-shin"), p2: segEnd(p2Actor, "right-shin") },
+        { name: "head", p0: actor.head, p1: p1Actor.head, p2: p2Actor ? p2Actor.head : null }
+      ];
+
+      for (const item of tracked) {
+        if (!item.p0 || !item.p1) continue;
+        const dist1 = Math.hypot(item.p0.x - item.p1.x, item.p0.y - item.p1.y);
+        const speed = dist1 / dt1Sec;
+        if (speed < speedThreshold || dist1 < 2.2 * rigScale) continue;
+        // Skip teleports/discontinuities
+        if (dist1 > 120 * rigScale) continue;
+
+        const speedNorm = Math.min(1, (speed - speedThreshold) / (260 * rigScale));
+        const trailOpacity = Math.min(0.45, (0.14 + 0.24 * speedNorm) * config.intensity * actorOpacity);
+        const trailSw = Math.max(0.9, strokeW * (0.45 + 0.25 * speedNorm));
+
+        const hasP2 = item.p2 !== null && Math.hypot(item.p1.x - item.p2.x, item.p1.y - item.p2.y) < 120 * rigScale;
+        const d = hasP2
+          ? `M${n(item.p2!.x)} ${n(item.p2!.y)}Q${n(item.p1.x)} ${n(item.p1.y)} ${n(item.p0.x)} ${n(item.p0.y)}`
+          : `M${n(item.p1.x)} ${n(item.p1.y)}L${n(item.p0.x)} ${n(item.p0.y)}`;
+
+        parts.push(
+          `<path data-part="motion-trail" data-actor="${xml(actor.id)}" data-joint="${item.name}" d="${d}" fill="none" stroke="${accentStroke}" stroke-width="${n(trailSw)}" stroke-opacity="${n(trailOpacity)}" stroke-linecap="round"/>`
+        );
+      }
+    }
+
+    if (config.impacts) {
+      const impactOpacity = Math.min(0.55, 0.36 * config.intensity * actorOpacity);
+      const tickSw = Math.max(0.9, strokeW * 0.45);
+      // 1. Foot landing impacts
+      for (const side of ["left", "right"] as const) {
+        const segId = `${side}-shin`;
+        const f0 = segEnd(actor, segId);
+        const f1 = segEnd(p1Actor, segId);
+        const f2 = segEnd(p2Actor, segId);
+        if (!f0 || !f1) continue;
+        const nowClear = actor.groundY - f0.y;
+        const prevClear = Math.max(actor.groundY - f1.y, f2 ? actor.groundY - f2.y : 0);
+        if (nowClear <= 2.5 * rigScale && prevClear >= 5.5 * rigScale && f0.y > f1.y + 0.5 * rigScale) {
+          const tickLen = Math.max(3, 5.5 * rigScale);
+          const baseY = actor.groundY;
+          const rays = [
+            { a: -Math.PI * 0.84, r0: 3 * rigScale, r1: 3 * rigScale + tickLen },
+            { a: -Math.PI * 0.68, r0: 3.5 * rigScale, r1: 3.5 * rigScale + tickLen * 0.8 },
+            { a: -Math.PI * 0.32, r0: 3.5 * rigScale, r1: 3.5 * rigScale + tickLen * 0.8 },
+            { a: -Math.PI * 0.16, r0: 3 * rigScale, r1: 3 * rigScale + tickLen }
+          ];
+          const d = rays
+            .map(
+              (ray) =>
+                `M${n(f0.x + Math.cos(ray.a) * ray.r0)} ${n(baseY + Math.sin(ray.a) * ray.r0)}L${n(f0.x + Math.cos(ray.a) * ray.r1)} ${n(baseY + Math.sin(ray.a) * ray.r1)}`
+            )
+            .join("");
+          parts.push(
+            `<g data-part="impact-burst" data-actor="${xml(actor.id)}" data-kind="foot-land"><path d="${d}" fill="none" stroke="${accentStroke}" stroke-width="${n(tickSw)}" stroke-opacity="${n(impactOpacity)}" stroke-linecap="round"/></g>`
+          );
+        }
+      }
+
+      // 2. Two-hand clap / contact accent burst
+      const lh0 = segEnd(actor, "left-forearm");
+      const rh0 = segEnd(actor, "right-forearm");
+      const lh1 = segEnd(p1Actor, "left-forearm");
+      const rh1 = segEnd(p1Actor, "right-forearm");
+      if (lh0 && rh0 && lh1 && rh1) {
+        const distNow = Math.hypot(lh0.x - rh0.x, lh0.y - rh0.y);
+        const distPrev1 = Math.hypot(lh1.x - rh1.x, lh1.y - rh1.y);
+        const lh2 = segEnd(p2Actor, "left-forearm");
+        const rh2 = segEnd(p2Actor, "right-forearm");
+        const distPrev2 = lh2 && rh2 ? Math.hypot(lh2.x - rh2.x, lh2.y - rh2.y) : distPrev1;
+        if (distNow <= 8 * rigScale && Math.max(distPrev1, distPrev2) >= 16 * rigScale) {
+          const cx = (lh0.x + rh0.x) / 2;
+          const cy = (lh0.y + rh0.y) / 2;
+          const r0 = 3.2 * rigScale;
+          const r1 = 7.8 * rigScale;
+          const angles = [-Math.PI * 0.75, -Math.PI * 0.25, Math.PI * 0.25, Math.PI * 0.75];
+          const d = angles
+            .map(
+              (a) =>
+                `M${n(cx + Math.cos(a) * r0)} ${n(cy + Math.sin(a) * r0)}L${n(cx + Math.cos(a) * r1)} ${n(cy + Math.sin(a) * r1)}`
+            )
+            .join("");
+          parts.push(
+            `<g data-part="impact-burst" data-actor="${xml(actor.id)}" data-kind="hand-clap"><path d="${d}" fill="none" stroke="${accentStroke}" stroke-width="${n(tickSw)}" stroke-opacity="${n(impactOpacity)}" stroke-linecap="round"/></g>`
+          );
+        }
+      }
+    }
+  }
+
+  return parts.length > 0 ? `<g data-layer="motion-accents">${parts.join("")}</g>` : "";
 }
 
 function compactPathNumbers(d: string, decimals: number): string {
@@ -727,6 +973,10 @@ export function renderSceneInnerSvg(frame: SampledFrame, options: SceneRenderOpt
   };
 
   const backAddons = renderLayerAddons("back");
+  const accentsCfg = resolveMotionAccents(options.motionAccents);
+  const shadowAccentsMarkup = accentsCfg
+    ? renderDynamicShadowsSvg(frame, accentsCfg, { defaultColor, blueprint: isBlueprint, decimals })
+    : "";
 
   let actorsMarkup: string;
   if (hasActors) {
@@ -750,6 +1000,16 @@ export function renderSceneInnerSvg(frame: SampledFrame, options: SceneRenderOpt
     };
     actorsMarkup = renderActorFigureSvg(fallbackActor, frame.timeMs, options);
   }
+
+  const frontAccentsMarkup = accentsCfg
+    ? renderMotionTrailsAndImpactsSvg(frame, accentsCfg, {
+        defaultColor,
+        ...(options.themeAccentColor !== undefined ? { themeAccentColor: options.themeAccentColor } : {}),
+        blueprint: isBlueprint,
+        decimals,
+        ...(options.trailFrames !== undefined ? { trailFrames: options.trailFrames } : {})
+      })
+    : "";
 
   let propMarkup = "";
   if (frame.prop) {
@@ -775,7 +1035,7 @@ export function renderSceneInnerSvg(frame: SampledFrame, options: SceneRenderOpt
           .map((callout) => renderCalloutSvg(callout, { blueprint: isBlueprint, decimals }))
           .join("")}</g>`
       : "";
-  return `${backAddons}${actorsMarkup}${propMarkup}${frontAddons}${calloutsMarkup}`;
+  return `${backAddons}${shadowAccentsMarkup}${actorsMarkup}${frontAccentsMarkup}${propMarkup}${frontAddons}${calloutsMarkup}`;
 }
 
 function isMultiSceneFrame(frame: SampledFrame, program?: CompiledAnimation): boolean {
@@ -788,7 +1048,15 @@ function isMultiSceneFrame(frame: SampledFrame, program?: CompiledAnimation): bo
   );
 }
 
-function v1FrameMarkup(frame: SampledFrame, color: string, width: number, height: number, transparent = false): string {
+function v1FrameMarkup(
+  frame: SampledFrame,
+  color: string,
+  width: number,
+  height: number,
+  transparent = false,
+  motionAccents?: MotionAccentsOption,
+  trailFrames?: readonly SampledFrame[]
+): string {
   const geometry = frameGeometry(frame);
   const limbById = new Map(geometry.limbs.map(limb => [limb.id, limb]));
   const detailById = new Map(geometry.paths.map(item => [item.id, item]));
@@ -809,10 +1077,22 @@ function v1FrameMarkup(frame: SampledFrame, color: string, width: number, height
   const prop = frame.prop
     ? `<g id="prop"><rect x="${number(frame.prop.x)}" y="${number(frame.prop.y)}" width="${number(frame.prop.width)}" height="${number(frame.prop.height)}" rx="3" fill="#fff" stroke="${xml(color)}" stroke-width="${number(geometry.strokeWidth)}"/><path id="handle" d="${geometry.handlePath}" fill="none" stroke="${xml(color)}" stroke-width="${number(1.4 * geometry.scale)}" stroke-linecap="round"/></g>`
     : "";
+  const accentsCfg = resolveMotionAccents(motionAccents);
+  const shadowAccents = accentsCfg
+    ? renderDynamicShadowsSvg(frame, accentsCfg, { defaultColor: color, blueprint: false, decimals: 3 })
+    : "";
+  const frontAccents = accentsCfg
+    ? renderMotionTrailsAndImpactsSvg(frame, accentsCfg, {
+        defaultColor: color,
+        blueprint: false,
+        decimals: 3,
+        ...(trailFrames !== undefined ? { trailFrames } : {})
+      })
+    : "";
   const bgRect = transparent ? "" : `<rect width="100%" height="100%" fill="#ffffff"/>`;
   return `<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Stick figure ${xml(frame.action)} at ${number(frame.timeMs)} milliseconds" viewBox="0 0 ${width} ${height}" width="${width}" height="${height}">
 ${bgRect}<path id="ground" d="M0 ${number(frame.groundY)}H${width}" stroke="#d8dbe0" stroke-width="1"/>
-<g fill="none" stroke="${xml(color)}" stroke-width="${number(geometry.strokeWidth)}" stroke-linecap="round" stroke-linejoin="round">${figure}</g>${prop}
+${shadowAccents}<g fill="none" stroke="${xml(color)}" stroke-width="${number(geometry.strokeWidth)}" stroke-linecap="round" stroke-linejoin="round">${figure}</g>${frontAccents}${prop}
 </svg>`;
 }
 
@@ -833,13 +1113,22 @@ function multiSceneFrameMarkup(
   frame: SampledFrame,
   width: number,
   height: number,
-  options: { defaultColor?: string; themeAccentColor?: string; background?: string; transparent?: boolean } = {}
+  options: {
+    defaultColor?: string;
+    themeAccentColor?: string;
+    background?: string;
+    transparent?: boolean;
+    motionAccents?: MotionAccentsOption;
+    trailFrames?: readonly SampledFrame[];
+  } = {}
 ): string {
   const background = options.background ?? "#ffffff";
   const bgRect = options.transparent ? "" : `<rect width="100%" height="100%" fill="${xml(background)}"/>`;
   const inner = renderSceneInnerSvg(frame, {
     ...(options.defaultColor !== undefined ? { defaultColor: options.defaultColor } : {}),
-    ...(options.themeAccentColor !== undefined ? { themeAccentColor: options.themeAccentColor } : {})
+    ...(options.themeAccentColor !== undefined ? { themeAccentColor: options.themeAccentColor } : {}),
+    ...(options.motionAccents !== undefined ? { motionAccents: options.motionAccents } : {}),
+    ...(options.trailFrames !== undefined ? { trailFrames: options.trailFrames } : {})
   });
   const groundLine = `<path id="ground" d="M0 ${number(frame.groundY)}H${width}" stroke="#d8dbe0" stroke-width="1"/>`;
   if (frame.camera) {
@@ -979,12 +1268,20 @@ function renderBlueprintActorDimensionsSvg(frame: SampledFrame, width: number, d
     .join("");
 }
 
-export function renderBlueprintFrameSceneSvg(frame: SampledFrame, width: number, decimals = 3): string {
+export function renderBlueprintFrameSceneSvg(
+  frame: SampledFrame,
+  width: number,
+  decimals = 3,
+  motionAccents?: MotionAccentsOption,
+  trailFrames?: readonly SampledFrame[]
+): string {
   const inner = renderSceneInnerSvg(frame, {
     defaultColor: "#0f172a",
     themeAccentColor: "#1e3a5f",
     blueprint: true,
-    decimals
+    decimals,
+    ...(motionAccents !== undefined ? { motionAccents } : {}),
+    ...(trailFrames !== undefined ? { trailFrames } : {})
   });
   const dimensions = renderBlueprintActorDimensionsSvg(frame, width, decimals);
   return `${inner}${dimensions}`;
@@ -995,10 +1292,12 @@ function blueprintFrameMarkup(
   width: number,
   height: number,
   customAnchors?: Record<string, Point2D>,
-  transparent = false
+  transparent = false,
+  motionAccents?: MotionAccentsOption,
+  trailFrames?: readonly SampledFrame[]
 ): string {
   const backdrop = renderBlueprintStageBackdropSvg(width, height, frame.groundY, customAnchors, 3, transparent);
-  const sceneInner = renderBlueprintFrameSceneSvg(frame, width, 3);
+  const sceneInner = renderBlueprintFrameSceneSvg(frame, width, 3, motionAccents, trailFrames);
   return `<svg xmlns="http://www.w3.org/2000/svg" data-style="blueprint" role="img" aria-label="Stick figure ${xml(frame.action)} at ${number(frame.timeMs)} milliseconds" viewBox="0 0 ${width} ${height}" width="${width}" height="${height}">
 ${renderBlueprintDefsSvg()}<style>${BLUEPRINT_STAGE_STYLE}</style>
 ${backdrop}
@@ -1014,21 +1313,31 @@ export function renderSvgFrame(
 ): string {
   const style = resolveRenderStyle(program, options);
   const transparent = options?.transparent === true;
+  const effectiveAccents = options?.motionAccents !== undefined ? options.motionAccents : program.spec.motionAccents;
+  const accentsCfg = resolveMotionAccents(effectiveAccents);
   const frame = sampleAnimation(program, timeMs, mode);
+  let trailFrames: SampledFrame[] | undefined;
+  if (accentsCfg && mode === "normal" && timeMs > 0 && (accentsCfg.trails || accentsCfg.impacts)) {
+    const t1 = Math.max(0, timeMs - 30);
+    const t2 = Math.max(0, timeMs - 60);
+    trailFrames = t2 < t1 ? [sampleAnimation(program, t1, mode), sampleAnimation(program, t2, mode)] : [sampleAnimation(program, t1, mode)];
+  }
   const { width, height } = program.spec.canvas;
   const v2Spec = program.contractVersion === CONTRACT_VERSION_V2 ? (program.spec as AnimationSpecV2) : undefined;
   if (style === "blueprint") {
-    return blueprintFrameMarkup(frame, width, height, v2Spec?.anchors, transparent);
+    return blueprintFrameMarkup(frame, width, height, v2Spec?.anchors, transparent, effectiveAccents, trailFrames);
   }
   const defaultColor = program.spec.actor?.color ?? "#202124";
   if (!isMultiSceneFrame(frame, program)) {
-    return v1FrameMarkup(frame, defaultColor, width, height, transparent);
+    return v1FrameMarkup(frame, defaultColor, width, height, transparent, effectiveAccents, trailFrames);
   }
   return multiSceneFrameMarkup(frame, width, height, {
     defaultColor,
     transparent,
     ...(v2Spec?.theme?.accentColor !== undefined ? { themeAccentColor: v2Spec.theme.accentColor } : {}),
-    ...(v2Spec?.theme?.background !== undefined ? { background: v2Spec.theme.background } : {})
+    ...(v2Spec?.theme?.background !== undefined ? { background: v2Spec.theme.background } : {}),
+    ...(effectiveAccents !== undefined ? { motionAccents: effectiveAccents } : {}),
+    ...(trailFrames !== undefined ? { trailFrames } : {})
   });
 }
 
@@ -1101,12 +1410,42 @@ export function buildCoalescedSvgSlices<T extends { timeMs: number }>(
   };
 }
 
+function lookupTrailFramesForSample(
+  program: CompiledAnimation,
+  samples: readonly SampledFrame[],
+  idx: number,
+  accentsCfg: ResolvedMotionAccents | null
+): SampledFrame[] | undefined {
+  if (!accentsCfg || (!accentsCfg.trails && !accentsCfg.impacts) || idx <= 0) return undefined;
+  const current = samples[idx]!;
+  if (current.timeMs <= 0) return undefined;
+  const findNearestBefore = (targetMs: number): SampledFrame | undefined => {
+    let best: SampledFrame | undefined;
+    let bestDiff = Infinity;
+    for (let j = idx - 1; j >= 0; j--) {
+      const cand = samples[j]!;
+      const diff = Math.abs(cand.timeMs - targetMs);
+      if (diff < bestDiff) {
+        bestDiff = diff;
+        best = cand;
+      }
+      if (cand.timeMs < targetMs - 40) break;
+    }
+    return best;
+  };
+  const p1 = findNearestBefore(Math.max(0, current.timeMs - 30)) ?? sampleAnimation(program, Math.max(0, current.timeMs - 30));
+  const p2 = current.timeMs >= 60 ? (findNearestBefore(current.timeMs - 60) ?? sampleAnimation(program, current.timeMs - 60)) : undefined;
+  return p2 && p2.timeMs < p1.timeMs ? [p1, p2] : [p1];
+}
+
 function renderBlueprintAnimatedSvg(
   program: CompiledAnimation,
-  samples: readonly SampledFrame[]
+  samples: readonly SampledFrame[],
+  motionAccents?: MotionAccentsOption
 ): string {
   const { durationMs, canvas } = program.spec;
   const v2Spec = program.contractVersion === CONTRACT_VERSION_V2 ? (program.spec as AnimationSpecV2) : undefined;
+  const accentsCfg = resolveMotionAccents(motionAccents);
   const seconds = Math.max(0.1, durationMs / 1000);
   const intervals = Math.max(1, samples.length - 1);
   const slicePercent = number(100 / intervals, 4);
@@ -1116,12 +1455,19 @@ function renderBlueprintAnimatedSvg(
 
   const { frameGroups, extraKeyframes, hasHoldFinal } = buildCoalescedSvgSlices(
     samples,
-    (sample) => renderBlueprintFrameSceneSvg(sample, canvas.width, 2),
+    (sample, idx) =>
+      renderBlueprintFrameSceneSvg(
+        sample,
+        canvas.width,
+        2,
+        motionAccents,
+        lookupTrailFramesForSample(program, samples, idx, accentsCfg)
+      ),
     seconds
   );
 
   const reducedSample = sampleAnimation(program, durationMs, "reduced");
-  const reducedInner = renderBlueprintFrameSceneSvg(reducedSample, canvas.width, 2);
+  const reducedInner = renderBlueprintFrameSceneSvg(reducedSample, canvas.width, 2, motionAccents);
 
   const style =
     `${BLUEPRINT_STAGE_STYLE}` +
@@ -1144,10 +1490,12 @@ ${frameGroups}<g class="sm-reduced">${reducedInner}</g></svg>`;
 
 function renderMultiSceneAnimatedSvg(
   program: CompiledAnimation,
-  samples: readonly SampledFrame[]
+  samples: readonly SampledFrame[],
+  motionAccents?: MotionAccentsOption
 ): string {
   const { durationMs, canvas } = program.spec;
   const v2Spec = program.contractVersion === CONTRACT_VERSION_V2 ? (program.spec as AnimationSpecV2) : undefined;
+  const accentsCfg = resolveMotionAccents(motionAccents);
   const defaultColor = program.spec.actor?.color ?? "#202124";
   const themeAccentColor = v2Spec?.theme?.accentColor;
   const background = v2Spec?.theme?.background ?? "#ffffff";
@@ -1159,14 +1507,16 @@ function renderMultiSceneAnimatedSvg(
   const renderOpts: SceneRenderOptions = {
     defaultColor,
     ...(themeAccentColor !== undefined ? { themeAccentColor } : {}),
-    decimals: 2
+    decimals: 2,
+    ...(motionAccents !== undefined ? { motionAccents } : {})
   };
 
   const hasCamera = samples.some((sample) => Boolean(sample.camera));
   const firstGroundY = samples[0]?.groundY ?? canvas.height * 0.82;
 
-  const renderAnimatedFrameBody = (sample: SampledFrame): string => {
-    const inner = renderSceneInnerSvg(sample, renderOpts);
+  const renderAnimatedFrameBody = (sample: SampledFrame, idx = -1): string => {
+    const trailFrames = idx >= 0 ? lookupTrailFramesForSample(program, samples, idx, accentsCfg) : undefined;
+    const inner = renderSceneInnerSvg(sample, trailFrames ? { ...renderOpts, trailFrames } : renderOpts);
     if (!hasCamera) return inner;
     const groundLine = `<path d="M0 ${number(sample.groundY)}H${canvas.width}" stroke="#d8dbe0" stroke-width="1"/>`;
     return renderCameraGroupSvg(sample, canvas.width, canvas.height, `${groundLine}${inner}`, 2);
@@ -1174,12 +1524,12 @@ function renderMultiSceneAnimatedSvg(
 
   const { frameGroups, extraKeyframes, hasHoldFinal } = buildCoalescedSvgSlices(
     samples,
-    (sample) => renderAnimatedFrameBody(sample),
+    (sample, idx) => renderAnimatedFrameBody(sample, idx),
     seconds
   );
 
   const reducedSample = sampleAnimation(program, durationMs, "reduced");
-  const reducedInner = renderAnimatedFrameBody(reducedSample);
+  const reducedInner = renderAnimatedFrameBody(reducedSample, -1);
 
   const style =
     `.sm-f{visibility:hidden;animation:sm-slice ${durStr} steps(1,end) 0s 1 normal forwards}` +
@@ -1210,16 +1560,18 @@ ${frameGroups}<g class="sm-reduced">${reducedInner}</g></svg>`;
 
 export function renderAnimatedSvg(program: CompiledAnimation, options?: RenderStyleOptions): string {
   const style = resolveRenderStyle(program, options);
+  const effectiveAccents = options?.motionAccents !== undefined ? options.motionAccents : program.spec.motionAccents;
+  const hasAccents = resolveMotionAccents(effectiveAccents) !== null;
   const { durationMs, canvas } = program.spec;
   // A cached vector frame must retain its solved bone lengths and contacts;
   // interpolating separate endpoints between poses breaks those constraints.
   const frames = Math.max(2, Math.ceil(durationMs * canvas.fps / 1000) + 1);
   const samples = Array.from({ length: frames }, (_, index) => sampleAnimation(program, durationMs * index / (frames - 1)));
   if (style === "blueprint") {
-    return renderBlueprintAnimatedSvg(program, samples);
+    return renderBlueprintAnimatedSvg(program, samples, effectiveAccents);
   }
-  if (samples.some((sample) => isMultiSceneFrame(sample, program))) {
-    return renderMultiSceneAnimatedSvg(program, samples);
+  if (hasAccents || samples.some((sample) => isMultiSceneFrame(sample, program))) {
+    return renderMultiSceneAnimatedSvg(program, samples, effectiveAccents);
   }
   const shapes = samples.map(frameGeometry);
   const keys = samples.map((_, index) => (index / (frames - 1)).toString()).join(";");
@@ -1328,11 +1680,24 @@ button{cursor:pointer}button:hover,select:hover{border-color:var(--cp-accent)}bu
 @media (prefers-reduced-motion: reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
 `;
 
-function renderBakedHtml(program: CompiledAnimation, style: RenderStyle): string {
-  const { durationMs } = program.spec;
-  const svg = renderSvgFrame(program, 0, "normal", { style });
+function renderBakedHtml(
+  program: CompiledAnimation,
+  style: RenderStyle,
+  motionAccents?: MotionAccentsOption
+): string {
+  const { durationMs, canvas } = program.spec;
+  const effectiveAccents = motionAccents !== undefined ? motionAccents : program.spec.motionAccents;
+  const accentOpt = effectiveAccents !== undefined ? { motionAccents: effectiveAccents } : {};
+  let svg = renderSvgFrame(program, 0, "normal", { style, ...accentOpt });
+  if (style !== "blueprint" && !svg.includes('id="scene"')) {
+    const sample0 = sampleAnimation(program, 0, "normal");
+    svg = multiSceneFrameMarkup(sample0, canvas.width, canvas.height, {
+      defaultColor: program.spec.actor?.color ?? "#202124",
+      ...accentOpt
+    });
+  }
   const controls = `<label>Motion mode <select id="mode"><option value="normal">Normal</option><option value="reduced">Reduced</option><option value="static">Static</option></select></label><label>Playhead <input id="seek" type="range" min="0" max="${durationMs}" step="1" value="0"></label><output id="timecode" class="cp-timecode" data-timecode="true" for="seek">0.00s / ${(durationMs / 1000).toFixed(2)}s</output><button id="toggle" type="button">Pause</button>`;
-  const payload = buildCompactPlayerPayload(program, { style });
+  const payload = buildCompactPlayerPayload(program, { style, ...accentOpt });
   const script = renderCompactPlayerScript(payload);
 
   return `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Stickman animation</title>
@@ -1343,8 +1708,22 @@ function renderBakedHtml(program: CompiledAnimation, style: RenderStyle): string
 
 export function renderHtml(program: CompiledAnimation, options?: RenderStyleOptions): string {
   const style = resolveRenderStyle(program, options);
-  if (style === "blueprint" || program.contractVersion === CONTRACT_VERSION_V2) {
-    return renderBakedHtml(program, style);
+  const v1Spec = program.contractVersion !== CONTRACT_VERSION_V2 ? (program.spec as AnimationSpec) : undefined;
+  const usesV04Features = Boolean(
+    options?.motionAccents ||
+    v1Spec?.motionAccents ||
+    v1Spec?.livingMotion ||
+    v1Spec?.actor?.livingMotion ||
+    v1Spec?.layers?.length ||
+    v1Spec?.actor?.layers?.length ||
+    v1Spec?.lookAt ||
+    v1Spec?.actor?.lookAt ||
+    (v1Spec?.transitionMode && v1Spec.transitionMode !== "linear") ||
+    (v1Spec?.actor?.transitionMode && v1Spec.actor.transitionMode !== "linear") ||
+    v1Spec?.actions.some((a) => a.lookAt !== undefined || (a.transitionMode && a.transitionMode !== "linear"))
+  );
+  if (style === "blueprint" || program.contractVersion === CONTRACT_VERSION_V2 || usesV04Features) {
+    return renderBakedHtml(program, style, options?.motionAccents);
   }
   const { canvas } = program.spec;
   const svg = v1FrameMarkup(sampleAnimation(program, 0), program.spec.actor?.color ?? "#202124", canvas.width, canvas.height);

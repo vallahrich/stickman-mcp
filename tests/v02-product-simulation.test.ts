@@ -119,9 +119,9 @@ describe("v0.3.0 End-to-End Product Simulation Suite", () => {
       version: string;
       packages: Record<string, { version?: string }>;
     };
-    expect(pkg.version).toBe("0.3.1");
-    expect(lock.version).toBe("0.3.1");
-    expect(lock.packages[""]?.version).toBe("0.3.1");
+    expect(pkg.version).toBe("0.4.0");
+    expect(lock.version).toBe("0.4.0");
+    expect(lock.packages[""]?.version).toBe("0.4.0");
 
     expect(CONTRACT_VERSION_V2).toBe("stickman.animation/v2");
     expect(typeof choreographAnimation).toBe("function");
@@ -488,7 +488,7 @@ describe("v0.3.0 End-to-End Product Simulation Suite", () => {
     expect(collabFrameSvg).toContain('data-accessory="glasses"');
     expect(collabFrameSvg).toContain('data-addon="board"');
 
-    // Enumerate & validate all 8 JSON files in examples/
+    // Enumerate & validate all 9 JSON files in examples/
     const examplesDir = resolve(process.cwd(), "examples");
     const jsonFiles = (await readdir(examplesDir))
       .filter((name) => name.endsWith(".json"))
@@ -501,6 +501,7 @@ describe("v0.3.0 End-to-End Product Simulation Suite", () => {
       "v2-two-actors-collab.json",
       "v3-handoff-and-stairs.json",
       "v3-incident-warroom-movie.json",
+      "v4-living-motion-showcase.json",
       "walk-and-wave.json",
       "wave.json"
     ]);
@@ -514,7 +515,7 @@ describe("v0.3.0 End-to-End Product Simulation Suite", () => {
         expect(composed.valid, `compose ${fileName}`).toBe(true);
         expect(composed.diagnostics, `diagnostics ${fileName}`).toEqual([]);
       } else {
-        if (fileName.startsWith("v2-") || fileName.startsWith("v3-")) {
+        if (fileName.startsWith("v2-") || fileName.startsWith("v3-") || fileName.startsWith("v4-")) {
           expect(parsed.version, fileName).toBe(CONTRACT_VERSION_V2);
         } else {
           expect(parsed.version, fileName).toBe(CONTRACT_VERSION);
@@ -547,16 +548,17 @@ describe("v0.3.0 End-to-End Product Simulation Suite", () => {
 
     await Promise.all([server.connect(serverTransport), client.connect(clientTransport)]);
 
-    expect(client.getServerVersion()).toEqual({ name: "stickman-mcp", version: "0.3.1" });
+    expect(client.getServerVersion()).toEqual({ name: "stickman-mcp", version: "0.4.0" });
     const toolsList = await client.listTools();
-    expect(toolsList.tools).toHaveLength(18);
+    expect(toolsList.tools).toHaveLength(21);
     const resourcesList = await client.listResources();
-    expect(resourcesList.resources).toHaveLength(14);
+    expect(resourcesList.resources).toHaveLength(15);
     const promptsList = await client.listPrompts();
     expect(promptsList.prompts.map((p) => p.name)).toEqual([
       "choreograph-slide",
       "two-actor-dialogue",
-      "create-and-critique-movie"
+      "create-and-critique-movie",
+      "create-living-animation"
     ]);
 
     const promptGuide = await client.getPrompt({

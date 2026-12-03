@@ -1,4 +1,36 @@
 import type { MotionClip, PoseKeyFrame } from "./motion-clips.js";
+import type {
+  LayerMask,
+  LookAtSpec,
+  LookAtTarget,
+  MotionLayerSpec,
+  TransitionMode
+} from "./motion-layers.js";
+import type {
+  LivingMotionConfig,
+  LivingMotionOption,
+  LivingMotionPreset
+} from "./secondary-motion.js";
+
+export type {
+  LayerMask,
+  LivingMotionConfig,
+  LivingMotionOption,
+  LivingMotionPreset,
+  LookAtSpec,
+  LookAtTarget,
+  MotionLayerSpec,
+  TransitionMode
+};
+
+export interface MotionAccentsConfig {
+  trails?: boolean;
+  impacts?: boolean;
+  dynamicShadow?: boolean;
+  intensity?: number;
+}
+
+export type MotionAccentsOption = boolean | MotionAccentsConfig;
 
 export const CONTRACT_VERSION = "stickman.animation/v1" as const;
 export const CONTRACT_VERSION_V2 = "stickman.animation/v2" as const;
@@ -37,6 +69,8 @@ export interface AnimationAction {
   target?: string;
   speed?: number;
   blendMs?: number;
+  transitionMode?: TransitionMode;
+  lookAt?: LookAtSpec;
 }
 
 export interface PropSpec {
@@ -53,10 +87,23 @@ export interface AnimationSpec {
   version: typeof CONTRACT_VERSION;
   canvas: { width: number; height: number; fps: number };
   durationMs: number;
-  actor?: { x?: number; groundY?: number; color?: string };
+  actor?: {
+    x?: number;
+    groundY?: number;
+    color?: string;
+    livingMotion?: LivingMotionOption;
+    transitionMode?: TransitionMode;
+    layers?: MotionLayerSpec[];
+    lookAt?: LookAtSpec;
+  };
   targets?: Record<string, Point2D>;
   prop?: PropSpec;
   actions: AnimationAction[];
+  livingMotion?: LivingMotionOption;
+  transitionMode?: TransitionMode;
+  layers?: MotionLayerSpec[];
+  lookAt?: LookAtSpec;
+  motionAccents?: MotionAccentsOption;
 }
 
 export interface Diagnostic {
@@ -414,6 +461,8 @@ export interface ChoreographAction {
   gaze?: GazeTarget;
   speed?: number;
   blendMs?: number;
+  transitionMode?: TransitionMode;
+  lookAt?: LookAtSpec;
   afterCue?: string;
   emitCue?: string;
   emitCueAt?: "start" | "end" | string;
@@ -439,6 +488,10 @@ export interface ActorChoreographySpec {
   depth?: number;
   facing?: -1 | 1 | "left" | "right";
   gaze?: GazeTarget;
+  livingMotion?: LivingMotionOption;
+  transitionMode?: TransitionMode;
+  layers?: MotionLayerSpec[];
+  lookAt?: LookAtSpec;
   actions: ChoreographAction[];
 }
 
@@ -455,6 +508,10 @@ export interface ChoreographActorInput {
   depth?: number;
   facing?: -1 | 1 | "left" | "right";
   gaze?: GazeTarget;
+  livingMotion?: LivingMotionOption;
+  transitionMode?: TransitionMode;
+  layers?: MotionLayerSpec[];
+  lookAt?: LookAtSpec;
 }
 
 export interface ResolvedActorAction extends AnimationAction {
@@ -486,6 +543,10 @@ export interface CompiledActorSpec {
   depth?: number;
   facing: -1 | 1;
   gaze?: GazeTarget;
+  livingMotion?: LivingMotionOption;
+  transitionMode?: TransitionMode;
+  layers?: MotionLayerSpec[];
+  lookAt?: LookAtSpec;
   actions: ResolvedActorAction[];
 }
 
@@ -511,6 +572,10 @@ export interface AnimationSpecV2 {
     depth?: number;
     facing?: -1 | 1;
     gaze?: GazeTarget;
+    livingMotion?: LivingMotionOption;
+    transitionMode?: TransitionMode;
+    layers?: MotionLayerSpec[];
+    lookAt?: LookAtSpec;
   };
   prop?: PropSpec;
   stageProps?: StagePropSpec[];
@@ -518,6 +583,11 @@ export interface AnimationSpecV2 {
   camera?: CameraSpec;
   spotlight?: boolean | "auto";
   callouts?: CalloutSpec[];
+  livingMotion?: LivingMotionOption;
+  transitionMode?: TransitionMode;
+  layers?: MotionLayerSpec[];
+  lookAt?: LookAtSpec;
+  motionAccents?: MotionAccentsOption;
   actors: CompiledActorSpec[];
   actions: ResolvedActorAction[];
 }
@@ -536,6 +606,11 @@ export interface ChoreographInput {
   camera?: CameraSpec;
   spotlight?: boolean | "auto";
   callouts?: CalloutSpec[];
+  livingMotion?: LivingMotionOption;
+  transitionMode?: TransitionMode;
+  layers?: MotionLayerSpec[];
+  lookAt?: LookAtSpec;
+  motionAccents?: MotionAccentsOption;
   actors?: ActorChoreographySpec[];
   actor?: ChoreographActorInput;
   actions?: ChoreographAction[];

@@ -7,18 +7,19 @@ import {
   type CompiledAnimation,
   type CompiledMovie,
   type CompiledMovieScene,
+  type LivingMotionOption,
+  type MotionAccentsOption,
   type PlaybackMode,
   type SampledActorFrame,
-  type SampledAddon,
-  type SampledCallout,
   type SampledFrame,
   type SampledMovieFrame,
-  type SceneTransitionKind
+  type SceneTransitionKind,
+  type TransitionMode
 } from "./contract.js";
 import { cameraFrustum, cameraSvgTransform, HERO_BEAT_ACTIONS, resolveCueTimeMs } from "./camera.js";
 import { resolveCompiledCallouts } from "./callouts.js";
 import { ENTRANCE_EXIT_ACTIONS } from "./choreograph.js";
-import { sampleAnimation } from "./compiler.js";
+import { compileAnimation, sampleAnimation } from "./compiler.js";
 import { isCompiledMovie, renderBackdropSvg, sampleMovie } from "./movie.js";
 import { ASYMMETRIC_FLIP_TYPES, escapeXml, renderBlueprintPatternsSvg } from "./props.js";
 import {
@@ -28,6 +29,7 @@ import {
   renderSceneInnerSvg,
   resolveHandGlyphKind
 } from "./render.js";
+import { resolveLivingMotionConfig } from "./secondary-motion.js";
 import {
   analyzeStoryboard,
   rasterizeStoryboardPng,
@@ -517,6 +519,16 @@ function collectSceneLocalTimestamps(program: CompiledAnimation, stepMs: number)
     addTime(ev.timeMs);
   }
 
+  const addBoundaryWindow = (boundaryMs: number, blendMs = 140): void => {
+    if (boundaryMs <= 0 || boundaryMs >= durationMs) return;
+    boundarySet.add(boundaryMs);
+    addTime(boundaryMs - 25);
+    addTime(boundaryMs);
+    addTime(boundaryMs + 25);
+    const midTransition = Math.max(35, Math.min(180, Math.round(blendMs * 0.5)));
+    addTime(boundaryMs + midTransition);
+  };
+
   if (program.contractVersion === CONTRACT_VERSION_V2) {
     const v2 = program.spec as AnimationSpecV2;
     for (const actor of v2.actors) {
@@ -524,9 +536,10 @@ function collectSceneLocalTimestamps(program: CompiledAnimation, stepMs: number)
         addTime(act.startMs);
         addTime(act.startMs + act.durationMs * 0.5);
         addTime(act.startMs + act.durationMs);
-        if (act.startMs > 0 && act.startMs < durationMs) boundarySet.add(act.startMs);
+        const effBlend = act.blendMs ?? 140;
+        addBoundaryWindow(act.startMs, effBlend);
         const endMs = act.startMs + act.durationMs;
-        if (endMs > 0 && endMs < durationMs) boundarySet.add(endMs);
+        addBoundaryWindow(endMs, 140);
       }
     }
     for (const callout of resolveCompiledCallouts(program)) {
@@ -540,9 +553,10 @@ function collectSceneLocalTimestamps(program: CompiledAnimation, stepMs: number)
       addTime(act.startMs);
       addTime(act.startMs + act.durationMs * 0.5);
       addTime(act.startMs + act.durationMs);
-      if (act.startMs > 0 && act.startMs < durationMs) boundarySet.add(act.startMs);
+      const effBlend = act.blendMs ?? 140;
+      addBoundaryWindow(act.startMs, effBlend);
       const endMs = act.startMs + act.durationMs;
-      if (endMs > 0 && endMs < durationMs) boundarySet.add(endMs);
+      addBoundaryWindow(endMs, 140);
     }
   }
 
@@ -717,6 +731,21 @@ function buildEngineSuggestions(issues: readonly CritiqueIssue[], isMovie: boole
           'Stagger ensemble actions into sequential beats with `emitCue` / `afterCue` and `spotlight: "auto"` instead of animating 4+ actors simultaneously.'
         );
         break;
+      case "foot_slip_detected":
+        add(
+          'Enable `transitionMode: "contact-matched"` so planted stance feet lock cleanly onto the floor during transitions without ice-skating drift.'
+        );
+        break;
+      case "velocity_pop_at_boundary":
+        add(
+          'Increase `blendMs` (e.g. `200`-`260`) or set `transitionMode: "smooth"` to eliminate velocity pops and sudden snaps across action boundaries.'
+        );
+        break;
+      case "living_motion_opportunity":
+        add(
+          'Enable `livingMotion: "subtle"` (or `"expressive"`) to add organic breathing, follow-through, and settle cushion during static holds.'
+        );
+        break;
       default:
         break;
     }
@@ -731,7 +760,7 @@ export function evaluateAnimationQuality(
 ): CritiqueReport {
   const stepMs = clamp(Math.round(options.sampleStepMs ?? 100), 40, 250);
   const normalized = toSceneSlices(programOrMovie);
-  const { isMovie, canvas, slices } = normalized;
+  const { isMovie, slices } = normalized;
   const issues: CritiqueIssue[] = [];
 
   const penalties: Record<CritiqueDimensionKey, number> = {
@@ -884,6 +913,123 @@ export function evaluateAnimationQuality(
             message: `Actor "${aAfter.id}" drops downward by ${dropPx.toFixed(1)}px instantaneously at ${Math.round(slice.startMs + b)}ms (> 12px threshold).`,
             suggestedPatch: { toGround: true, blendMs: 220 }
           });
+        }
+      }
+    }
+
+    // -----------------------------------------------------------------------
+    // B2. Adaptive boundary checks: velocity pop / snap & transition foot slip
+    // -----------------------------------------------------------------------
+    const reportedVelPopActors = new Set<string>();
+    const reportedFootSlipActors = new Set<string>();
+    const LOCOMOTION_SLIP_EXEMPT = new Set<string>([
+      "walk",
+      "run",
+      "jog",
+      "walk-on",
+      "walk-off",
+      "push",
+      "push-walk",
+      "sneak",
+      "crawl",
+      "stairs-up",
+      "stairs-down",
+      "long-jump",
+      "hurdle",
+      "vault",
+      "jump",
+      "hop"
+    ]);
+
+    for (const b of boundaries) {
+      const tPre = Math.max(0, b - 25);
+      const tPost = Math.min(slice.durationMs, b + 25);
+      const tMid = Math.min(slice.durationMs, b + 70);
+      const fPre = sampleAnimation(program, tPre, "normal");
+      const fAt = sampleAnimation(program, b, "normal");
+      const fPost = sampleAnimation(program, tPost, "normal");
+      const fMid = sampleAnimation(program, tMid, "normal");
+
+      const pairs: Array<[SampledFrame, SampledFrame, number]> = [
+        [fPre, fAt, Math.max(1, b - tPre)],
+        [fAt, fPost, Math.max(1, tPost - b)],
+        [fPost, fMid, Math.max(1, tMid - tPost)]
+      ];
+
+      for (const [fa, fb, dtWindow] of pairs) {
+        if (dtWindow < 10) continue;
+        const actorsA = actorsFromFrame(fa, defaultColor);
+        const actorsB = actorsFromFrame(fb, defaultColor);
+        for (const actorB of actorsB) {
+          const actorA = actorsA.find((item) => item.id === actorB.id);
+          if (!actorA) continue;
+          const torsoB = actorB.segments.find((s) => s.id === "torso");
+          const rigScale = torsoB
+            ? Math.max(0.2, Math.hypot(torsoB.x2 - torsoB.x1, torsoB.y2 - torsoB.y1) / 45)
+            : Math.max(0.2, actorB.scale);
+
+          // 1. Velocity pop / snap across short boundary dt (25ms)
+          if (dtWindow <= 30 && !reportedVelPopActors.has(actorB.id)) {
+            const disp = maxActorDisplacement([actorA], [actorB]);
+            const popThreshold = 34 * rigScale;
+            const rootShift = Math.abs(actorB.x - actorA.x);
+            if (disp > popThreshold && rootShift < 22 * rigScale) {
+              reportedVelPopActors.add(actorB.id);
+              const existingSeam = sbAnalysis.seamStepByActorPx[actorB.id] ?? 0;
+              if (existingSeam <= 6) {
+                addPenalty("spatialContinuity", 0.5);
+              }
+              issues.push({
+                code: "velocity_pop_at_boundary",
+                dimension: "spatialContinuity",
+                severity: "warning",
+                timeMs: Math.round(slice.startMs + b),
+                ...(slice.sceneId !== undefined ? { sceneId: slice.sceneId } : {}),
+                actorId: actorB.id,
+                message: `Actor "${actorB.id}" exhibits a velocity pop (${disp.toFixed(1)}px joint snap over ${Math.round(dtWindow)}ms) at boundary ${Math.round(slice.startMs + b)}ms.`,
+                suggestedPatch: { transitionMode: "smooth", blendMs: 220 }
+              });
+            }
+          }
+
+          // 2. Planted foot slip during non-locomotion stance/transition window
+          if (
+            !reportedFootSlipActors.has(actorB.id) &&
+            !LOCOMOTION_SLIP_EXEMPT.has(actorA.action) &&
+            !LOCOMOTION_SLIP_EXEMPT.has(actorB.action)
+          ) {
+            const rootDx = Math.abs(actorB.x - actorA.x);
+            if (rootDx < 3 * rigScale) {
+              const floorTol = 3.2 * rigScale;
+              let maxSlip = 0;
+              for (const shinId of ["left-shin", "right-shin"] as const) {
+                const sA = actorA.segments.find((s) => s.id === shinId);
+                const sB = actorB.segments.find((s) => s.id === shinId);
+                if (!sA || !sB) continue;
+                const plantedA = actorA.groundY - sA.y2 <= floorTol;
+                const plantedB = actorB.groundY - sB.y2 <= floorTol;
+                if (plantedA && plantedB) {
+                  const slip = Math.abs(sB.x2 - sA.x2);
+                  if (slip > maxSlip) maxSlip = slip;
+                }
+              }
+              if (maxSlip > 9 * rigScale) {
+                reportedFootSlipActors.add(actorB.id);
+                const isSevere = maxSlip > 14 * rigScale;
+                if (isSevere) addPenalty("spatialContinuity", 0.4);
+                issues.push({
+                  code: "foot_slip_detected",
+                  dimension: "spatialContinuity",
+                  severity: isSevere ? "warning" : "info",
+                  timeMs: Math.round(slice.startMs + b),
+                  ...(slice.sceneId !== undefined ? { sceneId: slice.sceneId } : {}),
+                  actorId: actorB.id,
+                  message: `Actor "${actorB.id}" planted foot slips ${maxSlip.toFixed(1)}px horizontally near ground during transition at ${Math.round(slice.startMs + b)}ms.`,
+                  suggestedPatch: { transitionMode: "contact-matched" }
+                });
+              }
+            }
+          }
         }
       }
     }
@@ -1711,6 +1857,28 @@ export function evaluateAnimationQuality(
         suggestedPatch: { camera: "auto-director" }
       });
     }
+
+    // Stiffness / living-motion advisory (zero penalty — purely actionable suggestion)
+    const hasLivingMotionEnabled = v2
+      ? Boolean(
+          resolveLivingMotionConfig(v2.livingMotion) ||
+            v2.actors.some((a) => resolveLivingMotionConfig(a.livingMotion) !== null)
+        )
+      : Boolean(
+          resolveLivingMotionConfig((program.spec as AnimationSpec).livingMotion) ||
+            resolveLivingMotionConfig((program.spec as AnimationSpec).actor?.livingMotion)
+        );
+    if (!hasLivingMotionEnabled && slice.durationMs >= 800 && (frozenMs >= 600 || frozenMs / Math.max(1, slice.durationMs) >= 0.35)) {
+      issues.push({
+        code: "living_motion_opportunity",
+        dimension: "kinematicAppeal",
+        severity: "info",
+        timeMs: Math.round(slice.startMs + slice.durationMs * 0.5),
+        ...(slice.sceneId !== undefined ? { sceneId: slice.sceneId } : {}),
+        message: `Scene has ${Math.round(frozenMs)}ms of static holds without livingMotion enabled; consider livingMotion: "subtle" or "expressive".`,
+        suggestedPatch: { livingMotion: "subtle" }
+      });
+    }
   }
 
   // Global Kinematic Appeal checks
@@ -2250,5 +2418,187 @@ export async function critiqueAnimation(
     rubric: HUMAN_CRITIQUE_RUBRIC,
     ...(raster.pngBase64 !== undefined ? { pngBase64: raster.pngBase64 } : {}),
     rasterizerAvailable: raster.rasterizerAvailable
+  };
+}
+
+export interface EnhanceAnimationOptions {
+  livingMotion?: LivingMotionOption;
+  transitionMode?: TransitionMode;
+  motionAccents?: MotionAccentsOption;
+  applyCriticFixes?: boolean;
+}
+
+export interface EnhanceAnimationResult<
+  T extends AnimationSpec | AnimationSpecV2 = AnimationSpec | AnimationSpecV2
+> {
+  spec: T;
+  changes: string[];
+  beforeCritique: CritiqueReport;
+  afterCritique: CritiqueReport;
+  beforeScore: number;
+  afterScore: number;
+  beforeIssues: number;
+  afterIssues: number;
+}
+
+export function enhanceAnimationSpec<T extends AnimationSpec | AnimationSpecV2>(
+  spec: T,
+  options: EnhanceAnimationOptions = {}
+): EnhanceAnimationResult<T> {
+  const beforeCompiled = compileAnimation(spec);
+  if (!beforeCompiled.valid || !beforeCompiled.program) {
+    const summary = beforeCompiled.diagnostics.map((d) => `${d.path}: ${d.message}`).join("; ");
+    throw new Error(`Cannot enhance invalid animation spec: ${summary}`);
+  }
+  const beforeCritique = evaluateAnimationQuality(beforeCompiled.program);
+
+  const upgraded = structuredClone(spec);
+  const changes: string[] = [];
+  const isV2 = upgraded.version === CONTRACT_VERSION_V2;
+
+  // 1. Living motion upgrade
+  const desiredLiving: LivingMotionOption | undefined =
+    options.livingMotion !== undefined
+      ? options.livingMotion
+      : upgraded.livingMotion === undefined
+        ? "subtle"
+        : undefined;
+  if (desiredLiving !== undefined && JSON.stringify(upgraded.livingMotion) !== JSON.stringify(desiredLiving)) {
+    upgraded.livingMotion = structuredClone(desiredLiving);
+    changes.push(
+      `Set livingMotion=${typeof desiredLiving === "string" ? `"${desiredLiving}"` : JSON.stringify(desiredLiving)}`
+    );
+  }
+
+  // 2. Transition mode upgrade
+  const actionCount = isV2
+    ? (upgraded as AnimationSpecV2).actors.reduce((max, a) => Math.max(max, a.actions.length), 0)
+    : (upgraded as AnimationSpec).actions.length;
+  const desiredTransition: TransitionMode | undefined =
+    options.transitionMode !== undefined
+      ? options.transitionMode
+      : upgraded.transitionMode === undefined && actionCount >= 2
+        ? "contact-matched"
+        : undefined;
+  if (desiredTransition !== undefined && upgraded.transitionMode !== desiredTransition) {
+    upgraded.transitionMode = desiredTransition;
+    changes.push(`Set transitionMode="${desiredTransition}"`);
+  }
+
+  // 3. Motion accents upgrade
+  const desiredAccents: MotionAccentsOption | undefined =
+    options.motionAccents !== undefined
+      ? options.motionAccents
+      : upgraded.motionAccents === undefined
+        ? true
+        : undefined;
+  if (desiredAccents !== undefined && JSON.stringify(upgraded.motionAccents) !== JSON.stringify(desiredAccents)) {
+    upgraded.motionAccents = structuredClone(desiredAccents);
+    changes.push(`Set motionAccents=${JSON.stringify(desiredAccents)}`);
+  }
+
+  // 4. Optional automatic critic-driven fixes
+  const applyFixes = options.applyCriticFixes !== false;
+  if (applyFixes) {
+    const issueCodes = new Set(beforeCritique.issues.map((i) => i.code));
+
+    if (issueCodes.has("foot_slip_detected") && upgraded.transitionMode !== "contact-matched") {
+      upgraded.transitionMode = "contact-matched";
+      changes.push('Enabled transitionMode="contact-matched" to reduce planted foot slip');
+    }
+
+    if (issueCodes.has("inter_clip_seam_jump") || issueCodes.has("velocity_pop_at_boundary")) {
+      if (!upgraded.transitionMode) {
+        upgraded.transitionMode = "smooth";
+        changes.push('Enabled transitionMode="smooth" for boundary continuity');
+      }
+      let bumpedBlends = 0;
+      if (isV2) {
+        const v2Spec = upgraded as AnimationSpecV2;
+        for (const actor of v2Spec.actors) {
+          for (let i = 1; i < actor.actions.length; i++) {
+            const act = actor.actions[i]!;
+            if ((act.blendMs ?? 0) < 220) {
+              act.blendMs = 220;
+              bumpedBlends++;
+            }
+          }
+        }
+      } else {
+        const v1Spec = upgraded as AnimationSpec;
+        for (let i = 1; i < v1Spec.actions.length; i++) {
+          const act = v1Spec.actions[i]!;
+          if ((act.blendMs ?? 0) < 220) {
+            act.blendMs = 220;
+            bumpedBlends++;
+          }
+        }
+      }
+      if (bumpedBlends > 0) {
+        changes.push(`Increased blendMs to 220ms on ${bumpedBlends} transition(s)`);
+      }
+    }
+
+    if (isV2) {
+      const v2Spec = upgraded as AnimationSpecV2;
+      if (
+        (issueCodes.has("static_camera_opportunity") ||
+          issueCodes.has("underutilized_stage_framing") ||
+          issueCodes.has("unbalanced_composition")) &&
+        v2Spec.camera === undefined
+      ) {
+        v2Spec.camera = "auto-director";
+        changes.push('Enabled camera="auto-director" for dynamic framing');
+      }
+
+      if (issueCodes.has("unfocused_multi_actor_clutter") && v2Spec.spotlight === undefined) {
+        v2Spec.spotlight = "auto";
+        changes.push('Enabled spotlight="auto" to focus active actors');
+      }
+
+      if (issueCodes.has("rushed_callout") && Array.isArray(v2Spec.callouts)) {
+        let fixedCallouts = 0;
+        for (const c of v2Spec.callouts) {
+          if (typeof c.durationMs === "number" && c.durationMs < 1200) {
+            c.durationMs = 1200;
+            fixedCallouts++;
+          }
+        }
+        if (fixedCallouts > 0) {
+          changes.push(`Extended ${fixedCallouts} rushed callout(s) to >= 1200ms`);
+        }
+      }
+    }
+  }
+
+  let finalSpec = upgraded;
+  let afterCompiled = compileAnimation(finalSpec);
+  if (!afterCompiled.valid || !afterCompiled.program) {
+    // Fall back safely to conservative upgrades only if a critic fix violated a constraint
+    const fallback = structuredClone(spec);
+    if (desiredLiving !== undefined) fallback.livingMotion = structuredClone(desiredLiving);
+    if (desiredTransition !== undefined) fallback.transitionMode = desiredTransition;
+    if (desiredAccents !== undefined) fallback.motionAccents = structuredClone(desiredAccents);
+    const fbCompiled = compileAnimation(fallback);
+    if (fbCompiled.valid && fbCompiled.program) {
+      finalSpec = fallback;
+      afterCompiled = fbCompiled;
+    } else {
+      finalSpec = structuredClone(spec);
+      afterCompiled = beforeCompiled;
+    }
+  }
+
+  const afterCritique = evaluateAnimationQuality(afterCompiled.program!);
+
+  return {
+    spec: finalSpec,
+    changes,
+    beforeCritique,
+    afterCritique,
+    beforeScore: beforeCritique.overallScore,
+    afterScore: afterCritique.overallScore,
+    beforeIssues: beforeCritique.issues.length,
+    afterIssues: afterCritique.issues.length
   };
 }

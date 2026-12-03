@@ -1,47 +1,61 @@
 #!/usr/bin/env node
-import { readFile } from "node:fs/promises";
+import { realpathSync } from "node:fs";
+import { readFile, writeFile } from "node:fs/promises";
 import { pathToFileURL } from "node:url";
 import {
-  CONTRACT_VERSION_MOVIE,
-  CONTRACT_VERSION_V2,
   DECK_EMBED_TARGETS,
+  FRAMEWORK_TARGETS,
+  MCP_CLIENT_TARGETS,
+  MCP_TRANSPORT_MODES,
   actionCatalog,
-  analyzeStoryboard,
   animationSchema,
   animationSchemaV2,
   choreographAnimation,
   compileAnimation,
-  compileV2Animation,
   composeMovie,
   describeAction,
+  enhanceAnimationSpec,
   evaluateAnimationQuality,
   exportAnimation,
+  formatDoctorReport,
   generateDeckEmbed,
+  generateFrameworkEmbed,
+  generateMcpClientConfig,
+  inferExportFormatFromPath,
   isCompiledMovie,
   isDeckEmbedTarget,
+  isFrameworkTarget,
+  isMcpClientTarget,
+  isMcpTransportMode,
   movieSchema,
   queryActionCatalog,
   renderArtifact,
   renderCritiqueSheetSvg,
   renderMovieStoryboardSvg,
   renderStoryboardSvg,
-  validateAnimation,
-  validateV2Animation,
+  runDoctor,
   type ActionCatalogFilter,
   type AnimationSpec,
   type AnimationSpecV2,
-  type CompileResult,
-  type CompiledAnimation,
-  type Diagnostic,
   type ExportFormat,
-  type ExportableProgram,
+  type LivingMotionPreset,
+  type McpTransportMode,
   type MovieSpecInput,
   type PlaybackMode,
   type RenderStyle,
-  type StoryboardAnalysis,
   type StoryboardTheme,
-  type ValidationResult
+  type TransitionMode
 } from "./index.js";
+import {
+  analyzeProgramOrMovieStoryboard,
+  compileAnyAnimation,
+  compileOrComposeInput,
+  isMovieInput,
+  isUnversionedInput,
+  summarizeChoreography,
+  validateAnyAnimation
+} from "./movie.js";
+import { startMcp } from "./mcp.js";
 
 const BOOLEAN_FLAGS = new Set([
   "lint-only",
@@ -50,25 +64,72 @@ const BOOLEAN_FLAGS = new Set([
   "critique",
   "controls",
   "scroll-scrub",
-  "transparent"
+  "transparent",
+  "motion-accents",
+  "no-critic-fixes",
+  "pretty"
 ]);
+const POSITIONAL_COMMANDS = new Set(["connect", "init", "enhance", "export"]);
 type PreviewFormat = "svg-frame" | "svg" | "html" | "storyboard-svg";
 const PREVIEW_FORMATS: readonly PreviewFormat[] = ["svg-frame", "svg", "html", "storyboard-svg"];
-const EXPORT_FORMATS: readonly ExportFormat[] = ["svg-frame", "svg", "html", "storyboard-svg", "gif", "mp4", "webm"];
+const EXPORT_FORMATS: readonly ExportFormat[] = [
+  "svg-frame",
+  "svg",
+  "html",
+  "storyboard-svg",
+  "gif",
+  "mp4",
+  "webm",
+  "lottie",
+  "spritesheet-svg",
+  "motion-json"
+];
+const LIVING_MOTION_PRESETS: readonly LivingMotionPreset[] = [
+  "none",
+  "subtle",
+  "expressive",
+  "snappy",
+  "cartoon"
+];
+const TRANSITION_MODES: readonly TransitionMode[] = [
+  "linear",
+  "smooth",
+  "contact-matched",
+  "snappy"
+];
 
-function parseArgs(args: string[]): { command: string; values: Map<string, string>; flags: Set<string> } {
+function parseArgs(args: string[]): {
+  command: string;
+  positionals: string[];
+  values: Map<string, string>;
+  flags: Set<string>;
+  falseFlags: Set<string>;
+} {
   const [command = "help", ...rest] = args;
+  const positionals: string[] = [];
   const values = new Map<string, string>();
   const flags = new Set<string>();
+  const falseFlags = new Set<string>();
+  const allowPositionals = POSITIONAL_COMMANDS.has(command);
+
   for (let i = 0; i < rest.length; i++) {
     const item = rest[i]!;
-    if (!item.startsWith("--")) throw new Error(`Unexpected argument "${item}".`);
+    if (!item.startsWith("--")) {
+      if (allowPositionals && positionals.length === 0) {
+        positionals.push(item);
+        continue;
+      }
+      throw new Error(`Unexpected argument "${item}".`);
+    }
     const key = item.slice(2);
-    if (values.has(key) || flags.has(key)) throw new Error(`Option --${key} may only be supplied once.`);
+    if (values.has(key) || flags.has(key) || falseFlags.has(key)) {
+      throw new Error(`Option --${key} may only be supplied once.`);
+    }
     if (BOOLEAN_FLAGS.has(key)) {
       const next = rest[i + 1];
       if (next === "true" || next === "false") {
         if (next === "true") flags.add(key);
+        else falseFlags.add(key);
         i++;
       } else {
         flags.add(key);
@@ -80,7 +141,7 @@ function parseArgs(args: string[]): { command: string; values: Map<string, strin
     values.set(key, value);
     i++;
   }
-  return { command, values, flags };
+  return { command, positionals, values, flags, falseFlags };
 }
 
 function required(values: Map<string, string>, key: string): string {
@@ -126,121 +187,6 @@ function parseRenderStyle(values: Map<string, string>, flags: Set<string>): Rend
   return rawStyle as RenderStyle | undefined;
 }
 
-function isRecord(value: unknown): value is Record<string, unknown> {
-  return typeof value === "object" && value !== null && !Array.isArray(value);
-}
-
-function isMovieInput(value: unknown): value is MovieSpecInput {
-  return (
-    isRecord(value) &&
-    (value.version === CONTRACT_VERSION_MOVIE ||
-      (Array.isArray(value.scenes) && value.version === undefined))
-  );
-}
-
-function validateAnyAnimation(input: unknown): ValidationResult {
-  if (isMovieInput(input)) {
-    const composed = composeMovie(input);
-    return { valid: composed.valid, diagnostics: composed.diagnostics };
-  }
-  if (isRecord(input) && input.version === undefined) {
-    return validateV2Animation(input);
-  }
-  return validateAnimation(input);
-}
-
-function compileAnyAnimation(input: unknown): CompileResult {
-  if (isRecord(input) && input.version === undefined) {
-    return compileV2Animation(input);
-  }
-  return compileAnimation(input);
-}
-
-function compileOrComposeInput(
-  input: unknown
-): { valid: true; diagnostics: Diagnostic[]; target: ExportableProgram } | { valid: false; diagnostics: Diagnostic[] } {
-  if (isMovieInput(input)) {
-    const composed = composeMovie(input);
-    if (!composed.valid || !composed.movie) {
-      return { valid: false, diagnostics: composed.diagnostics };
-    }
-    return { valid: true, diagnostics: [], target: composed.movie };
-  }
-  const compiled = compileAnyAnimation(input);
-  if (!compiled.valid || !compiled.program) {
-    return { valid: false, diagnostics: compiled.diagnostics };
-  }
-  return { valid: true, diagnostics: [], target: compiled.program };
-}
-
-function analyzeProgramOrMovieStoryboard(target: ExportableProgram): StoryboardAnalysis {
-  if (!isCompiledMovie(target)) {
-    return analyzeStoryboard(target);
-  }
-  const timestampsMs: number[] = [];
-  const actorIds = new Set<string>();
-  const addonTypes = new Set<StoryboardAnalysis["addonTypes"][number]>();
-  const outOfBoundsFrames: StoryboardAnalysis["outOfBoundsFrames"] = [];
-  const seamStepByActorPx: Record<string, number> = {};
-  const actorOverlapWarnings: StoryboardAnalysis["actorOverlapWarnings"] = [];
-  const beatSummary: string[] = [];
-  let maxSeamStepPx = 0;
-
-  for (const scene of target.scenes) {
-    const sub = analyzeStoryboard(scene.program);
-    for (const t of sub.timestampsMs) timestampsMs.push(Math.round(scene.startMs + t));
-    for (const id of sub.actorIds) actorIds.add(id);
-    for (const ad of sub.addonTypes) addonTypes.add(ad);
-    for (const oob of sub.outOfBoundsFrames) {
-      outOfBoundsFrames.push({ ...oob, timeMs: Math.round(scene.startMs + oob.timeMs) });
-    }
-    if (sub.maxSeamStepPx > maxSeamStepPx) maxSeamStepPx = sub.maxSeamStepPx;
-    for (const [actorId, step] of Object.entries(sub.seamStepByActorPx)) {
-      seamStepByActorPx[actorId] = Math.max(seamStepByActorPx[actorId] ?? 0, step);
-    }
-    for (const warn of sub.actorOverlapWarnings) {
-      actorOverlapWarnings.push({
-        ...warn,
-        startMs: Math.round(scene.startMs + warn.startMs),
-        endMs: Math.round(scene.startMs + warn.endMs)
-      });
-    }
-    for (const beat of sub.beatSummary) {
-      beatSummary.push(`[${scene.id}] ${beat}`);
-    }
-  }
-
-  return {
-    panelCount: Math.max(1, timestampsMs.length),
-    timestampsMs,
-    durationMs: target.durationMs,
-    actorIds: [...actorIds],
-    addonTypes: [...addonTypes],
-    outOfBoundsCount: outOfBoundsFrames.length,
-    outOfBoundsFrames,
-    maxSeamStepPx,
-    seamStepByActorPx,
-    actorOverlapWarnings,
-    beatSummary
-  };
-}
-
-function summarizeChoreography(program: CompiledAnimation): string {
-  const { canvas, durationMs } = program.spec;
-  const eventCount = program.events?.length ?? 0;
-  if (program.contractVersion === CONTRACT_VERSION_V2) {
-    const v2 = program.spec as AnimationSpecV2;
-    const actorSummary = v2.actors
-      .map((actor) => `${actor.id}[${actor.actions.map((a) => a.action).join(" -> ") || "idle"}]`)
-      .join("; ");
-    const totalActions = v2.actors.reduce((sum, actor) => sum + actor.actions.length, 0);
-    return `${v2.actors.length} actor(s) (${actorSummary}), ${totalActions} action(s), ${durationMs}ms (${canvas.width}x${canvas.height}@${canvas.fps}fps), ${eventCount} marker event(s).`;
-  }
-  const v1 = program.spec as AnimationSpec;
-  const actions = v1.actions.map((a) => a.action).join(" -> ") || "idle";
-  return `1 actor (${actions}), ${v1.actions.length} action(s), ${durationMs}ms (${canvas.width}x${canvas.height}@${canvas.fps}fps), ${eventCount} marker event(s).`;
-}
-
 async function loadSpec(file: string): Promise<unknown> {
   try {
     return JSON.parse(await readFile(file, "utf8")) as unknown;
@@ -260,24 +206,252 @@ Commands:
   validate --input scene.json      Validate v1, v2, choreography, or movie/v1 scene
   compile --input scene.json       Compile a canonical program or movie as JSON
   choreograph --input scene.json   Auto-choreograph a v2 scene to JSON
+  enhance <input.json> [--out output.json] [--living-motion subtle|expressive|snappy|cartoon] [--transition-mode smooth|contact-matched|snappy] [--motion-accents] [--no-critic-fixes] [--json]
+                                   Upgrade a spec with v0.4 Living Motion & critic-driven fixes
   movie --input movie.json [--critique]
                                    Compose a stickman.movie/v1 document (optional quality report)
   critique --input scene.json [--json] [--blueprint] [--theme default|blueprint] [--columns N] [--max-panels N]
                                    Run 6-axis perceptual critique (JSON report or annotated SVG sheet)
   embed --input scene.json --target reveal|slidev|marp|html|pptx-notes [--controls] [--scroll-scrub] [--blueprint] [--title TEXT] [--asset-path PATH]
                                    Generate a slide-deck or HTML embed snippet
+  connect <target> [--transport stdio|http] [--root DIR] [--port N] [--url URL] [--auth-token-env VAR] [--framework react|vue|svelte|nextjs|vanilla|web-component|lottie-react|css-sprite] [--json]
+                                   Generate copy-paste MCP client config or framework embed (alias: init)
+  doctor [--root DIR] [--json]     Check Node.js, optional raster/video tools, and MCP transport readiness
+  mcp [--http] [--host HOST] [--port N] [--path /mcp] [--root DIR] [--allow-root DIR] [--cors ORIGIN] [--auth-token TOKEN] [--stateless]
+                                   Launch the Stickman MCP server (stdio or Streamable HTTP)
   storyboard --input scene.json [--columns N] [--max-panels N] [--mode normal|reduced|static] [--theme default|blueprint] [--blueprint] [--lint-only]
   preview --input scene.json [--time MS] [--mode normal|reduced|static] [--style default|blueprint] [--blueprint] [--format svg-frame|svg|html|storyboard-svg]
-  export --input scene.json --root DIR --output FILE --format svg-frame|svg|html|storyboard-svg|gif|mp4|webm [--style default|blueprint] [--blueprint] [--transparent]
+  export [scene.json] [--input scene.json] --root DIR --output FILE [--format svg-frame|svg|html|storyboard-svg|gif|mp4|webm|lottie|spritesheet-svg|motion-json] [--style default|blueprint] [--blueprint] [--transparent] [--columns N] [--max-frames N] [--precision N] [--background COLOR|none] [--name TEXT]
 
 All export paths are relative to --root. Existing files and paths escaping that root are rejected.
+Format may be omitted when --output uses a recognized extension (.lottie.json, .spritesheet.svg, .motion.json, .svg, .html, .gif, .mp4, .webm).
 `);
 }
 
+function resolveInputPath(positionals: string[], values: Map<string, string>): string {
+  const fromFlag = values.get("input");
+  const fromPositional = positionals[0];
+  if (fromFlag && fromPositional) {
+    throw new Error("Specify either a positional input file or --input, not both.");
+  }
+  const input = fromFlag ?? fromPositional;
+  if (!input) throw new Error("Missing required input file (pass <input.json> or --input <file>).");
+  return input;
+}
+
 export async function runCli(argv: string[] = process.argv.slice(2)): Promise<number> {
-  const { command, values, flags } = parseArgs(argv);
+  if (argv[0] === "mcp") {
+    await startMcp(argv.slice(1));
+    return 0;
+  }
+
+  const { command, positionals, values, flags, falseFlags } = parseArgs(argv);
   if (command === "help" || command === "--help" || command === "-h") {
     printHelp();
+    return 0;
+  }
+  if (command === "connect" || command === "init") {
+    const frameworkFlag = values.get("framework");
+    const targetArg = values.get("target") ?? positionals[0];
+    if (values.has("target") && positionals[0]) {
+      throw new Error("Specify either a positional <target> or --target, not both.");
+    }
+
+    if (frameworkFlag !== undefined || (targetArg !== undefined && isFrameworkTarget(targetArg))) {
+      const framework = frameworkFlag ?? targetArg;
+      if (frameworkFlag !== undefined && targetArg !== undefined && frameworkFlag !== targetArg) {
+        throw new Error(`Conflicting framework target: positional "${targetArg}" vs --framework "${frameworkFlag}".`);
+      }
+      if (!isFrameworkTarget(framework)) {
+        throw new Error(
+          `Unsupported framework target "${String(framework)}". Expected one of: ${FRAMEWORK_TARGETS.join(", ")}.`
+        );
+      }
+      const width = parseIntOption(values, "width", 16, 7680);
+      const height = parseIntOption(values, "height", 16, 4320);
+      const animationName = values.get("name");
+      const generated = generateFrameworkEmbed({
+        framework,
+        ...(animationName !== undefined ? { animationName } : {}),
+        ...(width !== undefined ? { width } : {}),
+        ...(height !== undefined ? { height } : {})
+      });
+      if (flags.has("json")) {
+        console.log(JSON.stringify(generated, null, 2));
+        return 0;
+      }
+      const lines = [
+        `Framework: ${generated.framework} (${generated.filenameHint})`,
+        `Install: ${generated.installHint}`,
+        "",
+        generated.code
+      ];
+      if (generated.notes.length > 0) {
+        lines.push("", "Notes:", ...generated.notes.map((n) => `- ${n}`));
+      }
+      console.log(lines.join("\n"));
+      return 0;
+    }
+
+    if (!targetArg) {
+      throw new Error(
+        `Missing required <target>. MCP clients: ${MCP_CLIENT_TARGETS.join(", ")}. Frameworks: ${FRAMEWORK_TARGETS.join(", ")}.`
+      );
+    }
+    if (!isMcpClientTarget(targetArg)) {
+      throw new Error(
+        `Unsupported connect target "${targetArg}". MCP clients: ${MCP_CLIENT_TARGETS.join(", ")}. Frameworks: ${FRAMEWORK_TARGETS.join(", ")}.`
+      );
+    }
+    const rawTransport = values.get("transport");
+    if (rawTransport !== undefined && !isMcpTransportMode(rawTransport)) {
+      throw new Error(`--transport must be one of: ${MCP_TRANSPORT_MODES.join(", ")}.`);
+    }
+    const port = parseIntOption(values, "port", 1, 65535);
+    const rootDir = values.get("root");
+    const url = values.get("url");
+    const authTokenEnv = values.get("auth-token-env");
+    const commandOption = values.get("command");
+    const serverName = values.get("server-name");
+    const generated = generateMcpClientConfig({
+      target: targetArg,
+      ...(rawTransport !== undefined ? { transport: rawTransport as McpTransportMode } : {}),
+      ...(rootDir !== undefined ? { rootDir } : {}),
+      ...(commandOption !== undefined ? { command: commandOption } : {}),
+      ...(url !== undefined ? { url } : {}),
+      ...(port !== undefined ? { port } : {}),
+      ...(authTokenEnv !== undefined ? { authTokenEnv } : {}),
+      ...(serverName !== undefined ? { serverName } : {})
+    });
+    if (flags.has("json")) {
+      console.log(JSON.stringify(generated, null, 2));
+      return 0;
+    }
+    const lines = [
+      `Target: ${generated.target} (${generated.transport})`,
+      `Config: ${generated.configPathHint}`,
+      "",
+      generated.content
+    ];
+    if (generated.instructions.length > 0) {
+      lines.push(
+        "",
+        "Instructions:",
+        ...generated.instructions.map((step, idx) => `${idx + 1}. ${step}`)
+      );
+    }
+    if (generated.notes.length > 0) {
+      lines.push("", "Notes:", ...generated.notes.map((n) => `- ${n}`));
+    }
+    console.log(lines.join("\n"));
+    return 0;
+  }
+  if (command === "doctor") {
+    const rootDir = values.get("root");
+    const report = await runDoctor(rootDir !== undefined ? { rootDir } : undefined);
+    if (flags.has("json")) {
+      console.log(JSON.stringify(report, null, 2));
+    } else {
+      console.log(formatDoctorReport(report));
+    }
+    return report.ok ? 0 : 1;
+  }
+  if (command === "enhance") {
+    const inputPath = resolveInputPath(positionals, values);
+    const loaded = await loadSpec(inputPath);
+    if (isMovieInput(loaded)) {
+      throw new Error("stickman enhance supports stickman.animation/v1, stickman.animation/v2, and v2 choreography specs (not movie/v1 documents).");
+    }
+
+    let normalizedSpec: AnimationSpec | AnimationSpecV2;
+    if (isUnversionedInput(loaded)) {
+      const choreographed = choreographAnimation(loaded);
+      if (!choreographed.valid || !choreographed.spec) {
+        console.error(JSON.stringify(choreographed.diagnostics, null, 2));
+        return 1;
+      }
+      normalizedSpec = choreographed.spec;
+    } else {
+      const compiledBefore = compileAnimation(loaded);
+      if (!compiledBefore.valid || !compiledBefore.program) {
+        console.error(JSON.stringify(compiledBefore.diagnostics, null, 2));
+        return 1;
+      }
+      normalizedSpec = compiledBefore.program.spec;
+    }
+
+    const rawLiving = values.get("living-motion");
+    if (rawLiving !== undefined && !(LIVING_MOTION_PRESETS as readonly string[]).includes(rawLiving)) {
+      throw new Error(`--living-motion must be one of: ${LIVING_MOTION_PRESETS.join(", ")}.`);
+    }
+    const rawTransition = values.get("transition-mode");
+    if (rawTransition !== undefined && !(TRANSITION_MODES as readonly string[]).includes(rawTransition)) {
+      throw new Error(`--transition-mode must be one of: ${TRANSITION_MODES.join(", ")}.`);
+    }
+    const motionAccents = flags.has("motion-accents")
+      ? true
+      : falseFlags.has("motion-accents")
+        ? false
+        : undefined;
+    const applyCriticFixes = flags.has("no-critic-fixes") ? false : true;
+
+    const enhanced = enhanceAnimationSpec(normalizedSpec, {
+      ...(rawLiving !== undefined ? { livingMotion: rawLiving as LivingMotionPreset } : {}),
+      ...(rawTransition !== undefined ? { transitionMode: rawTransition as TransitionMode } : {}),
+      ...(motionAccents !== undefined ? { motionAccents } : {}),
+      applyCriticFixes
+    });
+
+    const outPath = values.get("out") ?? values.get("output");
+    if (values.has("out") && values.has("output")) {
+      throw new Error("Specify either --out or --output, not both.");
+    }
+    const serializedSpec = `${JSON.stringify(enhanced.spec, null, 2)}\n`;
+    if (outPath !== undefined) {
+      await writeFile(outPath, serializedSpec, "utf8");
+    }
+
+    const summary =
+      enhanced.changes.length > 0
+        ? `Enhanced animation with ${enhanced.changes.length} upgrade(s): score ${enhanced.beforeScore.toFixed(2)} -> ${enhanced.afterScore.toFixed(2)}, issues ${enhanced.beforeIssues} -> ${enhanced.afterIssues}.`
+        : `Animation already meets v0.4 settings (score ${enhanced.afterScore.toFixed(2)}, ${enhanced.afterIssues} issue(s)).`;
+
+    if (flags.has("json")) {
+      console.log(
+        JSON.stringify(
+          {
+            valid: true,
+            ...(outPath !== undefined ? { outputPath: outPath } : {}),
+            spec: enhanced.spec,
+            changes: enhanced.changes,
+            beforeScore: enhanced.beforeScore,
+            afterScore: enhanced.afterScore,
+            beforeIssues: enhanced.beforeIssues,
+            afterIssues: enhanced.afterIssues,
+            beforeCritique: enhanced.beforeCritique,
+            afterCritique: enhanced.afterCritique,
+            summary
+          },
+          null,
+          2
+        )
+      );
+      return 0;
+    }
+
+    if (outPath !== undefined) {
+      console.log(summary);
+      for (const change of enhanced.changes) {
+        console.log(`  - ${change}`);
+      }
+      console.log(`Wrote upgraded spec to ${outPath}`);
+    } else {
+      process.stdout.write(serializedSpec);
+      console.error(summary);
+      for (const change of enhanced.changes) {
+        console.error(`  - ${change}`);
+      }
+    }
     return 0;
   }
   if (command === "discover") {
@@ -500,14 +674,30 @@ export async function runCli(argv: string[] = process.argv.slice(2)): Promise<nu
     return 0;
   }
   if (command === "export") {
-    const resolvedInput = compileOrComposeInput(await loadSpec(required(values, "input")));
+    const inputPath = resolveInputPath(positionals, values);
+    const resolvedInput = compileOrComposeInput(await loadSpec(inputPath));
     if (!resolvedInput.valid) {
       console.error(JSON.stringify(resolvedInput.diagnostics, null, 2));
       return 1;
     }
-    const format = required(values, "format") as ExportFormat;
-    if (!(EXPORT_FORMATS as readonly string[]).includes(format)) {
-      throw new Error("Format must be svg-frame, svg, html, storyboard-svg, gif, mp4, or webm.");
+    const output = required(values, "output");
+    const explicitFormat = values.get("format");
+    let format: ExportFormat;
+    if (explicitFormat !== undefined) {
+      if (!(EXPORT_FORMATS as readonly string[]).includes(explicitFormat)) {
+        throw new Error(
+          `Format must be one of: ${EXPORT_FORMATS.join(", ")}.`
+        );
+      }
+      format = explicitFormat as ExportFormat;
+    } else {
+      const inferred = inferExportFormatFromPath(output);
+      if (!inferred) {
+        throw new Error(
+          `Missing --format and could not infer format from "${output}". Provide --format (${EXPORT_FORMATS.join(", ")}) or use a recognized extension (.lottie.json, .spritesheet.svg, .motion.json, .svg, .html, .gif, .mp4, .webm).`
+        );
+      }
+      format = inferred;
     }
     const mode = values.has("mode") ? (values.get("mode") as PlaybackMode) : undefined;
     if (mode !== undefined && !["normal", "reduced", "static"].includes(mode)) {
@@ -515,18 +705,36 @@ export async function runCli(argv: string[] = process.argv.slice(2)): Promise<nu
     }
     const timeMs = values.has("time") ? Number(values.get("time")) : undefined;
     if (timeMs !== undefined && !Number.isFinite(timeMs)) throw new Error("--time must be a finite number of milliseconds.");
-    const columns = parseIntOption(values, "columns", 1, 8);
+    const columns = parseIntOption(values, "columns", 1, format === "spritesheet-svg" ? 120 : 8);
     const maxPanels = parseIntOption(values, "max-panels", 2, 16);
+    const maxFrames = parseIntOption(values, "max-frames", 1, 10000);
+    const precision = parseIntOption(values, "precision", 0, 6);
+    const fps = parseIntOption(values, "fps", 1, 120);
+    const width = parseIntOption(values, "width", 16, 7680);
+    const height = parseIntOption(values, "height", 16, 4320);
+    const rawBg = values.get("background");
+    const background =
+      rawBg === undefined ? undefined : rawBg.trim().toLowerCase() === "none" || rawBg.trim().toLowerCase() === "null" ? null : rawBg;
+    const exportName = values.get("name");
+    const pretty = flags.has("pretty") ? true : falseFlags.has("pretty") ? false : undefined;
     const theme = parseStoryboardTheme(values, flags);
     const style = parseRenderStyle(values, flags);
     const transparent = flags.has("transparent") ? true : undefined;
-    const outcome = await exportAnimation(resolvedInput.target, required(values, "root"), required(values, "output"), format, {
+    const outcome = await exportAnimation(resolvedInput.target, required(values, "root"), output, format, {
       ...(timeMs !== undefined ? { timeMs } : {}),
       ...(mode !== undefined ? { mode } : {}),
       ...(style !== undefined ? { style } : {}),
       ...(transparent !== undefined ? { transparent } : {}),
       ...(columns !== undefined ? { columns } : {}),
       ...(maxPanels !== undefined ? { maxPanels } : {}),
+      ...(maxFrames !== undefined ? { maxFrames } : {}),
+      ...(precision !== undefined ? { precision } : {}),
+      ...(fps !== undefined ? { fps } : {}),
+      ...(width !== undefined ? { width } : {}),
+      ...(height !== undefined ? { height } : {}),
+      ...(background !== undefined ? { background } : {}),
+      ...(exportName !== undefined ? { name: exportName } : {}),
+      ...(pretty !== undefined ? { pretty } : {}),
       ...(theme !== undefined ? { theme } : {})
     });
     console.log(JSON.stringify(outcome, null, 2));
@@ -535,7 +743,16 @@ export async function runCli(argv: string[] = process.argv.slice(2)): Promise<nu
   throw new Error(`Unknown command "${command}". Run "stickman help" for supported commands.`);
 }
 
-if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+function isDirectCliInvocation(): boolean {
+  if (!process.argv[1]) return false;
+  try {
+    return import.meta.url === pathToFileURL(realpathSync(process.argv[1])).href;
+  } catch {
+    return import.meta.url === pathToFileURL(process.argv[1]).href;
+  }
+}
+
+if (isDirectCliInvocation()) {
   runCli().then((code) => { process.exitCode = code; }).catch((error: unknown) => {
     console.error(error instanceof Error ? error.message : String(error));
     process.exitCode = 1;

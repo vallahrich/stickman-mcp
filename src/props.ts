@@ -3,7 +3,6 @@ import type {
   AddonConfig,
   AddonEnterStyle,
   AddonExitStyle,
-  AddonFlightConfig,
   AddonKeyframe,
   AddonSlideDirection,
   AddonSocket,

@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
 import { execFileSync } from "node:child_process";
-import { copyFile, cp, mkdtemp, readFile, readdir, rm, stat, symlink, writeFile } from "node:fs/promises";
+import { copyFile, cp, mkdtemp, readFile, readdir, realpath, rm, stat, symlink, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { basename, join, resolve } from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
@@ -17,7 +17,7 @@ import { nativeCloudHtml } from "../scripts/release/native-showcase.mjs";
 
 const root = process.cwd(), temporary: string[] = [];
 async function temp() {
-  const directory = await mkdtemp(join(tmpdir(), "stickman-product-test-"));
+  const directory = await realpath(await mkdtemp(join(tmpdir(), "stickman-product-test-")));
   temporary.push(directory);
   return directory;
 }
@@ -130,7 +130,7 @@ describe("connected private release preparation", () => {
       "--input", join(installed, "examples/wave.json"), "--format", "svg"], { cwd: install, encoding: "utf8" });
     expect(svg).toContain("<svg");
     expect(execFileSync(process.execPath, ["--input-type=module", "-e",
-      'const core=await import("@vallahrich/stickman-mcp");await Promise.all(["browser","room","keyboard","film","motion-authoring"].map(e=>import("@vallahrich/stickman-mcp/"+e)));console.log(typeof core.compileAnimation);'
+      'const core=await import("@vallahrich/stickman-mcp");await Promise.all(["browser","room","keyboard","film","motion-authoring","connect","mcp-http","export-portable"].map(e=>import("@vallahrich/stickman-mcp/"+e)));console.log(typeof core.compileAnimation);'
     ], { cwd: install, encoding: "utf8" }).trim()).toBe("function");
     const client = new Client({ name: "installed-product-test", version: "1.0.0" });
     const recipe = { id: "installed-preview", title: "Installed product", performance: [{ motion: "nod", root: 400, hold: 39, beat: "first" }],
@@ -138,7 +138,7 @@ describe("connected private release preparation", () => {
     try {
       await client.connect(new StdioClientTransport({ command: process.execPath,
         args: [join(installed, "dist/mcp.js"), "--root", install], cwd: install, stderr: "pipe" }));
-      expect(client.getServerVersion()?.version).toBe(report.version);
+      expect([report.version, report.version.replace(/-.*$/, "")]).toContain(client.getServerVersion()?.version);
       const tools = (await client.listTools()).tools.map(tool => tool.name);
       expect(tools).toEqual(expect.arrayContaining(["stickman_discover", "stickman_compose_film",
         "stickman_render_film", "stickman_check_join", "stickman_author_motion", "stickman_preview_motion"]));

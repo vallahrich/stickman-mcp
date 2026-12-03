@@ -1,9 +1,9 @@
 // Full connected product. Exact names, not recursive copy of a checkout or dist.
 export const sourceFiles = Object.freeze([
-  "src/index.ts", "src/camera.ts", "src/callouts.ts", "src/catalog.ts", "src/choreograph.ts", "src/compiler.ts", "src/critic.ts", "src/contract.ts",
-  "src/contract-schema.ts", "src/deck-snippets.ts", "src/events.ts", "src/export.ts",
-  "src/mcp-app.ts", "src/motion-clips.ts", "src/motion-library.ts", "src/generated/motion-library.ts",
-  "src/movie.ts", "src/playback.ts", "src/player-runtime.ts", "src/props.ts", "src/raster-worker.ts", "src/render.ts", "src/stories.ts", "src/storyboard.ts", "src/cli.ts",
+  "src/index.ts", "src/camera.ts", "src/callouts.ts", "src/catalog.ts", "src/choreograph.ts", "src/compiler.ts", "src/connect.ts", "src/critic.ts", "src/contract.ts",
+  "src/contract-schema.ts", "src/deck-snippets.ts", "src/events.ts", "src/export.ts", "src/export-portable.ts",
+  "src/mcp-app.ts", "src/mcp-http.ts", "src/motion-clips.ts", "src/motion-layers.ts", "src/motion-library.ts", "src/generated/motion-library.ts",
+  "src/movie.ts", "src/playback.ts", "src/player-runtime.ts", "src/props.ts", "src/raster-worker.ts", "src/render.ts", "src/rig-kinematics.ts", "src/secondary-motion.ts", "src/stories.ts", "src/storyboard.ts", "src/cli.ts",
   "src/browser.ts", "src/room.ts", "src/keyboard.ts", "src/world-motion.ts",
   "src/mcp.ts", "src/film.ts", "src/film-schema.ts", "src/motion-authoring.ts"
 ]);
@@ -44,6 +44,7 @@ export const supportFiles = Object.freeze([
   "docs/motion-catalog-plan.md", "examples/wave.json", "examples/v2-presentation-story.json",
   "examples/v2-two-actors-collab.json", "examples/v2-sports-addons.json",
   "examples/v3-incident-warroom-movie.json", "examples/v3-handoff-and-stairs.json",
+  "examples/v4-living-motion-showcase.json",
   "examples/films/team-handoff.json", "examples/films/bridge-demo.json",
   "scripts/release/README.md", "tsconfig.json", "package.json"
 ]);

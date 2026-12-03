@@ -121,3 +121,7 @@ footer{display:flex;flex-wrap:wrap;gap:24px;justify-content:center;border-top:1p
 .studio-axis-fill{height:100%;border-radius:999px;background:var(--cp-accent);transition:width var(--cp-dur-enter) var(--cp-ease-out)}
 @media(max-width:1050px){.studio-workspace{grid-template-columns:1fr}}
 @media(max-width:700px){#studio.section{padding:28px 0}.studio-shell{padding:14px}.studio-critique-card{padding:12px}.studio-toolbar{align-items:stretch;gap:10px;border-bottom:0;padding-bottom:0}.studio-presets{width:100%;border-bottom:1px solid var(--cp-border);margin-bottom:0}.studio-preset-btn{flex:1 1 auto;text-align:center;font-size:12.5px;padding:7px 8px 9px}.studio-style-group{width:100%}.studio-style-btn{flex:1 1 auto;text-align:center}.studio-controls{gap:8px}}
+.connect-tabs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+.connect-tab{padding:6px 10px;border-radius:8px;font-size:12.5px;font-weight:600}
+.connect-note{margin:0 0 10px;font-size:12.5px!important;line-height:1.55!important}
+.connect-grid code{white-space:normal;overflow-wrap:anywhere}

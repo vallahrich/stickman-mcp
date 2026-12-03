@@ -1,62 +1,78 @@
-# Stickman MCP: local animation tools
+# Agent integration guide
 
-Stick-figure/person animation for IT and digital-services presentations, websites,
-explainers and video. The local stdio MCP server uses a deterministic rig,
-compiler and renderer. It does not execute authored code or call a video AI service.
+Stickman MCP provides deterministic 2D stick-figure animations for IT
+presentations, websites, explainers, and silent videos over local **stdio** or
+**Streamable HTTP** (`--http`). It does not execute authored code or call an
+external video AI service.
 
-## Connection and documentation
+## References
 
-- [Connection guide](connection-guide.md): Copilot CLI, VS Code, Claude Code and Codex.
-- [Capabilities](capabilities.json): actual transport, tools and runtime IDs.
-- [Motion catalogue](catalogue.json): categories, previews, specifications
-  and explicit runtime-ID availability.
-- [Combined stories](stories.json): executable IT narrative recipes and
-  synchronized content cues, not a playlist of independent motion previews.
-- Tool input contracts come from `stickman_schema` and the connected server's
-  advertised JSON schemas; do not infer arguments from catalogue previews.
+- [MCP setup & verification](mcp-setup.md): stdio/HTTP launch flags, multi-root
+  confinement (`--allow-root`), `stickman connect <target>`, and tool schemas.
+- [Browser integration](browser-integration.md): `<stickman-player>`, slide
+  overlays, and framework embeds.
+- [Film recipes](film-recipes.md): continuous locked-camera short films.
+- Site manifests: [capabilities.json](capabilities.json),
+  [catalogue.json](catalogue.json), and [stories.json](stories.json).
+- Always read tool input contracts from `stickman_schema` or the running
+  server's advertised schemas; do not infer arguments from catalogue previews.
 
-## Normal workflow
+## Check capabilities first (`stickman_doctor`)
 
-Read `stickman://anchors`, `stickman://props`, or a `stickman://templates/*`
-starter resource, discover filtered runtime motions (`106` actions, `53`
-geometric vector props/add-ons), and either:
+Call read-only `stickman_doctor` before choosing an export format to inspect
+Node.js, compiled `dist/` status, optional `@resvg/resvg-js` / FFmpeg
+availability, and root writability:
 
-- **Choreograph `v2` scenes:** call `stickman_choreograph` with semantic stage
-  anchors, `1+`/`2+` actors (`tie`/`hat`/`glasses`/`badge` accessories), and
-  `emitCue`/`afterCue` sync, then inspect `stickman_storyboard` (SVG + optional
-  PNG `ImageContent` + bounds/overlap/seam lint) before previewing or exporting.
-- **Compile explicit `v1`/`v2` documents:** retrieve the schema (`stickman_schema`
-  with `version: "v1"` or `"v2"`), validate, compile, then preview SVG,
-  `storyboard-svg`, or self-contained HTML.
+- **Zero native binaries:** `svg`, `html`, `lottie`, `spritesheet-svg`,
+  `motion-json`, `mcpStdio`, `mcpHttp`.
+- **Requires `@resvg/resvg-js` + FFmpeg:** `gif`, `mp4`, transparent `webm`,
+  and PNG critique sheets.
 
-Export writes under the root selected at launch and requires an explicitly
-reviewed destination. Preview, storyboard critique, and discovery do not write
-output files.
+## Authoring, critique, and enhance loop
 
-For a complete scene, call `stickman_story` with `{}` to list recipes, then
-with `{"id":"cloud-journey"}` (or `incident-resolution`, `deployment-rollout`).
-Pass the returned `animation` to validate/compile/preview/export and use its
-separate `cues` in the presentation host on the same playhead. Keep cues out of
-the strict animation document. The library's `composeStory` supports custom
-ordered steps; `storyState` recomputes visible cues during forward or backward
-seeking. Story animations have one persistent actor, world and timeline.
+Start from `stickman://guides/v04-living-motion`, `stickman://anchors`,
+`stickman://props`, a `stickman://templates/*` resource, or the
+`create-living-animation` prompt, then iterate:
 
-The actor belongs inside the deck's content, not in a separate presenter panel.
-Useful requests include walking to a named slide target and pointing, explaining
-an infrastructure diagram, and showing a digital-service workflow. Only actions
-returned by the running server are valid animation-contract verbs. Reviewed
-catalogue specs are authoring inputs, not animation-contract documents.
+1. **Choreograph or compile:** Call `stickman_choreograph` (semantic anchors,
+   multi-actor `emitCue`/`afterCue` sync, accessories, v0.4 `livingMotion`,
+   additive `layers`, `lookAt`, `transitionMode`, `motionAccents`) or validate
+   and compile explicit `v1`/`v2`/`movie-v1` documents.
+2. **Critique & auto-enhance:** Run `stickman_enhance` (with
+   `applyCriticFixes: true`) to apply Living Motion defaults, smoother
+   transitions, camera/spotlight focus, and callout-pacing fixes while getting
+   before/after 6-axis score deltas. Re-check with `stickman_critique` or
+   `stickman_storyboard` until `passed: true` and `outOfBoundsCount === 0`.
+3. **Preview, export, or embed:** Export via `stickman_export` and optionally
+   call `stickman_connect` (`kind: "framework-embed"`) for framework snippets.
 
-## Limits
+For reusable IT narratives, call `stickman_story` with `{}` to list recipes,
+then with `{"id": "cloud-journey"}` (or `incident-resolution`,
+`deployment-rollout`). Pass the returned `animation` to validate/compile/export
+and keep its separate `cues` in the presentation host (`composeStory` /
+`storyState` in the library handle custom steps and bidirectional seeking).
 
-The private package is not published. Connection requires a trusted checkout,
-Node.js 20+ and a build. A catalogue approval does not promote a motion or its
-props into MCP. A matching runtime ID does not guarantee the same reviewed
-revision. The runtime does not train model weights.
-General contact-safe novel combinations and cross-slide continuity remain
-qualification work.
+## Multi-root workspaces & Streamable HTTP
 
-This documentation map is ordinary readable metadata, not a guarantee of
-search visibility, a public-registry listing or automatic client installation.
-The local site is private and marked noindex. No client configuration or
-repository visibility is changed by its build.
+- **Multi-root confinement:** Pass `--root <dir>` plus repeatable
+  `--allow-root <dir>` flags when writing exports to separate workspace folders.
+  Relative paths resolve under `--root`; overwrites, traversal, symlink
+  directories, and paths outside approved roots are rejected.
+- **Streamable HTTP (`--http`):** Connect via `StreamableHTTPClientTransport`
+  to `/mcp` and probe `GET /health`. Use `stickman_connect` /
+  `stickman connect http-client --transport http` to generate a typed client
+  snippet. See [MCP setup](mcp-setup.md) for `--cors`, `--auth-token`, and
+  `--stateless` flags.
+
+## Staging guidance and limits
+
+- Stage actors inside slide content (pointing at named targets, explaining
+  diagrams, demonstrating workflows) rather than in an isolated presenter box.
+- Only actions returned by `stickman_discover` on the running server are valid
+  runtime verbs; catalogue approval alone does not promote a motion into MCP,
+  and a matching ID does not guarantee an identical reviewed revision.
+- This package is not published on npm; connection requires a reviewed checkout
+  (or release tarball), Node.js 20+, and built `dist/`. General contact-safe
+  novel combinations and cross-slide continuity remain qualification work.
+- This document is ordinary metadata, not a public-registry listing or
+  automatic client setup; the local preview site is marked `noindex`.

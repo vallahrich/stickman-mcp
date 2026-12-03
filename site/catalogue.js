@@ -100,7 +100,7 @@ for (const family of [...new Set(catalogue.motions.map(m => m.family))]) {
   const option = document.createElement("option"); option.value = family; option.textContent = family; $("category").append(option);
 }
 $("category").value = "IT";
-$("heroStatus").textContent = `106 runtime actions · 55 geometric props · 18 MCP tools · 14 resources incl. ui://stickman/player · 3 prompts · ${catalogue.motionCount} gallery cards${catalogue.development ? " · development review mode" : ""}`;
+$("heroStatus").textContent = `106 runtime actions · 55 geometric props · 21 MCP tools · 15 resources incl. ui://stickman/player · 4 prompts · ${catalogue.motionCount} gallery cards${catalogue.development ? " · development review mode" : ""}`;
 $("search").addEventListener("input", renderCatalogue);
 $("category").addEventListener("change", renderCatalogue);
 $("runtimeOnly").addEventListener("change", renderCatalogue);
@@ -144,9 +144,10 @@ function updateCommand() {
   const script = checkout.replace(/[\\/]+$/, "") + "\\dist\\mcp.js";
   const executable = `node ${quotePowerShell(script)} --root ${quotePowerShell(root)}`;
   $("connectCommand").textContent = ({
-    copilot: `copilot mcp add stickman --tools 'stickman_discover,stickman_describe,stickman_schema,stickman_validate,stickman_compile,stickman_choreograph,stickman_storyboard,stickman_preview,stickman_story,stickman_movie,stickman_critique,stickman_list_film_assets,stickman_check_join,stickman_compose_film' -- ${executable}`,
+    copilot: `copilot mcp add stickman --tools 'stickman_discover,stickman_describe,stickman_schema,stickman_validate,stickman_compile,stickman_choreograph,stickman_storyboard,stickman_preview,stickman_story,stickman_movie,stickman_critique,stickman_enhance,stickman_connect,stickman_doctor,stickman_list_film_assets,stickman_check_join,stickman_compose_film' -- ${executable}`,
     claude: `claude mcp add --transport stdio stickman -- ${executable}`,
-    codex: `codex mcp add stickman -- ${executable}`
+    codex: `codex mcp add stickman -- ${executable}`,
+    http: `# Start Streamable HTTP MCP server (/mcp & /health)\nstickman-mcp --http --port 3847 --root ${quotePowerShell(root)}\n# Or run from checkout:\n${executable} --http --port 3847\n# Generate client HTTP config:\nstickman connect claude --transport http --port 3847`
   })[$("agent").value];
   $("copyCommand").disabled = false;
 }

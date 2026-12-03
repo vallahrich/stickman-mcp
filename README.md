@@ -2,28 +2,29 @@
 
 # Stickman MCP
 
-[![Release v0.3.1](https://img.shields.io/badge/release-v0.3.1-b11f4b)](https://github.com/vallahrich/stickman-mcp/releases/tag/v0.3.1)
+[![Release v0.4.0](https://img.shields.io/badge/release-v0.4.0-b11f4b)](https://github.com/vallahrich/stickman-mcp/releases/tag/v0.4.0)
 [![License: MIT + NOTICE](https://img.shields.io/badge/license-MIT%20%2B%20NOTICE-242424)](LICENSE)
 [![Node.js 20+](https://img.shields.io/badge/node-20%2B-16a34a)](package.json)
 [![Live Gallery](https://img.shields.io/badge/live_gallery-GitHub_Pages-0078d4)](https://vallahrich.github.io/stickman-mcp/)
 [![106 Motions · 55 Props](https://img.shields.io/badge/runtime-106_motions_%C2%B7_55_props-5c5c5c)](https://vallahrich.github.io/stickman-mcp/#catalogue)
 
-**Stickman MCP** is a deterministic local 2D stick-figure animation and multi-scene movie engine with an 18-tool stdio MCP server — zero AI video API cost, byte-identical SVG, HTML, GIF, MP4, and transparent VP9 WebM output on Node.js 20+.
+**Stickman MCP** is a deterministic local 2D stick-figure animation and multi-scene movie engine with a 21-tool stdio and Streamable HTTP MCP server on Node.js 20+.
 
-> Every frame is a pure 30 fps function of validated JSON choreography (`stickman.animation/v1`, `stickman.animation/v2`, or `stickman.movie/v1`) — no remote rendering service, no model-weight calls, and no hidden network requests.
-> Browse the [live interactive studio & 97-motion gallery](https://vallahrich.github.io/stickman-mcp/) or inspect the machine-readable [llms.txt](llms.txt) / [MCP Registry manifest](server.json).
+> Every frame is a pure 30 fps function of validated JSON (`stickman.animation/v1`, `stickman.animation/v2`, or `stickman.movie/v1`)—no video AI API calls, remote renderers, or hidden network requests.
+> Browse the [live studio & 97-motion gallery](https://vallahrich.github.io/stickman-mcp/), or inspect [llms.txt](llms.txt) and [server.json](server.json).
 
 ---
 
-## 30-Second Quick Start
+## Quick Start
 
-### Option A — Install from the `v0.3.1` GitHub Release (no build required)
+### Option A — Install from the `v0.4.0` GitHub Release (no build required)
 
-Download `vallahrich-stickman-mcp-0.3.1.tgz` from the [v0.3.1 release](https://github.com/vallahrich/stickman-mcp/releases/tag/v0.3.1):
+Download `vallahrich-stickman-mcp-0.4.0.tgz` from the [v0.4.0 release](https://github.com/vallahrich/stickman-mcp/releases/tag/v0.4.0):
 
 ```sh
-npm install ./vallahrich-stickman-mcp-0.3.1.tgz
-npx stickman discover --category presentation
+npm install ./vallahrich-stickman-mcp-0.4.0.tgz
+npx stickman doctor
+npx stickman connect vscode --root ./stickman-output
 npx stickman-mcp --root ./stickman-output
 ```
 
@@ -36,25 +37,34 @@ npm install
 npm run build
 ```
 
-Run the CLI directly on the flagship examples:
+Run common CLI checks, exports, and MCP servers:
 
 ```sh
-# Browse actions, validate, and render a self-contained HTML movie preview
-node dist/cli.js discover --category presentation
-node dist/cli.js preview --input examples/v3-incident-warroom-movie.json --format html > warroom.html
+# Environment diagnostics & client/framework config snippets
+node dist/cli.js doctor --root ./output
+node dist/cli.js connect claude-desktop --root ./output
+node dist/cli.js connect react
 
-# Generate an orthographic CAD blueprint contact sheet or export SVG/MP4/transparent WebM
+# Apply v0.4 Living Motion upgrades, validate, critique, and export (zero native binaries)
+node dist/cli.js enhance examples/v2-presentation-story.json --living-motion expressive --motion-accents --out ./output/living-story.json
+node dist/cli.js critique --input examples/v4-living-motion-showcase.json --json
+node dist/cli.js export examples/v4-living-motion-showcase.json --root ./output --output showcase.lottie.json --format lottie
+node dist/cli.js export examples/v4-living-motion-showcase.json --root ./output --output showcase.spritesheet.svg --format spritesheet-svg
+node dist/cli.js preview --input examples/v3-incident-warroom-movie.json --format html > warroom.html
 node dist/cli.js storyboard --input examples/v2-two-actors-collab.json --blueprint > collab-blueprint.svg
-node dist/cli.js export --input examples/v3-handoff-and-stairs.json --root ./output --output handoff.svg --format svg
+
+# Launch MCP over stdio or Streamable HTTP
+node dist/cli.js mcp --root ./output
+node dist/cli.js mcp --http --port 3847 --root ./output --allow-root ./shared-assets
 ```
 
-Exports write strictly to new relative paths inside `--root`; overwrites, absolute paths, path traversal, and symlink directories are refused. Optional `@resvg/resvg-js` and FFmpeg (`ffmpeg-static` or `PATH`) enable GIF, MP4, transparent WebM, and PNG critique sheets; SVG, CAD blueprint, and HTML outputs need zero native binaries.
+Exports write only to new relative paths inside `--root` (or approved `--allow-root` directories in MCP mode); overwrites, absolute paths, traversal, and symlink directories are refused. SVG, CAD blueprint, HTML, Lottie, SVG sprite-sheet, and Motion JSON exports need no native binaries; optional `@resvg/resvg-js` and FFmpeg (`ffmpeg-static` or `PATH`) enable GIF, MP4, transparent WebM, and PNG critique sheets.
 
 ---
 
-## Connect to Your AI Assistant (Copy-Paste MCP Config)
+## Connect to an MCP Client
 
-Replace the paths below with your reviewed checkout (or `node_modules/@vallahrich/stickman-mcp`) and an explicit `--root` export folder. See [docs/mcp-setup.md](docs/mcp-setup.md) for read-only tool subsets and verification steps.
+Generate tailored configs for `claude-desktop`, `cursor`, `vscode`, `copilot-cli`, `windsurf`, `http-client`, or `docker` with `stickman connect <target>`, or copy a local stdio config below. See [docs/mcp-setup.md](docs/mcp-setup.md) for Streamable HTTP, multi-root confinement, and verification.
 
 ### GitHub Copilot CLI
 
@@ -94,14 +104,16 @@ codex mcp add stickman -- node "/path/to/stickman-mcp/dist/mcp.js" --root "/path
 
 ---
 
-## What You Can Build
+## Capabilities in `v0.4.0`
 
-| Capability | What Ships in `v0.3.1` |
-|---|---|
-| **Multi-Scene Explainer Movies** | Compose 1–16 sequential scenes (`stickman.movie/v1`) with contextual vector backdrops (`war-room`, `datacenter`, `office`, `stage`), `fade`/`wipe`/`cut` transitions, `auto-director` virtual camera, 2.5D `depth` planes, `spotlight: "auto"`, editorial `say`/`think`/`badge` callouts, and chapter-aware HTML, parallel H.264 MP4, or transparent VP9 WebM export. |
-| **Multi-Actor Slide Overlays & `<stickman-player>`** | Stage cue-synced multi-actor scenes (`stickman.animation/v2`) using **106 runtime actions**, **55 geometric props**, curved Bezier spines, gaze cues, hand glyphs, shared `handoffTo` prop transfers, and inline `customMotions`. Embed via `<stickman-player controls scroll-scrub blueprint>` or `bindScrollTimeline`. |
-| **CAD Dimensional Blueprints** | Render orthographic contact sheets and full-stage architectural blueprints (`--blueprint` / `--style blueprint`) with hatched geometry, dashed datum lines, anchor ticks, `144u` rig rulers, and automated bounds/overlap/seam lint. |
-| **Self-Critiquing AI Workflows** | Run `stickman_critique` for 6-axis perceptual scoring (`Prop Integrity`, `Spatial Continuity`, `Staging & Eye-Trace`, `Pacing & Readability`, `Kinematic Appeal`, `Cinematography`) plus annotated SVG/PNG contact sheets and the `< 45 KB` interactive `ui://stickman/player` MCP App so agents iterate until `passed: true`. |
+| Area | Summary | Details |
+|---|---|---|
+| **Living Motion Engine** | Secondary-motion physics (`livingMotion`), additive body-region `layers`, procedural `lookAt` tracking, contact-matched `transitionMode`, and velocity-driven `motionAccents`. | [Agent Integration](docs/agent-integration.md) |
+| **Multi-Actor Scenes & Movies** | Cue-synced `stickman.animation/v2` scenes (106 actions, 55 props, shared `handoffTo`) and 1–16 scene `stickman.movie/v1` explainers with backdrops, transitions, virtual camera, 2.5D depth, and callouts. | [MCP Setup](docs/mcp-setup.md) |
+| **Portable Exports & Embeds** | Zero-binary `lottie`, `spritesheet-svg`, `motion-json`, `svg`, `html`, and CAD `--blueprint` outputs; optional `gif`/`mp4`/transparent `webm`; `<stickman-player>` and framework snippets via `stickman connect`. | [Browser Integration](docs/browser-integration.md) |
+| **Critique & Auto-Enhance Loop** | 6-axis scoring and annotated contact sheets (`stickman_critique`), automated Living Motion and critic fixes with score deltas (`stickman_enhance`), environment checks (`stickman_doctor`), and `ui://stickman/player`. | [Agent Integration](docs/agent-integration.md) |
+| **Dual-Transport MCP** | Local `stdio` and Streamable HTTP (`--http`, `/mcp`, `/health`, `--cors`, `--auth-token`, `--stateless`) with repeatable `--allow-root` directory confinement. | [MCP Setup](docs/mcp-setup.md) |
+| **Continuous Films & Authoring** | Locked-camera continuous film recipes with automatic pose-space bridges (`stickman_compose_film` / `stickman_render_film`) and key-pose drafting (`stickman_author_motion`). | [Film Recipes](docs/film-recipes.md) · [Motion Authoring](docs/motion-authoring.md) |
 
 ---
 
@@ -162,19 +174,20 @@ Save as `handoff-movie.json` and run `node dist/cli.js preview --input handoff-m
 
 ## MCP Surface at a Glance
 
-The stdio server exposes **18 tools**, **14 resources**, and **3 prompts** over strict JSON Schemas without type coercion:
+The MCP server exposes **21 tools**, **15 resources**, and **4 prompts** over strict JSON Schemas (see [docs/mcp-setup.md](docs/mcp-setup.md) for full schemas and URIs):
 
 | Group | Tools | Mode |
 |---|---|---|
 | **Discovery & Contracts** | `stickman_discover`, `stickman_describe`, `stickman_schema`, `stickman_story` | Read-only |
 | **Choreography & Movies** | `stickman_validate`, `stickman_compile`, `stickman_choreograph`, `stickman_movie` | Read-only |
-| **Review & Critique** | `stickman_storyboard`, `stickman_critique` | Read-only |
-| **Preview & Export** | `stickman_preview` (read-only), `stickman_export` (`svg-frame`, `svg`, `html`, `storyboard-svg`, `gif`, `mp4`, transparent `webm`) | Preview / Writes under `--root` |
+| **Review, Critique & Polish** | `stickman_storyboard`, `stickman_critique`, `stickman_enhance` | Read-only |
+| **Setup & Diagnostics** | `stickman_connect`, `stickman_doctor` | Read-only |
+| **Preview & Export** | `stickman_preview`, `stickman_export` | Read-only / Writes under approved root |
 | **Continuous Films** | `stickman_list_film_assets`, `stickman_check_join`, `stickman_compose_film`, `stickman_render_film` | Read-only / Writes under `--root` |
 | **Motion Authoring** | `stickman_author_motion`, `stickman_preview_motion` | Writes draft/strip under `--root` |
 
-- **14 MCP Resources:** `stickman://catalog`, `stickman://schema/v1`, `stickman://schema/v2`, `stickman://schema/movie-v1`, `stickman://anchors`, `stickman://props`, `stickman://rubric/human-critique`, `ui://stickman/player`, and 6 starter templates (`stickman://templates/presentation-pitch`, `two-actor-dialogue`, `idea-reveal`, `sports-action`, `incident-warroom-movie`, `two-actor-handoff`).
-- **3 MCP Prompts:** `choreograph-slide`, `two-actor-dialogue`, and `create-and-critique-movie`.
+- **15 Resources:** catalog, schemas (`v1`, `v2`, `movie-v1`), anchors, props, critique rubric, `stickman://guides/v04-living-motion`, `ui://stickman/player`, and 6 starter templates (`stickman://templates/*`).
+- **4 Prompts:** `choreograph-slide`, `two-actor-dialogue`, `create-and-critique-movie`, and `create-living-animation`.
 
 ---
 
@@ -182,16 +195,16 @@ The stdio server exposes **18 tools**, **14 resources**, and **3 prompts** over 
 
 | Use Stickman MCP When… | Choose Another Tool When… |
 |---|---|
-| You need **deterministic, repeatable 2D technical explainers** for architecture diagrams, slide decks, docs, or release demos. | You need photorealistic generative video, cinema VFX, or raster character artwork. |
-| You want **zero per-render API cost**, instant local SVG/HTML/WebM builds, and strict diffable JSON source files. | You need real-time 3D skeletal rigging, ragdoll physics, or interactive game-engine collision worlds. |
-| You want an **AI agent to choreograph, self-critique (`stickman_critique`), and iterate** inside a bounded `--root` workspace. | You need synchronized voiceover, TTS audio tracks, or music mixing (Stickman exports silent visuals). |
-| You need **accessible reduced-motion/static fallbacks**, crisp vector scaling, and `< 220 KB` offline HTML players. | You need arbitrary unscripted contact mechanics outside the 106 runtime actions and 55 geometric props. |
+| You need **deterministic 2D technical explainers** for architecture diagrams, slides, docs, or release demos. | You need photorealistic generative video, VFX, or raster character art. |
+| You want **zero per-render API cost**, instant local SVG/HTML/Lottie/WebM builds, and diffable JSON source files. | You need real-time 3D rigging, ragdoll physics, or interactive game-engine collision worlds. |
+| You want an **AI agent to choreograph, critique, and iterate** inside a bounded `--root` workspace. | You need voiceover, TTS audio, or music mixing (Stickman exports silent visuals). |
+| You need **reduced-motion/static fallbacks**, vector scaling, and offline HTML players. | You need arbitrary unscripted contact mechanics outside the 106 runtime actions and 55 geometric props. |
 
 ---
 
 ## Documentation & Provenance
 
-- **Setup & Integration:** [Local MCP Setup](docs/mcp-setup.md) · [Browser & `<stickman-player>` Integration](docs/browser-integration.md) · [Design System (`DESIGN.md`)](DESIGN.md)
-- **Authoring & Production:** [Continuous Film Recipes](docs/film-recipes.md) · [Motion Authoring Guide](docs/motion-authoring.md) · [Release Verification](docs/releasing.md)
-- **Machine-Readable Discovery:** [llms.txt](llms.txt) · [server.json](server.json) · [CITATION.cff](CITATION.cff) · [Live Gallery & Atom Feed](https://vallahrich.github.io/stickman-mcp/)
-- **Licensing & Rights:** Original engine, authored key-pose specifications, and geometric vector props are released under [MIT](LICENSE). Compact CMU-derived motion clips retain CMU's non-resale dataset terms; optional `@resvg/resvg-js` and `ffmpeg-static` retain their respective licenses. See [NOTICE](NOTICE) and [docs/rights.md](docs/rights.md).
+- **Setup & Integration:** [MCP Setup](docs/mcp-setup.md) · [Agent Integration](docs/agent-integration.md) · [Browser Integration](docs/browser-integration.md) · [Design System (`DESIGN.md`)](DESIGN.md)
+- **Authoring & Production:** [Film Recipes](docs/film-recipes.md) · [Motion Authoring](docs/motion-authoring.md) · [Roadmap](docs/roadmap.md) · [Release Verification](docs/releasing.md)
+- **Discovery:** [llms.txt](llms.txt) · [server.json](server.json) · [CITATION.cff](CITATION.cff) · [Live Gallery & Atom Feed](https://vallahrich.github.io/stickman-mcp/)
+- **Licensing & Rights:** Engine, authored key-pose specs, and geometric vector props are [MIT](LICENSE). Compact CMU-derived motion clips retain CMU's non-resale dataset terms; optional `@resvg/resvg-js` and `ffmpeg-static` retain their own licenses. See [NOTICE](NOTICE) and [docs/rights.md](docs/rights.md).

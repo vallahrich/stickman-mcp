@@ -881,7 +881,6 @@ export function registerStickmanPlayerElement(tagName = "stickman-player"): bool
     #program: CompiledAnimation | null = null;
     #styleEl: Element | null = null;
     #svg: SVGSVGElement | null = null;
-    #bgRect: SVGRectElement | null = null;
     #groundPath: SVGPathElement | null = null;
     #controlsEl: Element | null = null;
     #toggleBtn: Element | null = null;
@@ -1193,7 +1192,6 @@ export function registerStickmanPlayerElement(tagName = "stickman-player"): bool
       this.#styleEl = null;
       removeDomNode(this.#svg);
       this.#svg = null;
-      this.#bgRect = null;
       this.#groundPath = null;
 
       const doc = this.ownerDocument ?? globalThis.document;
@@ -1269,7 +1267,6 @@ export function registerStickmanPlayerElement(tagName = "stickman-player"): bool
         this.appendChild(svg);
         this.#styleEl = styleEl;
         this.#svg = svg;
-        this.#bgRect = bgRect;
         this.#groundPath = ground;
         this.#painter = createSvgPainter(svg, color, svg, accent);
       }
@@ -1552,7 +1549,6 @@ export function registerStickmanPlayerElement(tagName = "stickman-player"): bool
       this.#styleEl = null;
       removeDomNode(this.#svg);
       this.#svg = null;
-      this.#bgRect = null;
       this.#groundPath = null;
     }
   }

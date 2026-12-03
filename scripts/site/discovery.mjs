@@ -23,8 +23,11 @@ export const MCP_TOOLS = Object.freeze([
   { name: "stickman_movie", group: "Choreography & Movies", readOnly: true, summary: "Compose a multi-scene stickman.movie/v1 program with backdrops, fade/wipe transitions, idle-tail trimming, and optional critique." },
   { name: "stickman_storyboard", group: "Review & Critique", readOnly: true, summary: "Render a multi-panel storyboard contact sheet (default or CAD blueprint) with bounds, overlap, and seam lint plus optional PNG." },
   { name: "stickman_critique", group: "Review & Critique", readOnly: true, summary: "Run 6-axis perceptual quality scoring plus annotated SVG/PNG contact sheet and human critique rubric." },
+  { name: "stickman_enhance", group: "Review & Critique", readOnly: true, summary: "Upgrade a v1/v2 animation spec with v0.4 livingMotion, contact-matched transitions, motionAccents, and critic-driven quality fixes." },
   { name: "stickman_preview", group: "Preview & Export", readOnly: true, summary: "Render a single SVG frame, animated SVG, storyboard SVG, or self-contained HTML preview to stdout/tool output." },
-  { name: "stickman_export", group: "Preview & Export", readOnly: false, summary: "Export svg-frame, svg, html, storyboard-svg, gif, mp4, or transparent webm to a new relative file under --root." },
+  { name: "stickman_export", group: "Preview & Export", readOnly: false, summary: "Export svg-frame, svg, html, storyboard-svg, lottie, spritesheet-svg, motion-json, gif, mp4, or transparent webm to a new relative file under --root." },
+  { name: "stickman_connect", group: "Setup & Diagnostics", readOnly: true, summary: "Generate copy-paste MCP client configs (stdio/HTTP/Docker) or framework embed snippets (React, Vue, Svelte, Next.js, Web Component, Lottie, CSS Sprite)." },
+  { name: "stickman_doctor", group: "Setup & Diagnostics", readOnly: true, summary: "Inspect Node.js, compiled dist/ status, optional rasterizer/FFmpeg availability, zero-binary export readiness, and MCP stdio/HTTP transports." },
   { name: "stickman_list_film_assets", group: "Continuous Films", readOnly: true, summary: "List mechanically qualified film motion IDs, kits, headwear, places, set props, overlay primitives, and join count." },
   { name: "stickman_check_join", group: "Continuous Films", readOnly: true, summary: "Check film-scale hard-join continuity cost and suggested bridge length between two approved motions." },
   { name: "stickman_compose_film", group: "Continuous Films", readOnly: true, summary: "Validate and compose a strict JSON film recipe with automatic pose-space bridges and continuity bounds." },
@@ -47,16 +50,25 @@ export const MCP_RESOURCES = Object.freeze([
   { uri: "stickman://templates/idea-reveal", summary: "Ready-to-compile v2 think -> idea lightbulb -> reveal -> cheer template." },
   { uri: "stickman://templates/sports-action", summary: "Ready-to-compile v2 hurdle -> basketball-shot -> fist-pump template." },
   { uri: "stickman://templates/incident-warroom-movie", summary: "Ready-to-compose 3-scene stickman.movie/v1 incident war-room recovery template." },
-  { uri: "stickman://templates/two-actor-handoff", summary: "Ready-to-choreograph 2-actor shared card handoff and elevated stairs template." }
+  { uri: "stickman://templates/two-actor-handoff", summary: "Ready-to-choreograph 2-actor shared card handoff and elevated stairs template." },
+  { uri: "stickman://guides/v04-living-motion", summary: "Reference guide for v0.4 livingMotion presets, additive motion layers, dynamic lookAt tracking, transitionMode curves, motionAccents, and zero-binary portable exports." }
 ]);
 
 export const MCP_PROMPTS = Object.freeze([
   { name: "choreograph-slide", summary: "Step-by-step workflow to choreograph, storyboard-critique, and export a deterministic stickman slide animation." },
   { name: "two-actor-dialogue", summary: "Step-by-step workflow to choreograph and verify a 2-actor cue-synced stickman conversation." },
-  { name: "create-and-critique-movie", summary: "Step-by-step workflow to compose a multi-scene movie, run Tier A + Tier B critique until >= 8.5/10, and export." }
+  { name: "create-and-critique-movie", summary: "Step-by-step workflow to compose a multi-scene movie, run Tier A + Tier B critique until >= 8.5/10, and export." },
+  { name: "create-living-animation", summary: "Step-by-step workflow to author an expressive v0.4 layered animation with livingMotion, contact-matched transitions, motionAccents, enhance/critique loop, and zero-binary portable export." }
 ]);
 
 const RELEASE_HISTORY = Object.freeze([
+  {
+    version: "0.4.0",
+    updated: "2026-12-03T18:00:00Z",
+    title: "Stickman MCP v0.4.0 — Living Motion Engine, Streamable HTTP MCP & Zero-Binary Portable Exports",
+    summary:
+      "Introduces the deterministic Living Motion Engine (livingMotion secondary physics presets, additive body-region layers, procedural lookAt tracking, contact-matched transitionMode, kinetic motionAccents), Streamable HTTP MCP transport (--http, /mcp, /health, --allow-root), zero-binary portable exports (lottie, spritesheet-svg, motion-json), and 3 new tools (stickman_enhance, stickman_connect, stickman_doctor) for 21 tools, 15 resources, and 4 prompts."
+  },
   {
     version: "0.3.1",
     updated: "2026-11-24T19:00:00Z",
@@ -118,7 +130,7 @@ function normalizeBaseUrl(url) {
 }
 
 export function buildHeadMetadata({
-  version = "0.3.0",
+  version = "0.4.0",
   releaseCandidate = false,
   siteUrl = SITE_URL,
   repoUrl = REPO_URL
@@ -128,7 +140,7 @@ export function buildHeadMetadata({
   const actionCount = actionCatalog.length;
   const propCount = ADDON_TYPES.length;
   const title = "Stickman MCP · Deterministic 2D Stick-Figure Animation & Movie Engine";
-  const description = `Deterministic local 2D stick-figure animation and multi-scene movie engine with an ${MCP_TOOLS.length}-tool stdio MCP server, ${actionCount} runtime actions, ${propCount} geometric props, 6-axis perceptual critique, and SVG/HTML/GIF/MP4/transparent WebM export.`;
+  const description = `Deterministic local 2D stick-figure Living Motion animation and multi-scene movie engine with a ${MCP_TOOLS.length}-tool stdio & Streamable HTTP MCP server, ${actionCount} runtime actions, ${propCount} geometric props, 6-axis perceptual critique, and SVG/HTML/Lottie/spritesheet-svg/Motion JSON/GIF/MP4/transparent WebM export.`;
   const ogImageUrl = `${baseUrl}og-card.png`;
   const downloadUrl = `${cleanRepoUrl}/releases/tag/v${version}`;
 
@@ -197,7 +209,7 @@ export function buildHeadMetadata({
     `<meta property="og:image" content="${escapeHtml(ogImageUrl)}">`,
     `<meta property="og:image:width" content="1200">`,
     `<meta property="og:image:height" content="630">`,
-    `<meta property="og:image:alt" content="Stickman MCP editorial preview card featuring a deterministic multi-actor stick-figure scene, 106 runtime motions, 55 props, and 18 local MCP tools">`,
+    `<meta property="og:image:alt" content="Stickman MCP editorial preview card featuring a deterministic multi-actor stick-figure scene, ${actionCount} runtime motions, ${propCount} props, and ${MCP_TOOLS.length} MCP tools">`,
     `<meta name="twitter:card" content="summary_large_image">`,
     `<meta name="twitter:title" content="${escapeHtml(title)}">`,
     `<meta name="twitter:description" content="${escapeHtml(description)}">`,
@@ -234,7 +246,7 @@ async function sampleWarroomFrameInner(repoRoot, { timeMs = 28000, clipPrefix })
   return extractSvgInner(frameSvg, clipPrefix);
 }
 
-export async function renderOgCardSvg(repoRoot, { version = "0.3.0" } = {}) {
+export async function renderOgCardSvg(repoRoot, { version = "0.4.0" } = {}) {
   const actionCount = actionCatalog.length;
   const propCount = ADDON_TYPES.length;
   const sceneInner = await sampleWarroomFrameInner(repoRoot, {
@@ -250,13 +262,13 @@ export async function renderOgCardSvg(repoRoot, { version = "0.3.0" } = {}) {
   <rect x="16" y="16" width="1168" height="598" rx="18" fill="#fcfbf8" stroke="#dedede" stroke-width="1.5"/>
 
   <rect x="54" y="64" width="44" height="5" rx="2.5" fill="#b11f4b"/>
-  <rect x="54" y="88" width="234" height="30" rx="6" fill="#f5e6eb"/>
-  <text x="68" y="108" font-family="Consolas, 'Courier New', monospace" font-size="13" font-weight="700" letter-spacing="1.2" fill="#b11f4b">LOCAL STDIO MCP · v${escapeXml(version)}</text>
+  <rect x="54" y="88" width="326" height="30" rx="6" fill="#f5e6eb"/>
+  <text x="68" y="108" font-family="Consolas, 'Courier New', monospace" font-size="13" font-weight="700" letter-spacing="1.1" fill="#b11f4b">STDIO + STREAMABLE HTTP · v${escapeXml(version)}</text>
 
   <text x="54" y="182" font-family="'Segoe UI', Aptos, Calibri, -apple-system, BlinkMacSystemFont, sans-serif" font-size="56" font-weight="800" letter-spacing="-1.2" fill="#242424">Stickman <tspan fill="#b11f4b">MCP</tspan></text>
 
   <text x="54" y="232" font-family="'Segoe UI', Aptos, Calibri, -apple-system, BlinkMacSystemFont, sans-serif" font-size="22" font-weight="500" fill="#5c5c5c">Deterministic 2D stick-figure</text>
-  <text x="54" y="262" font-family="'Segoe UI', Aptos, Calibri, -apple-system, BlinkMacSystemFont, sans-serif" font-size="22" font-weight="500" fill="#5c5c5c">animation &amp; movie engine</text>
+  <text x="54" y="262" font-family="'Segoe UI', Aptos, Calibri, -apple-system, BlinkMacSystemFont, sans-serif" font-size="22" font-weight="500" fill="#5c5c5c">Living Motion &amp; movie engine</text>
   <text x="54" y="292" font-family="'Segoe UI', Aptos, Calibri, -apple-system, BlinkMacSystemFont, sans-serif" font-size="22" font-weight="500" fill="#5c5c5c">for AI agents</text>
 
   <g font-family="Consolas, 'Courier New', monospace" font-size="14" font-weight="700" fill="#242424">
@@ -270,7 +282,7 @@ export async function renderOgCardSvg(repoRoot, { version = "0.3.0" } = {}) {
 
     <rect x="54" y="440" width="424" height="40" rx="10" fill="#ffffff" stroke="#dedede" stroke-width="1.2"/>
     <circle cx="76" cy="460" r="4.5" fill="#b11f4b"/>
-    <text x="92" y="465">SVG / HTML / GIF / MP4 / transparent WebM</text>
+    <text x="92" y="465">SVG · HTML · Lottie · MP4 · transparent WebM</text>
 
     <rect x="54" y="492" width="424" height="40" rx="10" fill="#ffffff" stroke="#dedede" stroke-width="1.2"/>
     <circle cx="76" cy="512" r="4.5" fill="#16a34a"/>
@@ -295,11 +307,11 @@ export async function renderOgCardSvg(repoRoot, { version = "0.3.0" } = {}) {
   </g>
   <rect x="536" y="150" width="600" height="337.5" rx="10" fill="none" stroke="#dedede" stroke-width="1.2"/>
 
-  <text x="538" y="520" font-family="'Segoe UI', Aptos, Calibri, -apple-system, BlinkMacSystemFont, sans-serif" font-size="14" font-weight="600" fill="#5c5c5c">Multi-actor 2.5D depth · editorial callouts · 6-axis stickman_critique</text>
+  <text x="538" y="520" font-family="'Segoe UI', Aptos, Calibri, -apple-system, BlinkMacSystemFont, sans-serif" font-size="14" font-weight="600" fill="#5c5c5c">Living Motion · 2.5D depth · editorial callouts · 6-axis stickman_critique</text>
 </svg>`;
 }
 
-export async function renderHeroBannerSvg(repoRoot, { version = "0.3.0" } = {}) {
+export async function renderHeroBannerSvg(repoRoot, { version = "0.4.0" } = {}) {
   const actionCount = actionCatalog.length;
   const propCount = ADDON_TYPES.length;
   const sceneInner = await sampleWarroomFrameInner(repoRoot, {
@@ -315,12 +327,12 @@ export async function renderHeroBannerSvg(repoRoot, { version = "0.3.0" } = {}) 
   <rect x="1" y="1" width="1198" height="418" rx="18" fill="none" stroke="#dedede" stroke-width="1.5"/>
 
   <rect x="44" y="42" width="40" height="4.5" rx="2.25" fill="#b11f4b"/>
-  <text x="44" y="72" font-family="Consolas, 'Courier New', monospace" font-size="12.5" font-weight="700" letter-spacing="1.3" fill="#b11f4b">STICKMAN.MOVIE/V1 · LOCAL STDIO MCP · v${escapeXml(version)}</text>
+  <text x="44" y="72" font-family="Consolas, 'Courier New', monospace" font-size="11.5" font-weight="700" letter-spacing="1.1" fill="#b11f4b">STICKMAN.MOVIE/V1 · STDIO + STREAMABLE HTTP · v${escapeXml(version)}</text>
 
   <text x="44" y="132" font-family="'Segoe UI', Aptos, Calibri, -apple-system, BlinkMacSystemFont, sans-serif" font-size="48" font-weight="800" letter-spacing="-1" fill="#242424">Stickman <tspan fill="#b11f4b">MCP</tspan></text>
 
   <text x="44" y="172" font-family="'Segoe UI', Aptos, Calibri, -apple-system, BlinkMacSystemFont, sans-serif" font-size="19" font-weight="500" fill="#5c5c5c">Deterministic 2D stick-figure animation</text>
-  <text x="44" y="198" font-family="'Segoe UI', Aptos, Calibri, -apple-system, BlinkMacSystemFont, sans-serif" font-size="19" font-weight="500" fill="#5c5c5c">&amp; multi-scene movie engine for AI agents.</text>
+  <text x="44" y="198" font-family="'Segoe UI', Aptos, Calibri, -apple-system, BlinkMacSystemFont, sans-serif" font-size="19" font-weight="500" fill="#5c5c5c">&amp; Living Motion engine for AI agents.</text>
 
   <g font-family="Consolas, 'Courier New', monospace" font-size="13" font-weight="700" fill="#242424">
     <rect x="44" y="232" width="218" height="36" rx="8" fill="#ffffff" stroke="#dedede" stroke-width="1.2"/>
@@ -330,10 +342,10 @@ export async function renderHeroBannerSvg(repoRoot, { version = "0.3.0" } = {}) 
     <text x="288" y="255">${MCP_TOOLS.length} tools · ${MCP_RESOURCES.length} resources</text>
 
     <rect x="44" y="280" width="218" height="36" rx="8" fill="#ffffff" stroke="#dedede" stroke-width="1.2"/>
-    <text x="58" y="303">SVG · HTML · MP4 · WebM</text>
+    <text x="58" y="303">SVG · Lottie · MP4 · WebM</text>
 
     <rect x="274" y="280" width="228" height="36" rx="8" fill="#ffffff" stroke="#dedede" stroke-width="1.2"/>
-    <text x="288" y="303">Zero API cost · 100% local</text>
+    <text x="288" y="303">stdio + Streamable HTTP</text>
   </g>
 
   <text x="44" y="368" font-family="Consolas, 'Courier New', monospace" font-size="13" fill="#5c5c5c">vallahrich.github.io/stickman-mcp · MIT + NOTICE</text>
@@ -359,7 +371,7 @@ export async function renderHeroBannerSvg(repoRoot, { version = "0.3.0" } = {}) 
 }
 
 export function buildLlmsTxt({
-  version = "0.3.0",
+  version = "0.4.0",
   siteUrl = SITE_URL,
   repoUrl = REPO_URL,
   actionCount = actionCatalog.length,
@@ -371,13 +383,13 @@ export function buildLlmsTxt({
 
   return `# Stickman MCP
 
-> Deterministic local 2D stick-figure animation and multi-scene movie engine with an ${MCP_TOOLS.length}-tool stdio MCP server — zero AI video API cost, byte-identical SVG, HTML, GIF, MP4, and transparent VP9 WebM output.
+> Deterministic local 2D stick-figure Living Motion animation and multi-scene movie engine with a ${MCP_TOOLS.length}-tool stdio & Streamable HTTP MCP server — zero AI video API cost, zero-binary SVG, HTML, Lottie, SVG sprite-sheet, and Motion JSON exports plus optional GIF, MP4, and transparent VP9 WebM output.
 
-Stickman MCP compiles strict JSON contracts (\`stickman.animation/v1\`, \`stickman.animation/v2\`, and \`stickman.movie/v1\`) into pure 30 fps vector animations and multi-scene explainer movies on Node.js 20+. Every frame is a deterministic function of validated choreography data with ${actionCount} runtime actions, ${propCount} geometric props, virtual auto-director camera, 2.5D depth planes, spotlight focus, editorial callouts, 6-axis perceptual critique (\`stickman_critique\`), and an interactive MCP App player (\`ui://stickman/player\`).
+Stickman MCP v${version} compiles strict JSON contracts (\`stickman.animation/v1\`, \`stickman.animation/v2\`, and \`stickman.movie/v1\`) into pure 30 fps vector animations and multi-scene explainer movies on Node.js 20+. Every frame is a deterministic function of validated choreography data with ${actionCount} runtime actions, ${propCount} geometric props, Living Motion secondary physics (\`livingMotion\`), additive body-region layers (\`layers\`), procedural gaze/torso tracking (\`lookAt\`), contact-matched transitions (\`transitionMode\`), kinetic \`motionAccents\`, virtual auto-director camera, 2.5D depth planes, spotlight focus, editorial callouts, 6-axis perceptual critique (\`stickman_critique\` / \`stickman_enhance\`), multi-root confinement (\`--allow-root\`), and an interactive MCP App player (\`ui://stickman/player\`).
 
 ## Live Site & Machine-Readable Endpoints
 
-- [Live Gallery & Interactive v0.3 Studio](${baseUrl}): Interactive vector player, 6-axis critique card, CAD blueprint views, and 97-motion gallery.
+- [Live Gallery & Interactive Studio](${baseUrl}): Interactive vector player, 6-axis critique card, CAD blueprint views, and 97-motion gallery.
 - [Full LLM & Developer Reference (llms-full.txt)](${baseUrl}llms-full.txt): Self-contained installation, copy-paste MCP client configs, all ${MCP_TOOLS.length} tools, ${MCP_RESOURCES.length} resources, ${MCP_PROMPTS.length} prompts, and runnable JSON examples.
 - [Release Feed (Atom XML)](${baseUrl}feed.xml): Chronological release notes from v0.1.0 through v${version}.
 - [Capabilities Manifest (JSON)](${baseUrl}capabilities.json): Transport, contract versions, runtime action IDs, tools, resources, and prompts.
@@ -386,13 +398,14 @@ Stickman MCP compiles strict JSON contracts (\`stickman.animation/v1\`, \`stickm
 
 ## Source & Releases
 
-- [GitHub Repository](${cleanRepoUrl}): Source code, CLI, TypeScript library, and stdio MCP server (branch \`${DEFAULT_BRANCH}\`).
+- [GitHub Repository](${cleanRepoUrl}): Source code, CLI, TypeScript library, and stdio + Streamable HTTP MCP server (branch \`${DEFAULT_BRANCH}\`).
 - [Releases (v${version})](${cleanRepoUrl}/releases/tag/v${version}): Verified tarball (\`vallahrich-stickman-mcp-${version}.tgz\`) and offline site archive.
 - [README](${blobBase}/README.md): Quick start, copy-paste MCP configs, capability summary, and honest positioning.
 
 ## Documentation
 
-- [Local MCP Setup & Verification](${blobBase}/docs/mcp-setup.md): Copilot CLI, VS Code, Claude Code, and OpenAI Codex CLI stdio configuration and tool/error contracts.
+- [Local & HTTP MCP Setup & Verification](${blobBase}/docs/mcp-setup.md): Copilot CLI, VS Code, Claude Code, OpenAI Codex CLI, and Streamable HTTP (\`--http\`) configuration, multi-root confinement, and tool/error contracts.
+- [Agent Integration Guide](${blobBase}/docs/agent-integration.md): Multi-root workspaces, \`stickman_enhance\` critique-and-upgrade loop, \`stickman_doctor\` discovery, and HTTP transport integration.
 - [Browser & Deck Integration](${blobBase}/docs/browser-integration.md): \`<stickman-player>\` Web Component, \`bindScrollTimeline\`, and slide overlay embedding.
 - [Design System & Motion Spec (DESIGN.md)](${blobBase}/DESIGN.md): Color tokens, WCAG AA contrast floors, blueprint conventions, and motion timing rules.
 - [Film Recipes](${blobBase}/docs/film-recipes.md): Continuous silent short films with automatic pose-space bridges and continuity bounds.
@@ -401,6 +414,7 @@ Stickman MCP compiles strict JSON contracts (\`stickman.animation/v1\`, \`stickm
 
 ## Flagship Examples
 
+- [Living Motion Showcase (stickman.animation/v2)](${blobBase}/examples/v4-living-motion-showcase.json): Expressive \`livingMotion\`, additive \`layers\`, dynamic \`lookAt\`, contact-matched transitions, and kinetic \`motionAccents\`.
 - [3-Scene Incident War Room Movie (stickman.movie/v1)](${blobBase}/examples/v3-incident-warroom-movie.json): Multi-scene recovery story with war-room, datacenter, and office backdrops, 2.5D depth, spotlight, and auto-director camera.
 - [Two-Actor Shared Handoff & Stairs (stickman.animation/v2)](${blobBase}/examples/v3-handoff-and-stairs.json): Shared single-prop \`handoffTo\` transfer and elevated stairs traversal.
 - [Two-Actor Collaboration (stickman.animation/v2)](${blobBase}/examples/v2-two-actors-collab.json): Cue-synced multi-actor dialogue with semantic stage anchors and accessories.
@@ -411,7 +425,7 @@ Stickman MCP compiles strict JSON contracts (\`stickman.animation/v1\`, \`stickm
 export async function buildLlmsFullTxt(
   repoRoot,
   {
-    version = "0.3.0",
+    version = "0.4.0",
     siteUrl = SITE_URL,
     repoUrl = REPO_URL,
     actionCount = actionCatalog.length,
@@ -437,7 +451,7 @@ export async function buildLlmsFullTxt(
 
   return `# Stickman MCP — Complete LLM & Developer Reference (v${version})
 
-> Deterministic local 2D stick-figure animation and multi-scene movie engine with an ${MCP_TOOLS.length}-tool stdio MCP server. Zero AI video API cost; byte-identical SVG, HTML, GIF, MP4, and transparent VP9 WebM exports on Node.js 20+.
+> Deterministic local 2D stick-figure Living Motion animation and multi-scene movie engine with a ${MCP_TOOLS.length}-tool stdio & Streamable HTTP MCP server. Zero AI video API cost; zero-binary SVG, HTML, Lottie, SVG sprite-sheet, and Motion JSON exports plus optional GIF, MP4, and transparent VP9 WebM on Node.js 20+.
 
 - **Live site:** ${baseUrl}
 - **Repository:** ${cleanRepoUrl}
@@ -446,12 +460,12 @@ export async function buildLlmsFullTxt(
 
 ## What Stickman MCP Solves
 
-AI coding and presentation assistants struggle to produce repeatable, lightweight technical explainer animations: generative video APIs are non-deterministic, slow, costly, and cannot guarantee legible diagrams or exact slide alignment. Stickman MCP solves this with a pure local 2D vector animation compiler and stdio MCP server:
+AI coding and presentation assistants struggle to produce repeatable, lightweight technical explainer animations: generative video APIs are non-deterministic, slow, costly, and cannot guarantee legible diagrams or exact slide alignment. Stickman MCP solves this with a pure local 2D vector animation compiler and stdio + Streamable HTTP MCP server:
 
 - **100% local & deterministic:** Same JSON input and timestamp always produces identical SVG geometry at 30 fps. No model-weight calls, no external network dependencies, zero per-render API cost.
-- **Declarative multi-actor & multi-scene authoring:** Agents write concise cue-synced beats (\`stickman.animation/v2\`) or multi-scene movies (\`stickman.movie/v1\`) with contextual backdrops (\`war-room\`, \`datacenter\`, \`office\`, \`stage\`), \`auto-director\` virtual camera, 2.5D \`depth\` planes, \`spotlight: "auto"\`, editorial \`say\`/\`think\`/\`badge\` callouts, and shared single-prop \`handoffTo\`.
-- **Built-in self-critique loop:** \`stickman_critique\` scores every scene across 6 weighted perceptual axes (\`Prop Integrity\`, \`Spatial Continuity\`, \`Staging & Eye-Trace\`, \`Pacing & Readability\`, \`Kinematic Appeal\`, \`Cinematography\`) and emits annotated SVG/PNG contact sheets so an agent can iterate until \`passed: true\` (\`overallScore >= 8.5\`).
-- **Embeddable everywhere:** Export compact self-contained HTML players, scriptless animated SVG, orthographic CAD blueprint SVG, GIF, parallel H.264 MP4, or alpha-channel transparent VP9 WebM overlays, or mount \`<stickman-player controls scroll-scrub blueprint>\` in web pages.
+- **Living Motion & declarative multi-scene authoring:** Agents write concise cue-synced beats (\`stickman.animation/v2\`) or multi-scene movies (\`stickman.movie/v1\`) with \`livingMotion\` secondary physics (\`subtle\`, \`expressive\`, \`snappy\`, \`cartoon\`), additive \`layers\`, dynamic \`lookAt\` tracking, \`transitionMode: "contact-matched"\`, \`motionAccents\`, contextual backdrops (\`war-room\`, \`datacenter\`, \`office\`, \`stage\`), \`auto-director\` virtual camera, 2.5D \`depth\` planes, \`spotlight: "auto"\`, editorial \`say\`/\`think\`/\`badge\` callouts, and shared single-prop \`handoffTo\`.
+- **Built-in self-critique & enhancement loop:** \`stickman_critique\` scores every scene across 6 weighted perceptual axes (\`Prop Integrity\`, \`Spatial Continuity\`, \`Staging & Eye-Trace\`, \`Pacing & Readability\`, \`Kinematic Appeal\`, \`Cinematography\`), and \`stickman_enhance\` automatically upgrades specs with Living Motion and critic-driven fixes until \`passed: true\` (\`overallScore >= 8.5\`).
+- **Embeddable everywhere (zero-binary & video):** Export zero-binary \`lottie\`, \`spritesheet-svg\`, \`motion-json\`, compact self-contained HTML players, scriptless animated SVG, orthographic CAD blueprint SVG, or optional GIF, parallel H.264 MP4, and alpha-channel transparent VP9 WebM overlays. Use \`stickman connect <target>\` for ready-to-paste client configs and framework embeds.
 
 ## Quick Install
 
@@ -459,6 +473,7 @@ AI coding and presentation assistants struggle to produce repeatable, lightweigh
 
 \`\`\`sh
 npm install ./vallahrich-stickman-mcp-${version}.tgz
+npx stickman doctor
 npx stickman discover
 npx stickman-mcp --root ./stickman-output
 \`\`\`
@@ -470,13 +485,14 @@ git clone ${cleanRepoUrl}.git
 cd stickman-mcp
 npm install
 npm run build
+node dist/cli.js doctor
 node dist/cli.js discover --category presentation
 node dist/mcp.js --root ./stickman-output
 \`\`\`
 
 ## Copy-Paste MCP Server Configuration
 
-Always pass an explicit \`--root\` directory. All file-writing tools (\`stickman_export\`, \`stickman_render_film\`, \`stickman_author_motion\`) strictly confine writes to new relative paths inside \`--root\` and refuse overwrites, traversal, or symlinks.
+Always pass an explicit \`--root\` directory (and optional repeatable \`--allow-root <dir>\` for multi-directory workspaces). All file-writing tools (\`stickman_export\`, \`stickman_render_film\`, \`stickman_author_motion\`) strictly confine writes to new relative paths inside allowed roots and refuse overwrites, traversal, or symlinks. Generate configs for any client or framework with \`stickman connect <target>\`.
 
 ### GitHub Copilot CLI
 
@@ -514,6 +530,14 @@ claude mcp add --transport stdio stickman -- node "/path/to/stickman-mcp/dist/mc
 codex mcp add stickman -- node "/path/to/stickman-mcp/dist/mcp.js" --root "/path/to/stickman-output"
 \`\`\`
 
+### Streamable HTTP MCP (\`--http\`)
+
+\`\`\`sh
+node "/path/to/stickman-mcp/dist/mcp.js" --http --host 127.0.0.1 --port 3847 --root "/path/to/stickman-output" --allow-root "/path/to/shared-exports"
+\`\`\`
+
+Exposes \`/mcp\` (Streamable HTTP MCP endpoint) and \`/health\` (readiness probe), with optional \`--cors\`, \`--auth-token-env\`, and \`--stateless\`.
+
 ## MCP Surface (${MCP_TOOLS.length} Tools · ${MCP_RESOURCES.length} Resources · ${MCP_PROMPTS.length} Prompts)
 
 ### Tools (${MCP_TOOLS.length})
@@ -538,6 +562,9 @@ ${promptsList}
 | Animated SVG | \`svg\` | None | Scriptless looping vector animations (GitHub READMEs, docs) |
 | Self-contained HTML | \`html\` | None | Interactive compact player (\`< 220 KB\`) with play/pause, seek, blueprint toggle |
 | Storyboard SVG | \`storyboard-svg\` | None | Multi-panel contact sheet (default or CAD blueprint theme) |
+| Lottie JSON | \`lottie\` | None (zero-binary) | Portable vector animations for Lottie web, React, iOS, and Android runtimes |
+| SVG Sprite-Sheet | \`spritesheet-svg\` | None (zero-binary) | Pure CSS \`steps()\` frame sprite atlas with zero JavaScript runtime |
+| Motion JSON | \`motion-json\` | None (zero-binary) | Pre-sampled per-frame skeletal joint & prop coordinates for Canvas/WebGL/game engines |
 | Animated GIF | \`gif\` | Optional \`@resvg/resvg-js\` + FFmpeg | Quick messaging, PR previews, legacy slide decks |
 | H.264 MP4 | \`mp4\` | Optional \`@resvg/resvg-js\` + FFmpeg | High-clarity silent explainer videos (parallel worker rasterization) |
 | Transparent VP9 WebM | \`webm\` + \`transparent: true\` | Optional \`@resvg/resvg-js\` + FFmpeg | Alpha-channel (\`yuva420p\`) compositing over slides or video editors |
@@ -586,7 +613,7 @@ export function buildSitemapXml({ siteUrl = SITE_URL } = {}) {
 }
 
 export function buildAtomFeedXml({
-  version = "0.3.0",
+  version = "0.4.0",
   siteUrl = SITE_URL,
   repoUrl = REPO_URL
 } = {}) {
@@ -599,9 +626,9 @@ export function buildAtomFeedXml({
     : [
         {
           version,
-          updated: "2026-11-24T18:00:00Z",
+          updated: "2026-12-03T18:00:00Z",
           title: `Stickman MCP v${version}`,
-          summary: `Deterministic 2D stick-figure animation and multi-scene movie engine release v${version} with machine-readable discovery assets, ${actionCatalog.length} runtime actions, ${ADDON_TYPES.length} geometric props, and ${MCP_TOOLS.length} local stdio MCP tools.`
+          summary: `Deterministic 2D stick-figure Living Motion animation and multi-scene movie engine release v${version} with machine-readable discovery assets, ${actionCatalog.length} runtime actions, ${ADDON_TYPES.length} geometric props, and ${MCP_TOOLS.length} stdio & Streamable HTTP MCP tools.`
         },
         ...RELEASE_HISTORY
       ];
@@ -628,7 +655,7 @@ export function buildAtomFeedXml({
     '<feed xmlns="http://www.w3.org/2005/Atom">',
     `  <id>${escapeXml(baseUrl)}feed.xml</id>`,
     "  <title>Stickman MCP Releases</title>",
-    "  <subtitle>Deterministic 2D stick-figure animation and multi-scene movie engine with a local stdio MCP server.</subtitle>",
+    "  <subtitle>Deterministic 2D stick-figure Living Motion animation and multi-scene movie engine with a local stdio &amp; Streamable HTTP MCP server.</subtitle>",
     `  <updated>${escapeXml(feedUpdated)}</updated>`,
     `  <link rel="self" type="application/atom+xml" href="${escapeXml(baseUrl)}feed.xml"/>`,
     `  <link rel="alternate" type="text/html" href="${escapeXml(baseUrl)}"/>`,
@@ -680,7 +707,7 @@ async function rasterizeSvgToPng(svgMarkup, width) {
 export async function generateDiscoveryFiles(
   outputDir,
   {
-    version = "0.3.0",
+    version = "0.4.0",
     releaseCandidate = false,
     repoRoot,
     catalogue,

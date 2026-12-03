@@ -66,9 +66,9 @@ describe("MCP v0.3 Apps, Critique, Movie, Templates & Deck Integrations", () => 
   it("serves ui://stickman/player (< 45 KB, valid JS, zero external URLs) and advertises _meta.ui.resourceUri on interactive tools", async () => {
     const { client } = await connectInMemory();
 
-    // 1. Resources include all 14 entries with ui://stickman/player and v0.3 schemas/rubric/templates
+    // 1. Resources include all 15 entries with ui://stickman/player, v0.3 schemas/rubric/templates, and v0.4 guide
     const { resources } = await client.listResources();
-    expect(resources).toHaveLength(14);
+    expect(resources).toHaveLength(15);
     const uiMeta = resources.find((r) => r.uri === MCP_APP_PLAYER_URI);
     expect(uiMeta).toMatchObject({
       uri: "ui://stickman/player",
@@ -102,10 +102,10 @@ describe("MCP v0.3 Apps, Critique, Movie, Templates & Deck Integrations", () => 
     const rubricRes = await client.readResource({ uri: "stickman://rubric/human-critique" });
     expect(JSON.parse((rubricRes.contents[0] as { text: string }).text)).toEqual(HUMAN_CRITIQUE_RUBRIC);
 
-    // 3. Tools expose _meta.ui.resourceUri on all 4 interactive visual tools
+    // 3. Tools expose _meta.ui.resourceUri on interactive visual tools
     const { tools } = await client.listTools();
-    expect(tools).toHaveLength(18);
-    for (const name of ["stickman_choreograph", "stickman_movie", "stickman_preview", "stickman_critique"]) {
+    expect(tools).toHaveLength(21);
+    for (const name of ["stickman_choreograph", "stickman_movie", "stickman_preview", "stickman_critique", "stickman_enhance"]) {
       const tool = tools.find((t) => t.name === name);
       expect(tool, `missing tool ${name}`).toBeDefined();
       expect(tool?._meta).toEqual({ ui: { resourceUri: "ui://stickman/player" } });

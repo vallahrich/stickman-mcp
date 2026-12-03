@@ -37,7 +37,7 @@ const discoveryHead = buildHeadMetadata({ version, releaseCandidate: candidate }
 let html = (await fs.readFile(path.join(repo, "site", "index.html"), "utf8")).replace(/\r\n/g, "\n");
 if (candidate) {
   html = html.replace('<meta name="robots" content="noindex,nofollow">', '<meta name="robots" content="index,follow">')
-    .replace('<span class="badge">v0.3 · Deterministic MCP</span>', `<span class="badge">v${version} · Local MCP</span>`)
+    .replace('<span class="badge">v0.4 · Deterministic MCP</span>', `<span class="badge">v${version} · Local MCP</span>`)
     .replace("Build the local checkout first. Review the setup command before adding the server to your agent.", "Install the matching reviewed tarball. Point your agent at the installed package directory.")
     .replace('<h3>1. Build</h3><pre>npm ci\nnpm run build</pre>', `<h3>1. Install</h3><pre>npm install ./vallahrich-stickman-mcp-${version}.tgz\nnpx stickman discover</pre>`)
     .replace("Checkout path", "Installed package path")
@@ -71,15 +71,16 @@ if (candidate) {
 }
 await fs.writeFile(path.join(output, "capabilities.json"), JSON.stringify({
   name: "Stickman MCP", description: "Local deterministic stick-figure SVG/HTML animation for IT and digital-services presentations, websites and videos",
-  publication: candidate ? "local-release-candidate-not-published" : "private", transport: "stdio",
+  publication: candidate ? "local-release-candidate-not-published" : "private", transport: "stdio", transports: ["stdio", "streamable-http"],
   contracts: ["stickman.animation/v1", "stickman.animation/v2", "stickman.movie/v1"], runtimeMotionIds: catalogue.runtimeMotionIds,
   tools: ["discover", "describe", "schema", "validate", "compile", "choreograph", "storyboard", "preview", "export", "story",
-    "movie", "critique", "compose_film", "render_film", "list_film_assets", "check_join", "author_motion", "preview_motion"].map(name => `stickman_${name}`),
+    "movie", "critique", "enhance", "connect", "doctor", "compose_film", "render_film", "list_film_assets", "check_join", "author_motion", "preview_motion"].map(name => `stickman_${name}`),
   resources: ["stickman://catalog", "stickman://schema/v1", "stickman://schema/v2", "stickman://schema/movie-v1",
     "stickman://anchors", "stickman://props", "stickman://rubric/human-critique", "ui://stickman/player",
     "stickman://templates/presentation-pitch", "stickman://templates/two-actor-dialogue", "stickman://templates/idea-reveal",
-    "stickman://templates/sports-action", "stickman://templates/incident-warroom-movie", "stickman://templates/two-actor-handoff"],
-  prompts: ["choreograph-slide", "two-actor-dialogue", "create-and-critique-movie"],
+    "stickman://templates/sports-action", "stickman://templates/incident-warroom-movie", "stickman://templates/two-actor-handoff",
+    "stickman://guides/v04-living-motion"],
+  prompts: ["choreograph-slide", "two-actor-dialogue", "create-and-critique-movie", "create-living-animation"],
   catalogue: "catalogue.json", stories: "stories.json", setup: "connection-guide.md", examples: ["cloud architecture explanation", "IT service workflow", "cybersecurity briefing", "incident war room recovery"],
   limitations: ["Catalogue previews are not runtime integration", "Arbitrary contact-safe choreography and cross-slide continuity are not qualified", "No guaranteed automatic client discovery"]
 }, null, 2) + "\n");

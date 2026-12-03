@@ -6,25 +6,25 @@
   <rect x="1" y="1" width="1198" height="418" rx="18" fill="none" stroke="#dedede" stroke-width="1.5"/>
 
   <rect x="44" y="42" width="40" height="4.5" rx="2.25" fill="#b11f4b"/>
-  <text x="44" y="72" font-family="Consolas, 'Courier New', monospace" font-size="12.5" font-weight="700" letter-spacing="1.3" fill="#b11f4b">STICKMAN.MOVIE/V1 · LOCAL STDIO MCP · v0.3.1</text>
+  <text x="44" y="72" font-family="Consolas, 'Courier New', monospace" font-size="11.5" font-weight="700" letter-spacing="1.1" fill="#b11f4b">STICKMAN.MOVIE/V1 · STDIO + STREAMABLE HTTP · v0.4.0</text>
 
   <text x="44" y="132" font-family="'Segoe UI', Aptos, Calibri, -apple-system, BlinkMacSystemFont, sans-serif" font-size="48" font-weight="800" letter-spacing="-1" fill="#242424">Stickman <tspan fill="#b11f4b">MCP</tspan></text>
 
   <text x="44" y="172" font-family="'Segoe UI', Aptos, Calibri, -apple-system, BlinkMacSystemFont, sans-serif" font-size="19" font-weight="500" fill="#5c5c5c">Deterministic 2D stick-figure animation</text>
-  <text x="44" y="198" font-family="'Segoe UI', Aptos, Calibri, -apple-system, BlinkMacSystemFont, sans-serif" font-size="19" font-weight="500" fill="#5c5c5c">&amp; multi-scene movie engine for AI agents.</text>
+  <text x="44" y="198" font-family="'Segoe UI', Aptos, Calibri, -apple-system, BlinkMacSystemFont, sans-serif" font-size="19" font-weight="500" fill="#5c5c5c">&amp; Living Motion engine for AI agents.</text>
 
   <g font-family="Consolas, 'Courier New', monospace" font-size="13" font-weight="700" fill="#242424">
     <rect x="44" y="232" width="218" height="36" rx="8" fill="#ffffff" stroke="#dedede" stroke-width="1.2"/>
     <text x="58" y="255">106 motions · 55 props</text>
 
     <rect x="274" y="232" width="228" height="36" rx="8" fill="#ffffff" stroke="#dedede" stroke-width="1.2"/>
-    <text x="288" y="255">18 tools · 14 resources</text>
+    <text x="288" y="255">21 tools · 15 resources</text>
 
     <rect x="44" y="280" width="218" height="36" rx="8" fill="#ffffff" stroke="#dedede" stroke-width="1.2"/>
-    <text x="58" y="303">SVG · HTML · MP4 · WebM</text>
+    <text x="58" y="303">SVG · Lottie · MP4 · WebM</text>
 
     <rect x="274" y="280" width="228" height="36" rx="8" fill="#ffffff" stroke="#dedede" stroke-width="1.2"/>
-    <text x="288" y="303">Zero API cost · 100% local</text>
+    <text x="288" y="303">stdio + Streamable HTTP</text>
   </g>
 
   <text x="44" y="368" font-family="Consolas, 'Courier New', monospace" font-size="13" fill="#5c5c5c">vallahrich.github.io/stickman-mcp · MIT + NOTICE</text>

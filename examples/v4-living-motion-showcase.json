@@ -1,0 +1,99 @@
+{
+  "version": "stickman.animation/v2",
+  "canvas": {
+    "width": 800,
+    "height": 450,
+    "fps": 30
+  },
+  "theme": {
+    "accentColor": "#2563eb",
+    "background": "#ffffff"
+  },
+  "livingMotion": "expressive",
+  "transitionMode": "contact-matched",
+  "motionAccents": true,
+  "camera": "auto-director",
+  "spotlight": "auto",
+  "actors": [
+    {
+      "id": "presenter",
+      "label": "Living Motion Lead",
+      "x": "left",
+      "facing": "right",
+      "color": "#0f172a",
+      "accessory": "tie",
+      "accentColor": "#2563eb",
+      "zIndex": 2,
+      "layers": [
+        {
+          "id": "walk-wave",
+          "action": "wave",
+          "mask": "rightArm",
+          "startMs": 150,
+          "endMs": 1350,
+          "weight": 0.9,
+          "blendInMs": 180,
+          "blendOutMs": 180,
+          "loop": true
+        }
+      ],
+      "actions": [
+        {
+          "action": "walk",
+          "to": "center-left",
+          "say": "Hey there!",
+          "emitCue": "arrived"
+        },
+        {
+          "action": "jump",
+          "afterCue": "arrived",
+          "emitCue": "landed"
+        },
+        {
+          "action": "cheer",
+          "afterCue": "landed",
+          "badge": "v0.4 Living Motion",
+          "emitCue": "celebrated"
+        }
+      ]
+    },
+    {
+      "id": "reviewer",
+      "label": "Stage Partner",
+      "x": "right",
+      "facing": "left",
+      "color": "#334155",
+      "accessory": "glasses",
+      "zIndex": 1,
+      "lookAt": {
+        "target": {
+          "kind": "actor",
+          "actorId": "presenter",
+          "part": "head"
+        },
+        "weight": 0.85,
+        "headTrack": 0.95,
+        "torsoTrack": 0.35
+      },
+      "actions": [
+        {
+          "action": "wave",
+          "say": "Smooth entrance!"
+        },
+        {
+          "action": "surprised",
+          "afterCue": "arrived"
+        },
+        {
+          "action": "thumbs-up",
+          "afterCue": "landed",
+          "badge": "Contact-Matched"
+        },
+        {
+          "action": "fist-pump",
+          "afterCue": "celebrated"
+        }
+      ]
+    }
+  ]
+}

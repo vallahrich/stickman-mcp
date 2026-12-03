@@ -188,7 +188,44 @@
     syncFromScroll();
   }
 
-  // Interactive v0.3.0 Movie, Camera & Critique Studio
+  // Sync #connect transport/client tabs with #agent selector
+  const connectSection = document.getElementById("connect");
+  const agentSelect = document.getElementById("agent");
+  if (connectSection && agentSelect) {
+    const connectTabs = [...connectSection.querySelectorAll("[data-connect-tab]")];
+    const syncConnectTabs = () => {
+      for (const tab of connectTabs) {
+        tab.setAttribute("aria-pressed", tab.dataset.connectTab === agentSelect.value ? "true" : "false");
+      }
+    };
+    const selectConnectTab = (value, focusTab = false) => {
+      agentSelect.value = value;
+      agentSelect.dispatchEvent(new Event("change", { bubbles: true }));
+      syncConnectTabs();
+      if (focusTab) {
+        connectTabs.find((tab) => tab.dataset.connectTab === value)?.focus();
+      }
+    };
+    for (let i = 0; i < connectTabs.length; i++) {
+      const tab = connectTabs[i];
+      tab.addEventListener("click", () => selectConnectTab(tab.dataset.connectTab));
+      tab.addEventListener("keydown", (event) => {
+        let next = -1;
+        if (event.key === "ArrowRight") next = (i + 1) % connectTabs.length;
+        else if (event.key === "ArrowLeft") next = (i - 1 + connectTabs.length) % connectTabs.length;
+        else if (event.key === "Home") next = 0;
+        else if (event.key === "End") next = connectTabs.length - 1;
+        if (next >= 0) {
+          event.preventDefault();
+          selectConnectTab(connectTabs[next].dataset.connectTab, true);
+        }
+      });
+    }
+    agentSelect.addEventListener("change", syncConnectTabs);
+    syncConnectTabs();
+  }
+
+  // Interactive v0.4.0 Movie, Camera & Critique Studio
   const studioSection = document.getElementById("studio");
   const studioDataEl = document.getElementById("studioData");
   if (studioSection && studioDataEl && typeof mountStickmanCompactPlayer === "function") {

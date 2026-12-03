@@ -2,8 +2,8 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.vallahrich/stickman-mcp",
   "title": "Stickman MCP",
-  "description": "Deterministic 2D stick-figure animation and movie engine for AI agents over local stdio MCP.",
-  "version": "0.3.1",
+  "description": "2D stick-figure Living Motion engine with stdio & Streamable HTTP MCP and portable exports.",
+  "version": "0.4.0",
   "websiteUrl": "https://vallahrich.github.io/stickman-mcp/",
   "repository": {
     "url": "https://github.com/vallahrich/stickman-mcp",
@@ -13,7 +13,7 @@
     {
       "registryType": "npm",
       "identifier": "@vallahrich/stickman-mcp",
-      "version": "0.3.1",
+      "version": "0.4.0",
       "runtimeHint": "npx",
       "transport": {
         "type": "stdio"

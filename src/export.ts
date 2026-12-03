@@ -2,7 +2,7 @@ import { spawn } from "node:child_process";
 import { constants, existsSync } from "node:fs";
 import { copyFile, lstat, mkdir, open, realpath, rm, stat, unlink } from "node:fs/promises";
 import { availableParallelism, tmpdir } from "node:os";
-import { isAbsolute, relative, resolve, sep } from "node:path";
+import { basename, isAbsolute, relative, resolve, sep } from "node:path";
 import { randomUUID } from "node:crypto";
 import { fileURLToPath } from "node:url";
 import { Worker } from "node:worker_threads";
@@ -14,6 +14,13 @@ import {
   type PlaybackMode,
   type RenderStyle
 } from "./contract.js";
+import {
+  collectLottieExportWarnings,
+  renderLottieJson,
+  renderMotionJson,
+  renderSpriteSheetSvg,
+  type SpriteSheetAtlas
+} from "./export-portable.js";
 import {
   isCompiledMovie,
   renderMovieAnimatedSvg,
@@ -27,15 +34,40 @@ import { renderStoryboardSvg, type StoryboardTheme } from "./storyboard.js";
 
 export type ExportableProgram = CompiledAnimation | CompiledMovie;
 
-export type ExportFormat = "svg-frame" | "svg" | "html" | "gif" | "mp4" | "webm" | "storyboard-svg";
+export type ExportFormat =
+  | "svg-frame"
+  | "svg"
+  | "html"
+  | "gif"
+  | "mp4"
+  | "webm"
+  | "storyboard-svg"
+  | "lottie"
+  | "spritesheet-svg"
+  | "motion-json";
 export type VideoExportFormat = "gif" | "mp4" | "webm";
+export type PortableExportFormat = "lottie" | "spritesheet-svg" | "motion-json";
+export type ArtifactFormat = "svg-frame" | "svg" | "html" | "storyboard-svg" | PortableExportFormat;
+
+export interface ExportResultMetadata {
+  frameCount?: number;
+  fps?: number;
+  schemaVersion?: string;
+  width?: number;
+  height?: number;
+  cssSnippet?: string;
+  atlas?: SpriteSheetAtlas;
+}
 
 export interface ExportResult {
   format: ExportFormat;
   path: string;
+  outputPath?: string;
   bytes: number;
+  mimeType?: string;
   warnings: string[];
   estimatedWork: { frameCount: number; pixelsPerFrame: number; totalRasterPixels: number };
+  metadata?: ExportResultMetadata;
 }
 export interface ExportProgress { phase: "prepare" | "rasterize" | "encode" | "complete" | "compose" | "poster" | "qa"; current: number; total: number }
 
@@ -55,18 +87,152 @@ export interface ExportOptions {
   maxPanels?: number;
   columns?: number;
   theme?: StoryboardTheme;
+  fps?: number;
+  width?: number;
+  height?: number;
+  maxFrames?: number;
+  precision?: number;
+  background?: string | null;
+  name?: string;
+  includeGround?: boolean;
+  includeShadow?: boolean;
+  pretty?: boolean;
+  className?: string;
+  animationName?: string;
+  sheetUrl?: string;
   signal?: AbortSignal;
   onProgress?: (progress: ExportProgress) => void | Promise<void>;
   loadResvg?: () => Promise<{ Resvg: VideoRasterizer }>;
   runEncoder?: (args: string[], signal?: AbortSignal) => Promise<void>;
 }
+export type ExportAnimationOptions = ExportOptions;
+
 export interface ExportPlan {
+  format: ExportFormat;
+  extension: string;
+  mimeType: string;
+  requiresNativeBinaries: boolean;
   estimatedWork: ExportResult["estimatedWork"];
   warnings: string[];
 }
 
+const KNOWN_EXPORT_FORMATS: ReadonlySet<string> = new Set<ExportFormat>([
+  "svg-frame",
+  "svg",
+  "html",
+  "gif",
+  "mp4",
+  "webm",
+  "storyboard-svg",
+  "lottie",
+  "spritesheet-svg",
+  "motion-json"
+]);
+
+function isKnownExportFormat(value: unknown): value is ExportFormat {
+  return typeof value === "string" && KNOWN_EXPORT_FORMATS.has(value);
+}
+
 function isVideoFormat(format: ExportFormat): format is VideoExportFormat {
   return format === "gif" || format === "mp4" || format === "webm";
+}
+
+function isPortableFormat(format: ExportFormat): format is PortableExportFormat {
+  return format === "lottie" || format === "spritesheet-svg" || format === "motion-json";
+}
+
+export function inferExportFormatFromPath(outputPath: string): ExportFormat | undefined {
+  const lower = outputPath.trim().toLowerCase();
+  if (lower.endsWith(".lottie.json")) return "lottie";
+  if (lower.endsWith(".motion.json")) return "motion-json";
+  if (lower.endsWith(".spritesheet.svg")) return "spritesheet-svg";
+  if (lower.endsWith(".storyboard.svg")) return "storyboard-svg";
+  if (lower.endsWith(".svg")) return "svg";
+  if (lower.endsWith(".html") || lower.endsWith(".htm")) return "html";
+  if (lower.endsWith(".gif")) return "gif";
+  if (lower.endsWith(".mp4")) return "mp4";
+  if (lower.endsWith(".webm")) return "webm";
+  return undefined;
+}
+
+export function defaultExtensionForFormat(format: ExportFormat): string {
+  switch (format) {
+    case "lottie":
+      return ".lottie.json";
+    case "motion-json":
+      return ".motion.json";
+    case "spritesheet-svg":
+      return ".spritesheet.svg";
+    case "storyboard-svg":
+    case "svg-frame":
+    case "svg":
+      return ".svg";
+    case "html":
+      return ".html";
+    case "gif":
+      return ".gif";
+    case "mp4":
+      return ".mp4";
+    case "webm":
+      return ".webm";
+  }
+}
+
+export function mimeTypeForFormat(format: ExportFormat): string {
+  switch (format) {
+    case "lottie":
+    case "motion-json":
+      return "application/json";
+    case "svg":
+    case "svg-frame":
+    case "storyboard-svg":
+    case "spritesheet-svg":
+      return "image/svg+xml";
+    case "html":
+      return "text/html";
+    case "gif":
+      return "image/gif";
+    case "mp4":
+      return "video/mp4";
+    case "webm":
+      return "video/webm";
+  }
+}
+
+function requiredFileExtension(format: ExportFormat): string {
+  switch (format) {
+    case "svg":
+    case "svg-frame":
+    case "storyboard-svg":
+    case "spritesheet-svg":
+      return "svg";
+    case "lottie":
+    case "motion-json":
+      return "json";
+    case "html":
+      return "html";
+    case "gif":
+      return "gif";
+    case "mp4":
+      return "mp4";
+    case "webm":
+      return "webm";
+  }
+}
+
+function resolveExportFormat(formatOrPath?: ExportFormat | string, outputPath?: string): ExportFormat {
+  if (isKnownExportFormat(formatOrPath)) return formatOrPath;
+  if (typeof formatOrPath === "string" && formatOrPath.trim().length > 0) {
+    const inferred = inferExportFormatFromPath(formatOrPath);
+    if (inferred) return inferred;
+  }
+  if (typeof outputPath === "string" && outputPath.trim().length > 0) {
+    const inferred = inferExportFormatFromPath(outputPath);
+    if (inferred) return inferred;
+  }
+  throw new Error(
+    `Cannot resolve export format from "${formatOrPath ?? outputPath ?? ""}". Specify an explicit ExportFormat or a recognized filename extension (.lottie.json, .motion.json, .spritesheet.svg, .svg, .html, .gif, .mp4, .webm).`
+  );
 }
 
 function createAbortError(): Error {
@@ -89,22 +255,159 @@ export function estimateExportWork(program: ExportableProgram): ExportResult["es
   const pixelsPerFrame = program.spec.canvas.width * program.spec.canvas.height;
   return { frameCount, pixelsPerFrame, totalRasterPixels: frameCount * pixelsPerFrame };
 }
-function exportWarnings(format: ExportFormat, work: ExportResult["estimatedWork"]): string[] {
+function estimatePortableExportWork(
+  program: ExportableProgram,
+  format: PortableExportFormat,
+  options?: Pick<ExportOptions, "fps" | "maxFrames">
+): ExportResult["estimatedWork"] {
+  const durationMs = isCompiledMovie(program) ? program.durationMs : program.spec.durationMs;
+  const requestedFps =
+    typeof options?.fps === "number" && Number.isFinite(options.fps) && options.fps > 0
+      ? options.fps
+      : undefined;
+  if (format === "lottie") {
+    const fps = requestedFps ?? 24;
+    const frameCount = Math.max(2, Math.ceil((durationMs * fps) / 1000));
+    return { frameCount, pixelsPerFrame: 0, totalRasterPixels: 0 };
+  }
+  if (format === "spritesheet-svg") {
+    const fps = requestedFps ?? 12;
+    const rawCount = Math.max(2, Math.ceil((durationMs * fps) / 1000));
+    const requestedMax =
+      typeof options?.maxFrames === "number" && Number.isFinite(options.maxFrames) && options.maxFrames > 0
+        ? options.maxFrames
+        : 60;
+    const maxFrames = Math.max(1, Math.min(240, Math.floor(requestedMax)));
+    return { frameCount: Math.min(rawCount, maxFrames), pixelsPerFrame: 0, totalRasterPixels: 0 };
+  }
+  const fps = requestedFps ?? (program.spec.canvas.fps || 30);
+  const frameCount = Math.max(2, Math.ceil((durationMs * fps) / 1000));
+  return { frameCount, pixelsPerFrame: 0, totalRasterPixels: 0 };
+}
+function exportWarnings(
+  program: ExportableProgram,
+  format: ExportFormat,
+  work: ExportResult["estimatedWork"]
+): string[] {
   const warnings: string[] = [];
   if (isVideoFormat(format)) {
     if (work.frameCount > 1800) warnings.push(`Raster export contains ${work.frameCount} frames; this exceeds the curated-showcase limit of 1800 frames but is allowed for a generic export.`);
     if (work.totalRasterPixels > 90_000_000) warnings.push(`Raster export estimates ${work.totalRasterPixels} pixels of frame work; expect increased CPU, memory, disk use, and render time.`);
+  } else if (format === "lottie" && !isCompiledMovie(program)) {
+    warnings.push(...collectLottieExportWarnings(program));
   }
   return warnings;
 }
-export function planAnimationExport(program: ExportableProgram, format: ExportFormat): ExportPlan {
-  const estimatedWork = estimateExportWork(program);
-  return { estimatedWork, warnings: exportWarnings(format, estimatedWork) };
+export function planAnimationExport(
+  program: ExportableProgram,
+  formatOrPath?: ExportFormat | string,
+  outputPath?: string,
+  options?: Pick<ExportOptions, "fps" | "maxFrames">
+): ExportPlan {
+  const format = resolveExportFormat(formatOrPath, outputPath);
+  const estimatedWork = isPortableFormat(format)
+    ? estimatePortableExportWork(program, format, options)
+    : estimateExportWork(program);
+  return {
+    format,
+    extension: defaultExtensionForFormat(format),
+    mimeType: mimeTypeForFormat(format),
+    requiresNativeBinaries: isVideoFormat(format),
+    estimatedWork,
+    warnings: exportWarnings(program, format, estimatedWork)
+  };
+}
+
+function renderPortableArtifact(
+  program: ExportableProgram,
+  format: PortableExportFormat,
+  options: ExportOptions = {},
+  outputPath?: string
+): { content: string; metadata: ExportResultMetadata } {
+  if (isCompiledMovie(program)) {
+    throw new Error(
+      `Portable export format "${format}" requires a CompiledAnimation (v1 or v2); export individual movie scenes instead.`
+    );
+  }
+  if (format === "lottie") {
+    const background =
+      options.background !== undefined
+        ? options.background
+        : options.transparent === true
+          ? null
+          : undefined;
+    const doc = renderLottieJson(program, {
+      ...(options.fps !== undefined ? { fps: options.fps } : {}),
+      ...(options.width !== undefined ? { width: options.width } : {}),
+      ...(options.height !== undefined ? { height: options.height } : {}),
+      ...(options.name !== undefined ? { name: options.name } : {}),
+      ...(options.precision !== undefined ? { precision: options.precision } : {}),
+      ...(background !== undefined ? { background } : {}),
+      ...(options.includeGround !== undefined ? { includeGround: options.includeGround } : {}),
+      ...(options.includeShadow !== undefined ? { includeShadow: options.includeShadow } : {}),
+      ...(options.mode !== undefined ? { mode: options.mode } : {}),
+      ...(options.pretty !== undefined ? { pretty: options.pretty } : {})
+    });
+    return {
+      content: options.pretty ? JSON.stringify(doc, null, 2) : JSON.stringify(doc),
+      metadata: {
+        frameCount: doc.op,
+        fps: doc.fr,
+        schemaVersion: doc.v,
+        width: doc.w,
+        height: doc.h
+      }
+    };
+  }
+  if (format === "spritesheet-svg") {
+    const sheetUrl = options.sheetUrl ?? (outputPath ? basename(outputPath) : undefined);
+    const artifact = renderSpriteSheetSvg(program, {
+      ...(options.fps !== undefined ? { fps: options.fps } : {}),
+      ...(options.columns !== undefined ? { columns: options.columns } : {}),
+      ...(options.width !== undefined ? { width: options.width } : {}),
+      ...(options.height !== undefined ? { height: options.height } : {}),
+      ...(options.maxFrames !== undefined ? { maxFrames: options.maxFrames } : {}),
+      ...(options.mode !== undefined ? { mode: options.mode } : {}),
+      ...(options.style !== undefined ? { style: options.style } : {}),
+      ...(options.transparent !== undefined ? { transparent: options.transparent } : {}),
+      ...(options.className !== undefined ? { className: options.className } : {}),
+      ...(options.animationName !== undefined ? { animationName: options.animationName } : {}),
+      ...(sheetUrl !== undefined ? { sheetUrl } : {}),
+      ...(options.precision !== undefined ? { precision: options.precision } : {})
+    });
+    return {
+      content: artifact.svg,
+      metadata: {
+        frameCount: artifact.atlas.frameCount,
+        fps: artifact.atlas.fps,
+        width: artifact.atlas.totalWidth,
+        height: artifact.atlas.totalHeight,
+        cssSnippet: artifact.cssSnippet,
+        atlas: artifact.atlas
+      }
+    };
+  }
+  const doc = renderMotionJson(program, {
+    ...(options.fps !== undefined ? { fps: options.fps } : {}),
+    ...(options.precision !== undefined ? { precision: options.precision } : {}),
+    ...(options.mode !== undefined ? { mode: options.mode } : {}),
+    ...(options.pretty !== undefined ? { pretty: options.pretty } : {})
+  });
+  return {
+    content: options.pretty ? JSON.stringify(doc, null, 2) : JSON.stringify(doc),
+    metadata: {
+      frameCount: doc.meta.frameCount,
+      fps: doc.meta.fps,
+      schemaVersion: doc.schemaVersion,
+      width: doc.meta.viewBox.width,
+      height: doc.meta.viewBox.height
+    }
+  };
 }
 
 export function renderArtifact(
   program: ExportableProgram,
-  format: "svg-frame" | "svg" | "html" | "storyboard-svg",
+  format: ArtifactFormat,
   options: {
     timeMs?: number;
     mode?: PlaybackMode;
@@ -113,8 +416,24 @@ export function renderArtifact(
     maxPanels?: number;
     columns?: number;
     theme?: StoryboardTheme;
+    fps?: number;
+    width?: number;
+    height?: number;
+    maxFrames?: number;
+    precision?: number;
+    background?: string | null;
+    name?: string;
+    includeGround?: boolean;
+    includeShadow?: boolean;
+    pretty?: boolean;
+    className?: string;
+    animationName?: string;
+    sheetUrl?: string;
   } = {}
 ): string {
+  if (isPortableFormat(format)) {
+    return renderPortableArtifact(program, format, options).content;
+  }
   const styleOptions =
     options.style !== undefined || options.transparent !== undefined
       ? {
@@ -674,27 +993,50 @@ export async function exportAnimation(
   program: ExportableProgram,
   outputRoot: string,
   outputPath: string,
-  format: ExportFormat,
+  format?: ExportFormat,
   options: ExportOptions = {}
 ): Promise<ExportResult> {
-  const expectedExt = format === "storyboard-svg" || format === "svg-frame" ? "svg" : format;
+  const resolvedFormat = resolveExportFormat(format, outputPath);
+  const expectedExt = requiredFileExtension(resolvedFormat);
   const ext = outputPath.split(".").pop()?.toLowerCase();
   if (ext !== expectedExt) throw new Error(`Output filename must end in .${expectedExt}.`);
   const target = await resolveSafeOutputPath(outputRoot, outputPath);
-  const lockPath = isVideoFormat(format) ? `${target.file}.stickman-lock` : undefined;
+  const lockPath = isVideoFormat(resolvedFormat) ? `${target.file}.stickman-lock` : undefined;
   const lock = lockPath ? await open(lockPath, "wx", 0o600) : undefined;
-  const { estimatedWork, warnings } = planAnimationExport(program, format);
+  const plan = planAnimationExport(program, resolvedFormat, outputPath, options);
+  const { estimatedWork, warnings } = plan;
   let outputCreated = false;
   const markOutputCreated = () => { outputCreated = true; };
   try {
     await lock?.close();
     throwIfAborted(options.signal);
     await reportProgress(options.onProgress, { phase: "prepare", current: 0, total: estimatedWork.frameCount });
-    const bytes = isVideoFormat(format)
-      ? await writeVideo(program, target.file, format, options, markOutputCreated)
-      : await writeExclusive(target.file, renderArtifact(program, format, options), markOutputCreated);
+    if (isPortableFormat(resolvedFormat)) {
+      throwIfAborted(options.signal);
+      const portable = renderPortableArtifact(program, resolvedFormat, options, outputPath);
+      throwIfAborted(options.signal);
+      const bytes = await writeExclusive(target.file, portable.content, markOutputCreated);
+      await reportProgress(options.onProgress, {
+        phase: "complete",
+        current: portable.metadata.frameCount ?? estimatedWork.frameCount,
+        total: portable.metadata.frameCount ?? estimatedWork.frameCount
+      });
+      return {
+        format: resolvedFormat,
+        path: relative(target.root, target.file),
+        outputPath: target.file,
+        bytes,
+        mimeType: plan.mimeType,
+        warnings,
+        estimatedWork,
+        metadata: portable.metadata
+      };
+    }
+    const bytes = isVideoFormat(resolvedFormat)
+      ? await writeVideo(program, target.file, resolvedFormat, options, markOutputCreated)
+      : await writeExclusive(target.file, renderArtifact(program, resolvedFormat, options), markOutputCreated);
     await reportProgress(options.onProgress, { phase: "complete", current: estimatedWork.frameCount, total: estimatedWork.frameCount });
-    return { format, path: relative(target.root, target.file), bytes, warnings, estimatedWork };
+    return { format: resolvedFormat, path: relative(target.root, target.file), bytes, warnings, estimatedWork };
   } catch (error) {
     if (outputCreated) await rm(target.file, { force: true });
     throw error;

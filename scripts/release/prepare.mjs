@@ -154,7 +154,15 @@ export async function stageCandidate(root, stage, report) {
   }
   const copyInputs = [...policy.sourceFiles, ...policy.runtimeScripts, ...policy.siteInputs,
     ...policy.licenseFiles, ...policy.supportFiles.filter(name => !["package.json", "scripts/release/README.md", "docs/motion-catalog-plan.md"].includes(name))];
-  const readme = inputs.get("scripts/release/README.md").toString().replaceAll("0.1.0-rc.1", report.version);
+  const readme = inputs
+    .get("scripts/release/README.md")
+    .toString()
+    .replaceAll("{{VERSION}}", report.version)
+    .replace(
+      /vallahrich-stickman-mcp-(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)(?:-[0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*)?\.tgz/g,
+      `vallahrich-stickman-mcp-${report.version}.tgz`
+    )
+    .replaceAll("0.1.0-rc.1", report.version);
   for (const name of copyInputs) {
     // Installed setup docs describe installation, not access to the private checkout.
     await put(stage, name, ["docs/mcp-setup.md", "docs/agent-integration.md"].includes(name) ? readme : inputs.get(name));
@@ -182,6 +190,8 @@ export async function stageCandidate(root, stage, report) {
     "motions/catalogue.json", "motions/poses/poses.json", "motions/review-props.json", "motions/props-catalog.json", "motions/join-matrix.json",
     "site/styles.css", "examples/wave.json", "examples/v2-presentation-story.json",
     "examples/v2-two-actors-collab.json", "examples/v2-sports-addons.json",
+    "examples/v3-incident-warroom-movie.json", "examples/v3-handoff-and-stairs.json",
+    "examples/v4-living-motion-showcase.json",
     "examples/films/team-handoff.json", "examples/films/bridge-demo.json",
     "README.md", "package.json", "release-manifest.json"].sort();
   const pkg = {
@@ -190,7 +200,7 @@ export async function stageCandidate(root, stage, report) {
     repository: { type: "git", url: "https://github.com/vallahrich/stickman-mcp" },
     bin: original.bin, exports: original.exports,
     dependencies: original.dependencies, optionalDependencies: original.optionalDependencies,
-    scripts: { start: "node dist/cli.js", mcp: "node dist/mcp.js" },
+    scripts: { start: "node dist/cli.js", mcp: "node dist/mcp.js", "mcp:http": "node dist/mcp.js --http" },
     files: payload
   };
   await put(stage, "package.json", JSON.stringify(pkg, null, 2));

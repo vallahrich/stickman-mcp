@@ -40,20 +40,35 @@ export * from "./callouts.js";
 export * from "./catalog.js";
 export * from "./choreograph.js";
 export * from "./compiler.js";
+export * from "./connect.js";
 export * from "./critic.js";
 export * from "./contract.js";
 export * from "./contract-schema.js";
 export * from "./deck-snippets.js";
 export * from "./events.js";
 export * from "./export.js";
+export * from "./export-portable.js";
 export * from "./mcp-app.js";
+export {
+  DEFAULT_MCP_HEALTH_PATH,
+  DEFAULT_MCP_HTTP_HOST,
+  DEFAULT_MCP_HTTP_PATH,
+  DEFAULT_MCP_HTTP_PORT,
+  DEFAULT_MCP_MAX_BODY_BYTES,
+  DEFAULT_MCP_MAX_SESSIONS,
+  startMcpHttpServer,
+  type McpHttpServerOptions,
+  type StartedMcpHttpServer
+} from "./mcp-http.js";
 export * from "./motion-clips.js";
+export * from "./motion-layers.js";
 export * from "./motion-library.js";
 export * from "./movie.js";
 export * from "./playback.js";
 export * from "./player-runtime.js";
 export * from "./props.js";
 export * from "./render.js";
+export * from "./secondary-motion.js";
 export * from "./stories.js";
 export * from "./storyboard.js";
 export {

@@ -71,9 +71,9 @@ const scene = {
 } satisfies AnimationSpec;
 
 describe("stdio MCP protocol", () => {
-  it("negotiates v0.3.0 capabilities (tools, resources, prompts) and advertises eighteen strict, annotated tools with output schemas", async () => {
+  it("negotiates v0.4.0 capabilities (tools, resources, prompts) and advertises twenty-one strict, annotated tools with output schemas", async () => {
     const { client, listed, stderr, transportErrors } = await connect();
-    expect(client.getServerVersion()).toEqual({ name: "stickman-mcp", version: "0.3.1" });
+    expect(client.getServerVersion()).toEqual({ name: "stickman-mcp", version: "0.4.0" });
     expect(client.getServerCapabilities()).toMatchObject({
       tools: {},
       resources: {},
@@ -83,7 +83,8 @@ describe("stdio MCP protocol", () => {
       "stickman_compose_film", "stickman_render_film", "stickman_list_film_assets", "stickman_author_motion", "stickman_preview_motion", "stickman_check_join",
       "stickman_discover", "stickman_describe", "stickman_schema", "stickman_validate",
       "stickman_compile", "stickman_choreograph", "stickman_storyboard", "stickman_preview", "stickman_export", "stickman_story",
-      "stickman_movie", "stickman_critique"
+      "stickman_movie", "stickman_critique",
+      "stickman_enhance", "stickman_connect", "stickman_doctor"
     ]);
     for (const tool of listed.tools) {
       expect(tool.inputSchema.additionalProperties).toBe(false);
@@ -368,7 +369,7 @@ describe("stdio MCP protocol", () => {
     expect(v2BpSvg).toContain('fill="url(#sm-bp-hatch)"');
     expect(v2BpSvg).toContain('stroke-dasharray="4 3"');
 
-    // Resources (14 total)
+    // Resources (15 total)
     const { resources } = await client.listResources();
     const uris = resources.map((r) => r.uri);
     expect(uris).toEqual([
@@ -385,7 +386,8 @@ describe("stdio MCP protocol", () => {
       "stickman://schema/movie-v1",
       "stickman://rubric/human-critique",
       "stickman://templates/incident-warroom-movie",
-      "stickman://templates/two-actor-handoff"
+      "stickman://templates/two-actor-handoff",
+      "stickman://guides/v04-living-motion"
     ]);
     const catalogRes = await client.readResource({ uri: "stickman://catalog" });
     expect(JSON.parse((catalogRes.contents[0] as { text: string }).text)).toMatchObject({
@@ -393,12 +395,13 @@ describe("stdio MCP protocol", () => {
       propSummary: { totalProps: ADDON_TYPES.length }
     });
 
-    // Prompts (3 total)
+    // Prompts (4 total)
     const { prompts } = await client.listPrompts();
     expect(prompts.map((p) => p.name)).toEqual([
       "choreograph-slide",
       "two-actor-dialogue",
-      "create-and-critique-movie"
+      "create-and-critique-movie",
+      "create-living-animation"
     ]);
     const promptRes = await client.getPrompt({ name: "choreograph-slide", arguments: { topic: "Cloud migration" } });
     expect(promptRes.messages[0]?.content.type).toBe("text");

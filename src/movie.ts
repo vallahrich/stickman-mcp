@@ -1,10 +1,12 @@
 import {
   CONTRACT_VERSION_MOVIE,
   CONTRACT_VERSION_V2,
+  type AnimationSpec,
   type AnimationSpecV2,
   type BackdropPreset,
   type ChoreographInput,
   type ChoreographTheme,
+  type CompileResult,
   type CompiledAnimation,
   type CompiledMovie,
   type CompiledMovieScene,
@@ -19,13 +21,14 @@ import {
   type SampledFrame,
   type SampledMovieFrame,
   type SceneTransitionKind,
-  type TransitionOverlay
+  type TransitionOverlay,
+  type ValidationResult
 } from "./contract.js";
 import { BACKDROP_PRESETS, SCENE_TRANSITION_KINDS, movieSchema } from "./contract-schema.js";
 import { cameraFrustum, cameraSvgTransform } from "./camera.js";
 import { resolveCompiledCallouts } from "./callouts.js";
-import { choreographAnimation, compileV2Animation } from "./choreograph.js";
-import { sampleAnimation } from "./compiler.js";
+import { choreographAnimation, compileV2Animation, validateV2Animation } from "./choreograph.js";
+import { compileAnimation, sampleAnimation, validateAnimation } from "./compiler.js";
 import { escapeXml, renderBlueprintDefsSvg, renderBlueprintPatternsSvg } from "./props.js";
 import {
   BLUEPRINT_STAGE_STYLE,
@@ -39,7 +42,9 @@ import {
 } from "./render.js";
 import { buildCompactPlayerPayload, renderCompactPlayerScript } from "./player-runtime.js";
 import {
+  analyzeStoryboard,
   selectStoryboardTimestamps,
+  type StoryboardAnalysis,
   type StoryboardOptions,
   type StoryboardTheme
 } from "./storyboard.js";
@@ -1248,4 +1253,121 @@ export function renderMovieStoryboardSvg(
     `<rect width="100%" height="100%" fill="${isBlueprint ? "#f8fafc" : "#f1f5f9"}"/>` +
     `${titleMarkup}${panelsMarkup}</svg>`
   );
+}
+
+function isPlainRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === "object" && value !== null && !Array.isArray(value);
+}
+
+export function isUnversionedInput(input: unknown): input is Record<string, unknown> {
+  return isPlainRecord(input) && input.version === undefined;
+}
+
+export function isMovieInput(input: unknown): input is MovieSpecInput {
+  return (
+    isPlainRecord(input) &&
+    (input.version === CONTRACT_VERSION_MOVIE ||
+      (Array.isArray(input.scenes) && input.version === undefined))
+  );
+}
+
+export function validateAnyAnimation(input: unknown): ValidationResult {
+  if (isMovieInput(input)) {
+    const composed = composeMovie(input);
+    return { valid: composed.valid, diagnostics: composed.diagnostics };
+  }
+  return isUnversionedInput(input) ? validateV2Animation(input) : validateAnimation(input);
+}
+
+export function compileAnyAnimation(input: unknown): CompileResult {
+  return isUnversionedInput(input) ? compileV2Animation(input) : compileAnimation(input);
+}
+
+export function compileOrComposeInput(
+  input: unknown
+):
+  | { valid: true; diagnostics: Diagnostic[]; target: CompiledAnimation | CompiledMovie }
+  | { valid: false; diagnostics: Diagnostic[] } {
+  if (isMovieInput(input)) {
+    const composed = composeMovie(input);
+    if (!composed.valid || !composed.movie) {
+      return { valid: false, diagnostics: composed.diagnostics };
+    }
+    return { valid: true, diagnostics: [], target: composed.movie };
+  }
+  const compiled = compileAnyAnimation(input);
+  if (!compiled.valid || !compiled.program) {
+    return { valid: false, diagnostics: compiled.diagnostics };
+  }
+  return { valid: true, diagnostics: [], target: compiled.program };
+}
+
+export function analyzeProgramOrMovieStoryboard(
+  target: CompiledAnimation | CompiledMovie
+): StoryboardAnalysis {
+  if (!isCompiledMovie(target)) {
+    return analyzeStoryboard(target);
+  }
+  const timestampsMs: number[] = [];
+  const actorIds = new Set<string>();
+  const addonTypes = new Set<StoryboardAnalysis["addonTypes"][number]>();
+  const outOfBoundsFrames: StoryboardAnalysis["outOfBoundsFrames"] = [];
+  const seamStepByActorPx: Record<string, number> = {};
+  const actorOverlapWarnings: StoryboardAnalysis["actorOverlapWarnings"] = [];
+  const beatSummary: string[] = [];
+  let maxSeamStepPx = 0;
+
+  for (const scene of target.scenes) {
+    const sub = analyzeStoryboard(scene.program);
+    for (const t of sub.timestampsMs) timestampsMs.push(Math.round(scene.startMs + t));
+    for (const id of sub.actorIds) actorIds.add(id);
+    for (const ad of sub.addonTypes) addonTypes.add(ad);
+    for (const oob of sub.outOfBoundsFrames) {
+      outOfBoundsFrames.push({ ...oob, timeMs: Math.round(scene.startMs + oob.timeMs) });
+    }
+    if (sub.maxSeamStepPx > maxSeamStepPx) maxSeamStepPx = sub.maxSeamStepPx;
+    for (const [actorId, step] of Object.entries(sub.seamStepByActorPx)) {
+      seamStepByActorPx[actorId] = Math.max(seamStepByActorPx[actorId] ?? 0, step);
+    }
+    for (const warn of sub.actorOverlapWarnings) {
+      actorOverlapWarnings.push({
+        ...warn,
+        startMs: Math.round(scene.startMs + warn.startMs),
+        endMs: Math.round(scene.startMs + warn.endMs)
+      });
+    }
+    for (const beat of sub.beatSummary) {
+      beatSummary.push(`[${scene.id}] ${beat}`);
+    }
+  }
+
+  return {
+    panelCount: Math.max(1, timestampsMs.length),
+    timestampsMs,
+    durationMs: target.durationMs,
+    actorIds: [...actorIds],
+    addonTypes: [...addonTypes],
+    outOfBoundsCount: outOfBoundsFrames.length,
+    outOfBoundsFrames,
+    maxSeamStepPx,
+    seamStepByActorPx,
+    actorOverlapWarnings,
+    beatSummary
+  };
+}
+
+export function summarizeChoreography(program: CompiledAnimation): string {
+  const { canvas, durationMs } = program.spec;
+  const eventCount = program.events?.length ?? 0;
+  if (program.contractVersion === CONTRACT_VERSION_V2) {
+    const v2 = program.spec as AnimationSpecV2;
+    const actorSummary = v2.actors
+      .map((actor) => `${actor.id}[${actor.actions.map((a) => a.action).join(" -> ") || "idle"}]`)
+      .join("; ");
+    const totalActions = v2.actors.reduce((sum, actor) => sum + actor.actions.length, 0);
+    return `${v2.actors.length} actor(s) (${actorSummary}), ${totalActions} action(s), ${durationMs}ms (${canvas.width}x${canvas.height}@${canvas.fps}fps), ${eventCount} marker event(s).`;
+  }
+  const v1 = program.spec as AnimationSpec;
+  const actions = v1.actions.map((a) => a.action).join(" -> ") || "idle";
+  return `1 actor (${actions}), ${v1.actions.length} action(s), ${durationMs}ms (${canvas.width}x${canvas.height}@${canvas.fps}fps), ${eventCount} marker event(s).`;
 }

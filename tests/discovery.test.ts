@@ -4,7 +4,7 @@ import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
 // @ts-expect-error Site discovery generator is authored in ESM .mjs.
-import { MCP_TOOLS, buildAtomFeedXml, buildRobotsTxt } from "../scripts/site/discovery.mjs";
+import { MCP_PROMPTS, MCP_RESOURCES, MCP_TOOLS, buildAtomFeedXml, buildRobotsTxt } from "../scripts/site/discovery.mjs";
 
 const root = process.cwd();
 const tempDirs: string[] = [];
@@ -50,9 +50,11 @@ describe("G1 machine-readable discovery assets & repo standards", () => {
       expect(llms).toContain("feed.xml");
     }
 
-    // 2. llms-full.txt contains all 18 MCP tools and copy-paste client configs
+    // 2. llms-full.txt contains all 21 MCP tools, 15 resources, 4 prompts, and copy-paste client configs
     const llmsFull = await readFile(join(outDir, "llms-full.txt"), "utf8");
-    expect(MCP_TOOLS).toHaveLength(18);
+    expect(MCP_TOOLS).toHaveLength(21);
+    expect(MCP_RESOURCES).toHaveLength(15);
+    expect(MCP_PROMPTS).toHaveLength(4);
     for (const tool of MCP_TOOLS as ReadonlyArray<{ name: string }>) {
       expect(llmsFull, `missing tool ${tool.name}`).toContain(tool.name);
     }
@@ -60,6 +62,7 @@ describe("G1 machine-readable discovery assets & repo standards", () => {
     expect(llmsFull).toContain('"mcpServers"');
     expect(llmsFull).toContain("claude mcp add --transport stdio stickman");
     expect(llmsFull).toContain("codex mcp add stickman");
+    expect(llmsFull).toContain("--http");
     expect(llmsFull).toContain('"stickman.animation/v2"');
     expect(llmsFull).toContain('"stickman.movie/v1"');
 
@@ -81,14 +84,14 @@ describe("G1 machine-readable discovery assets & repo standards", () => {
     assertWellFormedXml(feed, "feed");
     expect(feed).toContain('xmlns="http://www.w3.org/2005/Atom"');
     expect(feed).toContain("<id>https://vallahrich.github.io/stickman-mcp/feed.xml</id>");
-    for (const tag of ["v0.3.0", "v0.2.2", "v0.2.1", "v0.2.0", "v0.1.0"]) {
+    for (const tag of ["v0.4.0", "v0.3.1", "v0.3.0", "v0.2.2", "v0.2.1", "v0.2.0", "v0.1.0"]) {
       expect(feed).toContain(`releases/tag/${tag}`);
     }
 
-    // Newer versions (e.g. 0.3.1) prepend automatically while preserving history
-    const nextFeed = buildAtomFeedXml({ version: "0.3.1" });
+    // Newer versions (e.g. 0.4.1) prepend automatically while preserving history
+    const nextFeed = buildAtomFeedXml({ version: "0.4.1" });
     assertWellFormedXml(nextFeed, "feed");
-    expect(nextFeed.indexOf("releases/tag/v0.3.1")).toBeLessThan(nextFeed.indexOf("releases/tag/v0.3.0"));
+    expect(nextFeed.indexOf("releases/tag/v0.4.1")).toBeLessThan(nextFeed.indexOf("releases/tag/v0.4.0"));
 
     // 4. robots.txt welcomes search/AI bots in release-candidate mode and disallows in dev mode
     const rcRobots = await readFile(join(outDir, "robots.txt"), "utf8");

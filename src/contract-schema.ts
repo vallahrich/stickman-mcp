@@ -1,7 +1,487 @@
 import { actionCatalog } from "./catalog.js";
-import { CONTRACT_VERSION, CONTRACT_VERSION_MOVIE, CONTRACT_VERSION_V2 } from "./contract.js";
+import {
+  CONTRACT_VERSION,
+  CONTRACT_VERSION_MOVIE,
+  CONTRACT_VERSION_V2,
+  type Diagnostic,
+  type LayerMask,
+  type LivingMotionOption,
+  type LivingMotionPreset,
+  type LookAtSpec,
+  type LookAtTarget,
+  type MotionAccentsOption,
+  type MotionLayerSpec,
+  type TransitionMode
+} from "./contract.js";
 import { RUNTIME_ACTION_NAMES } from "./motion-library.js";
 import { ADDON_TYPES } from "./props.js";
+
+export const LIVING_MOTION_PRESETS = Object.freeze([
+  "none",
+  "subtle",
+  "expressive",
+  "snappy",
+  "cartoon"
+] as const);
+
+export const LAYER_MASKS = Object.freeze([
+  "upperBody",
+  "leftArm",
+  "rightArm",
+  "bothArms",
+  "head",
+  "torso",
+  "fullBody"
+] as const);
+
+export const TRANSITION_MODES = Object.freeze([
+  "linear",
+  "smooth",
+  "contact-matched",
+  "snappy"
+] as const);
+
+export const LOOK_AT_ACTOR_PARTS = Object.freeze([
+  "head",
+  "hips",
+  "hand"
+] as const);
+
+const LIVING_MOTION_PRESET_SET = new Set<string>(LIVING_MOTION_PRESETS);
+const LAYER_MASK_SET = new Set<string>(LAYER_MASKS);
+const TRANSITION_MODE_SET = new Set<string>(TRANSITION_MODES);
+const LOOK_AT_ACTOR_PART_SET = new Set<string>(LOOK_AT_ACTOR_PARTS);
+
+const livingMotionSchemaDef = {
+  oneOf: [
+    { enum: LIVING_MOTION_PRESETS },
+    {
+      type: "object",
+      additionalProperties: false,
+      properties: {
+        preset: { enum: LIVING_MOTION_PRESETS },
+        breathing: { type: "number", minimum: 0, maximum: 2 },
+        followThrough: { type: "number", minimum: 0, maximum: 2 },
+        overshoot: { type: "number", minimum: 0, maximum: 2 },
+        momentumLean: { type: "number", minimum: 0, maximum: 2 },
+        headLag: { type: "number", minimum: 0, maximum: 2 },
+        settleCushion: { type: "number", minimum: 0, maximum: 2 },
+        microDrift: { type: "number", minimum: 0, maximum: 2 }
+      }
+    }
+  ]
+} as const;
+
+const transitionModeSchemaDef = {
+  enum: TRANSITION_MODES
+} as const;
+
+const layerMaskSchemaDef = {
+  enum: LAYER_MASKS
+} as const;
+
+const motionLayerSchemaDef = {
+  type: "object",
+  additionalProperties: false,
+  required: ["action", "mask"],
+  properties: {
+    id: { type: "string", minLength: 1 },
+    action: { type: "string", minLength: 1 },
+    mask: { $ref: "#/$defs/layerMask" },
+    startMs: { type: "number", minimum: 0 },
+    endMs: { type: "number", minimum: 0 },
+    weight: { type: "number", minimum: 0, maximum: 1 },
+    blendInMs: { type: "number", minimum: 0 },
+    blendOutMs: { type: "number", minimum: 0 },
+    loop: { type: "boolean" },
+    speed: { type: "number", exclusiveMinimum: 0, maximum: 4 },
+    amplitude: { type: "number", minimum: 0, maximum: 2 },
+    mirrored: { type: "boolean" }
+  }
+} as const;
+
+const lookAtTargetSchemaDef = {
+  oneOf: [
+    {
+      type: "object",
+      additionalProperties: false,
+      required: ["kind", "x", "y"],
+      properties: {
+        kind: { const: "point" },
+        x: { type: "number" },
+        y: { type: "number" }
+      }
+    },
+    {
+      type: "object",
+      additionalProperties: false,
+      required: ["kind", "actorId"],
+      properties: {
+        kind: { const: "actor" },
+        actorId: { type: "string", minLength: 1 },
+        part: { enum: LOOK_AT_ACTOR_PARTS }
+      }
+    },
+    {
+      type: "object",
+      additionalProperties: false,
+      required: ["kind", "propId"],
+      properties: {
+        kind: { const: "prop" },
+        propId: { type: "string", minLength: 1 }
+      }
+    }
+  ]
+} as const;
+
+const lookAtSchemaDef = {
+  type: "object",
+  additionalProperties: false,
+  required: ["target"],
+  properties: {
+    target: { $ref: "#/$defs/lookAtTarget" },
+    weight: { type: "number", minimum: 0, maximum: 1 },
+    headTrack: { type: "number", minimum: 0, maximum: 1 },
+    torsoTrack: { type: "number", minimum: 0, maximum: 1 }
+  }
+} as const;
+
+const motionAccentsSchemaDef = {
+  oneOf: [
+    { type: "boolean" },
+    {
+      type: "object",
+      additionalProperties: false,
+      properties: {
+        trails: { type: "boolean" },
+        impacts: { type: "boolean" },
+        dynamicShadow: { type: "boolean" },
+        intensity: { type: "number", minimum: 0, maximum: 2 }
+      }
+    }
+  ]
+} as const;
+
+function isPlainRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === "object" && value !== null && !Array.isArray(value);
+}
+
+function isFiniteNum(value: unknown): value is number {
+  return typeof value === "number" && Number.isFinite(value);
+}
+
+function checkAllowedKeys(
+  value: Record<string, unknown>,
+  keys: readonly string[],
+  path: string,
+  diagnostics: Diagnostic[]
+): void {
+  for (const key of Object.keys(value)) {
+    if (!keys.includes(key)) {
+      diagnostics.push({
+        path: `${path}.${key}`,
+        code: "unknown_field",
+        message: `Unknown field "${key}". Remove it or use a supported contract field.`
+      });
+    }
+  }
+}
+
+export function validateLivingMotionOption(
+  value: unknown,
+  path: string,
+  diagnostics: Diagnostic[]
+): LivingMotionOption | undefined {
+  if (typeof value === "string") {
+    if (!LIVING_MOTION_PRESET_SET.has(value)) {
+      diagnostics.push({
+        path,
+        code: "invalid_living_motion",
+        message: `Unsupported livingMotion preset "${value}". Supported: ${LIVING_MOTION_PRESETS.join(", ")}.`
+      });
+      return undefined;
+    }
+    return value as LivingMotionPreset;
+  }
+  if (!isPlainRecord(value)) {
+    diagnostics.push({
+      path,
+      code: "invalid_type",
+      message: "livingMotion must be a preset name or configuration object."
+    });
+    return undefined;
+  }
+  const weightFields = [
+    "breathing",
+    "followThrough",
+    "overshoot",
+    "momentumLean",
+    "headLag",
+    "settleCushion",
+    "microDrift"
+  ] as const;
+  checkAllowedKeys(value, ["preset", ...weightFields], path, diagnostics);
+  if (value.preset !== undefined) {
+    if (typeof value.preset !== "string" || !LIVING_MOTION_PRESET_SET.has(value.preset)) {
+      diagnostics.push({
+        path: `${path}.preset`,
+        code: "invalid_living_motion",
+        message: `Unsupported livingMotion preset "${String(value.preset)}". Supported: ${LIVING_MOTION_PRESETS.join(", ")}.`
+      });
+    }
+  }
+  for (const field of weightFields) {
+    const v = value[field];
+    if (v !== undefined && (!isFiniteNum(v) || v < 0 || v > 2)) {
+      diagnostics.push({
+        path: `${path}.${field}`,
+        code: "out_of_range",
+        message: `${field} must be a finite number from 0 to 2.`
+      });
+    }
+  }
+  return structuredClone(value as LivingMotionOption);
+}
+
+export function validateTransitionMode(
+  value: unknown,
+  path: string,
+  diagnostics: Diagnostic[]
+): TransitionMode | undefined {
+  if (typeof value !== "string" || !TRANSITION_MODE_SET.has(value)) {
+    diagnostics.push({
+      path,
+      code: "invalid_transition_mode",
+      message: `Unsupported transitionMode "${String(value)}". Supported: ${TRANSITION_MODES.join(", ")}.`
+    });
+    return undefined;
+  }
+  return value as TransitionMode;
+}
+
+export function validateLookAtSpec(
+  value: unknown,
+  path: string,
+  diagnostics: Diagnostic[]
+): LookAtSpec | undefined {
+  if (!isPlainRecord(value)) {
+    diagnostics.push({
+      path,
+      code: "invalid_type",
+      message: "lookAt must be an object with a target."
+    });
+    return undefined;
+  }
+  checkAllowedKeys(value, ["target", "weight", "headTrack", "torsoTrack"], path, diagnostics);
+  const rawTarget = value.target;
+  let validTarget: LookAtTarget | undefined;
+  if (!isPlainRecord(rawTarget) || typeof rawTarget.kind !== "string") {
+    diagnostics.push({
+      path: `${path}.target`,
+      code: "invalid_look_at_target",
+      message: 'lookAt.target must be an object with kind "point", "actor", or "prop".'
+    });
+  } else if (rawTarget.kind === "point") {
+    checkAllowedKeys(rawTarget, ["kind", "x", "y"], `${path}.target`, diagnostics);
+    if (!isFiniteNum(rawTarget.x) || !isFiniteNum(rawTarget.y)) {
+      diagnostics.push({
+        path: `${path}.target`,
+        code: "invalid_look_at_target",
+        message: 'lookAt.target with kind "point" requires finite numeric x and y.'
+      });
+    } else {
+      validTarget = { kind: "point", x: rawTarget.x, y: rawTarget.y };
+    }
+  } else if (rawTarget.kind === "actor") {
+    checkAllowedKeys(rawTarget, ["kind", "actorId", "part"], `${path}.target`, diagnostics);
+    if (typeof rawTarget.actorId !== "string" || !rawTarget.actorId.trim()) {
+      diagnostics.push({
+        path: `${path}.target.actorId`,
+        code: "invalid_look_at_target",
+        message: 'lookAt.target with kind "actor" requires a non-empty actorId.'
+      });
+    } else if (
+      rawTarget.part !== undefined &&
+      (typeof rawTarget.part !== "string" || !LOOK_AT_ACTOR_PART_SET.has(rawTarget.part))
+    ) {
+      diagnostics.push({
+        path: `${path}.target.part`,
+        code: "invalid_look_at_target",
+        message: `lookAt.target.part must be one of ${LOOK_AT_ACTOR_PARTS.join(", ")}.`
+      });
+    } else {
+      validTarget = {
+        kind: "actor",
+        actorId: rawTarget.actorId.trim(),
+        ...(rawTarget.part !== undefined ? { part: rawTarget.part as "head" | "hips" | "hand" } : {})
+      };
+    }
+  } else if (rawTarget.kind === "prop") {
+    checkAllowedKeys(rawTarget, ["kind", "propId"], `${path}.target`, diagnostics);
+    if (typeof rawTarget.propId !== "string" || !rawTarget.propId.trim()) {
+      diagnostics.push({
+        path: `${path}.target.propId`,
+        code: "invalid_look_at_target",
+        message: 'lookAt.target with kind "prop" requires a non-empty propId.'
+      });
+    } else {
+      validTarget = { kind: "prop", propId: rawTarget.propId.trim() };
+    }
+  } else {
+    diagnostics.push({
+      path: `${path}.target.kind`,
+      code: "invalid_look_at_target",
+      message: `Unsupported lookAt.target.kind "${rawTarget.kind}". Expected "point", "actor", or "prop".`
+    });
+  }
+
+  for (const field of ["weight", "headTrack", "torsoTrack"] as const) {
+    const v = value[field];
+    if (v !== undefined && (!isFiniteNum(v) || v < 0 || v > 1)) {
+      diagnostics.push({
+        path: `${path}.${field}`,
+        code: "out_of_range",
+        message: `${field} must be a finite number from 0 to 1.`
+      });
+    }
+  }
+
+  if (!validTarget) return undefined;
+  return {
+    target: validTarget,
+    ...(isFiniteNum(value.weight) ? { weight: value.weight } : {}),
+    ...(isFiniteNum(value.headTrack) ? { headTrack: value.headTrack } : {}),
+    ...(isFiniteNum(value.torsoTrack) ? { torsoTrack: value.torsoTrack } : {})
+  };
+}
+
+export function validateMotionLayers(
+  value: unknown,
+  path: string,
+  diagnostics: Diagnostic[],
+  isKnownAction?: (action: string) => boolean
+): MotionLayerSpec[] | undefined {
+  if (!Array.isArray(value)) {
+    diagnostics.push({
+      path,
+      code: "invalid_type",
+      message: "layers must be an array of motion layer specifications."
+    });
+    return undefined;
+  }
+  const out: MotionLayerSpec[] = [];
+  for (let i = 0; i < value.length; i++) {
+    const itemPath = `${path}[${i}]`;
+    const item = value[i];
+    if (!isPlainRecord(item)) {
+      diagnostics.push({
+        path: itemPath,
+        code: "invalid_type",
+        message: "Each motion layer must be an object."
+      });
+      continue;
+    }
+    checkAllowedKeys(
+      item,
+      ["id", "action", "mask", "startMs", "endMs", "weight", "blendInMs", "blendOutMs", "loop", "speed", "amplitude", "mirrored"],
+      itemPath,
+      diagnostics
+    );
+    if (item.id !== undefined && (typeof item.id !== "string" || !item.id.trim())) {
+      diagnostics.push({ path: `${itemPath}.id`, code: "invalid_id", message: "layer.id must be a non-empty string." });
+    }
+    if (typeof item.action !== "string" || !item.action.trim()) {
+      diagnostics.push({ path: `${itemPath}.action`, code: "invalid_action", message: "layer.action must be a non-empty string." });
+    } else if (isKnownAction && !isKnownAction(item.action.trim())) {
+      diagnostics.push({
+        path: `${itemPath}.action`,
+        code: "unsupported_action",
+        message: `Unsupported layer action "${item.action}".`
+      });
+    }
+    if (typeof item.mask !== "string" || !LAYER_MASK_SET.has(item.mask)) {
+      diagnostics.push({
+        path: `${itemPath}.mask`,
+        code: "invalid_layer_mask",
+        message: `Unsupported layer mask "${String(item.mask)}". Supported: ${LAYER_MASKS.join(", ")}.`
+      });
+    }
+    if (item.startMs !== undefined && (!isFiniteNum(item.startMs) || item.startMs < 0)) {
+      diagnostics.push({ path: `${itemPath}.startMs`, code: "out_of_range", message: "layer.startMs must be a non-negative finite number." });
+    }
+    if (item.endMs !== undefined && (!isFiniteNum(item.endMs) || item.endMs < 0)) {
+      diagnostics.push({ path: `${itemPath}.endMs`, code: "out_of_range", message: "layer.endMs must be a non-negative finite number." });
+    }
+    if (isFiniteNum(item.startMs) && isFiniteNum(item.endMs) && item.endMs < item.startMs) {
+      diagnostics.push({ path: `${itemPath}.endMs`, code: "out_of_range", message: "layer.endMs must be greater than or equal to layer.startMs." });
+    }
+    if (item.weight !== undefined && (!isFiniteNum(item.weight) || item.weight < 0 || item.weight > 1)) {
+      diagnostics.push({ path: `${itemPath}.weight`, code: "out_of_range", message: "layer.weight must be a finite number from 0 to 1." });
+    }
+    if (item.blendInMs !== undefined && (!isFiniteNum(item.blendInMs) || item.blendInMs < 0)) {
+      diagnostics.push({ path: `${itemPath}.blendInMs`, code: "out_of_range", message: "layer.blendInMs must be a non-negative finite number." });
+    }
+    if (item.blendOutMs !== undefined && (!isFiniteNum(item.blendOutMs) || item.blendOutMs < 0)) {
+      diagnostics.push({ path: `${itemPath}.blendOutMs`, code: "out_of_range", message: "layer.blendOutMs must be a non-negative finite number." });
+    }
+    if (item.loop !== undefined && typeof item.loop !== "boolean") {
+      diagnostics.push({ path: `${itemPath}.loop`, code: "invalid_type", message: "layer.loop must be a boolean." });
+    }
+    if (item.speed !== undefined && (!isFiniteNum(item.speed) || item.speed <= 0 || item.speed > 4)) {
+      diagnostics.push({ path: `${itemPath}.speed`, code: "out_of_range", message: "layer.speed must be a finite number in (0, 4]." });
+    }
+    if (item.amplitude !== undefined && (!isFiniteNum(item.amplitude) || item.amplitude < 0 || item.amplitude > 2)) {
+      diagnostics.push({ path: `${itemPath}.amplitude`, code: "out_of_range", message: "layer.amplitude must be a finite number from 0 to 2." });
+    }
+    if (item.mirrored !== undefined && typeof item.mirrored !== "boolean") {
+      diagnostics.push({ path: `${itemPath}.mirrored`, code: "invalid_type", message: "layer.mirrored must be a boolean." });
+    }
+
+    if (typeof item.action === "string" && item.action.trim() && typeof item.mask === "string" && LAYER_MASK_SET.has(item.mask)) {
+      out.push({
+        ...(typeof item.id === "string" && item.id.trim() ? { id: item.id.trim() } : {}),
+        action: item.action.trim(),
+        mask: item.mask as LayerMask,
+        ...(isFiniteNum(item.startMs) ? { startMs: item.startMs } : {}),
+        ...(isFiniteNum(item.endMs) ? { endMs: item.endMs } : {}),
+        ...(isFiniteNum(item.weight) ? { weight: item.weight } : {}),
+        ...(isFiniteNum(item.blendInMs) ? { blendInMs: item.blendInMs } : {}),
+        ...(isFiniteNum(item.blendOutMs) ? { blendOutMs: item.blendOutMs } : {}),
+        ...(typeof item.loop === "boolean" ? { loop: item.loop } : {}),
+        ...(isFiniteNum(item.speed) ? { speed: item.speed } : {}),
+        ...(isFiniteNum(item.amplitude) ? { amplitude: item.amplitude } : {}),
+        ...(typeof item.mirrored === "boolean" ? { mirrored: item.mirrored } : {})
+      });
+    }
+  }
+  return out;
+}
+
+export function validateMotionAccentsOption(
+  value: unknown,
+  path: string,
+  diagnostics: Diagnostic[]
+): MotionAccentsOption | undefined {
+  if (typeof value === "boolean") return value;
+  if (!isPlainRecord(value)) {
+    diagnostics.push({
+      path,
+      code: "invalid_type",
+      message: "motionAccents must be a boolean or configuration object."
+    });
+    return undefined;
+  }
+  checkAllowedKeys(value, ["trails", "impacts", "dynamicShadow", "intensity"], path, diagnostics);
+  for (const field of ["trails", "impacts", "dynamicShadow"] as const) {
+    if (value[field] !== undefined && typeof value[field] !== "boolean") {
+      diagnostics.push({ path: `${path}.${field}`, code: "invalid_type", message: `${field} must be a boolean.` });
+    }
+  }
+  if (value.intensity !== undefined && (!isFiniteNum(value.intensity) || value.intensity < 0 || value.intensity > 2)) {
+    diagnostics.push({ path: `${path}.intensity`, code: "out_of_range", message: "intensity must be a finite number from 0 to 2." });
+  }
+  return structuredClone(value as MotionAccentsOption);
+}
 
 export const animationSchema = {
   $schema: "https://json-schema.org/draft/2020-12/schema",
@@ -29,9 +509,18 @@ export const animationSchema = {
       properties: {
         x: { type: "number" },
         groundY: { type: "number" },
-        color: { type: "string", pattern: "^#[0-9a-fA-F]{6}$" }
+        color: { type: "string", pattern: "^#[0-9a-fA-F]{6}$" },
+        livingMotion: { $ref: "#/$defs/livingMotion" },
+        transitionMode: { $ref: "#/$defs/transitionMode" },
+        layers: { type: "array", items: { $ref: "#/$defs/motionLayer" } },
+        lookAt: { $ref: "#/$defs/lookAt" }
       }
     },
+    livingMotion: { $ref: "#/$defs/livingMotion" },
+    transitionMode: { $ref: "#/$defs/transitionMode" },
+    layers: { type: "array", items: { $ref: "#/$defs/motionLayer" } },
+    lookAt: { $ref: "#/$defs/lookAt" },
+    motionAccents: { $ref: "#/$defs/motionAccents" },
     targets: {
       type: "object",
       additionalProperties: { $ref: "#/$defs/point" }
@@ -62,7 +551,9 @@ export const animationSchema = {
           durationMs: { type: "integer", minimum: 300 },
           speed: { type: "number", minimum: 0.5, maximum: 2 },
           blendMs: { type: "integer", minimum: 0, maximum: 5000 },
-          target: { type: "string", minLength: 1 }
+          target: { type: "string", minLength: 1 },
+          transitionMode: { $ref: "#/$defs/transitionMode" },
+          lookAt: { $ref: "#/$defs/lookAt" }
         }
       }
     }
@@ -73,7 +564,14 @@ export const animationSchema = {
       additionalProperties: false,
       required: ["x", "y"],
       properties: { x: { type: "number" }, y: { type: "number" } }
-    }
+    },
+    livingMotion: livingMotionSchemaDef,
+    transitionMode: transitionModeSchemaDef,
+    layerMask: layerMaskSchemaDef,
+    motionLayer: motionLayerSchemaDef,
+    lookAtTarget: lookAtTargetSchemaDef,
+    lookAt: lookAtSchemaDef,
+    motionAccents: motionAccentsSchemaDef
   }
 } as const;
 
@@ -139,9 +637,18 @@ export const animationSchemaV2 = {
         zIndex: { type: "number" },
         depth: { type: "number", minimum: 0, maximum: 1 },
         facing: { enum: [-1, 1, "left", "right"] },
-        gaze: { $ref: "#/$defs/gazeTarget" }
+        gaze: { $ref: "#/$defs/gazeTarget" },
+        livingMotion: { $ref: "#/$defs/livingMotion" },
+        transitionMode: { $ref: "#/$defs/transitionMode" },
+        layers: { type: "array", items: { $ref: "#/$defs/motionLayer" } },
+        lookAt: { $ref: "#/$defs/lookAt" }
       }
     },
+    livingMotion: { $ref: "#/$defs/livingMotion" },
+    transitionMode: { $ref: "#/$defs/transitionMode" },
+    layers: { type: "array", items: { $ref: "#/$defs/motionLayer" } },
+    lookAt: { $ref: "#/$defs/lookAt" },
+    motionAccents: { $ref: "#/$defs/motionAccents" },
     prop: {
       type: "object",
       additionalProperties: false,
@@ -198,6 +705,13 @@ export const animationSchemaV2 = {
       required: ["x", "y"],
       properties: { x: { type: "number" }, y: { type: "number" } }
     },
+    livingMotion: livingMotionSchemaDef,
+    transitionMode: transitionModeSchemaDef,
+    layerMask: layerMaskSchemaDef,
+    motionLayer: motionLayerSchemaDef,
+    lookAtTarget: lookAtTargetSchemaDef,
+    lookAt: lookAtSchemaDef,
+    motionAccents: motionAccentsSchemaDef,
     partialPoint: {
       type: "object",
       additionalProperties: false,
@@ -424,6 +938,8 @@ export const animationSchemaV2 = {
         gaze: { $ref: "#/$defs/gazeTarget" },
         speed: { type: "number", minimum: 0.5, maximum: 2 },
         blendMs: { type: "integer", minimum: 0, maximum: 5000 },
+        transitionMode: { $ref: "#/$defs/transitionMode" },
+        lookAt: { $ref: "#/$defs/lookAt" },
         afterCue: { type: "string", minLength: 1 },
         emitCue: { type: "string", minLength: 1 },
         emitCueAt: { type: "string", minLength: 1 },
@@ -460,6 +976,10 @@ export const animationSchemaV2 = {
         depth: { type: "number", minimum: 0, maximum: 1 },
         facing: { enum: [-1, 1, "left", "right"] },
         gaze: { $ref: "#/$defs/gazeTarget" },
+        livingMotion: { $ref: "#/$defs/livingMotion" },
+        transitionMode: { $ref: "#/$defs/transitionMode" },
+        layers: { type: "array", items: { $ref: "#/$defs/motionLayer" } },
+        lookAt: { $ref: "#/$defs/lookAt" },
         actions: {
           type: "array",
           items: { $ref: "#/$defs/choreographAction" }
@@ -557,6 +1077,11 @@ export const movieSchema = {
         camera: animationSchemaV2.properties.camera,
         spotlight: animationSchemaV2.properties.spotlight,
         callouts: animationSchemaV2.properties.callouts,
+        livingMotion: animationSchemaV2.properties.livingMotion,
+        transitionMode: animationSchemaV2.properties.transitionMode,
+        layers: animationSchemaV2.properties.layers,
+        lookAt: animationSchemaV2.properties.lookAt,
+        motionAccents: animationSchemaV2.properties.motionAccents,
         actors: animationSchemaV2.properties.actors,
         actions: animationSchemaV2.properties.actions
       }
