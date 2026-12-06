@@ -772,11 +772,56 @@ export function sampleClipMotion(library: MotionClipLibrary, request: ClipMotion
   const legWidth = (point: Point, base: number): number => base + Math.abs(point.x - local.pelvis.x) * 0.08;
   const armWidth = (point: Point, base: number): number => base + Math.abs(point.x - local.chest.x) * 0.08;
   const pelvis = world(local.pelvis), lHip = worldSide(local.pelvis, "l", 7), rHip = worldSide(local.pelvis, "r", 7);
-  const lKnee = worldSide(local.lLeg.knee, "l", legWidth(local.lLeg.knee, 11)), lAnkle = worldSide(local.lLeg.ankle, "l", legWidth(local.lLeg.ankle, 15));
-  const rKnee = worldSide(local.rLeg.knee, "r", legWidth(local.rLeg.knee, 11)), rAnkle = worldSide(local.rLeg.ankle, "r", legWidth(local.rLeg.ankle, 15));
+  let lKnee = worldSide(local.lLeg.knee, "l", legWidth(local.lLeg.knee, 11)), lAnkle = worldSide(local.lLeg.ankle, "l", legWidth(local.lLeg.ankle, 15));
+  let rKnee = worldSide(local.rLeg.knee, "r", legWidth(local.rLeg.knee, 11)), rAnkle = worldSide(local.rLeg.ankle, "r", legWidth(local.rLeg.ankle, 15));
   const chest = world(local.chest), lShoulder = worldSide(local.chest, "l", 9), rShoulder = worldSide(local.chest, "r", 9);
-  const headPoint = world(local.head), lElbow = worldSide(local.lArm.elbow, "l", armWidth(local.lArm.elbow, 14)), lHand = worldSide(local.lArm.hand, "l", armWidth(local.lArm.hand, 18));
-  const rElbow = worldSide(local.rArm.elbow, "r", armWidth(local.rArm.elbow, 14)), rHand = worldSide(local.rArm.hand, "r", armWidth(local.rArm.hand, 18));
+  const headPoint = world(local.head);
+  let lElbow = worldSide(local.lArm.elbow, "l", armWidth(local.lArm.elbow, 14)), lHand = worldSide(local.lArm.hand, "l", armWidth(local.lArm.hand, 18));
+  let rElbow = worldSide(local.rArm.elbow, "r", armWidth(local.rArm.elbow, 14)), rHand = worldSide(local.rArm.hand, "r", armWidth(local.rArm.hand, 18));
+  // Preserve 2D silhouette bone lengths in pure front-facing poses (|facing| < 0.24) where
+  // orthographic projection squashes forward/backward-reaching limbs toward zero while keeping
+  // hands/feet pinned and 3/4-view side turns completely untouched.
+  const absFac = Math.abs(facingScale);
+  const pureFrontW = smooth(1 - absFac / 0.22);
+  if (pureFrontW > 1e-4) {
+    const preserveFrontLimb2D = (root: Point, mid: Point, end: Point, boneLen: number, isLeg: boolean, sideSign: number): Point => {
+      const d1 = Math.hypot(mid.x - root.x, mid.y - root.y);
+      const d2 = Math.hypot(end.x - mid.x, end.y - mid.y);
+      const minRatio = Math.min(d1, d2) / Math.max(1e-4, boneLen);
+      const deficit = smooth((0.80 - minRatio) / 0.32) * pureFrontW;
+      if (deficit <= 1e-4) return mid;
+      const dx = end.x - root.x, dy = end.y - root.y;
+      const dist = Math.hypot(dx, dy);
+      const effLen = clamp(Math.max(boneLen * 0.78, dist * 0.505), boneLen * 0.74, boneLen);
+      const clampedDist = Math.min(dist, effLen * 1.998);
+      const halfSpan = clampedDist * 0.5;
+      const h = Math.sqrt(Math.max(0, effLen * effLen - halfSpan * halfSpan));
+      const baseX = root.x + (dist > 1e-4 ? (dx / dist) * halfSpan : 0);
+      const baseY = root.y + (dist > 1e-4 ? (dy / dist) * halfSpan : 0);
+      const frontOffX = sideSign;
+      const frontOffY = isLeg ? -0.15 : 0.45;
+      const perpNorm = Math.hypot(dx, dy, boneLen * 0.35);
+      const perpX = -dy / perpNorm, perpY = dx / perpNorm;
+      const frontDot = perpX * frontOffX + perpY * frontOffY;
+      const frontPerpX = perpX * Math.tanh(frontDot * 2.2);
+      const frontPerpY = perpY * Math.tanh(frontDot * 2.2);
+      const fLen = Math.hypot(frontPerpX, frontPerpY);
+      const fBlend = smooth((fLen - 0.15) / 0.45);
+      const offX = lerp(frontOffX, frontPerpX, fBlend);
+      const offY = lerp(frontOffY, frontPerpY, fBlend);
+      const offLen = Math.hypot(offX, offY, 0.25);
+      const chosen: Point = { x: baseX + (offX / offLen) * h, y: baseY + (offY / offLen) * h };
+      const out: Point = { x: lerp(mid.x, chosen.x, deficit), y: lerp(mid.y, chosen.y, deficit) };
+      if (isLeg && out.y > request.groundY) out.y = request.groundY;
+      return out;
+    };
+    const armLen = 28 * unit;
+    const legLen = 36 * unit;
+    lElbow = preserveFrontLimb2D(lShoulder, lElbow, lHand, armLen, false, -1);
+    rElbow = preserveFrontLimb2D(rShoulder, rElbow, rHand, armLen, false, 1);
+    lKnee = preserveFrontLimb2D(pelvis, lKnee, lAnkle, legLen, true, -1);
+    rKnee = preserveFrontLimb2D(pelvis, rKnee, rAnkle, legLen, true, 1);
+  }
   const rightUpperAngle = Math.atan2(rElbow.x - rShoulder.x, rElbow.y - rShoulder.y);
   const rightLowerAngle = Math.atan2(rHand.x - rElbow.x, rHand.y - rElbow.y);
   const leftUpperAngle = Math.atan2(lElbow.x - lShoulder.x, lElbow.y - lShoulder.y);

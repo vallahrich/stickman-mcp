@@ -25,6 +25,23 @@ claims.
   `motion-json` exports plus 8 framework embed generators (see
   [Browser Integration](browser-integration.md)).
 
+## Planned: `v0.5.0` — 200-Motion Catalog & Systematic Motion Quality
+
+Target milestone to double the shipping catalog from **106 → ~200 runtime actions** while enforcing mechanical silhouette and continuity gates across every clip:
+
+1. **Systematic 30fps audit (`npm run motions:audit`):**
+   - Continuously verify all runtime actions for zero floor penetration, 2D silhouette bone preservation (front-facing IK floor), velocity bounds, and stage bounds.
+   - Smooth high-step mocap baselines (`jump`, `stop`), requalify `sneak`, `dance`, and `roll`, and tighten remaining 3/4-view forearm silhouettes (`fist-pump`, `surprised`, `look-around`).
+2. **Compact pose-key storage & rich discovery metadata:**
+   - Keep bundle size lean when scaling to ~200 actions by storing compact `poseKeys` instead of bloated baked frame arrays.
+   - Surface `category`, `group`, `tags`, and `useCase` directly in `actionCatalog` and `stickman_discover` so agents accurately search 200 motions without token bloat.
+3. **~94 new high-utility actions across 5 families:**
+   - **IT & Engineering (+20):** `deploy-switch`, `debug-trace`, `merge-branch`, `firefight-extinguish`, `lock-shield`, `unlock-vault`, `connect-nodes`, `monitor-wall`, `server-restart`, `code-review`, `whiteboard-erase`, `sticky-note`, `alert-siren`, `scan-qr`, `pull-lever`, `press-button`, `swap-drive`, `zoom-chart`, `log-tail`, `pipeline-flow`.
+   - **Two-Actor & Social (+20):** `handshake`, `high-five`, `fist-bump`, `pass-baton`, `shoulder-tap`, `debate-point`, `listen-nod`, `interview-sit`, `introduce-partner`, `toast`, `salute`, `whisper`, `applaud-seated`, `accept-award`, `pass-clipboard`, `greet-bow`, `team-huddle`, `point-partner`, `wave-both`, `agree-shrug`.
+   - **Presentation & Explainer (+20):** `count-123`, `compare-balance`, `timeline-sweep`, `reveal-curtain`, `point-up-left`, `point-up-right`, `podium-speak`, `laser-pointer`, `flip-chart`, `read-book`, `mic-drop`, `frame-callout`, `underline-board`, `check-list`, `show-chart`, `step-forward-cue`, `open-arms-welcome`, `hands-on-hips`, `note-take-standing`, `close-presentation`.
+   - **Expressive Emotions (+18):** `sigh-relief`, `sweat-wipe`, `mind-blown`, `confused-tilt`, `celebrate-jump`, `exhausted-lean`, `coffee-sip`, `stretch-yawn`, `panic-run`, `tiptoe`, `triumph-pose`, `lightbulb-snap`, `laugh-hard`, `eyeroll-shrug`, `nervous-fidget`, `proud-chest`, `shocked-step-back`, `calm-breathe`.
+   - **Narrative, Historical & Everyday (+16):** `march-shield`, `proclaim-scroll`, `write-scroll`, `raise-flag`, `row-boat`, `hammer-build`, `carry-heavy`, `open-umbrella`, `check-phone`, `drive-wheel`, `drink-cup`, `open-book`, `knock-door`, `ring-bell`, `sweep-broom`, `plant-flag`.
+
 ## Historical baseline
 
 ### Releases `0.1.0`–`0.3.1`

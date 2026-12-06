@@ -32600,7 +32600,7 @@
     {
       "from": "sit-floor",
       "to": "arms-crossed",
-      "cost": 71.27
+      "cost": 72.61
     },
     {
       "from": "sit-floor",
@@ -32635,12 +32635,12 @@
     {
       "from": "sit-floor",
       "to": "cheer",
-      "cost": 71.27
+      "cost": 72.61
     },
     {
       "from": "sit-floor",
       "to": "clap",
-      "cost": 71.27
+      "cost": 72.61
     },
     {
       "from": "sit-floor",
@@ -32920,7 +32920,7 @@
     {
       "from": "sit-floor",
       "to": "shrug",
-      "cost": 71.27
+      "cost": 72.61
     },
     {
       "from": "sit-floor",

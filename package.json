@@ -76,6 +76,7 @@
     "preview:deck": "npm run build && node scripts/preview-deck.mjs",
     "motions:build": "node scripts/motions/build.mjs",
     "motions:check": "node scripts/motions/quality.mjs",
+    "motions:audit": "npm run -s build && node scripts/motions/audit.mjs",
     "motions:assemble": "node scripts/motions/assemble.mjs",
     "motions:shots": "node scripts/motions/shots.mjs",
     "motions:demo": "node scripts/motions/presentation-demo.mjs",
