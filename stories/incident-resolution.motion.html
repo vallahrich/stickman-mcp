@@ -1167,7 +1167,7 @@ button{cursor:pointer}button:hover,select:hover{border-color:var(--cp-accent)}bu
     }
     const reportedHipHeight = request.groundY - lHip.y + (action === "jump" ? 40 * request.scale * Math.sin(Math.PI * p) ** 2 : 0);
     const reportedRootX = keyPoseTravel ? pelvis.x : stageOriginX;
-    return { rootX: reportedRootX, hipHeight: reportedHipHeight, lean: rad(poseKey.lean) * direction, head: rad(poseKey.neck), leftFoot, rightFoot, arms: { left: { upper: leftUpperAngle, bend: leftLowerAngle - leftUpperAngle }, right: { upper: rightUpperAngle, bend: rightLowerAngle - rightUpperAngle } }, phase: frameTime / Math.max(1, clip.frames.length), weight: 1, strideScale, cycles, clipName, facing: direction * facingScale, headPoint, segments, referenceHeight: 144 * unit, joints, ...(clip.poseKeys?.length ? { articulated: true } : {}) };
+    return { rootX: reportedRootX, hipHeight: reportedHipHeight, lean: rad(poseKey.lean) * direction, head: rad(poseKey.neck), leftFoot, rightFoot, arms: { left: { upper: leftUpperAngle, bend: leftLowerAngle - leftUpperAngle }, right: { upper: rightUpperAngle, bend: rightLowerAngle - rightUpperAngle } }, phase: frameTime / Math.max(1, clip.frames.length), weight: 1, strideScale, cycles, clipName, facing: direction * facingScale, headPoint, segments, referenceHeight: 144 * unit, joints, articulated: true };
 };globalThis.__stickmanSampleClipMotion=sampleClipMotion;return (function sampleAnimation(program, timeMs, mode = "normal", 
 /** @internal Use sampleMotionIntent; never put runtime state in v1 authoring data. */
 intent) {
@@ -1509,7 +1509,7 @@ intent) {
                     handleX: propX + spec.prop.handle.x, handleY: spec.prop.y + spec.prop.handle.y
                 } : null;
                 return {
-                    frame: { timeMs: t, action: "idle", x: clip.rootX, groundY, head: clip.headPoint, segments: clip.segments, prop, ...(clip.facing !== undefined ? { facing: clip.facing } : {}) },
+                    frame: { timeMs: t, action: "idle", x: clip.rootX, groundY, head: clip.headPoint, segments: clip.segments, prop, ...(clip.facing !== undefined ? { facing: clip.facing } : {}), ...(clip.articulated ? { articulated: true } : {}) },
                     active, previous, nextAction
                 };
             }
