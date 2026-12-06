@@ -256,58 +256,59 @@ export async function renderOgCardSvg(repoRoot, { version = "0.4.0" } = {}) {
 
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-label="Stickman MCP deterministic 2D stick-figure animation and movie engine preview">
   <defs>
-    <clipPath id="og-stage-clip"><rect x="536" y="150" width="600" height="337.5" rx="10"/></clipPath>
+    <clipPath id="og-stage-clip"><rect x="536" y="150" width="600" height="337.5" rx="6"/></clipPath>
   </defs>
-  <rect width="1200" height="630" fill="#f7f4ef"/>
-  <rect x="16" y="16" width="1168" height="598" rx="18" fill="#fcfbf8" stroke="#dedede" stroke-width="1.5"/>
+  <rect width="1200" height="630" fill="#09090b"/>
+  <rect x="16" y="16" width="1168" height="598" rx="8" fill="#111115" stroke="#262630" stroke-width="1.5"/>
+  <rect x="16" y="16" width="1168" height="4" rx="2" fill="#c3ff00"/>
 
-  <rect x="54" y="64" width="44" height="5" rx="2.5" fill="#b11f4b"/>
-  <rect x="54" y="88" width="326" height="30" rx="6" fill="#f5e6eb"/>
-  <text x="68" y="108" font-family="Consolas, 'Courier New', monospace" font-size="13" font-weight="700" letter-spacing="1.1" fill="#b11f4b">STDIO + STREAMABLE HTTP · v${escapeXml(version)}</text>
+  <rect x="54" y="68" width="332" height="28" rx="4" fill="#c3ff00"/>
+  <text x="68" y="87" font-family="Consolas, 'Courier New', monospace" font-size="12.5" font-weight="800" letter-spacing="1.1" fill="#09090b">STDIO + STREAMABLE HTTP · v${escapeXml(version)}</text>
 
-  <text x="54" y="182" font-family="'Segoe UI', Aptos, Calibri, -apple-system, BlinkMacSystemFont, sans-serif" font-size="56" font-weight="800" letter-spacing="-1.2" fill="#242424">Stickman <tspan fill="#b11f4b">MCP</tspan></text>
+  <text x="54" y="176" font-family="Georgia, 'Times New Roman', serif" font-size="58" font-weight="400" letter-spacing="-1.2" fill="#f4f4f6">Stickman <tspan font-family="Consolas, 'Courier New', monospace" font-size="38" font-weight="700" fill="#c3ff00">MCP</tspan></text>
 
-  <text x="54" y="232" font-family="'Segoe UI', Aptos, Calibri, -apple-system, BlinkMacSystemFont, sans-serif" font-size="22" font-weight="500" fill="#5c5c5c">Deterministic 2D stick-figure</text>
-  <text x="54" y="262" font-family="'Segoe UI', Aptos, Calibri, -apple-system, BlinkMacSystemFont, sans-serif" font-size="22" font-weight="500" fill="#5c5c5c">Living Motion &amp; movie engine</text>
-  <text x="54" y="292" font-family="'Segoe UI', Aptos, Calibri, -apple-system, BlinkMacSystemFont, sans-serif" font-size="22" font-weight="500" fill="#5c5c5c">for AI agents</text>
+  <text x="54" y="226" font-family="'Segoe UI', Aptos, Calibri, -apple-system, BlinkMacSystemFont, sans-serif" font-size="22" font-weight="400" fill="#a1a1aa">Deterministic 2D stick-figure</text>
+  <text x="54" y="256" font-family="'Segoe UI', Aptos, Calibri, -apple-system, BlinkMacSystemFont, sans-serif" font-size="22" font-weight="400" fill="#a1a1aa">Living Motion &amp; movie engine</text>
+  <text x="54" y="286" font-family="'Segoe UI', Aptos, Calibri, -apple-system, BlinkMacSystemFont, sans-serif" font-size="22" font-weight="400" fill="#a1a1aa">for AI agents</text>
 
-  <g font-family="Consolas, 'Courier New', monospace" font-size="14" font-weight="700" fill="#242424">
-    <rect x="54" y="336" width="424" height="40" rx="10" fill="#ffffff" stroke="#dedede" stroke-width="1.2"/>
-    <circle cx="76" cy="356" r="4.5" fill="#b11f4b"/>
-    <text x="92" y="361">${actionCount} motions · ${propCount} geometric props</text>
+  <g font-family="Consolas, 'Courier New', monospace" font-size="14" font-weight="700" fill="#f4f4f6">
+    <rect x="54" y="334" width="424" height="40" rx="4" fill="#14141a" stroke="#262630" stroke-width="1.2"/>
+    <rect x="70" y="350" width="8" height="8" fill="#c3ff00"/>
+    <text x="92" y="359">${actionCount} motions · ${propCount} geometric props</text>
 
-    <rect x="54" y="388" width="424" height="40" rx="10" fill="#ffffff" stroke="#dedede" stroke-width="1.2"/>
-    <circle cx="76" cy="408" r="4.5" fill="#b11f4b"/>
-    <text x="92" y="413">${MCP_TOOLS.length} MCP tools · ${MCP_RESOURCES.length} resources · ${MCP_PROMPTS.length} prompts</text>
+    <rect x="54" y="386" width="424" height="40" rx="4" fill="#14141a" stroke="#262630" stroke-width="1.2"/>
+    <rect x="70" y="402" width="8" height="8" fill="#c3ff00"/>
+    <text x="92" y="411">${MCP_TOOLS.length} MCP tools · ${MCP_RESOURCES.length} resources · ${MCP_PROMPTS.length} prompts</text>
 
-    <rect x="54" y="440" width="424" height="40" rx="10" fill="#ffffff" stroke="#dedede" stroke-width="1.2"/>
-    <circle cx="76" cy="460" r="4.5" fill="#b11f4b"/>
-    <text x="92" y="465">SVG · HTML · Lottie · MP4 · transparent WebM</text>
+    <rect x="54" y="438" width="424" height="40" rx="4" fill="#14141a" stroke="#262630" stroke-width="1.2"/>
+    <rect x="70" y="454" width="8" height="8" fill="#c3ff00"/>
+    <text x="92" y="463">SVG · HTML · Lottie · MP4 · transparent WebM</text>
 
-    <rect x="54" y="492" width="424" height="40" rx="10" fill="#ffffff" stroke="#dedede" stroke-width="1.2"/>
-    <circle cx="76" cy="512" r="4.5" fill="#16a34a"/>
-    <text x="92" y="517">Zero AI video API cost · 100% local</text>
+    <rect x="54" y="490" width="424" height="40" rx="4" fill="#14141a" stroke="#262630" stroke-width="1.2"/>
+    <rect x="70" y="506" width="8" height="8" fill="#4ade80"/>
+    <text x="92" y="515">Zero AI video API cost · 100% local</text>
   </g>
 
-  <text x="54" y="576" font-family="Consolas, 'Courier New', monospace" font-size="14" fill="#5c5c5c">vallahrich.github.io/stickman-mcp</text>
+  <text x="54" y="576" font-family="Consolas, 'Courier New', monospace" font-size="14" fill="#a1a1aa">vallahrich.github.io/stickman-mcp</text>
 
-  <rect x="518" y="88" width="636" height="454" rx="16" fill="#ffffff" stroke="#dedede" stroke-width="1.5"/>
-  <rect x="518" y="88" width="636" height="46" rx="16" fill="#f7f4ef"/>
-  <rect x="518" y="118" width="636" height="16" fill="#f7f4ef"/>
-  <line x1="518" y1="134" x2="1154" y2="134" stroke="#dedede" stroke-width="1.2"/>
-  <circle cx="542" cy="111" r="5" fill="#b11f4b"/>
-  <text x="558" y="116" font-family="Consolas, 'Courier New', monospace" font-size="13" font-weight="700" fill="#242424">stickman.movie/v1 · 1280×720 · auto-director</text>
-  <rect x="1032" y="99" width="104" height="24" rx="6" fill="#e8f7ed"/>
-  <text x="1046" y="115" font-family="Consolas, 'Courier New', monospace" font-size="12" font-weight="700" fill="#166534">CRITIQUE OK</text>
+  <rect x="518" y="88" width="636" height="454" rx="6" fill="#14141a" stroke="#3e3e4d" stroke-width="1.5"/>
+  <rect x="518" y="88" width="636" height="46" rx="6" fill="#111115"/>
+  <rect x="518" y="118" width="636" height="16" fill="#111115"/>
+  <line x1="518" y1="134" x2="1154" y2="134" stroke="#262630" stroke-width="1.2"/>
+  <circle cx="542" cy="111" r="4.5" fill="#c3ff00"/>
+  <text x="558" y="116" font-family="Consolas, 'Courier New', monospace" font-size="12.5" font-weight="700" fill="#f4f4f6">stickman.movie/v1 · 1280×720 · auto-director</text>
+  <rect x="1032" y="99" width="104" height="24" rx="3" fill="#09090b" stroke="#4ade80" stroke-width="1"/>
+  <text x="1046" y="115" font-family="Consolas, 'Courier New', monospace" font-size="11.5" font-weight="700" fill="#4ade80">CRITIQUE OK</text>
 
   <g clip-path="url(#og-stage-clip)">
+    <rect x="536" y="150" width="600" height="337.5" fill="#ffffff"/>
     <svg x="536" y="150" width="600" height="337.5" viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid meet">
       ${sceneInner}
     </svg>
   </g>
-  <rect x="536" y="150" width="600" height="337.5" rx="10" fill="none" stroke="#dedede" stroke-width="1.2"/>
+  <rect x="536" y="150" width="600" height="337.5" rx="6" fill="none" stroke="#262630" stroke-width="1.2"/>
 
-  <text x="538" y="520" font-family="'Segoe UI', Aptos, Calibri, -apple-system, BlinkMacSystemFont, sans-serif" font-size="14" font-weight="600" fill="#5c5c5c">Living Motion · 2.5D depth · editorial callouts · 6-axis stickman_critique</text>
+  <text x="538" y="520" font-family="Consolas, 'Courier New', monospace" font-size="12.5" font-weight="600" fill="#a1a1aa">Living Motion · 2.5D depth · editorial callouts · 6-axis stickman_critique</text>
 </svg>`;
 }
 
@@ -321,43 +322,44 @@ export async function renderHeroBannerSvg(repoRoot, { version = "0.4.0" } = {}) 
 
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" width="1200" height="420" role="img" aria-label="Stickman MCP multi-actor deterministic 2D stick-figure animation preview">
   <defs>
-    <clipPath id="hero-stage-clip"><rect x="538" y="74" width="608" height="304" rx="10"/></clipPath>
+    <clipPath id="hero-stage-clip"><rect x="538" y="74" width="608" height="304" rx="5"/></clipPath>
   </defs>
-  <rect width="1200" height="420" rx="18" fill="#f7f4ef"/>
-  <rect x="1" y="1" width="1198" height="418" rx="18" fill="none" stroke="#dedede" stroke-width="1.5"/>
+  <rect width="1200" height="420" rx="8" fill="#09090b"/>
+  <rect x="1" y="1" width="1198" height="418" rx="8" fill="none" stroke="#262630" stroke-width="1.5"/>
+  <rect x="1" y="1" width="1198" height="4" rx="2" fill="#c3ff00"/>
 
-  <rect x="44" y="42" width="40" height="4.5" rx="2.25" fill="#b11f4b"/>
-  <text x="44" y="72" font-family="Consolas, 'Courier New', monospace" font-size="11.5" font-weight="700" letter-spacing="1.1" fill="#b11f4b">STICKMAN.MOVIE/V1 · STDIO + STREAMABLE HTTP · v${escapeXml(version)}</text>
+  <rect x="44" y="42" width="388" height="24" rx="3" fill="#c3ff00"/>
+  <text x="54" y="58" font-family="Consolas, 'Courier New', monospace" font-size="11.5" font-weight="800" letter-spacing="1.0" fill="#09090b">STICKMAN.MOVIE/V1 · STDIO + HTTP · v${escapeXml(version)}</text>
 
-  <text x="44" y="132" font-family="'Segoe UI', Aptos, Calibri, -apple-system, BlinkMacSystemFont, sans-serif" font-size="48" font-weight="800" letter-spacing="-1" fill="#242424">Stickman <tspan fill="#b11f4b">MCP</tspan></text>
+  <text x="44" y="128" font-family="Georgia, 'Times New Roman', serif" font-size="50" font-weight="400" letter-spacing="-1" fill="#f4f4f6">Stickman <tspan font-family="Consolas, 'Courier New', monospace" font-size="34" font-weight="700" fill="#c3ff00">MCP</tspan></text>
 
-  <text x="44" y="172" font-family="'Segoe UI', Aptos, Calibri, -apple-system, BlinkMacSystemFont, sans-serif" font-size="19" font-weight="500" fill="#5c5c5c">Deterministic 2D stick-figure animation</text>
-  <text x="44" y="198" font-family="'Segoe UI', Aptos, Calibri, -apple-system, BlinkMacSystemFont, sans-serif" font-size="19" font-weight="500" fill="#5c5c5c">&amp; Living Motion engine for AI agents.</text>
+  <text x="44" y="170" font-family="'Segoe UI', Aptos, Calibri, -apple-system, BlinkMacSystemFont, sans-serif" font-size="19" font-weight="400" fill="#a1a1aa">Deterministic 2D stick-figure animation</text>
+  <text x="44" y="196" font-family="'Segoe UI', Aptos, Calibri, -apple-system, BlinkMacSystemFont, sans-serif" font-size="19" font-weight="400" fill="#a1a1aa">&amp; Living Motion engine for AI agents.</text>
 
-  <g font-family="Consolas, 'Courier New', monospace" font-size="13" font-weight="700" fill="#242424">
-    <rect x="44" y="232" width="218" height="36" rx="8" fill="#ffffff" stroke="#dedede" stroke-width="1.2"/>
+  <g font-family="Consolas, 'Courier New', monospace" font-size="13" font-weight="700" fill="#f4f4f6">
+    <rect x="44" y="232" width="218" height="36" rx="4" fill="#14141a" stroke="#262630" stroke-width="1.2"/>
     <text x="58" y="255">${actionCount} motions · ${propCount} props</text>
 
-    <rect x="274" y="232" width="228" height="36" rx="8" fill="#ffffff" stroke="#dedede" stroke-width="1.2"/>
+    <rect x="274" y="232" width="228" height="36" rx="4" fill="#14141a" stroke="#262630" stroke-width="1.2"/>
     <text x="288" y="255">${MCP_TOOLS.length} tools · ${MCP_RESOURCES.length} resources</text>
 
-    <rect x="44" y="280" width="218" height="36" rx="8" fill="#ffffff" stroke="#dedede" stroke-width="1.2"/>
+    <rect x="44" y="280" width="218" height="36" rx="4" fill="#14141a" stroke="#262630" stroke-width="1.2"/>
     <text x="58" y="303">SVG · Lottie · MP4 · WebM</text>
 
-    <rect x="274" y="280" width="228" height="36" rx="8" fill="#ffffff" stroke="#dedede" stroke-width="1.2"/>
+    <rect x="274" y="280" width="228" height="36" rx="4" fill="#14141a" stroke="#262630" stroke-width="1.2"/>
     <text x="288" y="303">stdio + Streamable HTTP</text>
   </g>
 
-  <text x="44" y="368" font-family="Consolas, 'Courier New', monospace" font-size="13" fill="#5c5c5c">vallahrich.github.io/stickman-mcp · MIT + NOTICE</text>
+  <text x="44" y="368" font-family="Consolas, 'Courier New', monospace" font-size="13" fill="#a1a1aa">vallahrich.github.io/stickman-mcp · MIT + NOTICE</text>
 
-  <rect x="522" y="28" width="640" height="364" rx="14" fill="#ffffff" stroke="#dedede" stroke-width="1.5"/>
-  <rect x="522" y="28" width="640" height="36" rx="14" fill="#fcfbf8"/>
-  <rect x="522" y="50" width="640" height="14" fill="#fcfbf8"/>
-  <line x1="522" y1="64" x2="1162" y2="64" stroke="#dedede" stroke-width="1"/>
-  <circle cx="542" cy="46" r="4.5" fill="#b11f4b"/>
-  <text x="556" y="50" font-family="Consolas, 'Courier New', monospace" font-size="12" font-weight="700" fill="#242424">examples/v3-incident-warroom-movie.json · 3-actor scene</text>
-  <rect x="1062" y="36" width="84" height="20" rx="5" fill="#e8f7ed"/>
-  <text x="1074" y="50" font-family="Consolas, 'Courier New', monospace" font-size="11" font-weight="700" fill="#166534">30 FPS SVG</text>
+  <rect x="522" y="28" width="640" height="364" rx="6" fill="#14141a" stroke="#3e3e4d" stroke-width="1.5"/>
+  <rect x="522" y="28" width="640" height="36" rx="6" fill="#111115"/>
+  <rect x="522" y="50" width="640" height="14" fill="#111115"/>
+  <line x1="522" y1="64" x2="1162" y2="64" stroke="#262630" stroke-width="1"/>
+  <circle cx="542" cy="46" r="4" fill="#c3ff00"/>
+  <text x="556" y="50" font-family="Consolas, 'Courier New', monospace" font-size="12" font-weight="700" fill="#f4f4f6">examples/v3-incident-warroom-movie.json · 3-actor scene</text>
+  <rect x="1062" y="36" width="84" height="20" rx="3" fill="#09090b" stroke="#4ade80" stroke-width="1"/>
+  <text x="1074" y="50" font-family="Consolas, 'Courier New', monospace" font-size="11" font-weight="700" fill="#4ade80">30 FPS SVG</text>
 
   <g clip-path="url(#hero-stage-clip)">
     <rect x="538" y="74" width="608" height="304" fill="#ffffff"/>
@@ -365,7 +367,7 @@ export async function renderHeroBannerSvg(repoRoot, { version = "0.4.0" } = {}) 
       ${sceneInner}
     </svg>
   </g>
-  <rect x="538" y="74" width="608" height="304" rx="10" fill="none" stroke="#e2e8f0" stroke-width="1"/>
+  <rect x="538" y="74" width="608" height="304" rx="5" fill="none" stroke="#262630" stroke-width="1"/>
 </svg>
 `;
 }

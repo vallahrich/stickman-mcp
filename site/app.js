@@ -188,6 +188,38 @@
     syncFromScroll();
   }
 
+  // Sync #engine Arcade-style 4-pillar interactive tabs
+  const engineSection = document.getElementById("engine");
+  if (engineSection) {
+    const pillarTabs = [...engineSection.querySelectorAll("[data-pillar-tab]")];
+    const pillarPanels = [...engineSection.querySelectorAll("[data-pillar-panel]")];
+    const selectPillar = (id, focusTab = false) => {
+      for (const tab of pillarTabs) {
+        const active = tab.dataset.pillarTab === id;
+        tab.setAttribute("aria-pressed", active ? "true" : "false");
+        if (active && focusTab) tab.focus();
+      }
+      for (const panel of pillarPanels) {
+        panel.hidden = panel.dataset.pillarPanel !== id;
+      }
+    };
+    for (let i = 0; i < pillarTabs.length; i++) {
+      const tab = pillarTabs[i];
+      tab.addEventListener("click", () => selectPillar(tab.dataset.pillarTab));
+      tab.addEventListener("keydown", (event) => {
+        let next = -1;
+        if (event.key === "ArrowRight") next = (i + 1) % pillarTabs.length;
+        else if (event.key === "ArrowLeft") next = (i - 1 + pillarTabs.length) % pillarTabs.length;
+        else if (event.key === "Home") next = 0;
+        else if (event.key === "End") next = pillarTabs.length - 1;
+        if (next >= 0) {
+          event.preventDefault();
+          selectPillar(pillarTabs[next].dataset.pillarTab, true);
+        }
+      });
+    }
+  }
+
   // Sync #connect transport/client tabs with #agent selector
   const connectSection = document.getElementById("connect");
   const agentSelect = document.getElementById("agent");

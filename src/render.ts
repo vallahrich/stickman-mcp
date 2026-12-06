@@ -1642,34 +1642,34 @@ const HTML_SHELL_STYLE = `
 }
 html[data-theme="dark"] {
   color-scheme: dark;
-  --cp-bg: #3d3b3a;
-  --cp-bg-elevated: #343231;
-  --cp-surface: #292929;
-  --cp-surface-soft: #2e2e2e;
-  --cp-border: #474747;
-  --cp-border-strong: #5f5f5f;
-  --cp-text: #dedede;
-  --cp-text-muted: #919191;
-  --cp-text-soft: #b0b0b0;
-  --cp-actor-ink: #dedede;
-  --cp-accent: #fd8ea1;
-  --cp-accent-hover: #fb7b91;
-  --cp-accent-soft: rgba(253, 142, 161, 0.14);
-  --cp-accent-fg: #1a1a1a;
+  --cp-bg: #09090b;
+  --cp-bg-elevated: #111115;
+  --cp-surface: #14141a;
+  --cp-surface-soft: #1c1c24;
+  --cp-border: #262630;
+  --cp-border-strong: #3e3e4d;
+  --cp-text: #f4f4f6;
+  --cp-text-muted: #a1a1aa;
+  --cp-text-soft: #c2c2cc;
+  --cp-actor-ink: #f4f4f6;
+  --cp-accent: #c3ff00;
+  --cp-accent-hover: #d4ff4d;
+  --cp-accent-soft: rgba(195, 255, 0, 0.12);
+  --cp-accent-fg: #09090b;
   --cp-success: #4ade80;
   --cp-danger: #f87171;
   --cp-warning: #fbbf24;
-  --cp-link: #4da6ff;
+  --cp-link: #7dd3fc;
   --cp-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --cp-dur-fast: 140ms;
   --cp-dur-enter: 180ms;
-  --cp-card-shadow: 0 1px 2px rgba(0, 0, 0, 0.24), 0 8px 24px rgba(0, 0, 0, 0.32);
-  --cp-shadow: 0 18px 48px rgba(0, 0, 0, 0.32);
-  --cp-overlay: rgba(41, 41, 41, 0.88);
-  --cp-panel: rgba(41, 41, 41, 0.72);
-  --cp-panel-strong: rgba(41, 41, 41, 0.96);
+  --cp-card-shadow: 0 1px 2px rgba(0, 0, 0, 0.36), 0 10px 28px rgba(0, 0, 0, 0.44);
+  --cp-shadow: 0 20px 56px rgba(0, 0, 0, 0.56);
+  --cp-overlay: rgba(9, 9, 11, 0.88);
+  --cp-panel: rgba(20, 20, 26, 0.84);
+  --cp-panel-strong: rgba(20, 20, 26, 0.98);
   --cp-sheen: rgba(255, 255, 255, 0.04);
-  --cp-highlight: rgba(253, 142, 161, 0.12);
+  --cp-highlight: rgba(195, 255, 0, 0.12);
 }
 body{margin:0;background:var(--cp-bg);color:var(--cp-text);font:16px "Segoe UI",Aptos,Calibri,-apple-system,BlinkMacSystemFont,sans-serif}
 main{max-width:1000px;margin:2rem auto;padding:1rem}svg{display:block;width:100%;height:auto;background:var(--cp-surface);border:1px solid var(--cp-border);border-radius:0.625rem;box-shadow:var(--cp-card-shadow)}

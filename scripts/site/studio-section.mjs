@@ -93,6 +93,16 @@ async function buildPreset(repoRoot, config) {
 export async function studioSection(repoRoot) {
   const presets = await Promise.all([
     buildPreset(repoRoot, {
+      id: "living-motion-v4",
+      label: "v0.4 Living Motion",
+      contractTag: "stickman.animation/v2 · 800×450 · Living Motion",
+      file: "examples/v4-living-motion-showcase.json",
+      kind: "animation",
+      initialMs: 1100,
+      summary:
+        "v0.4.0 Living Motion Engine showcase: expressive secondary physics, walk-plus-wave additive arm layer, dynamic lookAt partner gaze tracking, contact-matched footstep blending, and kinetic motion accents."
+    }),
+    buildPreset(repoRoot, {
       id: "warroom-movie",
       label: "3-Scene Incident Movie",
       contractTag: "stickman.movie/v1 · 1280×720",

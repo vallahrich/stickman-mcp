@@ -29,21 +29,21 @@ tokens:
       warning: "#f59e0b"
       danger: "#dc2626"
     dark:
-      bg: "#3d3b3a"
-      bg_elevated: "#343231"
-      surface: "#292929"
-      surface_soft: "#2e2e2e"
-      border: "#474747"
-      border_strong: "#5f5f5f"
-      text: "#dedede"
-      text_muted: "#919191"
-      text_soft: "#b0b0b0"
-      actor_ink: "#dedede"
-      accent: "#fd8ea1"
-      accent_hover: "#fb7b91"
-      accent_soft: "rgba(253, 142, 161, 0.14)"
-      accent_fg: "#1a1a1a"
-      link: "#4da6ff"
+      bg: "#09090b"
+      bg_elevated: "#111115"
+      surface: "#14141a"
+      surface_soft: "#1c1c24"
+      border: "#262630"
+      border_strong: "#3e3e4d"
+      text: "#f4f4f6"
+      text_muted: "#a1a1aa"
+      text_soft: "#c2c2cc"
+      actor_ink: "#f4f4f6"
+      accent: "#c3ff00"
+      accent_hover: "#d4ff4d"
+      accent_soft: "rgba(195, 255, 0, 0.12)"
+      accent_fg: "#09090b"
+      link: "#7dd3fc"
       success: "#4ade80"
       warning: "#fbbf24"
       danger: "#f87171"
@@ -111,7 +111,7 @@ tokens:
 Stickman MCP pairs **warm editorial paper surfaces** (`#f7f4ef` background, `#ffffff` stage cards, `#dedede` 1px borders) with **drafting-table vector clarity**. The stick figure and technical diagram are the primary visual signal; surrounding chrome stays quiet, flat, and high-contrast.
 
 - **Semantic CSS custom properties (`--cp-*`):** Every HTML shell, gallery view, and embedded SVG diagram binds exclusively to `--cp-*` tokens so `[data-theme="dark"]` flips backgrounds, diagram strokes, and actor ink cleanly without re-rendering geometry.
-- **Single restrained accent:** Use `--cp-accent` (`#b11f4b` light / `#fd8ea1` dark) only for active playback states, primary actions, focus rings (`3px solid var(--cp-accent)` at `4px` offset), and focal diagram callouts. Multi-actor differentiation uses sparse vector accessories (`tie`, `hat`, `glasses`, `badge`) and distinct dark-safe hex inks rather than rainbow fills.
+- **Single restrained accent:** Use `--cp-accent` (`#b11f4b` light / `#c3ff00` dark) only for active playback states, primary actions, focus rings (`3px solid var(--cp-accent)` at `4px` offset), and focal diagram callouts. Multi-actor differentiation uses sparse vector accessories (`tie`, `hat`, `glasses`, `badge`) and distinct dark-safe hex inks rather than rainbow fills.
 - **Zero external runtime dependencies:** Offline HTML exports, native showcases, and gallery builds never fetch remote web fonts, icon packs, CDN scripts, or analytics beacons.
 
 ---

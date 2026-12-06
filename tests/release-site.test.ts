@@ -189,6 +189,7 @@ describe("native release presentation", () => {
       // #studio live interactive vector player + 6-axis stickman_critique card
       const studio = page.locator("#studio");
       await expect(studio.isVisible()).resolves.toBe(true);
+      const studioLivingBtn = page.locator("[data-studio-preset='living-motion-v4']");
       const studioMovieBtn = page.locator("[data-studio-preset='warroom-movie']");
       const studioHandoffBtn = page.locator("[data-studio-preset='handoff-stairs']");
       const studioSportsBtn = page.locator("[data-studio-preset='ballistic-sports']");
@@ -196,12 +197,23 @@ describe("native release presentation", () => {
       const studioStdBtn = page.locator("[data-studio-style='default']");
       const studioBadge = page.locator("#studioOverallBadge");
 
-      expect(await studioMovieBtn.getAttribute("aria-pressed")).toBe("true");
+      expect(await studioLivingBtn.getAttribute("aria-pressed")).toBe("true");
+      expect(await studioMovieBtn.getAttribute("aria-pressed")).toBe("false");
       expect(await studioHandoffBtn.getAttribute("aria-pressed")).toBe("false");
       expect(await studioSportsBtn.getAttribute("aria-pressed")).toBe("false");
-      expect(await page.locator("#studioStage svg [data-actor]").count()).toBeGreaterThanOrEqual(3);
+      expect(await page.locator("#studioStage svg [data-actor]").count()).toBeGreaterThanOrEqual(2);
       expect(await page.locator("#studioAxes .studio-axis-row").count()).toBe(6);
-      expect(await page.locator("#studioChapters .studio-chapter-btn").count()).toBe(3);
+
+      // #engine Arcade-style 4-pillar interactive tabs
+      const pillarLiving = page.locator("[data-pillar-tab='living']");
+      const pillarExport = page.locator("[data-pillar-tab='export']");
+      expect(await pillarLiving.getAttribute("aria-pressed")).toBe("true");
+      expect(await page.locator("[data-pillar-panel='living']").isVisible()).toBe(true);
+      await pillarExport.click();
+      expect(await pillarExport.getAttribute("aria-pressed")).toBe("true");
+      expect(await page.locator("[data-pillar-panel='export']").isVisible()).toBe(true);
+      expect(await page.locator("[data-pillar-panel='living']").isVisible()).toBe(false);
+      await pillarLiving.click();
 
       const parseCritiqueScore = (text: string | null): number => {
         const m = /(\d+(?:\.\d+)?)\s*\/\s*10/.exec(text ?? "");
@@ -209,6 +221,13 @@ describe("native release presentation", () => {
       };
       expect(parseCritiqueScore(await studioBadge.textContent())).toBeGreaterThanOrEqual(8.5);
       expect(await studioBadge.textContent()).toContain("PASS");
+
+      await studioMovieBtn.click();
+      expect(await studioMovieBtn.getAttribute("aria-pressed")).toBe("true");
+      expect(await studioLivingBtn.getAttribute("aria-pressed")).toBe("false");
+      expect(await page.locator("#studioStage svg [data-actor]").count()).toBeGreaterThanOrEqual(3);
+      expect(await page.locator("#studioChapters .studio-chapter-btn").count()).toBe(3);
+      expect(parseCritiqueScore(await studioBadge.textContent())).toBeGreaterThanOrEqual(8.5);
 
       await studioHandoffBtn.click();
       expect(await studioHandoffBtn.getAttribute("aria-pressed")).toBe("true");
@@ -227,7 +246,7 @@ describe("native release presentation", () => {
       expect(await studioSportsBtn.getAttribute("aria-pressed")).toBe("true");
       expect(parseCritiqueScore(await studioBadge.textContent())).toBeGreaterThanOrEqual(8.5);
       await studioStdBtn.click();
-      await studioMovieBtn.click();
+      await studioLivingBtn.click();
 
       // #blueprint live scriptless animated SVGs & spatial lint badges
       const blueprint = page.locator("#blueprint");
@@ -323,7 +342,7 @@ describe("native release presentation", () => {
       // Mobile 390x844 containment check across all studio presets + four blueprint views + reduced motion + dark theme
       await page.emulateMedia({ reducedMotion: "reduce" });
       await page.setViewportSize({ width: 390, height: 844 });
-      for (const btn of [studioMovieBtn, studioHandoffBtn, studioSportsBtn, cadBtn, stdBtn, roomBtn, stageBtn]) {
+      for (const btn of [studioLivingBtn, studioMovieBtn, studioHandoffBtn, studioSportsBtn, cadBtn, stdBtn, roomBtn, stageBtn]) {
         await btn.click();
         expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
       }
