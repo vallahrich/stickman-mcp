@@ -2,9 +2,7 @@
   "id": "climb-down",
   "label": "Climb Down",
   "source": {
-    "authored": "Original dedicated ladder descent",
-    "dataset": "authored",
-    "provenance": "Original repository key-pose specification; see LICENSE and docs/rights.md"
+    "authored": "Original dedicated ladder descent"
   },
   "kind": "oneshot",
   "travel": "travel",

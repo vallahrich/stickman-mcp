@@ -2,14 +2,21 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
   <id>https://vallahrich.github.io/stickman-mcp/feed.xml</id>
   <title>Stickman MCP Releases</title>
-  <subtitle>Deterministic 2D stick-figure animation and multi-scene movie engine with a local stdio MCP server.</subtitle>
-  <updated>2026-11-24T19:00:00Z</updated>
+  <subtitle>Deterministic 2D stick-figure Living Motion animation and multi-scene movie engine with a local stdio &amp; Streamable HTTP MCP server.</subtitle>
+  <updated>2026-12-03T18:00:00Z</updated>
   <link rel="self" type="application/atom+xml" href="https://vallahrich.github.io/stickman-mcp/feed.xml"/>
   <link rel="alternate" type="text/html" href="https://vallahrich.github.io/stickman-mcp/"/>
   <author>
     <name>Stickman MCP Maintainers</name>
     <uri>https://github.com/vallahrich/stickman-mcp</uri>
   </author>
+  <entry>
+    <id>https://github.com/vallahrich/stickman-mcp/releases/tag/v0.4.0</id>
+    <title>Stickman MCP v0.4.0 — Living Motion Engine, Streamable HTTP MCP &amp; Zero-Binary Portable Exports</title>
+    <updated>2026-12-03T18:00:00Z</updated>
+    <link rel="alternate" type="text/html" href="https://github.com/vallahrich/stickman-mcp/releases/tag/v0.4.0"/>
+    <summary>Introduces the deterministic Living Motion Engine (livingMotion secondary physics presets, additive body-region layers, procedural lookAt tracking, contact-matched transitionMode, kinetic motionAccents), Streamable HTTP MCP transport (--http, /mcp, /health, --allow-root), zero-binary portable exports (lottie, spritesheet-svg, motion-json), and 3 new tools (stickman_enhance, stickman_connect, stickman_doctor) for 21 tools, 15 resources, and 4 prompts.</summary>
+  </entry>
   <entry>
     <id>https://github.com/vallahrich/stickman-mcp/releases/tag/v0.3.1</id>
     <title>Stickman MCP v0.3.1 — Discovery Assets, README &amp; Live Website Polish</title>

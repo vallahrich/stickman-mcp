@@ -2,9 +2,7 @@
   "id": "drag-window",
   "label": "Drag Window",
   "source": {
-    "authored": "Original 30fps grounded titlebar interaction",
-    "dataset": "authored",
-    "provenance": "Original repository key-pose specification; see LICENSE and docs/rights.md"
+    "authored": "Original 30fps grounded titlebar interaction"
   },
   "summary": "Reach a floating UI titlebar with the hand-owned cursor, grab, drag diagonally up-right, release and retract while the window remains placed.",
   "kind": "oneshot",

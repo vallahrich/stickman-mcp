@@ -34,34 +34,34 @@
 }
 html[data-theme="dark"] {
   color-scheme: dark;
-  --cp-bg: #3d3b3a;
-  --cp-bg-elevated: #343231;
-  --cp-surface: #292929;
-  --cp-surface-soft: #2e2e2e;
-  --cp-border: #474747;
-  --cp-border-strong: #5f5f5f;
-  --cp-text: #dedede;
-  --cp-text-muted: #919191;
-  --cp-text-soft: #b0b0b0;
-  --cp-actor-ink: #dedede;
-  --cp-accent: #fd8ea1;
-  --cp-accent-hover: #fb7b91;
-  --cp-accent-soft: rgba(253, 142, 161, 0.14);
-  --cp-accent-fg: #1a1a1a;
+  --cp-bg: #09090b;
+  --cp-bg-elevated: #111115;
+  --cp-surface: #14141a;
+  --cp-surface-soft: #1c1c24;
+  --cp-border: #262630;
+  --cp-border-strong: #3e3e4d;
+  --cp-text: #f4f4f6;
+  --cp-text-muted: #a1a1aa;
+  --cp-text-soft: #c2c2cc;
+  --cp-actor-ink: #f4f4f6;
+  --cp-accent: #c3ff00;
+  --cp-accent-hover: #d4ff4d;
+  --cp-accent-soft: rgba(195, 255, 0, 0.12);
+  --cp-accent-fg: #09090b;
   --cp-success: #4ade80;
   --cp-danger: #f87171;
   --cp-warning: #fbbf24;
-  --cp-link: #4da6ff;
+  --cp-link: #7dd3fc;
   --cp-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --cp-dur-fast: 140ms;
   --cp-dur-enter: 180ms;
-  --cp-card-shadow: 0 1px 2px rgba(0, 0, 0, 0.24), 0 8px 24px rgba(0, 0, 0, 0.32);
-  --cp-shadow: 0 18px 48px rgba(0, 0, 0, 0.32);
-  --cp-overlay: rgba(41, 41, 41, 0.88);
-  --cp-panel: rgba(41, 41, 41, 0.72);
-  --cp-panel-strong: rgba(41, 41, 41, 0.96);
+  --cp-card-shadow: 0 1px 2px rgba(0, 0, 0, 0.36), 0 10px 28px rgba(0, 0, 0, 0.44);
+  --cp-shadow: 0 20px 56px rgba(0, 0, 0, 0.56);
+  --cp-overlay: rgba(9, 9, 11, 0.88);
+  --cp-panel: rgba(20, 20, 26, 0.84);
+  --cp-panel-strong: rgba(20, 20, 26, 0.98);
   --cp-sheen: rgba(255, 255, 255, 0.04);
-  --cp-highlight: rgba(253, 142, 161, 0.12);
+  --cp-highlight: rgba(195, 255, 0, 0.12);
 }
 body{margin:0;background:var(--cp-bg);color:var(--cp-text);font:16px "Segoe UI",Aptos,Calibri,-apple-system,BlinkMacSystemFont,sans-serif}
 main{max-width:1000px;margin:2rem auto;padding:1rem}svg{display:block;width:100%;height:auto;background:var(--cp-surface);border:1px solid var(--cp-border);border-radius:0.625rem;box-shadow:var(--cp-card-shadow)}
@@ -75,15 +75,21 @@ button{cursor:pointer}button:hover,select:hover{border-color:var(--cp-accent)}bu
 <rect width="100%" height="100%" fill="#ffffff"/><path id="ground" d="M0 560H1000" stroke="#d8dbe0" stroke-width="1"/>
 <g fill="none" stroke="#202124" stroke-width="2.97" stroke-linecap="round" stroke-linejoin="round"><path id="left-arm" d="M240 445Q233.745 472.718 217.279 495.878"/><path id="left-leg" d="M240 490Q249.631 526.817 231 560"/><path id="left-foot" d="M222.75 560L239.25 560"/><path id="torso" d="M240 490Q237.463 467.5 240 445"/><circle id="head" cx="240" cy="428.5" r="16.5" fill="#ffffff" stroke="#202124" stroke-width="2.97"/><path id="right-leg" d="M240 490Q258.631 523.183 249 560"/><path id="right-foot" d="M240.75 560L257.25 560"/><path id="right-arm" d="M240 445Q246.255 472.718 262.721 495.878"/><path id="point-finger" d="M262.721 495.878L262.721 495.878"/></g><g id="prop"><rect x="285" y="510" width="54" height="50" rx="3" fill="#fff" stroke="#202124" stroke-width="2.97"/><path id="handle" d="M290 510.5L290 525.5" fill="none" stroke="#202124" stroke-width="2.1" stroke-linecap="round"/></g>
 </svg></div></main><script id="stickman-player">(()=>{"use strict";const program={"contractVersion":"stickman.animation/v1","spec":{"version":"stickman.animation/v1","canvas":{"width":1000,"height":720,"fps":30},"durationMs":11000,"actor":{"x":240,"groundY":560},"targets":{"destination":{"x":490,"y":435}},"prop":{"id":"release-package","x":285,"y":510,"width":54,"height":50,"toX":450,"handle":{"x":5,"y":8}},"actions":[{"action":"push","startMs":0,"durationMs":6500,"target":"release-package"},{"action":"point","startMs":6500,"durationMs":2500,"target":"destination"},{"action":"wave","startMs":9000,"durationMs":2000}]},"events":[{"timeMs":0,"actionIndex":0,"action":"push","marker":"appear","frame":0},{"timeMs":437,"actionIndex":0,"action":"push","marker":"reach","frame":8},{"timeMs":1202,"actionIndex":0,"action":"push","marker":"contact","frame":22},{"timeMs":1639,"actionIndex":0,"action":"push","marker":"strain","frame":30},{"timeMs":1857,"actionIndex":0,"action":"push","marker":"slide","frame":34},{"timeMs":2840,"actionIndex":0,"action":"push","marker":"step1","frame":52},{"timeMs":4261,"actionIndex":0,"action":"push","marker":"step2","frame":78},{"timeMs":4916,"actionIndex":0,"action":"push","marker":"stop","frame":90},{"timeMs":5681,"actionIndex":0,"action":"push","marker":"step3","frame":104},{"timeMs":5790,"actionIndex":0,"action":"push","marker":"release","frame":106},{"timeMs":6336,"actionIndex":0,"action":"push","marker":"stand","frame":116},{"timeMs":6500,"actionIndex":0,"action":"push","marker":"disappear","frame":119},{"timeMs":6500,"actionIndex":1,"action":"point","marker":"anticipation","frame":0},{"timeMs":7500,"actionIndex":1,"action":"point","marker":"hold","frame":16},{"timeMs":9000,"actionIndex":1,"action":"point","marker":"release","frame":40},{"timeMs":9203,"actionIndex":2,"action":"wave","marker":"anticipation","frame":6},{"timeMs":9475,"actionIndex":2,"action":"wave","marker":"turnToAudience","frame":14},{"timeMs":9746,"actionIndex":2,"action":"wave","marker":"armUp","frame":22},{"timeMs":9881,"actionIndex":2,"action":"wave","marker":"wave1","frame":26},{"timeMs":10085,"actionIndex":2,"action":"wave","marker":"wave2","frame":32},{"timeMs":10288,"actionIndex":2,"action":"wave","marker":"wave3","frame":38},{"timeMs":10627,"actionIndex":2,"action":"wave","marker":"lower","frame":48},{"timeMs":11000,"actionIndex":2,"action":"wave","marker":"stand","frame":59}]};const geometry=function frameGeometry(frame) {
-    const torso = frame.segments.find(segment => segment.id === "torso");
-    const leftUpperArm = frame.segments.find(segment => segment.id === "left-upper-arm");
-    const rightUpperArm = frame.segments.find(segment => segment.id === "right-upper-arm");
-    const leftThigh = frame.segments.find(segment => segment.id === "left-thigh");
-    const rightThigh = frame.segments.find(segment => segment.id === "right-thigh");
-    const leftShin = frame.segments.find(segment => segment.id === "left-shin");
-    const rightShin = frame.segments.find(segment => segment.id === "right-shin");
-    const leftForearm = frame.segments.find(segment => segment.id === "left-forearm");
-    const rightForearm = frame.segments.find(segment => segment.id === "right-forearm");
+    // Serialized via .toString() into standalone HTML previews — keep self-contained.
+    const segs = Object.create(null);
+    for (let i = 0; i < frame.segments.length; i++) {
+        const seg = frame.segments[i];
+        segs[seg.id] = seg;
+    }
+    const torso = segs["torso"];
+    const leftUpperArm = segs["left-upper-arm"];
+    const rightUpperArm = segs["right-upper-arm"];
+    const leftThigh = segs["left-thigh"];
+    const rightThigh = segs["right-thigh"];
+    const leftShin = segs["left-shin"];
+    const rightShin = segs["right-shin"];
+    const leftForearm = segs["left-forearm"];
+    const rightForearm = segs["right-forearm"];
     if (!torso || !leftUpperArm || !rightUpperArm || !leftThigh || !rightThigh || !leftShin || !rightShin || !leftForearm || !rightForearm)
         throw new Error("Pose is missing required torso or limb segments.");
     const scale = Math.hypot(torso.x2 - torso.x1, torso.y2 - torso.y1) / 30;
@@ -93,7 +99,25 @@ button{cursor:pointer}button:hover,select:hover{border-color:var(--cp-accent)}bu
     const strokeWidth = Math.max(1.25, 2.97 * Math.pow(scale / 1.5, 0.75));
     const torsoDirection = frame.facing ?? (torso.x2 - torso.x1);
     const kneeDirection = (leftThigh.x2 + rightThigh.x2) / 2 - torso.x1;
-    const direction = Math.abs(torsoDirection) > 0.1 * scale ? torsoDirection : kneeDirection;
+    let direction;
+    if (Math.abs(torsoDirection) > 0.1 * scale) {
+        direction = torsoDirection;
+    }
+    else if (Math.abs(kneeDirection) > 0.1 * scale) {
+        direction = kneeDirection;
+    }
+    else if (frame.gazeDir && Number.isFinite(frame.gazeDir.x) && Math.abs(frame.gazeDir.x) > 0.15) {
+        direction = frame.gazeDir.x;
+    }
+    else if (Math.abs(rightUpperArm.x1 - leftUpperArm.x1) > 0.5 * scale) {
+        direction = rightUpperArm.x1 - leftUpperArm.x1;
+    }
+    else if (Math.abs(rightThigh.x1 - leftThigh.x1) > 0.5 * scale) {
+        direction = rightThigh.x1 - leftThigh.x1;
+    }
+    else {
+        direction = kneeDirection;
+    }
     const dirSign = direction < 0 ? -1 : 1;
     const nearSide = direction < 0 ? "left" : "right";
     const farSide = nearSide === "left" ? "right" : "left";
@@ -110,41 +134,37 @@ button{cursor:pointer}button:hover,select:hover{border-color:var(--cp-accent)}bu
         return (Math.abs(rounded) < 1e-6 ? 0 : rounded).toString();
     };
     const path = (x1, y1, x2, y2) => `M${format(x1)} ${format(y1)}L${format(x2)} ${format(y2)}`;
-    const curve = (root, joint, end) => {
-        const dx = end.x - root.x;
-        const dy = end.y - root.y;
+    const limbPath = (rx, ry, jx, jy, ex, ey, articulated) => {
+        const dx = ex - rx;
+        const dy = ey - ry;
         const length = Math.hypot(dx, dy);
         if (length <= 1e-6)
-            return path(root.x, root.y, end.x, end.y);
-        const signedDistance = ((joint.x - root.x) * dy - (joint.y - root.y) * dx) / length;
+            return path(rx, ry, ex, ey);
+        const signedDistance = ((jx - rx) * dy - (jy - ry) * dx) / length;
         if (Math.abs(signedDistance) < 0.85 * scale)
-            return path(root.x, root.y, end.x, end.y);
+            return path(rx, ry, ex, ey);
+        if (articulated) {
+            const l1 = Math.hypot(jx - rx, jy - ry);
+            const l2 = Math.hypot(ex - jx, ey - jy);
+            if (l1 <= 1e-6 || l2 <= 1e-6)
+                return path(rx, ry, ex, ey);
+            const r = Math.min(l1, l2) * 0.22;
+            const ax = jx + (rx - jx) * r / l1;
+            const ay = jy + (ry - jy) * r / l1;
+            const bx = jx + (ex - jx) * r / l2;
+            const by = jy + (ey - jy) * r / l2;
+            return `M${format(rx)} ${format(ry)}L${format(ax)} ${format(ay)}Q${format(jx)} ${format(jy)} ${format(bx)} ${format(by)}L${format(ex)} ${format(ey)}`;
+        }
         const limitedDistance = Math.max(-0.15 * length, Math.min(0.15 * length, signedDistance));
-        const midX = (root.x + end.x) / 2;
-        const midY = (root.y + end.y) / 2;
+        const midX = (rx + ex) / 2;
+        const midY = (ry + ey) / 2;
         const cx = midX + dy / length * limitedDistance * 2;
         const cy = midY - dx / length * limitedDistance * 2;
-        return `M${format(root.x)} ${format(root.y)}Q${format(cx)} ${format(cy)} ${format(end.x)} ${format(end.y)}`;
-    };
-    // Passes through the real joint with a softly rounded corner, so deep knee/elbow bends stay readable.
-    const jointed = (root, joint, end) => {
-        const l1 = Math.hypot(joint.x - root.x, joint.y - root.y), l2 = Math.hypot(end.x - joint.x, end.y - joint.y);
-        const dx = end.x - root.x, dy = end.y - root.y, length = Math.hypot(dx, dy);
-        if (l1 <= 1e-6 || l2 <= 1e-6 || length <= 1e-6)
-            return path(root.x, root.y, end.x, end.y);
-        const signedDistance = ((joint.x - root.x) * dy - (joint.y - root.y) * dx) / length;
-        if (Math.abs(signedDistance) < 0.85 * scale)
-            return path(root.x, root.y, end.x, end.y);
-        const r = Math.min(l1, l2) * 0.22;
-        const a = { x: joint.x + (root.x - joint.x) * r / l1, y: joint.y + (root.y - joint.y) * r / l1 };
-        const b = { x: joint.x + (end.x - joint.x) * r / l2, y: joint.y + (end.y - joint.y) * r / l2 };
-        return `M${format(root.x)} ${format(root.y)}L${format(a.x)} ${format(a.y)}Q${format(joint.x)} ${format(joint.y)} ${format(b.x)} ${format(b.y)}L${format(end.x)} ${format(end.y)}`;
+        return `M${format(rx)} ${format(ry)}Q${format(cx)} ${format(cy)} ${format(ex)} ${format(ey)}`;
     };
     const limb = (id, upper, lower, kind, near) => ({
         id, kind, near,
-        d: frame.articulated
-            ? jointed({ x: upper.x1, y: upper.y1 }, { x: upper.x2, y: upper.y2 }, { x: lower.x2, y: lower.y2 })
-            : curve({ x: upper.x1, y: upper.y1 }, { x: upper.x2, y: upper.y2 }, { x: lower.x2, y: lower.y2 })
+        d: limbPath(upper.x1, upper.y1, upper.x2, upper.y2, lower.x2, lower.y2, Boolean(frame.articulated))
     });
     const torsoDx = torso.x2 - torso.x1;
     const torsoDy = torso.y2 - torso.y1;
@@ -940,17 +960,8 @@ button{cursor:pointer}button:hover,select:hover{border-color:var(--cp-accent)}bu
                 const minClear = clip.poseKeys?.length ? Math.max(lift * (1 - held), held > 0.01 && held < 0.99 ? 0.85 : 0) : lift * (1 - held);
                 const low = Math.min(leg.footA.y, leg.footB.y, leg.ankle.y) - plant(side);
                 if (low < minClear) {
-                    if (clip.poseKeys?.length) {
-                        const liftedTarget = { x: leg.ankle.x, y: plant(side) + minClear };
-                        leg = solveTwoBone(pelvis, liftedTarget, leg.knee, rig.thigh, rig.shin, rig.foot, kneeSide(side), false);
-                    }
-                    else {
-                        const dy = minClear - low;
-                        leg.knee.y += dy;
-                        leg.ankle.y += dy;
-                        leg.footA.y += dy;
-                        leg.footB.y += dy;
-                    }
+                    const liftedTarget = { x: leg.ankle.x, y: plant(side) + minClear };
+                    leg = solveTwoBone(pelvis, liftedTarget, leg.knee, rig.thigh, rig.shin, rig.foot, kneeSide(side), false);
                 }
             }
             if (side === "r")
@@ -2450,10 +2461,42 @@ intent) {
             ...(isArticulated ? { articulated: true } : {})
         };
     };
+    const v04 = globalThis.__stickmanV04;
+    const toSyntheticActor = (f) => ({
+        id: "primary",
+        action: f.action,
+        x: f.x,
+        groundY: f.groundY,
+        head: f.head,
+        segments: f.segments,
+        color: spec.actor?.color ?? "#202124",
+        scale,
+        zIndex: 0,
+        ...(f.facing !== undefined ? { facing: f.facing } : {}),
+        ...(f.gazeDir !== undefined ? { gazeDir: f.gazeDir } : {}),
+        ...(f.articulated !== undefined ? { articulated: f.articulated } : {})
+    });
+    const applyActorToFrame = (f, actorFrame, outTimeMs) => ({
+        ...f,
+        timeMs: outTimeMs,
+        x: actorFrame.x,
+        groundY: actorFrame.groundY,
+        head: actorFrame.head,
+        segments: actorFrame.segments,
+        ...(actorFrame.facing !== undefined ? { facing: actorFrame.facing } : {}),
+        ...(actorFrame.gazeDir !== undefined ? { gazeDir: actorFrame.gazeDir } : {}),
+        ...(actorFrame.articulated ? { articulated: true } : {})
+    });
     const sampleAt = (evalTime, depth) => {
         const { frame, active, previous, nextAction } = sampleRaw(evalTime);
         if (depth >= 2)
             return frame;
+        const effectiveTransitionMode = active !== undefined
+            ? (active.transitionMode ?? spec.actor?.transitionMode ?? spec.transitionMode)
+            : previous !== undefined
+                ? (previous.transitionMode ?? spec.actor?.transitionMode ?? spec.transitionMode)
+                : undefined;
+        const useCustomTransition = Boolean(v04 && effectiveTransitionMode && effectiveTransitionMode !== "linear");
         let boundaryMs = 0;
         let effectiveBlendMs = 0;
         if (active !== undefined) {
@@ -2467,17 +2510,40 @@ intent) {
                     const cap = active.action === "push" ? Math.floor(active.durationMs * 0.18) : Math.floor(active.durationMs * 0.35);
                     effectiveBlendMs = Math.min(140, cap);
                 }
+                else if (useCustomTransition) {
+                    const cap = active.action === "push" ? Math.floor(active.durationMs * 0.18) : Math.floor(active.durationMs * 0.35);
+                    effectiveBlendMs = Math.min(180, cap);
+                }
             }
         }
         else if (previous !== undefined) {
             boundaryMs = previous.startMs + previous.durationMs;
-            if (boundaryMs > 0 && (useClipEngine || usesClipForAction(previous.action))) {
+            if (boundaryMs > 0 && (useClipEngine || usesClipForAction(previous.action) || useCustomTransition)) {
                 const idleSpan = (nextAction ? nextAction.startMs : spec.durationMs) - boundaryMs;
-                effectiveBlendMs = Math.min(140, Math.max(0, idleSpan));
+                effectiveBlendMs = Math.min(useCustomTransition ? 180 : 140, Math.max(0, idleSpan));
             }
         }
         if (effectiveBlendMs > 0 && evalTime >= boundaryMs && evalTime < boundaryMs + effectiveBlendMs) {
             const u = clamp01((evalTime - boundaryMs) / effectiveBlendMs);
+            if (useCustomTransition && v04 && effectiveTransitionMode) {
+                const priorFrame = sampleAt(Math.max(0, boundaryMs - 1e-5), depth + 1);
+                const dtPrev = Math.min(20, boundaryMs);
+                let prevVel;
+                if (dtPrev > 1) {
+                    const earlier = sampleAt(Math.max(0, boundaryMs - dtPrev), depth + 1);
+                    const p1 = priorFrame.segments.find((s) => s.id === "torso");
+                    const p0 = earlier.segments.find((s) => s.id === "torso");
+                    if (p1 && p0) {
+                        const maxTan = 48 * scale;
+                        prevVel = {
+                            vx: Math.max(-maxTan, Math.min(maxTan, ((p1.x1 - p0.x1) / dtPrev) * effectiveBlendMs)),
+                            vy: Math.max(-maxTan, Math.min(maxTan, ((p1.y1 - p0.y1) / dtPrev) * effectiveBlendMs))
+                        };
+                    }
+                }
+                const blendedActor = v04.blendTransitionFrames(toSyntheticActor(priorFrame), toSyntheticActor(frame), u, effectiveTransitionMode, prevVel, undefined, { nextIsMoving: true });
+                return applyActorToFrame(frame, blendedActor, evalTime);
+            }
             const w = 1 - (3 * u * u - 2 * u * u * u);
             if (w > 1e-9) {
                 const priorFrame = sampleAt(Math.max(0, boundaryMs - 1e-5), depth + 1);
@@ -2487,7 +2553,73 @@ intent) {
         }
         return frame;
     };
-    return sampleAt(playheadT, 0);
+    const effectiveLayers = spec.actor?.layers ?? spec.layers;
+    const hasLayers = Boolean(v04 && effectiveLayers && effectiveLayers.length > 0);
+    const hasLookAt = Boolean(v04 && (spec.lookAt || spec.actor?.lookAt || spec.actions.some((a) => a.lookAt !== undefined)));
+    const livingOption = spec.actor?.livingMotion !== undefined ? spec.actor.livingMotion : spec.livingMotion;
+    const hasLivingMotion = Boolean(v04 && v04.resolveLivingMotionConfig(livingOption));
+    if (!hasLayers && !hasLookAt && !hasLivingMotion) {
+        return sampleAt(playheadT, 0);
+    }
+    const sampleBasePipeline = (evalTime) => {
+        let outFrame = sampleAt(evalTime, 0);
+        if (!v04)
+            return outFrame;
+        if (hasLayers && effectiveLayers) {
+            let actorFrame = toSyntheticActor(outFrame);
+            for (const layer of effectiveLayers) {
+                const sampledOverlay = v04.sampleOverlayActorForLayer(runtimeLibrary, layer, actorFrame, evalTime, spec.durationMs, scale);
+                if (sampledOverlay) {
+                    actorFrame = v04.blendActorFramesMasked(actorFrame, sampledOverlay.overlay, layer.mask, sampledOverlay.weight);
+                }
+            }
+            outFrame = applyActorToFrame(outFrame, actorFrame, evalTime);
+        }
+        if (hasLookAt) {
+            const activeAction = spec.actions.find((item) => evalTime >= item.startMs && (evalTime < item.startMs + item.durationMs || (evalTime === spec.durationMs && item.startMs + item.durationMs === spec.durationMs)));
+            const lookAtSpec = activeAction?.lookAt ?? spec.actor?.lookAt ?? spec.lookAt;
+            if (lookAtSpec) {
+                let targetPoint = null;
+                if (lookAtSpec.target.kind === "point") {
+                    targetPoint = { x: lookAtSpec.target.x, y: lookAtSpec.target.y };
+                }
+                else if (lookAtSpec.target.kind === "prop") {
+                    if (outFrame.prop && outFrame.prop.id === lookAtSpec.target.propId) {
+                        targetPoint = {
+                            x: outFrame.prop.x + outFrame.prop.width / 2,
+                            y: outFrame.prop.y + outFrame.prop.height / 2
+                        };
+                    }
+                }
+                else if (lookAtSpec.target.kind === "actor") {
+                    const torsoSeg = outFrame.segments.find((s) => s.id === "torso");
+                    const rFore = outFrame.segments.find((s) => s.id === "right-forearm");
+                    if (lookAtSpec.target.part === "hips" && torsoSeg) {
+                        targetPoint = { x: torsoSeg.x1, y: torsoSeg.y1 };
+                    }
+                    else if (lookAtSpec.target.part === "hand" && rFore) {
+                        targetPoint = { x: rFore.x2, y: rFore.y2 };
+                    }
+                    else {
+                        targetPoint = outFrame.head;
+                    }
+                }
+                if (targetPoint) {
+                    const looked = v04.applyProceduralLookAt(toSyntheticActor(outFrame), targetPoint, {
+                        ...(lookAtSpec.weight !== undefined ? { weight: lookAtSpec.weight } : {}),
+                        ...(lookAtSpec.headTrack !== undefined ? { headTrack: lookAtSpec.headTrack } : {}),
+                        ...(lookAtSpec.torsoTrack !== undefined ? { torsoTrack: lookAtSpec.torsoTrack } : {})
+                    });
+                    outFrame = applyActorToFrame(outFrame, looked, evalTime);
+                }
+            }
+        }
+        return outFrame;
+    };
+    if (hasLivingMotion && v04) {
+        return v04.applyLivingMotion(sampleBasePipeline, playheadT, spec.durationMs, livingOption);
+    }
+    return sampleBasePipeline(playheadT);
 })(program,timeMs,mode);};const svg=document.querySelector("#stage svg");
 const modeSelect=document.querySelector("#mode"),seek=document.querySelector("#seek"),toggle=document.querySelector("#toggle"),timecode=document.getElementById?document.getElementById("timecode"):null;
 const duration=program.spec.durationMs;

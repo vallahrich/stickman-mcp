@@ -2,9 +2,7 @@
   "id": "drag-object",
   "label": "Drag Object",
   "source": {
-    "authored": "Original world-space floor-crate drag; pull and lift-carry studied for grip, push-walk for supported transfers",
-    "dataset": "authored",
-    "provenance": "Original repository key-pose specification; see LICENSE and docs/rights.md"
+    "authored": "Original world-space floor-crate drag; pull and lift-carry studied for grip, push-walk for supported transfers"
   },
   "summary": "Grasp a teal floor crate beside the actor, lean forward and take three deliberate steps dragging it behind, stop, release and stand neutral.",
   "kind": "oneshot",

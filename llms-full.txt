@@ -1,27 +1,28 @@
-# Stickman MCP — Complete LLM & Developer Reference (v0.3.1)
+# Stickman MCP — Complete LLM & Developer Reference (v0.4.0)
 
-> Deterministic local 2D stick-figure animation and multi-scene movie engine with an 18-tool stdio MCP server. Zero AI video API cost; byte-identical SVG, HTML, GIF, MP4, and transparent VP9 WebM exports on Node.js 20+.
+> Deterministic local 2D stick-figure Living Motion animation and multi-scene movie engine with a 21-tool stdio & Streamable HTTP MCP server. Zero AI video API cost; zero-binary SVG, HTML, Lottie, SVG sprite-sheet, and Motion JSON exports plus optional GIF, MP4, and transparent VP9 WebM on Node.js 20+.
 
 - **Live site:** https://vallahrich.github.io/stickman-mcp/
 - **Repository:** https://github.com/vallahrich/stickman-mcp
-- **Release:** https://github.com/vallahrich/stickman-mcp/releases/tag/v0.3.1
+- **Release:** https://github.com/vallahrich/stickman-mcp/releases/tag/v0.4.0
 - **Runtime catalog:** 106 deterministic actions, 55 geometric vector props/add-ons, 3 strict JSON contracts (`stickman.animation/v1`, `stickman.animation/v2`, `stickman.movie/v1`).
 
 ## What Stickman MCP Solves
 
-AI coding and presentation assistants struggle to produce repeatable, lightweight technical explainer animations: generative video APIs are non-deterministic, slow, costly, and cannot guarantee legible diagrams or exact slide alignment. Stickman MCP solves this with a pure local 2D vector animation compiler and stdio MCP server:
+AI coding and presentation assistants struggle to produce repeatable, lightweight technical explainer animations: generative video APIs are non-deterministic, slow, costly, and cannot guarantee legible diagrams or exact slide alignment. Stickman MCP solves this with a pure local 2D vector animation compiler and stdio + Streamable HTTP MCP server:
 
 - **100% local & deterministic:** Same JSON input and timestamp always produces identical SVG geometry at 30 fps. No model-weight calls, no external network dependencies, zero per-render API cost.
-- **Declarative multi-actor & multi-scene authoring:** Agents write concise cue-synced beats (`stickman.animation/v2`) or multi-scene movies (`stickman.movie/v1`) with contextual backdrops (`war-room`, `datacenter`, `office`, `stage`), `auto-director` virtual camera, 2.5D `depth` planes, `spotlight: "auto"`, editorial `say`/`think`/`badge` callouts, and shared single-prop `handoffTo`.
-- **Built-in self-critique loop:** `stickman_critique` scores every scene across 6 weighted perceptual axes (`Prop Integrity`, `Spatial Continuity`, `Staging & Eye-Trace`, `Pacing & Readability`, `Kinematic Appeal`, `Cinematography`) and emits annotated SVG/PNG contact sheets so an agent can iterate until `passed: true` (`overallScore >= 8.5`).
-- **Embeddable everywhere:** Export compact self-contained HTML players, scriptless animated SVG, orthographic CAD blueprint SVG, GIF, parallel H.264 MP4, or alpha-channel transparent VP9 WebM overlays, or mount `<stickman-player controls scroll-scrub blueprint>` in web pages.
+- **Living Motion & declarative multi-scene authoring:** Agents write concise cue-synced beats (`stickman.animation/v2`) or multi-scene movies (`stickman.movie/v1`) with `livingMotion` secondary physics (`subtle`, `expressive`, `snappy`, `cartoon`), additive `layers`, dynamic `lookAt` tracking, `transitionMode: "contact-matched"`, `motionAccents`, contextual backdrops (`war-room`, `datacenter`, `office`, `stage`), `auto-director` virtual camera, 2.5D `depth` planes, `spotlight: "auto"`, editorial `say`/`think`/`badge` callouts, and shared single-prop `handoffTo`.
+- **Built-in self-critique & enhancement loop:** `stickman_critique` scores every scene across 6 weighted perceptual axes (`Prop Integrity`, `Spatial Continuity`, `Staging & Eye-Trace`, `Pacing & Readability`, `Kinematic Appeal`, `Cinematography`), and `stickman_enhance` automatically upgrades specs with Living Motion and critic-driven fixes until `passed: true` (`overallScore >= 8.5`).
+- **Embeddable everywhere (zero-binary & video):** Export zero-binary `lottie`, `spritesheet-svg`, `motion-json`, compact self-contained HTML players, scriptless animated SVG, orthographic CAD blueprint SVG, or optional GIF, parallel H.264 MP4, and alpha-channel transparent VP9 WebM overlays. Use `stickman connect <target>` for ready-to-paste client configs and framework embeds.
 
 ## Quick Install
 
 ### Option 1 — GitHub Release Tarball (No Build Needed)
 
 ```sh
-npm install ./vallahrich-stickman-mcp-0.3.1.tgz
+npm install ./vallahrich-stickman-mcp-0.4.0.tgz
+npx stickman doctor
 npx stickman discover
 npx stickman-mcp --root ./stickman-output
 ```
@@ -33,13 +34,14 @@ git clone https://github.com/vallahrich/stickman-mcp.git
 cd stickman-mcp
 npm install
 npm run build
+node dist/cli.js doctor
 node dist/cli.js discover --category presentation
 node dist/mcp.js --root ./stickman-output
 ```
 
 ## Copy-Paste MCP Server Configuration
 
-Always pass an explicit `--root` directory. All file-writing tools (`stickman_export`, `stickman_render_film`, `stickman_author_motion`) strictly confine writes to new relative paths inside `--root` and refuse overwrites, traversal, or symlinks.
+Always pass an explicit `--root` directory (and optional repeatable `--allow-root <dir>` for multi-directory workspaces). All file-writing tools (`stickman_export`, `stickman_render_film`, `stickman_author_motion`) strictly confine writes to new relative paths inside allowed roots and refuse overwrites, traversal, or symlinks. Generate configs for any client or framework with `stickman connect <target>`.
 
 ### GitHub Copilot CLI
 
@@ -77,9 +79,17 @@ claude mcp add --transport stdio stickman -- node "/path/to/stickman-mcp/dist/mc
 codex mcp add stickman -- node "/path/to/stickman-mcp/dist/mcp.js" --root "/path/to/stickman-output"
 ```
 
-## MCP Surface (18 Tools · 14 Resources · 3 Prompts)
+### Streamable HTTP MCP (`--http`)
 
-### Tools (18)
+```sh
+node "/path/to/stickman-mcp/dist/mcp.js" --http --host 127.0.0.1 --port 3847 --root "/path/to/stickman-output" --allow-root "/path/to/shared-exports"
+```
+
+Exposes `/mcp` (Streamable HTTP MCP endpoint) and `/health` (readiness probe), with optional `--cors`, `--auth-token-env`, and `--stateless`.
+
+## MCP Surface (21 Tools · 15 Resources · 4 Prompts)
+
+### Tools (21)
 
 | Tool | Group | Mode | Purpose |
 |---|---|---|---|
@@ -93,8 +103,11 @@ codex mcp add stickman -- node "/path/to/stickman-mcp/dist/mcp.js" --root "/path
 | `stickman_movie` | Choreography & Movies | Read-only | Compose a multi-scene stickman.movie/v1 program with backdrops, fade/wipe transitions, idle-tail trimming, and optional critique. |
 | `stickman_storyboard` | Review & Critique | Read-only | Render a multi-panel storyboard contact sheet (default or CAD blueprint) with bounds, overlap, and seam lint plus optional PNG. |
 | `stickman_critique` | Review & Critique | Read-only | Run 6-axis perceptual quality scoring plus annotated SVG/PNG contact sheet and human critique rubric. |
+| `stickman_enhance` | Review & Critique | Read-only | Upgrade a v1/v2 animation spec with v0.4 livingMotion, contact-matched transitions, motionAccents, and critic-driven quality fixes. |
 | `stickman_preview` | Preview & Export | Read-only | Render a single SVG frame, animated SVG, storyboard SVG, or self-contained HTML preview to stdout/tool output. |
-| `stickman_export` | Preview & Export | Writes under `--root` | Export svg-frame, svg, html, storyboard-svg, gif, mp4, or transparent webm to a new relative file under --root. |
+| `stickman_export` | Preview & Export | Writes under `--root` | Export svg-frame, svg, html, storyboard-svg, lottie, spritesheet-svg, motion-json, gif, mp4, or transparent webm to a new relative file under --root. |
+| `stickman_connect` | Setup & Diagnostics | Read-only | Generate copy-paste MCP client configs (stdio/HTTP/Docker) or framework embed snippets (React, Vue, Svelte, Next.js, Web Component, Lottie, CSS Sprite). |
+| `stickman_doctor` | Setup & Diagnostics | Read-only | Inspect Node.js, compiled dist/ status, optional rasterizer/FFmpeg availability, zero-binary export readiness, and MCP stdio/HTTP transports. |
 | `stickman_list_film_assets` | Continuous Films | Read-only | List mechanically qualified film motion IDs, kits, headwear, places, set props, overlay primitives, and join count. |
 | `stickman_check_join` | Continuous Films | Read-only | Check film-scale hard-join continuity cost and suggested bridge length between two approved motions. |
 | `stickman_compose_film` | Continuous Films | Read-only | Validate and compose a strict JSON film recipe with automatic pose-space bridges and continuity bounds. |
@@ -102,7 +115,7 @@ codex mcp add stickman -- node "/path/to/stickman-mcp/dist/mcp.js" --root "/path
 | `stickman_author_motion` | Motion Authoring | Writes under `--root` | Author a status=draft motion from reusable pose keys with anatomy/contact/continuity gates into a new outputDir under --root. |
 | `stickman_preview_motion` | Motion Authoring | Read-only | Render a sampled PNG preview strip for a draft, candidate, or packaged motion into a new outputDir under --root. |
 
-### Resources (14)
+### Resources (15)
 
 - `stickman://catalog` — Grouped catalog of all runtime actions, clip markers, and prop metadata.
 - `stickman://schema/v1` — Strict JSON Schema for stickman.animation/v1 single-actor timelines.
@@ -118,12 +131,14 @@ codex mcp add stickman -- node "/path/to/stickman-mcp/dist/mcp.js" --root "/path
 - `stickman://templates/sports-action` — Ready-to-compile v2 hurdle -> basketball-shot -> fist-pump template.
 - `stickman://templates/incident-warroom-movie` — Ready-to-compose 3-scene stickman.movie/v1 incident war-room recovery template.
 - `stickman://templates/two-actor-handoff` — Ready-to-choreograph 2-actor shared card handoff and elevated stairs template.
+- `stickman://guides/v04-living-motion` — Reference guide for v0.4 livingMotion presets, additive motion layers, dynamic lookAt tracking, transitionMode curves, motionAccents, and zero-binary portable exports.
 
-### Prompts (3)
+### Prompts (4)
 
 - `choreograph-slide` — Step-by-step workflow to choreograph, storyboard-critique, and export a deterministic stickman slide animation.
 - `two-actor-dialogue` — Step-by-step workflow to choreograph and verify a 2-actor cue-synced stickman conversation.
 - `create-and-critique-movie` — Step-by-step workflow to compose a multi-scene movie, run Tier A + Tier B critique until >= 8.5/10, and export.
+- `create-living-animation` — Step-by-step workflow to author an expressive v0.4 layered animation with livingMotion, contact-matched transitions, motionAccents, enhance/critique loop, and zero-binary portable export.
 
 ## Export Formats
 
@@ -133,6 +148,9 @@ codex mcp add stickman -- node "/path/to/stickman-mcp/dist/mcp.js" --root "/path
 | Animated SVG | `svg` | None | Scriptless looping vector animations (GitHub READMEs, docs) |
 | Self-contained HTML | `html` | None | Interactive compact player (`< 220 KB`) with play/pause, seek, blueprint toggle |
 | Storyboard SVG | `storyboard-svg` | None | Multi-panel contact sheet (default or CAD blueprint theme) |
+| Lottie JSON | `lottie` | None (zero-binary) | Portable vector animations for Lottie web, React, iOS, and Android runtimes |
+| SVG Sprite-Sheet | `spritesheet-svg` | None (zero-binary) | Pure CSS `steps()` frame sprite atlas with zero JavaScript runtime |
+| Motion JSON | `motion-json` | None (zero-binary) | Pre-sampled per-frame skeletal joint & prop coordinates for Canvas/WebGL/game engines |
 | Animated GIF | `gif` | Optional `@resvg/resvg-js` + FFmpeg | Quick messaging, PR previews, legacy slide decks |
 | H.264 MP4 | `mp4` | Optional `@resvg/resvg-js` + FFmpeg | High-clarity silent explainer videos (parallel worker rasterization) |
 | Transparent VP9 WebM | `webm` + `transparent: true` | Optional `@resvg/resvg-js` + FFmpeg | Alpha-channel (`yuva420p`) compositing over slides or video editors |

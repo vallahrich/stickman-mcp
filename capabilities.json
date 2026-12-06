@@ -3,6 +3,10 @@
   "description": "Local deterministic stick-figure SVG/HTML animation for IT and digital-services presentations, websites and videos",
   "publication": "local-release-candidate-not-published",
   "transport": "stdio",
+  "transports": [
+    "stdio",
+    "streamable-http"
+  ],
   "contracts": [
     "stickman.animation/v1",
     "stickman.animation/v2",
@@ -129,6 +133,9 @@
     "stickman_story",
     "stickman_movie",
     "stickman_critique",
+    "stickman_enhance",
+    "stickman_connect",
+    "stickman_doctor",
     "stickman_compose_film",
     "stickman_render_film",
     "stickman_list_film_assets",
@@ -150,12 +157,14 @@
     "stickman://templates/idea-reveal",
     "stickman://templates/sports-action",
     "stickman://templates/incident-warroom-movie",
-    "stickman://templates/two-actor-handoff"
+    "stickman://templates/two-actor-handoff",
+    "stickman://guides/v04-living-motion"
   ],
   "prompts": [
     "choreograph-slide",
     "two-actor-dialogue",
-    "create-and-critique-movie"
+    "create-and-critique-movie",
+    "create-living-animation"
   ],
   "catalogue": "catalogue.json",
   "stories": "stories.json",
