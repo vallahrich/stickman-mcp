@@ -61,7 +61,7 @@ const heroMovie = composeMovie(heroMovieRaw);
 if (!heroMovie.valid || !heroMovie.movie) {
   throw new Error(`Failed to compose hero stage movie: ${JSON.stringify(heroMovie.diagnostics)}`);
 }
-await fs.writeFile(path.join(output, "hero-stage.svg"), renderMovieSvgFrame(heroMovie.movie, 28000, "normal"), "utf8");
+await fs.writeFile(path.join(output, "hero-stage.svg"), renderMovieSvgFrame(heroMovie.movie, 27500, "normal"), "utf8");
 await generateDiscoveryFiles(output, { version, releaseCandidate: candidate, repoRoot: repo, catalogue });
 await fs.copyFile(path.join(repo, "docs", "mcp-setup.md"), path.join(output, "connection-guide.md"));
 await fs.copyFile(path.join(repo, "docs", "showcase-sources.md"), path.join(output, "source-notices.md"));

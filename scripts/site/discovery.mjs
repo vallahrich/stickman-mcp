@@ -235,7 +235,7 @@ function extractSvgInner(svgMarkup, clipPrefix) {
     .replaceAll('id="scene"', `id="${clipPrefix}-scene"`);
 }
 
-async function sampleWarroomFrameInner(repoRoot, { timeMs = 28000, clipPrefix }) {
+async function sampleWarroomFrameInner(repoRoot, { timeMs = 27500, clipPrefix }) {
   const moviePath = path.join(repoRoot, "examples", "v3-incident-warroom-movie.json");
   const raw = JSON.parse(await fs.readFile(moviePath, "utf8"));
   const composed = composeMovie(raw);
@@ -250,7 +250,7 @@ export async function renderOgCardSvg(repoRoot, { version = "0.4.0" } = {}) {
   const actionCount = actionCatalog.length;
   const propCount = ADDON_TYPES.length;
   const sceneInner = await sampleWarroomFrameInner(repoRoot, {
-    timeMs: 28000,
+    timeMs: 27500,
     clipPrefix: "og"
   });
 
@@ -316,7 +316,7 @@ export async function renderHeroBannerSvg(repoRoot, { version = "0.4.0" } = {}) 
   const actionCount = actionCatalog.length;
   const propCount = ADDON_TYPES.length;
   const sceneInner = await sampleWarroomFrameInner(repoRoot, {
-    timeMs: 28000,
+    timeMs: 27500,
     clipPrefix: "hero"
   });
 

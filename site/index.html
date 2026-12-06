@@ -16,7 +16,7 @@
 <link rel="stylesheet" href="styles.css"><script src="catalogue.js" defer></script><script src="app.js" defer></script>
 </head><body>
 <div class="announce-bar" role="region" aria-label="Release announcement"><div class="announce-inner"><span class="announce-pill">NEW · v0.4.0</span><p><strong>Living Motion Engine</strong>, Streamable HTTP MCP (<code>/mcp</code>) &amp; zero-binary Lottie / Spritesheet exports.</p><a class="announce-link" href="#studio">Launch Studio &rarr;</a></div></div>
-<header class="nav"><a class="brand" href="#">Stickman<span>MCP</span></a><nav aria-label="Main navigation"><a href="#studio">Studio</a><a href="#engine">v0.4 Engine</a><a href="#showcase">Showcase</a><a href="#blueprint">Blueprints</a><a href="#catalogue">Motions</a><a href="#connect">Connect</a></nav><div class="nav-utils"><a class="nav-github" href="https://github.com/vallahrich/stickman-mcp" rel="noopener noreferrer">GitHub</a><button id="themeToggle" class="theme-toggle" type="button" aria-pressed="true" aria-label="Switch to light theme">Light</button><span class="badge">v0.4 · Deterministic MCP</span></div></header>
+<header class="nav"><a class="brand" href="#">Stickman<span>MCP</span></a><nav aria-label="Main navigation"><a href="#studio">Studio</a><a href="#showcase">Films</a><a href="#engine">v0.4 Engine</a><a href="#blueprint">Blueprints</a><a href="#catalogue">Motions</a><a href="#connect">Connect</a></nav><div class="nav-utils"><a class="nav-github" href="https://github.com/vallahrich/stickman-mcp" rel="noopener noreferrer">GitHub</a><button id="themeToggle" class="theme-toggle" type="button" aria-pressed="true" aria-label="Switch to light theme">Light</button><span class="badge">v0.4 · Deterministic MCP</span></div></header>
 <main>
 <section class="hero-band">
 <div class="hero">
@@ -24,7 +24,7 @@
     <p class="eyebrow">v0.4.0 · Living Motion Engine · stickman.movie/v1 &amp; stickman.animation/v2</p>
     <h1>Deterministic motion<br>for AI agents.</h1>
     <p class="lede">Direct multi-actor stick-figure scenes and movies with deterministic physics, 2.5D depth staging, auto-director camera, and 6-axis <code>stickman_critique</code>—served over local stdio or Streamable HTTP MCP with zero video-API cost.</p>
-    <div class="actions"><a class="primary" href="#studio">Launch v0.4 Studio</a><a class="secondary" href="#connect">Connect MCP</a><a class="secondary" href="#catalogue">Browse 106 Actions</a></div>
+    <div class="actions"><a class="primary" href="#studio">Launch v0.4 Studio</a><a class="secondary" href="#showcase">Watch Short Films</a><a class="secondary" href="#connect">Connect MCP</a></div>
     <p class="quiet hero-telemetry" id="heroStatus"></p>
   </div>
   <div class="hero-art">
@@ -40,6 +40,7 @@
 </div>
 </section>
 __STUDIO_SECTION__
+__SHOWCASE_SECTION__
 <section class="section" id="engine">
   <div class="section-heading">
     <div>
@@ -145,7 +146,6 @@ curl -s http://127.0.0.1:3847/health</pre>
     </div>
   </div>
 </section>
-__SHOWCASE_SECTION__
 __BLUEPRINT_SECTION__
 <section class="section" id="catalogue"><div class="section-heading"><div><p class="eyebrow">The motion building blocks</p><h2>Find the right gesture.</h2></div><p id="resultCount" class="quiet" aria-live="polite"></p></div><div class="filters"><label>Search<input id="search" type="search" placeholder="Try walk, presentation, laptop..." autocomplete="off"></label><label>Category<select id="category"><option value="">Every category</option></select></label><label class="check"><input id="runtimeOnly" type="checkbox"> Runtime ID available</label></div><div class="motion-options"><label>Preview motion<select id="motionMode" aria-describedby="motionModeHelp"><option value="auto">Auto (follow device)</option><option value="normal">Normal</option><option value="reduced">Reduced</option><option value="static">Static</option></select></label><p id="motionModeHelp" class="quiet" aria-live="polite">Auto follows your device preference. Reduced previews stay still until you choose Play; static shows the completed pose.</p></div><p class="quiet">Hover or focus a preview to play at 1x. Select it for controls. Reduced-motion preferences keep hover previews still.</p><div id="motionGrid" class="motion-grid"></div><p id="empty" class="empty" hidden>No matching motions. Try a different search or category.</p><aside class="scope"><strong>Preview and runtime availability are separate.</strong> The v0.4.0 runtime ships 106 deterministic actions (98 approved key-pose motions, 6 mocap baselines, and static/hold poses) plus 55 geometric runtime props/add-ons; catalogue previews also include authored specifications separately from runtime version revisions. <a href="catalogue.json">Machine-readable catalogue</a> · <a href="stories.json">Story recipes</a> · <a href="llms.txt">Agent-readable documentation</a></aside></section>
 <section class="section" id="connect"><p class="eyebrow">21 MCP tools · 15 resources incl. ui://stickman/player · 4 prompts</p><h2>Local stdio or Streamable HTTP. Your presentation.</h2><p class="lede small">Build the local checkout first. Review the setup command before adding the server to your agent. No credentials or client settings are changed by this website.</p><div class="connect-grid"><article><h3>1. Build</h3><pre>npm ci

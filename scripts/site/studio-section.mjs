@@ -64,8 +64,16 @@ async function buildPreset(repoRoot, config) {
     );
   }
 
-  const standardPayload = buildCompactPlayerPayload(target, { style: "default" });
-  const blueprintPayload = buildCompactPlayerPayload(target, { style: "blueprint" });
+  const standardPayload = buildCompactPlayerPayload(target, {
+    style: "default",
+    keyframeFps: 24,
+    posThresholdPx: 0.4
+  });
+  const blueprintPayload = buildCompactPlayerPayload(target, {
+    style: "blueprint",
+    keyframeFps: 24,
+    posThresholdPx: 0.4
+  });
 
   return {
     id: config.id,
@@ -98,7 +106,7 @@ export async function studioSection(repoRoot) {
       contractTag: "stickman.animation/v2 · 800×450 · Living Motion",
       file: "examples/v4-living-motion-showcase.json",
       kind: "animation",
-      initialMs: 1100,
+      initialMs: 750,
       summary:
         "v0.4.0 Living Motion Engine showcase: expressive secondary physics, walk-plus-wave additive arm layer, dynamic lookAt partner gaze tracking, contact-matched footstep blending, and kinetic motion accents."
     }),
@@ -108,7 +116,7 @@ export async function studioSection(repoRoot) {
       contractTag: "stickman.movie/v1 · 1280×720",
       file: "examples/v3-incident-warroom-movie.json",
       kind: "movie",
-      initialMs: 800,
+      initialMs: 1500,
       summary:
         "3-scene incident recovery movie with war-room, datacenter, and office backdrops, 2.5D depth planes, spotlight focus, auto-director camera, editorial callouts, and fade/wipe transitions."
     }),

@@ -802,7 +802,7 @@ export function sampleClipMotion(library: MotionClipLibrary, request: ClipMotion
   }
   const reportedHipHeight = request.groundY - lHip.y + (action === "jump" ? 40 * request.scale * Math.sin(Math.PI * p) ** 2 : 0);
   const reportedRootX = keyPoseTravel ? pelvis.x : stageOriginX;
-  return { rootX: reportedRootX, hipHeight: reportedHipHeight, lean: rad(poseKey.lean) * direction, head: rad(poseKey.neck), leftFoot, rightFoot, arms: { left: { upper: leftUpperAngle, bend: leftLowerAngle - leftUpperAngle }, right: { upper: rightUpperAngle, bend: rightLowerAngle - rightUpperAngle } }, phase: frameTime / Math.max(1, clip.frames.length), weight: 1, strideScale, cycles, clipName, facing: direction * facingScale, headPoint, segments, referenceHeight: 144 * unit, joints, ...(clip.poseKeys?.length ? { articulated: true } : {}) };
+  return { rootX: reportedRootX, hipHeight: reportedHipHeight, lean: rad(poseKey.lean) * direction, head: rad(poseKey.neck), leftFoot, rightFoot, arms: { left: { upper: leftUpperAngle, bend: leftLowerAngle - leftUpperAngle }, right: { upper: rightUpperAngle, bend: rightLowerAngle - rightUpperAngle } }, phase: frameTime / Math.max(1, clip.frames.length), weight: 1, strideScale, cycles, clipName, facing: direction * facingScale, headPoint, segments, referenceHeight: 144 * unit, joints, articulated: true };
 }
 
 export function hermiteDecayWeight(u: number): number {

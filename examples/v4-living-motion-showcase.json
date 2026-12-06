@@ -18,7 +18,7 @@
     {
       "id": "presenter",
       "label": "Living Motion Lead",
-      "x": "left",
+      "x": 180,
       "facing": "right",
       "color": "#0f172a",
       "accessory": "tie",
@@ -60,7 +60,7 @@
     {
       "id": "reviewer",
       "label": "Stage Partner",
-      "x": "right",
+      "x": "center-right",
       "facing": "left",
       "color": "#334155",
       "accessory": "glasses",

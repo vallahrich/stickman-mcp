@@ -1021,7 +1021,7 @@ export function sampleAnimation(
         handleX: propX + spec.prop.handle.x, handleY: spec.prop.y + spec.prop.handle.y
       } : null;
       return {
-        frame: { timeMs: t, action: "idle", x: clip.rootX, groundY, head: clip.headPoint, segments: clip.segments, prop, ...(clip.facing !== undefined ? { facing: clip.facing } : {}) },
+        frame: { timeMs: t, action: "idle", x: clip.rootX, groundY, head: clip.headPoint, segments: clip.segments, prop, ...(clip.facing !== undefined ? { facing: clip.facing } : {}), ...(clip.articulated ? { articulated: true } : {}) },
         active, previous, nextAction
       };
     }
