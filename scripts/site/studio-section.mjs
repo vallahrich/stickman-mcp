@@ -145,13 +145,11 @@ export async function studioSection(repoRoot) {
   const first = presets[0];
   const firstDurSec = (first.payloads.default.dur / 1000).toFixed(2);
   const firstInitSec = (first.initialMs / 1000).toFixed(2);
-  const firstKb = (first.htmlBytes / 1024).toFixed(1);
   const bpDefsMarkup = `${renderBlueprintPatternsSvg()}<style>${BLUEPRINT_STAGE_STYLE}</style>`;
 
   const studioBundle = {
     bpDefsMarkup,
-    axes: STUDIO_AXES,
-    presets
+    presets: presets.map(({ critique: _omitCritique, ...rest }) => rest)
   };
 
   const presetButtonsHtml = presets
@@ -161,27 +159,13 @@ export async function studioSection(repoRoot) {
     )
     .join("");
 
-  const axesHtml = STUDIO_AXES.map((axis) => {
-    const val = Number(first.critique.dimensions[axis.key] ?? 0);
-    const pct = Math.max(0, Math.min(100, Math.round((val / 10) * 100)));
-    return `<li class="studio-axis-row" data-studio-axis="${escapeHtml(axis.key)}">
-      <div class="studio-axis-head">
-        <span>${escapeHtml(axis.label)}</span>
-        <strong class="studio-axis-val">${val.toFixed(1)} / 10</strong>
-      </div>
-      <div class="studio-axis-track" role="progressbar" aria-label="${escapeHtml(axis.label)}" aria-valuemin="0" aria-valuemax="10" aria-valuenow="${val.toFixed(1)}">
-        <div class="studio-axis-fill" style="width:${pct}%"></div>
-      </div>
-    </li>`;
-  }).join("");
-
   return `<section class="section" id="studio">
   <div class="section-heading">
     <div>
-      <p class="eyebrow">v0.5.0 · 24 fps Living Motion, Camera &amp; Critique Studio</p>
-      <h2>Interactive vector player &amp; 6-axis critique.</h2>
+      <p class="eyebrow">Live Vector Studio</p>
+      <h2>Interactive scenes.</h2>
     </div>
-    <p class="quiet">Runs the shipping <code>COMPACT_CLIENT_RENDERER_JS</code> runtime directly on compiled <code>stickman.movie/v1</code> and <code>v2</code> payloads—Living Motion secondary physics, curved spines, dynamic <code>lookAt</code> gaze cues, hand glyphs, virtual camera, depth planes, spotlight, and editorial callouts with zero external requests.</p>
+    <p class="quiet">24 fps deterministic SVG — play, scrub, or switch to Blueprint CAD.</p>
   </div>
   <div class="studio-shell">
     <div class="studio-toolbar">
@@ -191,8 +175,7 @@ export async function studioSection(repoRoot) {
         <button type="button" class="studio-style-btn" data-studio-style="blueprint" aria-pressed="false">Blueprint CAD</button>
       </div>
     </div>
-    <p id="studioPresetSummary" class="quiet" aria-live="polite">${escapeHtml(first.summary)}</p>
-    <div class="studio-workspace">
+    <div class="studio-workspace studio-workspace-wide">
       <div class="studio-player-card">
         <div id="studioStage" class="studio-stage" data-studio-stage="true"></div>
         <div id="studioChapters" class="studio-chapters" aria-label="Movie scene chapters"></div>
@@ -202,21 +185,6 @@ export async function studioSection(repoRoot) {
           <output id="studioTimecode" class="metric-pill" data-timecode="true">${escapeHtml(firstInitSec)}s / ${escapeHtml(firstDurSec)}s</output>
         </div>
       </div>
-      <aside class="studio-critique-card" id="studioCritiqueCard" aria-label="Six-axis stickman_critique quality report">
-        <div class="studio-critique-head">
-          <div>
-            <p class="eyebrow">stickman_critique</p>
-            <h3>6-Axis Quality Card</h3>
-          </div>
-          <span id="studioOverallBadge" class="studio-overall-badge studio-pass" data-studio-overall="true">${first.critique.overallScore.toFixed(1)} / 10 · ${first.critique.passed ? "PASS" : "POLISH"}</span>
-        </div>
-        <div class="studio-meta-pills">
-          <span id="studioContractPill" class="metric-pill">${escapeHtml(first.contractTag)}</span>
-          <span id="studioSizePill" class="metric-pill">${escapeHtml(firstKb)} KB HTML</span>
-          <span id="studioOobPill" class="metric-pill metric-pass">${first.critique.outOfBoundsCount} out-of-bounds</span>
-        </div>
-        <ul class="studio-axes" id="studioAxes">${axesHtml}</ul>
-      </aside>
     </div>
   </div>
   <script id="studioData" type="application/json">${encodeJsonForScript(studioBundle)}</script>

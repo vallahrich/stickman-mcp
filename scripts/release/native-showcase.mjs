@@ -112,25 +112,30 @@ export async function nativeCloudHtml() {
   const html = `<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>Workload migration comparison · Native Stickman</title>
 ${detection}<style>${css}
-body{margin:0;padding:16px;background:var(--cp-bg);color:var(--cp-text)}
-main{max-width:1100px;margin:auto}h1{font-size:clamp(22px,4vw,36px);margin:8px 0}
-.stage{width:100%;background:var(--cp-surface);border:1px solid var(--cp-border);border-radius:16px}
+body{margin:0;padding:18px 20px;background:var(--cp-bg);color:var(--cp-text)}
+main{max-width:1100px;margin:auto;padding:0}
+.slide-head{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bottom:10px}
+.slide-head .eyebrow{margin:0}
+h1{font-family:var(--font-serif);font-size:clamp(22px,3.2vw,34px);font-weight:400;margin:4px 0 6px;line-height:1.1}
+#message{margin:0 0 12px;font-size:14.5px;color:var(--cp-text-muted);line-height:1.45}
+.stage{display:block;width:100%;background:var(--cp-surface);border:1px solid var(--cp-border-strong);border-radius:6px}
 .mobile-evidence{display:none}
-@media(max-width:600px){.stage{display:none}.mobile-evidence{display:grid;gap:12px;padding:16px;border:1px solid var(--cp-border);border-radius:16px;background:var(--cp-surface)}.mobile-evidence li{font-size:18px;line-height:1.5}}
-.controls{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:16px 0}
-input[type=range]{flex:1;min-width:160px;accent-color:var(--cp-accent)}
-button{border:1px solid var(--cp-border-strong);border-radius:.625rem;padding:8px 16px;background:var(--cp-surface);color:var(--cp-text)}
-</style></head><body><main><p class="eyebrow">Workload migration comparison · Original native Stickman example</p>
+@media(max-width:600px){.stage{display:none}.mobile-evidence{display:grid;gap:10px;padding:16px;border:1px solid var(--cp-border);border-radius:6px;background:var(--cp-surface);margin:0}.mobile-evidence li{font-size:18px;line-height:1.5}}
+.controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 0 0}
+.controls label{display:none}
+input[type=range]{flex:1;min-width:160px;accent-color:var(--cp-accent);border:0;background:transparent;padding:4px 0}
+button{font-family:var(--font-mono);font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;border:1px solid var(--cp-border-strong);border-radius:4px;padding:8px 16px;background:var(--cp-surface);color:var(--cp-text)}
+#play{background:var(--cp-accent);color:var(--cp-accent-fg);border-color:var(--cp-accent)}
+#play:hover{background:var(--cp-accent-hover);border-color:var(--cp-accent-hover)}
+#position{font-family:var(--font-mono);font-size:12px;color:var(--cp-text-muted);font-variant-numeric:tabular-nums;padding:4px 9px;border:1px solid var(--cp-border);border-radius:4px;background:var(--cp-surface-soft)}
+</style></head><body><main>
+<div class="slide-head"><p class="eyebrow">Workload migration comparison · Native Stickman</p></div>
 <h1 id="heading">Should this workload move?</h1><p id="message" aria-live="polite"></p>
 <svg id="stage" class="stage" viewBox="0 0 1000 420" role="img" aria-label="Stickman explains workload migration evidence"><g id="back"></g><g id="diagram"></g><g id="actor"></g><g id="front"></g></svg>
 <ul id="mobileEvidence" class="mobile-evidence" aria-label="Workload comparison summary"></ul>
 <div class="controls"><button id="play" type="button">Play</button><button id="restart" type="button">Restart</button>
 <label for="seek">Position</label><input id="seek" type="range" min="0" max="${data.framesTotal - 1}" value="0" step="1"><output id="position" for="seek"></output></div>
-<details><summary>About this example and sources</summary>
-<p class="quiet">Illustrative workload only, not customer telemetry, pricing or a savings claim. Cloud is not automatically cheaper.
-Time-box a pilot, measure requirements and total cost, retain rollback, then decide.</p>
-<p class="quiet">This example uses only Stickman's own engine, diagrams, choreography and playback shell. No external presentation runtime.</p>
-</details></main><script id="native-data" type="application/json">${json}</script><script>
+</main><script id="native-data" type="application/json">${json}</script><script>
 "use strict";
 const film=JSON.parse(document.getElementById("native-data").textContent);
 const $=id=>document.getElementById(id);
@@ -153,7 +158,7 @@ function stop(){playing=false;cancelAnimationFrame(raf);draw();}
 function tick(time){if(!playing)return;frame=start+(time-t0)*30/1000;if(frame>=film.framesTotal-1){frame=film.framesTotal-1;stop();return;}draw();raf=requestAnimationFrame(tick);}
 $("play").onclick=()=>{if(playing){stop();return;}if(frame>=film.framesTotal-1)frame=0;start=frame;t0=performance.now();playing=true;if(window.parent!==window){try{window.parent.postMessage({type:"stickman:play"},location.origin||"*");}catch{}}draw();raf=requestAnimationFrame(tick);};
 $("restart").onclick=()=>{frame=0;stop();};$("seek").oninput=()=>{frame=Number($("seek").value);stop();};
-window.addEventListener("message",e=>{if(e.data?.type==="stickman:pause")stop();else if(e.data?.type==="stickman:play"&&!playing)$("play").click();});
+window.addEventListener("message",e=>{if(e.data?.type==="stickman:pause")stop();else if(e.data?.type==="stickman:play"&&!playing)$("play").click();else if(e.data?.type==="stickman:theme"&&(e.data.theme==="light"||e.data.theme==="dark"))document.documentElement.setAttribute("data-theme",e.data.theme);});
 matchMedia("(prefers-reduced-motion: reduce)").addEventListener("change",()=>stop());
 document.addEventListener("visibilitychange",()=>{if(document.hidden)stop();});
 draw();

@@ -21,16 +21,16 @@
 <section class="hero-band">
 <div class="hero">
   <div class="hero-copy">
-    <p class="eyebrow">v0.5.0 · 200 Human-Naturalized Actions · Living Motion Engine</p>
+    <p class="eyebrow">v0.5.0 · 200 Actions · Local &amp; HTTP MCP</p>
     <h1>Deterministic motion<br>for AI agents.</h1>
-    <p class="lede">Direct multi-actor stick-figure scenes and movies with 200 biomechanically naturalized actions, articulated limbs, 2.5D depth staging, auto-director camera, and 6-axis <code>stickman_critique</code>—served over local stdio or Streamable HTTP MCP with zero video-API cost.</p>
-    <div class="actions"><a class="primary" href="#studio">Launch v0.5 Studio</a><a class="secondary" href="#showcase">Watch Short Films</a><a class="secondary" href="#catalogue">Browse 200 Motions</a></div>
-    <p class="quiet hero-telemetry" id="heroStatus"></p>
+    <p class="lede">200 human-naturalized stick-figure actions, multi-scene vector movies, and zero-binary exports—running locally at 30 fps.</p>
+    <div class="actions"><a class="primary" href="#studio">Launch Studio</a><a class="secondary" href="#showcase">Watch Films</a><a class="secondary" href="#catalogue">200 Motions</a></div>
+    <p class="quiet hero-telemetry" id="heroStatus" hidden></p>
   </div>
   <div class="hero-art">
     <div class="stage-chrome"><span class="stage-dot"></span><span class="stage-title">stickman.movie/v1 · 1280×720 · 30 fps</span><span class="stage-pill">DETERMINISTIC</span></div>
-    <img src="hero-stage.svg" alt="Multi-actor v0.4 stick-figure scene with 2.5D depth planes, virtual camera framing, and editorial callouts">
-    <div class="hero-stats" aria-label="v0.4.0 runtime highlights">
+    <img src="hero-stage.svg" alt="Multi-actor stick-figure scene with 2.5D depth planes and virtual camera framing">
+    <div class="hero-stats" aria-label="Runtime highlights">
       <div><strong>200</strong><span>Runtime actions</span></div>
       <div><strong>55</strong><span>Geometric props</span></div>
       <div><strong>21</strong><span>MCP tools</span></div>
@@ -44,28 +44,21 @@ __SHOWCASE_SECTION__
 <section class="section" id="engine">
   <div class="section-heading">
     <div>
-      <p class="eyebrow">v0.4.0 Architecture · Single Deterministic Runtime</p>
-      <h2>Everything agents need to animate.</h2>
+      <p class="eyebrow">Architecture</p>
+      <h2>One deterministic engine.</h2>
     </div>
-    <p class="quiet">Compose, enhance, critique, and export from one pure TypeScript engine with zero external runtime calls.</p>
   </div>
   <div class="pillar-shell">
-    <div class="pillar-tabs" role="group" aria-label="v0.4 engine capabilities">
+    <div class="pillar-tabs" role="group" aria-label="Engine capabilities">
       <button type="button" class="pillar-tab" data-pillar-tab="living" aria-pressed="true"><span class="pillar-idx">01</span>Living Motion</button>
-      <button type="button" class="pillar-tab" data-pillar-tab="direct" aria-pressed="false"><span class="pillar-idx">02</span>Direct &amp; Critique</button>
-      <button type="button" class="pillar-tab" data-pillar-tab="export" aria-pressed="false"><span class="pillar-idx">03</span>Zero-Binary Export</button>
-      <button type="button" class="pillar-tab" data-pillar-tab="mcp" aria-pressed="false"><span class="pillar-idx">04</span>Local &amp; HTTP MCP</button>
+      <button type="button" class="pillar-tab" data-pillar-tab="direct" aria-pressed="false"><span class="pillar-idx">02</span>Movies &amp; Camera</button>
+      <button type="button" class="pillar-tab" data-pillar-tab="export" aria-pressed="false"><span class="pillar-idx">03</span>Portable Export</button>
+      <button type="button" class="pillar-tab" data-pillar-tab="mcp" aria-pressed="false"><span class="pillar-idx">04</span>Stdio &amp; HTTP MCP</button>
     </div>
     <div class="pillar-panel" data-pillar-panel="living">
       <div class="pillar-copy">
-        <p class="eyebrow">01 · Secondary Physics &amp; Layers</p>
-        <h3>Expressive motion without keyframe drudgery.</h3>
-        <p class="quiet">Attach deterministic <code>livingMotion</code> physics presets (<code>subtle</code>, <code>expressive</code>, <code>snappy</code>, <code>cartoon</code>), blend body-region <code>layers</code> (walk while waving), track partners with dynamic <code>lookAt</code>, bridge strides with <code>transitionMode: "contact-matched"</code>, and emit crisp procedural <code>motionAccents</code>.</p>
-        <ul class="pillar-specs">
-          <li><strong>Two-bone IK</strong> eliminates thigh collapse on walk, run, jump, and stop clips</li>
-          <li><strong>Composable masks</strong> layer <code>rightArm</code>, <code>leftArm</code>, <code>upperBody</code>, or <code>head</code> over base locomotion</li>
-          <li><strong>One-call upgrade</strong> via <code>stickman_enhance</code> or <code>stickman enhance</code></li>
-        </ul>
+        <h3>Natural physics, layers &amp; gaze.</h3>
+        <p class="quiet">Secondary physics (<code>livingMotion</code>), additive arm <code>layers</code>, dynamic <code>lookAt</code>, and contact-matched transitions across 200 actions.</p>
       </div>
       <div class="pillar-code">
         <div class="code-chrome"><span class="stage-dot"></span><span>examples/v4-living-motion-showcase.json</span></div>
@@ -88,72 +81,49 @@ __SHOWCASE_SECTION__
     </div>
     <div class="pillar-panel" data-pillar-panel="direct" hidden>
       <div class="pillar-copy">
-        <p class="eyebrow">02 · Multi-Scene Movies &amp; 6-Axis Critic</p>
-        <h3>Direct scenes. Verify before export.</h3>
-        <p class="quiet">Sequence multi-scene <code>stickman.movie/v1</code> stories across contextual vector backdrops (<code>war-room</code>, <code>datacenter</code>, <code>office</code>, <code>stage</code>) with fade/wipe transitions, 2.5D depth planes, spotlight focus, and shared prop handoffs. Grade every frame automatically with 6-axis <code>stickman_critique</code>.</p>
-        <ul class="pillar-specs">
-          <li><strong>Adaptive boundary critic v2</strong> flags bounds, overlap, seam steps, and clutter before render</li>
-          <li><strong>Interactive MCP App</strong> previews scenes inline via <code>ui://stickman/player</code></li>
-          <li><strong>Auto-director camera</strong> tracks active speakers and action beats deterministically</li>
-        </ul>
+        <h3>Multi-scene movies &amp; auto-director.</h3>
+        <p class="quiet">Sequence <code>stickman.movie/v1</code> scenes with backdrops, fade/wipe transitions, 2.5D depth planes, spotlight focus, and auto-director framing.</p>
       </div>
       <div class="pillar-code">
-        <div class="code-chrome"><span class="stage-dot"></span><span>agent-loop · direct → enhance → critique</span></div>
+        <div class="code-chrome"><span class="stage-dot"></span><span>workflow · compose → export</span></div>
 <pre>1. stickman_choreograph  → build multi-actor v2 beats
 2. stickman_movie        → sequence scenes + transitions
-3. stickman_enhance      → apply livingMotion + fixes
-4. stickman_critique     → verify 6 axes &amp; passed: true
-5. stickman_export       → write SVG / HTML / Lottie / WebM</pre>
+3. stickman_enhance      → apply livingMotion + physics
+4. stickman_export       → write SVG / HTML / Lottie / WebM</pre>
       </div>
     </div>
     <div class="pillar-panel" data-pillar-panel="export" hidden>
       <div class="pillar-copy">
-        <p class="eyebrow">03 · Pure TypeScript Portable Formats</p>
-        <h3>Ship anywhere—even without native binaries.</h3>
-        <p class="quiet">Export pure-TypeScript <code>lottie</code>, <code>spritesheet-svg</code>, <code>motion-json</code>, <code>svg</code>, <code>html</code>, and <code>storyboard-svg</code> with zero native dependencies. Add optional rasterizer/FFmpeg binaries when you also want <code>gif</code>, parallel H.264 <code>mp4</code>, or alpha-channel VP9 <code>webm</code> overlays.</p>
-        <ul class="pillar-specs">
-          <li><strong>Lottie JSON</strong> drops straight into React, iOS, Android, and Webflow players</li>
-          <li><strong>SVG Spritesheets</strong> pair with generated CSS keyframe strips for zero-JS embeds</li>
-          <li><strong>Transparent WebM</strong> composites cleanly over slides and screen recordings</li>
-        </ul>
+        <h3>Zero-binary portable formats.</h3>
+        <p class="quiet">Export pure TypeScript <code>lottie</code>, <code>spritesheet-svg</code>, <code>motion-json</code>, <code>svg</code>, and <code>html</code>—plus optional <code>gif</code>, <code>mp4</code>, and transparent <code>webm</code>.</p>
       </div>
       <div class="pillar-code">
-        <div class="code-chrome"><span class="stage-dot"></span><span>cli · zero-binary portable export</span></div>
+        <div class="code-chrome"><span class="stage-dot"></span><span>cli · portable export</span></div>
 <pre>stickman export scene.json --format lottie -o out/hero.lottie.json
 stickman export scene.json --format spritesheet-svg -o out/sheet.svg
-stickman export scene.json --format motion-json -o out/frames.json
 stickman export movie.json --format webm --transparent -o out/overlay.webm</pre>
       </div>
     </div>
     <div class="pillar-panel" data-pillar-panel="mcp" hidden>
       <div class="pillar-copy">
-        <p class="eyebrow">04 · Local Stdio + Streamable HTTP</p>
-        <h3>21 MCP tools. Any agent client.</h3>
-        <p class="quiet">Run locally over <code>stdio</code> or expose the official Streamable HTTP MCP transport (<code>--http</code>, <code>/mcp</code>, <code>/health</code>) with Bearer auth, loopback DNS-rebinding guards, CORS, and <code>--allow-root</code> multi-root path confinement.</p>
-        <ul class="pillar-specs">
-          <li><strong>21 tools · 15 resources · 4 prompts</strong> with strict JSON Schema contracts</li>
-          <li><strong>One-command config</strong> via <code>stickman connect &lt;client&gt;</code> for Copilot, Claude, Codex, Cursor, and VS Code</li>
-          <li><strong>Environment check</strong> via <code>stickman doctor</code> and <code>stickman_doctor</code></li>
-        </ul>
+        <h3>21 MCP tools. Any client.</h3>
+        <p class="quiet">Run locally over <code>stdio</code> or Streamable HTTP (<code>--http</code>, <code>/mcp</code>, <code>/health</code>) with <code>--allow-root</code> confinement.</p>
       </div>
       <div class="pillar-code">
-        <div class="code-chrome"><span class="stage-dot"></span><span>terminal · streamable http &amp; doctor</span></div>
+        <div class="code-chrome"><span class="stage-dot"></span><span>terminal · streamable http</span></div>
 <pre>stickman doctor
-stickman-mcp --http --port 3847 --root ./output --allow-root ./slides
-stickman connect claude --transport http --port 3847
-curl -s http://127.0.0.1:3847/health</pre>
+stickman-mcp --http --port 3847 --root ./output
+stickman connect claude --transport http --port 3847</pre>
       </div>
     </div>
   </div>
 </section>
 __BLUEPRINT_SECTION__
-<section class="section" id="catalogue"><div class="section-heading"><div><p class="eyebrow">The motion building blocks</p><h2>Find the right gesture.</h2></div><p id="resultCount" class="quiet" aria-live="polite"></p></div><div class="filters"><label>Search<input id="search" type="search" placeholder="Try walk, presentation, laptop..." autocomplete="off"></label><label>Category<select id="category"><option value="">Every category</option></select></label><label class="check"><input id="runtimeOnly" type="checkbox"> Runtime ID available</label></div><div class="motion-options"><label>Preview motion<select id="motionMode" aria-describedby="motionModeHelp"><option value="auto">Auto (follow device)</option><option value="normal">Normal</option><option value="reduced">Reduced</option><option value="static">Static</option></select></label><p id="motionModeHelp" class="quiet" aria-live="polite">Auto follows your device preference. Reduced previews stay still until you choose Play; static shows the completed pose.</p></div><p class="quiet">Hover or focus a preview to play at 1x. Select it for controls. Reduced-motion preferences keep hover previews still.</p><div id="motionGrid" class="motion-grid"></div><p id="empty" class="empty" hidden>No matching motions. Try a different search or category.</p><aside class="scope"><strong>Preview and runtime availability are separate.</strong> The runtime ships 200 deterministic actions (192 approved key-pose motions, 6 mocap baselines, and static/hold poses) plus 55 geometric runtime props/add-ons; catalogue previews also include authored specifications separately from runtime version revisions. <a href="catalogue.json">Machine-readable catalogue</a> · <a href="stories.json">Story recipes</a> · <a href="llms.txt">Agent-readable documentation</a></aside></section>
-<section class="section" id="connect"><p class="eyebrow">21 MCP tools · 15 resources incl. ui://stickman/player · 4 prompts</p><h2>Local stdio or Streamable HTTP. Your presentation.</h2><p class="lede small">Build the local checkout first. Review the setup command before adding the server to your agent. No credentials or client settings are changed by this website.</p><div class="connect-grid"><article><h3>1. Build</h3><pre>npm ci
-npm run build</pre><p>Requires Node.js 20+. Includes CLI (<code>stickman doctor</code>, <code>stickman connect</code>, <code>stickman enhance</code>), stdio &amp; Streamable HTTP MCP server (<code>--http</code>, <code>/mcp</code>, <code>/health</code>), MCP App player (<code>ui://stickman/player</code>), <code>&lt;stickman-player&gt;</code> Web Component, and <code>bindScrollTimeline</code>.</p><p class="connect-foot">Local stdio &amp; Streamable HTTP (<code>--http</code>) · Multi-root confinement (<code>--allow-root</code>) · Zero external runtime requests · Deterministic 30 fps SVG/HTML/Lottie/Spritesheet-SVG/Motion-JSON/GIF/MP4/WebM.</p></article><article><h3>2. Connect</h3><div class="connect-tabs" role="group" aria-label="Connection client or transport"><button type="button" class="connect-tab" data-connect-tab="copilot" aria-pressed="true">Copilot</button><button type="button" class="connect-tab" data-connect-tab="claude" aria-pressed="false">Claude</button><button type="button" class="connect-tab" data-connect-tab="codex" aria-pressed="false">Codex</button><button type="button" class="connect-tab" data-connect-tab="http" aria-pressed="false">HTTP MCP</button></div><label>Agent<select id="agent"><option value="copilot">GitHub Copilot CLI</option><option value="claude">Claude Code</option><option value="codex">OpenAI Codex CLI</option><option value="http">HTTP MCP (Streamable HTTP)</option></select></label><label>Checkout path<input id="checkout" value="C:\Projects\stickman-mcp"></label><label>Output root<input id="outputRoot" value="C:\Projects\MyPresentation\stickman-output"></label><pre id="connectCommand"></pre><p class="connect-note">Streamable HTTP: <code>stickman-mcp --http --port 3847</code> (<code>/mcp</code>, <code>/health</code>, <code>--allow-root</code>) · Config helper: <code>stickman connect &lt;client&gt; --transport http</code> · Readiness check: <code>stickman doctor</code>.</p><div class="connect-actions"><button id="copyCommand" type="button">Copy command</button><p id="copyStatus" aria-live="polite"></p></div></article><article><h3>3. Direct, enhance &amp; critique a v0.4 scene</h3><pre>Read stickman://guides/v04-living-motion and stickman://schema/movie-v1,
-compose with stickman_choreograph or stickman_movie,
-run stickman_enhance + stickman_critique until passed: true,
-then export lottie, spritesheet-svg, motion-json, HTML, MP4, or transparent WebM.</pre><p>21 MCP tools (incl. <code>stickman_enhance</code>, <code>stickman_connect</code>, <code>stickman_doctor</code>) · 15 resources (incl. <code>ui://stickman/player</code> &amp; <code>stickman://guides/v04-living-motion</code>) · 4 prompts (<code>choreograph-slide</code>, <code>two-actor-dialogue</code>, <code>create-and-critique-movie</code>, <code>create-living-animation</code>). Export writes only inside your reviewed <code>--root</code> / <code>--allow-root</code> directories.</p><a class="connect-link" href="connection-guide.md">Setup details and limitations</a></article></div></section>
-<section class="section roadmap"><p class="eyebrow">Architecture · v0.4.0 Living Motion, Camera &amp; Critique Engine</p><h2>Living motion physics, multi-scene movies &amp; portable exports.</h2><p>Bring stick-figure scenes to life with the v0.4.0 Living Motion Engine: <code>livingMotion</code> physics presets (<code>subtle</code>, <code>expressive</code>, <code>snappy</code>, <code>cartoon</code>), additive <code>layers</code>, dynamic <code>lookAt</code> gaze tracking, <code>transitionMode: "contact-matched"</code> footstep blending, and procedural <code>motionAccents</code>—or apply them automatically with <code>stickman enhance</code>. Compose multi-scene <code>stickman.movie/v1</code> stories with contextual vector backdrops (<code>war-room</code>, <code>datacenter</code>, <code>office</code>, <code>stage</code>), fade/wipe transitions, 2.5D <code>depth</code> planes, spotlight focus, auto-director virtual camera, curved Bezier spines, hand glyphs, shared prop handoffs, and inline <code>customMotions</code>. Verify every scene with 6-axis <code>stickman_critique</code> and export zero-binary <code>lottie</code>, <code>spritesheet-svg</code>, <code>motion-json</code>, <code>svg</code>, <code>html</code>, and <code>storyboard-svg</code> alongside <code>gif</code>, parallel H.264 <code>mp4</code>, and transparent VP9 <code>webm</code> overlays over local stdio or Streamable HTTP (<code>--http</code>, <code>/mcp</code>, <code>/health</code>).</p><div class="pipeline"><span>200 runtime actions</span><span>55 geometric props</span><span>livingMotion physics</span><span>stickman.movie/v1</span><span>stickman_critique</span><span>lottie · spritesheet-svg · motion-json</span><span>stdio &amp; Streamable HTTP</span></div><p class="quiet">Every frame is a pure 30 fps function of compiled v1/v2/movie-v1 data with zero model-weight training or remote runtime calls. Catalogue previews remain distinct from runtime motion revisions, and arbitrary unscripted contact physics or cross-slide continuity remain separate qualification work.</p></section>
+<section class="section" id="catalogue"><div class="section-heading"><div><p class="eyebrow">200 Runtime Actions</p><h2>Browse the motion library.</h2></div><p id="resultCount" class="quiet" aria-live="polite"></p></div><div class="filters"><label>Search<input id="search" type="search" placeholder="Try walk, deploy, scroll, handshake..." autocomplete="off"></label><label>Category<select id="category"><option value="">Every category</option></select></label><label class="check"><input id="runtimeOnly" type="checkbox"> Runtime ID available</label></div><div class="motion-options"><label>Preview motion<select id="motionMode" aria-describedby="motionModeHelp"><option value="auto">Auto (follow device)</option><option value="normal">Normal</option><option value="reduced">Reduced</option><option value="static">Static</option></select></label><p id="motionModeHelp" class="quiet" aria-live="polite">Hover or focus any card to play at 1x. Select for full controls.</p></div><div id="motionGrid" class="motion-grid"></div><p id="empty" class="empty" hidden>No matching motions.</p><aside class="scope"><strong>Preview and runtime availability are separate.</strong> 200 runtime actions · 55 geometric props · <a href="catalogue.json">catalogue.json</a> · <a href="stories.json">stories.json</a> · <a href="llms.txt">llms.txt</a></aside></section>
+<section class="section" id="connect"><p class="eyebrow">21 MCP Tools · 15 Resources · 4 Prompts</p><h2>Connect locally.</h2><p class="lede small">Build the local checkout first. Review the setup command before adding the server to your agent. No credentials or client settings are changed by this website.</p><div class="connect-grid"><article><h3>1. Build</h3><pre>npm ci
+npm run build</pre><p class="connect-foot">Node.js 20+ · Local stdio &amp; Streamable HTTP · Deterministic 30 fps SVG / HTML / Lottie / MP4 / WebM.</p></article><article><h3>2. Connect</h3><div class="connect-tabs" role="group" aria-label="Connection client or transport"><button type="button" class="connect-tab" data-connect-tab="copilot" aria-pressed="true">Copilot</button><button type="button" class="connect-tab" data-connect-tab="claude" aria-pressed="false">Claude</button><button type="button" class="connect-tab" data-connect-tab="codex" aria-pressed="false">Codex</button><button type="button" class="connect-tab" data-connect-tab="http" aria-pressed="false">HTTP MCP</button></div><label>Agent<select id="agent"><option value="copilot">GitHub Copilot CLI</option><option value="claude">Claude Code</option><option value="codex">OpenAI Codex CLI</option><option value="http">HTTP MCP (Streamable HTTP)</option></select></label><label>Checkout path<input id="checkout" value="C:\Projects\stickman-mcp"></label><label>Output root<input id="outputRoot" value="C:\Projects\MyPresentation\stickman-output"></label><pre id="connectCommand"></pre><div class="connect-actions"><button id="copyCommand" type="button">Copy command</button><p id="copyStatus" aria-live="polite"></p></div></article><article><h3>3. Direct</h3><pre>compose with stickman_choreograph or stickman_movie,
+enhance with stickman_enhance,
+export lottie, spritesheet-svg, HTML, MP4, or WebM.</pre><a class="connect-link" href="connection-guide.md">Setup details &rarr;</a></article></div></section>
 </main><footer><span>Stickman MCP · Presentation-first vector animation</span><a href="source-notices.md">Sources &amp; notices</a><a href="capabilities.json">Capabilities</a></footer>
 <dialog id="motionDialog"><div class="dialog-heading"><h2 id="dialogTitle"></h2><button id="closeDialog" aria-label="Close motion preview">Close</button></div><label id="variantLabel">Variant<select id="previewVariant"></select></label><iframe id="fullPreview" title="Motion preview with playback controls"></iframe><p id="dialogScope"></p><a id="downloadSpec" download>Download authored motion specification</a></dialog>
 <script id="catalogueData" type="application/json">__CATALOGUE_DATA__</script>

@@ -186,7 +186,7 @@ describe("native release presentation", () => {
       // Strict video-count invariant: exactly 2 <video> elements across the entire page
       expect(await page.locator("video").count()).toBe(2);
 
-      // #studio live interactive vector player + 6-axis stickman_critique card
+      // #studio live interactive vector player (clean full-width stage, no evaluation card)
       const studio = page.locator("#studio");
       await expect(studio.isVisible()).resolves.toBe(true);
       const studioLivingBtn = page.locator("[data-studio-preset='living-motion-v4']");
@@ -195,14 +195,13 @@ describe("native release presentation", () => {
       const studioSportsBtn = page.locator("[data-studio-preset='ballistic-sports']");
       const studioBpBtn = page.locator("[data-studio-style='blueprint']");
       const studioStdBtn = page.locator("[data-studio-style='default']");
-      const studioBadge = page.locator("#studioOverallBadge");
 
       expect(await studioLivingBtn.getAttribute("aria-pressed")).toBe("true");
       expect(await studioMovieBtn.getAttribute("aria-pressed")).toBe("false");
       expect(await studioHandoffBtn.getAttribute("aria-pressed")).toBe("false");
       expect(await studioSportsBtn.getAttribute("aria-pressed")).toBe("false");
       expect(await page.locator("#studioStage svg [data-actor]").count()).toBeGreaterThanOrEqual(2);
-      expect(await page.locator("#studioAxes .studio-axis-row").count()).toBe(6);
+      expect(await page.locator("#studioCritiqueCard").count()).toBe(0);
 
       // #engine Arcade-style 4-pillar interactive tabs
       const pillarLiving = page.locator("[data-pillar-tab='living']");
@@ -215,24 +214,15 @@ describe("native release presentation", () => {
       expect(await page.locator("[data-pillar-panel='living']").isVisible()).toBe(false);
       await pillarLiving.click();
 
-      const parseCritiqueScore = (text: string | null): number => {
-        const m = /(\d+(?:\.\d+)?)\s*\/\s*10/.exec(text ?? "");
-        return m ? Number(m[1]) : 0;
-      };
-      expect(parseCritiqueScore(await studioBadge.textContent())).toBeGreaterThanOrEqual(8.5);
-      expect(await studioBadge.textContent()).toContain("PASS");
-
       await studioMovieBtn.click();
       expect(await studioMovieBtn.getAttribute("aria-pressed")).toBe("true");
       expect(await studioLivingBtn.getAttribute("aria-pressed")).toBe("false");
       expect(await page.locator("#studioStage svg [data-actor]").count()).toBeGreaterThanOrEqual(3);
       expect(await page.locator("#studioChapters .studio-chapter-btn").count()).toBe(3);
-      expect(parseCritiqueScore(await studioBadge.textContent())).toBeGreaterThanOrEqual(8.5);
 
       await studioHandoffBtn.click();
       expect(await studioHandoffBtn.getAttribute("aria-pressed")).toBe("true");
       expect(await studioMovieBtn.getAttribute("aria-pressed")).toBe("false");
-      expect(parseCritiqueScore(await studioBadge.textContent())).toBeGreaterThanOrEqual(8.5);
       expect(await page.locator("#studioStage").getAttribute("data-active-preset")).toBe("handoff-stairs");
       expect(await page.locator("#studioStage svg [data-actor]").count()).toBe(2);
 
@@ -244,7 +234,6 @@ describe("native release presentation", () => {
 
       await studioSportsBtn.click();
       expect(await studioSportsBtn.getAttribute("aria-pressed")).toBe("true");
-      expect(parseCritiqueScore(await studioBadge.textContent())).toBeGreaterThanOrEqual(8.5);
       await studioStdBtn.click();
       await studioLivingBtn.click();
 

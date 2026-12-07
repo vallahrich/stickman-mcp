@@ -124,6 +124,7 @@ new MutationObserver(() => {
   const nextTheme = currentTheme();
   activePreview?.contentWindow?.postMessage({ type: "stickman:theme", theme: nextTheme }, "*");
   $("fullPreview")?.contentWindow?.postMessage({ type: "stickman:theme", theme: nextTheme }, "*");
+  $("cloudSlide")?.contentWindow?.postMessage({ type: "stickman:theme", theme: nextTheme }, "*");
 }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
 reducedMotion.addEventListener("change", () => {
   $("motionMode").value = "auto";

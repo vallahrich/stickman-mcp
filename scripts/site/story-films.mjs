@@ -116,22 +116,23 @@ const show = (opacity, markup) => opacity <= .001 || !markup ? "" : opacity >= .
 const life = (f, frames, from = 0, until = frames, duration = 15) => ease((f - from) / duration) * (1 - ease((f - until + duration) / duration));
 
 const window = (x, y, w, h, c) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3" fill="${c["accent-soft"]}" stroke="${c.border}" stroke-width="3"/>${line(`M${x + w / 2} ${y}v${h}m${-w / 2} ${-h / 2}h${w}`, c.border, 2)}`;
-const floor = (c, width = 3) => `<rect y="540" width="1280" height="180" fill="${c.surface}"/>${line("M0 540H1280", c["border-strong"], width)}`;
-const office = c => `<rect width="1280" height="540" fill="${c.bg}"/>${window(70, 90, 200, 190, c)}${window(1010, 80, 180, 170, c)}
+const floor = (c, width = 3) => `<rect y="540" width="1280" height="180" fill="${c.surface}"/>${line("M0 540H1280", c["border-strong"], width)}${line("M0 544H1280", c.border, 1)}`;
+const stageGrid = c => `<g opacity=".22">${[160, 320, 480, 640, 800, 960, 1120].map(x => line(`M${x} 0V540`, c.border, 1)).join("")}${[135, 270, 405].map(y => line(`M0 ${y}H1280`, c.border, 1)).join("")}</g>`;
+const office = c => `<rect width="1280" height="540" fill="${c.bg}"/>${stageGrid(c)}${window(70, 90, 200, 190, c)}${window(1010, 80, 180, 170, c)}
   ${line("M1240 535v-82m-25 12 25-34 22 34m-46 20 24-27 29 27", c["border-strong"], 5)}${floor(c)}`;
 const columns = (x, y, width, height, c) => `${line(`M${x} ${y + 60}l${width / 2} -80 ${width / 2} 80Z`, c["border-strong"], 6)}
   ${[.1, .3, .5, .7, .9].map(r => `<rect x="${n(x + r * width - 12)}" y="${y + 65}" width="24" height="${height - 65}" fill="${c.surface}" stroke="${c["border-strong"]}" stroke-width="4"/>`).join("")}
   ${line(`M${x - 15} ${y + height + 5}h${width + 30}m${-width - 45} 16h${width + 60}`, c["border-strong"], 6)}`;
-const skyline = c => `<g opacity=".35"><path d="M-50 295V170l95-35 95 35v125h70V190l90-55 90 55v105h60V160h170v135h80V210l90-65 90 65v85h70V140l90-35 90 35v155h100v250H-50Z" fill="${c["accent-soft"]}"/></g>`;
+const skyline = c => `<g opacity=".45"><path d="M-50 295V170l95-35 95 35v125h70V190l90-55 90 55v105h60V160h170v135h80V210l90-65 90 65v85h70V140l90-35 90 35v155h100v250H-50Z" fill="${c["surface-soft"] ?? c["accent-soft"]}" stroke="${c.border}" stroke-width="2"/></g>`;
 export const places = {
   office,
-  city: c => `<rect width="1280" height="540" fill="${c.bg}"/>${skyline(c)}${columns(80, 250, 360, 210, c)}${floor(c, 4)}`,
-  senate: c => `<rect width="1280" height="540" fill="${c.bg}"/>${skyline(c)}${columns(175, 190, 930, 270, c)}${floor(c, 4)}`,
-  gaul: c => `<rect width="1280" height="540" fill="${c.bg}"/>
-    <path d="M-60 440Q250 100 520 380T1010 320T1490 410V540H-60Z" fill="${c["accent-soft"]}"/>
+  city: c => `<rect width="1280" height="540" fill="${c.bg}"/>${stageGrid(c)}${skyline(c)}${columns(80, 250, 360, 210, c)}${floor(c, 4)}`,
+  senate: c => `<rect width="1280" height="540" fill="${c.bg}"/>${stageGrid(c)}${skyline(c)}${columns(175, 190, 930, 270, c)}${floor(c, 4)}`,
+  gaul: c => `<rect width="1280" height="540" fill="${c.bg}"/>${stageGrid(c)}
+    <path d="M-60 440Q250 100 520 380T1010 320T1490 410V540H-60Z" fill="${c["surface-soft"] ?? c["accent-soft"]}" stroke="${c.border}" stroke-width="2"/>
     ${[160, 820, 1110].map(x => `${line(`M${x} 370v-160h90v55h-90`, c["border-strong"], 5)}${text(x + 45, 245, "ROME", 19, c.accent, 700, "middle")}`).join("")}
     ${line("M1120 525V425l70-45 70 45v100m-105 0v-60h65v60", c["border-strong"], 4)}${floor(c, 4)}`,
-  rubicon: (c, g) => `<rect width="1280" height="540" fill="${c.bg}"/><path d="M520 0Q640 190 580 355T610 540H760Q700 470 760 290T730 0Z" fill="${c["accent-soft"]}"/>
+  rubicon: (c, g) => `<rect width="1280" height="540" fill="${c.bg}"/>${stageGrid(c)}<path d="M520 0Q640 190 580 355T610 540H760Q700 470 760 290T730 0Z" fill="${c["accent-soft"]}"/>
     ${[0, 1, 2, 3, 4, 5].map(i => move(0, (g / 2 + i * 92) % 540, line("M612 0q20-9 45 0t55 0", c.accent, 3))).join("")}
     ${floor(c, 4)}${line("M560 540H790", c.accent, 7)}`
 };

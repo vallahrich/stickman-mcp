@@ -31,16 +31,15 @@ export async function showcaseSection(output) {
     await fs.access(path.join(output, "showcase", asset));
   }
   return `<section class="section" id="showcase">
-    <div class="section-heading"><div><p class="eyebrow">Animated short films &amp; interactive slide</p><h2>Two silent short films. One live slide.</h2></div><p class="quiet">Each item is under one minute at locked 30 fps. Playback is your choice.</p></div>
+    <div class="section-heading"><div><p class="eyebrow">Silent Short Films &amp; Live Slide</p><h2>Watch it in motion.</h2></div><p class="quiet">Rendered at 30 fps directly from Stickman MCP.</p></div>
     <div class="showcase-videos">${manifest.videos.map((video, index) => `<article><h3>${xml(videoRecipes[index].title)} · ${Math.ceil(video.seconds)}s</h3>
       <video controls preload="metadata" data-playback-speed="1" poster="showcase/${video.poster}?v=${xml(video.sha256 ?? "local")}" aria-label="${xml(videoRecipes[index].title)} animated story">
         <source src="showcase/${video.src}?v=${xml(video.sha256 ?? "local")}" type="video/mp4"><track kind="captions" src="showcase/${video.captions}?v=${xml(video.sha256 ?? "local")}" srclang="en" label="English">
-      </video><p class="quiet">${xml(videoRecipes[index].summary)} Current reviewed motions, full-frame scenes and short on-screen text. No audio track.</p>
+      </video>
     </article>`).join("")}</div>
-    <article class="showcase-slide"><h3>On-premises to cloud · ${manifest.slide.seconds}s</h3>
-      <p class="quiet">Compare the options, examine the evidence and plan a pilot. All numbers are illustrative.</p>
+    <article class="showcase-slide">
+      <div class="showcase-slide-head"><h3>On-premises to cloud · ${manifest.slide.seconds}s</h3><a href="showcase/on-prem-to-cloud.html?paused=1" target="_blank" rel="noopener">Full size &rarr;</a></div>
       <iframe id="cloudSlide" src="showcase/on-prem-to-cloud.html?paused=1" title="On-premises-to-cloud slide with playback controls" loading="lazy"></iframe>
-      <p><a href="showcase/on-prem-to-cloud.html?paused=1" target="_blank" rel="noopener">Open the slide at full size</a></p>
     </article>
   </section>`;
 }

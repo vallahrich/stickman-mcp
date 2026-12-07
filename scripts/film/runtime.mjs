@@ -247,7 +247,8 @@ export async function loadShowcaseResources() {
     if (error.code !== "ENOENT") throw error;
   }
   const css = await fs.readFile(path.join(repo, "site", "styles.css"), "utf8");
-  const colors = Object.fromEntries([...css.split('html[data-theme="dark"]')[0].matchAll(/--cp-([\w-]+):\s*([^;]+);/g)].map(m => [m[1], m[2].trim()]));
+  const darkBlock = css.split('html[data-theme="dark"]')[1]?.split("}")[0] ?? css;
+  const colors = Object.fromEntries([...darkBlock.matchAll(/--cp-([\w-]+):\s*([^;]+);/g)].map(m => [m[1], m[2].trim()]));
   const themeMotion = svg => svg.replace(/(fill|stroke)="(#[a-fA-F0-9]{3,8}|rgba?\([^"]+\))"/g, (_, attr, color) => {
     const pale = /^#(fff(?:fff)?|f[0-9a-f]{5}|e[0-9a-f]{5})$/i.test(color);
     const dark = /^#[0-4]/i.test(color);
