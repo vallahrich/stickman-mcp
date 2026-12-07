@@ -2,7 +2,9 @@
   "id": "seated-idle",
   "label": "Seated Idle",
   "source": {
-    "authored": "Original seated breathing loop based on the sit-down endpoint and stand-up starting pose."
+    "authored": "Original seated breathing loop based on the sit-down endpoint and stand-up starting pose.",
+    "dataset": "authored",
+    "provenance": "Original repository key-pose specification; see LICENSE and docs/rights.md"
   },
   "kind": "loop",
   "travel": "in-place",

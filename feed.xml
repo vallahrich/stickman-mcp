@@ -3,13 +3,20 @@
   <id>https://vallahrich.github.io/stickman-mcp/feed.xml</id>
   <title>Stickman MCP Releases</title>
   <subtitle>Deterministic 2D stick-figure Living Motion animation and multi-scene movie engine with a local stdio &amp; Streamable HTTP MCP server.</subtitle>
-  <updated>2026-12-07T10:30:00Z</updated>
+  <updated>2026-12-07T12:05:00Z</updated>
   <link rel="self" type="application/atom+xml" href="https://vallahrich.github.io/stickman-mcp/feed.xml"/>
   <link rel="alternate" type="text/html" href="https://vallahrich.github.io/stickman-mcp/"/>
   <author>
     <name>Stickman MCP Maintainers</name>
     <uri>https://github.com/vallahrich/stickman-mcp</uri>
   </author>
+  <entry>
+    <id>https://github.com/vallahrich/stickman-mcp/releases/tag/v0.5.1</id>
+    <title>Stickman MCP v0.5.1 — Frontal-Plane Silhouettes, Phone Call &amp; Motion Polish, Dark-Native Films &amp; Lean Site</title>
+    <updated>2026-12-07T12:05:00Z</updated>
+    <link rel="alternate" type="text/html" href="https://github.com/vallahrich/stickman-mcp/releases/tag/v0.5.1"/>
+    <summary>Refines 45+ motions across the 200-action catalog (re-authoring 31 expressive/emotional/presentation/social motions plus phone-call, fist-pump, thumbs-up, stop-hand, surprised, carry-heavy, row-boat, scan-qr, check-phone, pass-clipboard, listen-nod, read-book, count-123, debate-point, cheer, turn-around, and look-around), eliminates standing knee-buckling and backward spine bowing (99.5% 30fps runtime audit pass rate, 0 floor penetrations), upgrades Julius Caesar &amp; Open Source to dark-native films with directional gaze &amp; ground shadows, modernizes the interactive On-premises to cloud slide, and streamlines the website into a leaner, evaluation-free showcase.</summary>
+  </entry>
   <entry>
     <id>https://github.com/vallahrich/stickman-mcp/releases/tag/v0.5.0</id>
     <title>Stickman MCP v0.5.0 — 200-Action Human-Naturalized Catalog, 12-Video Biomechanics Loop &amp; Arcade Dark UI</title>
