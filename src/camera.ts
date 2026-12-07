@@ -386,8 +386,8 @@ export function buildAutoDirectorKeyframes(program: CompiledAnimation): CameraKe
     return [wideOpen];
   }
 
-  // Keep every camera pan/zoom glide >= 650ms (when timeline allows) so auto-director never whip-pans or shakes.
-  const minGlideMs = Math.min(700, Math.max(360, Math.round(durationMs * 0.14)));
+  // Keep every camera pan/zoom glide >= 950ms (when timeline allows) so auto-director never whip-pans across wide stages.
+  const minGlideMs = Math.min(1150, Math.max(420, Math.round(durationMs * 0.22)));
   const keyframes: CameraKeyframe[] = [{ ...wideOpen, holdMs: Math.min(240, Math.round(durationMs * 0.06)) }];
   const minKeyframeStep = minGlideMs;
 
