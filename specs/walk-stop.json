@@ -2,7 +2,9 @@
   "id": "walk-stop",
   "label": "Walk Stop",
   "source": {
-    "authored": "key poses"
+    "authored": "key poses",
+    "dataset": "authored",
+    "provenance": "Original repository key-pose specification; see LICENSE and docs/rights.md"
   },
   "kind": "oneshot",
   "travel": "travel",

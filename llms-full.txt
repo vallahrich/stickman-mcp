@@ -1,10 +1,10 @@
-# Stickman MCP — Complete LLM & Developer Reference (v0.5.1)
+# Stickman MCP — Complete LLM & Developer Reference (v0.5.2)
 
 > Deterministic local 2D stick-figure Living Motion animation and multi-scene movie engine with a 21-tool stdio & Streamable HTTP MCP server. Zero AI video API cost; zero-binary SVG, HTML, Lottie, SVG sprite-sheet, and Motion JSON exports plus optional GIF, MP4, and transparent VP9 WebM on Node.js 20+.
 
 - **Live site:** https://vallahrich.github.io/stickman-mcp/
 - **Repository:** https://github.com/vallahrich/stickman-mcp
-- **Release:** https://github.com/vallahrich/stickman-mcp/releases/tag/v0.5.1
+- **Release:** https://github.com/vallahrich/stickman-mcp/releases/tag/v0.5.2
 - **Runtime catalog:** 200 deterministic actions, 55 geometric vector props/add-ons, 3 strict JSON contracts (`stickman.animation/v1`, `stickman.animation/v2`, `stickman.movie/v1`).
 
 ## What Stickman MCP Solves
@@ -21,7 +21,7 @@ AI coding and presentation assistants struggle to produce repeatable, lightweigh
 ### Option 1 — GitHub Release Tarball (No Build Needed)
 
 ```sh
-npm install ./vallahrich-stickman-mcp-0.5.1.tgz
+npm install ./vallahrich-stickman-mcp-0.5.2.tgz
 npx stickman doctor
 npx stickman discover
 npx stickman-mcp --root ./stickman-output

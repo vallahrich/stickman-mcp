@@ -3,13 +3,20 @@
   <id>https://vallahrich.github.io/stickman-mcp/feed.xml</id>
   <title>Stickman MCP Releases</title>
   <subtitle>Deterministic 2D stick-figure Living Motion animation and multi-scene movie engine with a local stdio &amp; Streamable HTTP MCP server.</subtitle>
-  <updated>2026-12-07T12:05:00Z</updated>
+  <updated>2026-12-07T13:25:00Z</updated>
   <link rel="self" type="application/atom+xml" href="https://vallahrich.github.io/stickman-mcp/feed.xml"/>
   <link rel="alternate" type="text/html" href="https://vallahrich.github.io/stickman-mcp/"/>
   <author>
     <name>Stickman MCP Maintainers</name>
     <uri>https://github.com/vallahrich/stickman-mcp</uri>
   </author>
+  <entry>
+    <id>https://github.com/vallahrich/stickman-mcp/releases/tag/v0.5.2</id>
+    <title>Stickman MCP v0.5.2 — Sub-Pixel Camera Zoom, Ground-Anchored Auto-Director &amp; Smooth Contact Transitions</title>
+    <updated>2026-12-07T13:25:00Z</updated>
+    <link rel="alternate" type="text/html" href="https://github.com/vallahrich/stickman-mcp/releases/tag/v0.5.2"/>
+    <summary>Eliminates full-screen camera zoom quantization shake in the compact SVG player runtime (upgrading camera transforms to 0.0001 zoom / 0.01px pan precision for 0 jitter reversals across all scenes), anchors auto-director vertical framing to the actor&apos;s ground plane with calmer glide windows, smoothly glides opposite-pole knees during contact-matched transitions with exact thigh/shin lengths, adds 0.1px sub-pixel joint encoding and smooth front-view limb-root interpolation, removes duplicate outer ground lines in the live Studio, and syncs all Interactive scenes to 30fps.</summary>
+  </entry>
   <entry>
     <id>https://github.com/vallahrich/stickman-mcp/releases/tag/v0.5.1</id>
     <title>Stickman MCP v0.5.1 — Frontal-Plane Silhouettes, Phone Call &amp; Motion Polish, Dark-Native Films &amp; Lean Site</title>

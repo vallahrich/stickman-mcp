@@ -27,7 +27,9 @@
     "typing"
   ],
   "source": {
-    "authored": "Original seated computer frustration: type, check frozen display, slump, one restrained two-hand exasperation, release and recover."
+    "authored": "Original seated computer frustration: type, check frozen display, slump, one restrained two-hand exasperation, release and recover.",
+    "dataset": "authored",
+    "provenance": "Original repository key-pose specification; see LICENSE and docs/rights.md"
   },
   "frames": 198,
   "loop": false,

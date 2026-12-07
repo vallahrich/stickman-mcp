@@ -761,5 +761,9 @@
         "scale": 1
       }
     ]
+  },
+  "source": {
+    "dataset": "authored",
+    "provenance": "Original repository key-pose specification; see LICENSE and docs/rights.md"
   }
 }

@@ -2,12 +2,13 @@
   "id": "write-notes",
   "label": "Write Notes",
   "source": {
-    "dataset": "authored30fps",
+    "dataset": "authored",
     "file": "keypose",
     "range120": [
       0,
       0
-    ]
+    ],
+    "provenance": "Original repository key-pose specification; see LICENSE and docs/rights.md"
   },
   "kind": "oneshot",
   "travel": "in-place",
