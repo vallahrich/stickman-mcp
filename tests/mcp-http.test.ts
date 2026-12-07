@@ -70,7 +70,7 @@ describe("Streamable HTTP MCP server", () => {
     expect(healthJson).toEqual({
       ok: true,
       name: "stickman-mcp",
-      version: "0.4.0",
+      version: "0.5.0",
       transport: "streamable-http",
       mode: "stateful",
       endpoint: "/mcp",
@@ -92,7 +92,7 @@ describe("Streamable HTTP MCP server", () => {
 
     expect(transport.sessionId).toBeTruthy();
     expect(started.getActiveSessionCount()).toBe(1);
-    expect(client.getServerVersion()).toEqual({ name: "stickman-mcp", version: "0.4.0" });
+    expect(client.getServerVersion()).toEqual({ name: "stickman-mcp", version: "0.5.0" });
 
     // 3. listTools, listResources, listPrompts
     const [toolsRes, resourcesRes, promptsRes] = await Promise.all([

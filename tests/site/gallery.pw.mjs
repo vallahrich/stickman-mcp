@@ -7,8 +7,8 @@ test("rating-free release assets, truthful runtime scope and private indexing", 
   expect(catalogue.development).toBe(false);
   expect(catalogue).not.toHaveProperty("approvedCount");
   expect(catalogue).not.toHaveProperty("pending");
-  expect(catalogue.motionCount).toBe(97);
-  expect(catalogue.motions).toHaveLength(97);
+  expect(catalogue.motionCount).toBe(191);
+  expect(catalogue.motions).toHaveLength(191);
   expect(catalogue.runtimeMotionIds).toHaveLength(200);
   expect(catalogue.motions.some(m => ["dance", "roll", "sneak"].includes(m.id))).toBe(false);
   expect(catalogue.motions.find(m => m.id === "rack-server").runtimeIdAvailable).toBe(true);

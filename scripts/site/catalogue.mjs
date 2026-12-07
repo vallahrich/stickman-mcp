@@ -80,7 +80,21 @@ export function ledgerMetadata(rows) {
 
 export async function buildCatalogue(output, { development = false } = {}) {
   const rows = await loadCatalogueRows();
-  const approved = rows.filter(r => r.status === "user-approved");
+  const baseApproved = rows.filter(r => r.status === "user-approved");
+  const seenIds = new Set(rows.map(r => r.id));
+  const v05Approved = [];
+  try {
+    const specFiles = (await fs.readdir(path.join(repo, "motions", "specs"))).filter(f => f.endsWith(".json")).sort();
+    for (const file of specFiles) {
+      const spec = JSON.parse(await fs.readFile(path.join(repo, "motions", "specs", file), "utf8"));
+      if (spec.status === "user-approved" && /^V05-/.test(spec.wave ?? "") && !seenIds.has(spec.id)) {
+        v05Approved.push({ id: spec.id, status: "user-approved", family: spec.group ?? "Basic (moving & postures)", note: "v0.5.0 human-reference motion" });
+      }
+    }
+  } catch (error) {
+    if (error.code !== "ENOENT") throw error;
+  }
+  const approved = [...baseApproved, ...v05Approved];
   const ledger = ledgerMetadata(rows);
   const propsCatalog = JSON.parse(await fs.readFile(path.join(repo, "motions", "review-props.json"), "utf8"));
   const motions = [];

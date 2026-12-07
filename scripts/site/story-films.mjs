@@ -50,9 +50,9 @@ export const videoRecipes = [
       { relocate: -90, beat: "gaul" }, caesar({ walk: { to: 460, pace: 15 } }), caesar({ motion: "arms-crossed" }),
       caesar({ walk: { to: 1340, pace: 15 } }),
       { relocate: -90, beat: "rubicon" }, caesar({ walk: { to: 380, pace: 15 } }), caesar({ motion: "think" }), caesar({ walk: { to: 840, pace: 15 }, hold: 56 }),
-      caesar({ motion: "write-notes", beat: "power" }),
+      caesar({ motion: "write-scroll", beat: "power" }), caesar({ motion: "proud-chest", hold: 6 }),
       caesar({ motion: "surprised", beat: "ides" }), caesar({ motion: "fall-get-up", until: 90, fadeOut: 40 }),
-      { relocate: -90, beat: "legacy" }, { walk: { to: 560, pace: 15 } }, { motion: "present" }
+      { relocate: -90, beat: "legacy" }, { walk: { to: 560, pace: 15 } }, { motion: "proclaim-scroll", hold: 12 }
     ],
     scenes: [
       { id: "rome", title: "A Roman beginning", state: "roman-republic", place: "city",

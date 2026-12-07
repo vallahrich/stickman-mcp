@@ -37,7 +37,7 @@ const discoveryHead = buildHeadMetadata({ version, releaseCandidate: candidate }
 let html = (await fs.readFile(path.join(repo, "site", "index.html"), "utf8")).replace(/\r\n/g, "\n");
 if (candidate) {
   html = html.replace('<meta name="robots" content="noindex,nofollow">', '<meta name="robots" content="index,follow">')
-    .replace('<span class="badge">v0.4 · Deterministic MCP</span>', `<span class="badge">v${version} · Local MCP</span>`)
+    .replace('<span class="badge">v0.5 · Deterministic MCP</span>', `<span class="badge">v${version} · Local MCP</span>`)
     .replace("Build the local checkout first. Review the setup command before adding the server to your agent.", "Install the matching reviewed tarball. Point your agent at the installed package directory.")
     .replace('<h3>1. Build</h3><pre>npm ci\nnpm run build</pre>', `<h3>1. Install</h3><pre>npm install ./vallahrich-stickman-mcp-${version}.tgz\nnpx stickman discover</pre>`)
     .replace("Checkout path", "Installed package path")

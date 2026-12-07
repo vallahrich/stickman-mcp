@@ -237,6 +237,15 @@ export async function loadShowcaseResources() {
   const propsCatalog = JSON.parse(await fs.readFile(path.join(repo, "motions", "review-props.json"), "utf8"));
   const approved = new Set((await loadCatalogueRows())
     .filter(row => row.status === "user-approved").flatMap(row => [row.id, ...(variants[row.id] ?? [])]));
+  try {
+    const specFiles = (await fs.readdir(path.join(repo, "motions", "specs"))).filter(f => f.endsWith(".json"));
+    for (const file of specFiles) {
+      const spec = JSON.parse(await fs.readFile(path.join(repo, "motions", "specs", file), "utf8"));
+      if (spec.status === "user-approved" && /^V05-/.test(spec.wave ?? "")) approved.add(spec.id);
+    }
+  } catch (error) {
+    if (error.code !== "ENOENT") throw error;
+  }
   const css = await fs.readFile(path.join(repo, "site", "styles.css"), "utf8");
   const colors = Object.fromEntries([...css.split('html[data-theme="dark"]')[0].matchAll(/--cp-([\w-]+):\s*([^;]+);/g)].map(m => [m[1], m[2].trim()]));
   const themeMotion = svg => svg.replace(/(fill|stroke)="(#[a-fA-F0-9]{3,8}|rgba?\([^"]+\))"/g, (_, attr, color) => {

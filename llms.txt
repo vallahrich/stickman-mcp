@@ -2,19 +2,19 @@
 
 > Deterministic local 2D stick-figure animation and multi-scene movie engine with a 21-tool stdio & Streamable HTTP MCP server on Node.js 20+.
 
-Stickman MCP v0.4.0 compiles strict JSON (`stickman.animation/v1`, `stickman.animation/v2`, `stickman.movie/v1`) into 30 fps vector animations and silent explainer movies with 106 runtime actions, 55 geometric props, zero-binary exports (`svg`, `html`, `lottie`, `spritesheet-svg`, `motion-json`), and optional `gif`/`mp4`/transparent `webm` output.
+Stickman MCP v0.5.0 compiles strict JSON (`stickman.animation/v1`, `stickman.animation/v2`, `stickman.movie/v1`) into 30 fps vector animations and silent explainer movies with 200 runtime actions, 55 geometric props, human-video-informed natural biomechanics, zero-binary exports (`svg`, `html`, `lottie`, `spritesheet-svg`, `motion-json`), and optional `gif`/`mp4`/transparent `webm` output.
 
-## v0.4.0 Summary
+## v0.5.0 Summary
 
-- **Living Motion Engine:** `livingMotion` secondary physics, additive body-region `layers`, procedural `lookAt` tracking, contact-matched `transitionMode`, and `motionAccents`.
-- **Dual-Transport MCP:** Local `stdio` and Streamable HTTP (`--http`, `/mcp`, `/health`, `--cors`, `--auth-token`, `--stateless`) with `--allow-root` directory confinement.
-- **Critique, Setup & Exports:** `stickman_critique` / `stickman_enhance` scoring loop, `stickman connect` (7 MCP clients, 8 framework embeds), `stickman doctor`, and zero-binary Lottie / SVG sprite-sheet / Motion JSON exports.
+- **200-Action Human-Naturalized Catalog:** Expanded from 106 → 200 runtime actions (+94 new motions across IT & Engineering, Two-Actor & Social, Presentation, Expressive Emotions, and Narrative/Historical), naturalized via closed-loop analysis of 12 quality-gated open-license human reference videos (`npm run motions:improve-all`) inside a 70%-smaller compact library.
+- **Living Motion Engine:** `livingMotion` secondary physics, articulated limbs across all motions, front-view 2D silhouette IK floor, additive body-region `layers`, procedural `lookAt` tracking, contact-matched `transitionMode`, and `motionAccents`.
+- **Dual-Transport MCP & Portable Exports:** Local `stdio` and Streamable HTTP (`--http`, `/mcp`, `/health`) with `--allow-root` confinement, `category`/`group`/`tags` on `stickman_discover`, `stickman_critique` / `stickman_enhance`, `stickman connect`, `stickman doctor`, and zero-binary Lottie / SVG sprite-sheet / Motion JSON exports.
 
 ## Live Site & Machine-Readable Endpoints
 
-- [Live Gallery & Studio](https://vallahrich.github.io/stickman-mcp/): Vector player, 6-axis critique view, CAD blueprints, and 97-motion gallery.
+- [Live Gallery & Studio](https://vallahrich.github.io/stickman-mcp/): Arcade-inspired dark UI, 24 fps interactive vector Studio, re-rendered Roman & Open Source short films, 6-axis critique view, CAD blueprints, and 191-motion gallery.
 - [Full Reference (llms-full.txt)](https://vallahrich.github.io/stickman-mcp/llms-full.txt): Installation, MCP client configs, all 21 tools, 15 resources, 4 prompts, and JSON examples.
-- [Release Feed (Atom XML)](https://vallahrich.github.io/stickman-mcp/feed.xml): Release history from v0.1.0 through v0.4.0.
+- [Release Feed (Atom XML)](https://vallahrich.github.io/stickman-mcp/feed.xml): Release history from v0.1.0 through v0.5.0.
 - [Capabilities Manifest (JSON)](https://vallahrich.github.io/stickman-mcp/capabilities.json): Transports, contracts, runtime action IDs, tools, resources, and prompts.
 - [Motion Catalogue (JSON)](https://vallahrich.github.io/stickman-mcp/catalogue.json): Structured motion catalog and runtime ID availability.
 - [Combined IT Story Recipes (JSON)](https://vallahrich.github.io/stickman-mcp/stories.json): Executable IT narratives and host cues.
@@ -22,7 +22,7 @@ Stickman MCP v0.4.0 compiles strict JSON (`stickman.animation/v1`, `stickman.ani
 ## Source & Releases
 
 - [GitHub Repository](https://github.com/vallahrich/stickman-mcp): Source, CLI, TypeScript library, and MCP server (branch `vallahrich-stickman-mcp-engine`).
-- [Releases (v0.4.0)](https://github.com/vallahrich/stickman-mcp/releases/tag/v0.4.0): Tarball (`vallahrich-stickman-mcp-0.4.0.tgz`) and offline site archive.
+- [Releases (v0.5.0)](https://github.com/vallahrich/stickman-mcp/releases/tag/v0.5.0): Tarball (`vallahrich-stickman-mcp-0.5.0.tgz`) and offline site archive.
 - [README](https://github.com/vallahrich/stickman-mcp/blob/vallahrich-stickman-mcp-engine/README.md): Quick start, MCP configs, capabilities, and scope.
 
 ## Documentation

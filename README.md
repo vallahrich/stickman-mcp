@@ -2,27 +2,27 @@
 
 # Stickman MCP
 
-[![Release v0.4.0](https://img.shields.io/badge/release-v0.4.0-b11f4b)](https://github.com/vallahrich/stickman-mcp/releases/tag/v0.4.0)
+[![Release v0.5.0](https://img.shields.io/badge/release-v0.5.0-c3ff00?labelColor=09090b)](https://github.com/vallahrich/stickman-mcp/releases/tag/v0.5.0)
 [![License: MIT + NOTICE](https://img.shields.io/badge/license-MIT%20%2B%20NOTICE-242424)](LICENSE)
 [![Node.js 20+](https://img.shields.io/badge/node-20%2B-16a34a)](package.json)
 [![Live Gallery](https://img.shields.io/badge/live_gallery-GitHub_Pages-0078d4)](https://vallahrich.github.io/stickman-mcp/)
-[![106 Motions · 55 Props](https://img.shields.io/badge/runtime-106_motions_%C2%B7_55_props-5c5c5c)](https://vallahrich.github.io/stickman-mcp/#catalogue)
+[![200 Motions · 55 Props](https://img.shields.io/badge/runtime-200_motions_%C2%B7_55_props-5c5c5c)](https://vallahrich.github.io/stickman-mcp/#catalogue)
 
 **Stickman MCP** is a deterministic local 2D stick-figure animation and multi-scene movie engine with a 21-tool stdio and Streamable HTTP MCP server on Node.js 20+.
 
 > Every frame is a pure 30 fps function of validated JSON (`stickman.animation/v1`, `stickman.animation/v2`, or `stickman.movie/v1`)—no video AI API calls, remote renderers, or hidden network requests.
-> Browse the [live studio & 97-motion gallery](https://vallahrich.github.io/stickman-mcp/), or inspect [llms.txt](llms.txt) and [server.json](server.json).
+> Browse the [live studio & 191-motion gallery](https://vallahrich.github.io/stickman-mcp/), or inspect [llms.txt](llms.txt) and [server.json](server.json).
 
 ---
 
 ## Quick Start
 
-### Option A — Install from the `v0.4.0` GitHub Release (no build required)
+### Option A — Install from the `v0.5.0` GitHub Release (no build required)
 
-Download `vallahrich-stickman-mcp-0.4.0.tgz` from the [v0.4.0 release](https://github.com/vallahrich/stickman-mcp/releases/tag/v0.4.0):
+Download `vallahrich-stickman-mcp-0.5.0.tgz` from the [v0.5.0 release](https://github.com/vallahrich/stickman-mcp/releases/tag/v0.5.0):
 
 ```sh
-npm install ./vallahrich-stickman-mcp-0.4.0.tgz
+npm install ./vallahrich-stickman-mcp-0.5.0.tgz
 npx stickman doctor
 npx stickman connect vscode --root ./stickman-output
 npx stickman-mcp --root ./stickman-output

@@ -84,14 +84,14 @@ describe("G1 machine-readable discovery assets & repo standards", () => {
     assertWellFormedXml(feed, "feed");
     expect(feed).toContain('xmlns="http://www.w3.org/2005/Atom"');
     expect(feed).toContain("<id>https://vallahrich.github.io/stickman-mcp/feed.xml</id>");
-    for (const tag of ["v0.4.0", "v0.3.1", "v0.3.0", "v0.2.2", "v0.2.1", "v0.2.0", "v0.1.0"]) {
+    for (const tag of ["v0.5.0", "v0.4.0", "v0.3.1", "v0.3.0", "v0.2.2", "v0.2.1", "v0.2.0", "v0.1.0"]) {
       expect(feed).toContain(`releases/tag/${tag}`);
     }
 
-    // Newer versions (e.g. 0.4.1) prepend automatically while preserving history
-    const nextFeed = buildAtomFeedXml({ version: "0.4.1" });
+    // Newer versions (e.g. 0.5.1) prepend automatically while preserving history
+    const nextFeed = buildAtomFeedXml({ version: "0.5.1" });
     assertWellFormedXml(nextFeed, "feed");
-    expect(nextFeed.indexOf("releases/tag/v0.4.1")).toBeLessThan(nextFeed.indexOf("releases/tag/v0.4.0"));
+    expect(nextFeed.indexOf("releases/tag/v0.5.1")).toBeLessThan(nextFeed.indexOf("releases/tag/v0.5.0"));
 
     // 4. robots.txt welcomes search/AI bots in release-candidate mode and disallows in dev mode
     const rcRobots = await readFile(join(outDir, "robots.txt"), "utf8");

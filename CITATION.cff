@@ -6,17 +6,18 @@ authors:
   - name: "Stickman MCP Contributors"
     alias: "vallahrich"
     website: "https://github.com/vallahrich/stickman-mcp"
-version: "0.4.0"
-date-released: "2026-12-03"
+version: "0.5.0"
+date-released: "2026-12-07"
 repository-code: "https://github.com/vallahrich/stickman-mcp"
 url: "https://vallahrich.github.io/stickman-mcp/"
 license: MIT
 abstract: >-
   A deterministic local 2D stick-figure Living Motion animation and multi-scene
   movie engine with a 21-tool stdio and Streamable HTTP Model Context Protocol
-  (MCP) server, 106 runtime actions, 55 geometric props, adaptive 6-axis
-  perceptual critique, and zero-binary SVG/HTML/Lottie/SVG sprite-sheet/Motion
-  JSON plus optional GIF/MP4/transparent WebM export.
+  (MCP) server, 200 runtime actions, 55 geometric props, human-video
+  biomechanics naturalization, adaptive 6-axis perceptual critique, and
+  zero-binary SVG/HTML/Lottie/SVG sprite-sheet/Motion JSON plus optional
+  GIF/MP4/transparent WebM export.
 keywords:
   - stickman
   - stick-figure

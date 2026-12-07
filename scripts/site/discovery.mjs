@@ -63,6 +63,13 @@ export const MCP_PROMPTS = Object.freeze([
 
 const RELEASE_HISTORY = Object.freeze([
   {
+    version: "0.5.0",
+    updated: "2026-12-07T10:30:00Z",
+    title: "Stickman MCP v0.5.0 — 200-Action Human-Naturalized Catalog, 12-Video Biomechanics Loop & Arcade Dark UI",
+    summary:
+      "Expands the shipping catalog from 106 to 200 deterministic runtime actions (+94 new motions across IT & Engineering, Two-Actor & Social, Presentation, Expressive Emotions, and Narrative/Historical) inside a 70%-smaller compact library, closes a 12-video open-license human biomechanics feedback loop upgrading 96 motions (+21.7 pelvis weight-shift, +7.9 Gestures & emotions naturalism), introduces articulated limbs across all motions and a front-view 2D silhouette IK floor, surfaces category/group/tags on stickman_discover, re-renders the Julius Caesar & Open Source short films with v0.5.0 motions, and launches the Arcade-inspired dark website with a 24fps Studio and 191-motion interactive gallery."
+  },
+  {
     version: "0.4.0",
     updated: "2026-12-03T18:00:00Z",
     title: "Stickman MCP v0.4.0 — Living Motion Engine, Streamable HTTP MCP & Zero-Binary Portable Exports",
