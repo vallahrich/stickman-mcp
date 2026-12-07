@@ -397,3 +397,27 @@ MCP stdio/Streamable HTTP, connect, design-system, and discovery suites), and al
 outside-checkout install/MCP/CLI tests in `tests/release.test.ts` via
 `STICKMAN_CANDIDATE_TARBALL=.release-local/0.4.0/vallahrich-stickman-mcp-0.4.0.tgz`.
 
+## Verified release: 0.5.0 (2026-12-07)
+
+Built from clean committed source `b3fcd12` and verified in `.release-local/0.5.0/`:
+
+| Artifact | Bytes | SHA-256 |
+| --- | ---: | --- |
+| `vallahrich-stickman-mcp-0.5.0.tgz` | 873,144 | `5b4a6cfa18adcb9ce884bd5ffda7b7f4f277befb9943b4b222bea6dd1611d465` |
+| `stickman-source-0.5.0.zip` | 7,008,460 | `790bd01c550c601e42b52dee366c5958e738bcd8a573f680cbc73ff13345171f` |
+| `stickman-site-0.5.0.zip` | 68,204,963 | `43b7afad9756d297f83dc98e48a9a103266c27de0c7a93625070fdc9784c5d10` |
+| `provenance.json` | 134,568 | `a34cea78458862430ca6f0aa5f9e1d108b1160f5b3efc53fde8968f927bb098b` |
+| `showcase/open-source.mp4` (v0.5.0 human-naturalized render) | 1,531,336 | `32767c25ff3613139e54aab6d43502bf9477056494e7e45f476fabac0df3df8e` |
+| `showcase/julius-caesar.mp4` (v0.5.0 Roman scroll + human-naturalized render) | 4,509,737 | `de6066ec965500eb9c5ca575bff9079ebe14dfdbcfca252243f248ddda0bad06` |
+
+Verified with `npm run build`, `npm run typecheck`, `npm run design:check` (`valid: true`),
+`npm run motions:check` (198 clips: 192 key-pose + 6 baselines),
+`npm run motions:audit` (200/200 valid, 0 floor penetrations, 96.5% clean),
+`npm run motions:improve-all` (96 specs upgraded via 12-video open-license human corpus;
+overall naturalism 71.0 → 76.6, Gestures & emotions 74.3 → 82.2),
+`npm run release:check` (`ready: true`), all 6 outside-checkout install/MCP/CLI
+tests in `tests/release.test.ts` via
+`STICKMAN_CANDIDATE_TARBALL=.release-local/0.5.0/vallahrich-stickman-mcp-0.5.0.tgz`,
+and live GitHub Pages deployment featuring 191 interactive motion cards and freshly
+rendered `open-source.mp4` and `julius-caesar.mp4` showcase films.
+
