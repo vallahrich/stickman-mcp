@@ -32,8 +32,8 @@
     },
     {
       "path": "index.html",
-      "bytes": 3466203,
-      "sha256": "e0b464aa932e12536c49dbaaede853da31eba8787f6848a73d51d5efa4ce033c"
+      "bytes": 3469511,
+      "sha256": "e12f3c44084c2081047c1f361d9d2ab2edd6e781fa1e3a0b994800c0c1a98a0d"
     },
     {
       "path": "LICENSE",
@@ -52,13 +52,13 @@
     },
     {
       "path": "motions/arms-crossed.html",
-      "bytes": 270070,
-      "sha256": "fa8e087ed2d24f0ff425fff0e8bbb57d49d0376f4b266c3c216ddd505d616121"
+      "bytes": 270254,
+      "sha256": "db35e5111a8d441691b9352f49dc653ef61907b908296a89f06108c3c78823bf"
     },
     {
       "path": "motions/balance.html",
-      "bytes": 291471,
-      "sha256": "26d7bb6e18c92e41445dfcf489e43798f65497129af47dde8c7afd966cee52ff"
+      "bytes": 305793,
+      "sha256": "58301fa6f794a204f7f0b9b31ff172298f7769cda2412555ec98628e7a2f4293"
     },
     {
       "path": "motions/basketball-shot.html",
@@ -67,13 +67,13 @@
     },
     {
       "path": "motions/beckon.html",
-      "bytes": 275290,
-      "sha256": "632fc6419ea52c0ec19fc9a71c1c91a3c3cb398331b083f960404ae5cf1a2f5c"
+      "bytes": 275504,
+      "sha256": "3bd01648926fc6b23c33102ca4bf091e060d69aea54eceddc1042000bf1d062d"
     },
     {
       "path": "motions/bow.html",
-      "bytes": 271260,
-      "sha256": "3a359b0b0e7aed0374e1651af38e62843fae14644e31b78e5aa97e51a69d65aa"
+      "bytes": 271416,
+      "sha256": "75b148899103c72d79841b34f9a3db1f84f3b993f151ff77dcd4f5c8147c602e"
     },
     {
       "path": "motions/catch.html",
@@ -82,8 +82,8 @@
     },
     {
       "path": "motions/check-watch.html",
-      "bytes": 271359,
-      "sha256": "59ea955ff1edff4aa335f1257ddcc18c1d2251616ebe0f59ed9f5ecc71149a7a"
+      "bytes": 271657,
+      "sha256": "75c6bcbcd26ed93bb745dfb2440189b8a5494bdd5432f63b521ad16364a556bd"
     },
     {
       "path": "motions/cheer.html",
@@ -117,8 +117,8 @@
     },
     {
       "path": "motions/crouch.html",
-      "bytes": 265508,
-      "sha256": "f7fd7596c55cc24a3dcbfaf5c96a9a01a246d61658963340ff4278b3957e6e22"
+      "bytes": 265622,
+      "sha256": "7dd4b457cf9547fdeb1daf26bb99c02496ea68e7c7ea9f1200c16fc461a05f33"
     },
     {
       "path": "motions/dodge.html",
@@ -172,8 +172,8 @@
     },
     {
       "path": "motions/hand-over.html",
-      "bytes": 288821,
-      "sha256": "495f8f543b1ddd99c6342aa57034bcfe8d020152a904f5b0c13464c12f088e74"
+      "bytes": 297757,
+      "sha256": "60ff2ae01674bbe804316c79df7beb0f8167d8aa51c4f1dcf2d412c117588040"
     },
     {
       "path": "motions/hang-swing.html",
@@ -182,8 +182,8 @@
     },
     {
       "path": "motions/head-shake.html",
-      "bytes": 270791,
-      "sha256": "93e3da56f2d6f7e25ccdedd967d16f18c1670dd1f097bbdc2df492c76126b067"
+      "bytes": 271769,
+      "sha256": "c15294a016ceb7d6075beea8710ea98de5e4d2459499964bc9133d1161b88880"
     },
     {
       "path": "motions/hold-sign.html",
@@ -202,8 +202,8 @@
     },
     {
       "path": "motions/idea.html",
-      "bytes": 276930,
-      "sha256": "b8a2022bfc0c4c64ddfb27ae367a7de1c8ff15d2044834a89f0d0cec55eccb29"
+      "bytes": 277098,
+      "sha256": "c2ce6e1ae386a357b6aabd3d86e8d7d50db0582f262334415a665a3d53d00e8f"
     },
     {
       "path": "motions/idle.html",
@@ -262,8 +262,8 @@
     },
     {
       "path": "motions/nod.html",
-      "bytes": 264098,
-      "sha256": "7ac17acfe3f8af6152f4bf12f7edb9b0c79ec071ca8b8b123710781a34a1e2ad"
+      "bytes": 264242,
+      "sha256": "415cdc0fe92c15d69f7f6f5568abcc9e71e9641e1565154e9be0bf36b7960590"
     },
     {
       "path": "motions/open-door.html",
@@ -277,8 +277,8 @@
     },
     {
       "path": "motions/phone-call.html",
-      "bytes": 301525,
-      "sha256": "c1a6e457168d9de16d1d58aece75536c6c357214b780400c1f32b33b1d71187f"
+      "bytes": 310739,
+      "sha256": "8882b7f962d296ab0dec7b90c6d06a886333654935a0e89d043485cf7e4559bd"
     },
     {
       "path": "motions/pick-up.html",
@@ -332,8 +332,8 @@
     },
     {
       "path": "motions/punch.html",
-      "bytes": 275007,
-      "sha256": "ff758f7a8b09ece6d755cdf143e86d13d721d2429cb4da0384dc7a6941d34bc2"
+      "bytes": 275147,
+      "sha256": "3da0687739ff016504e4ac69cacd625e23d3fcd374fd96f907f989d761af4f0b"
     },
     {
       "path": "motions/push-walk.html",
@@ -357,8 +357,8 @@
     },
     {
       "path": "motions/reveal.html",
-      "bytes": 274951,
-      "sha256": "529b2cb0f01b8ab888cf27f74964cd520ca83401bb1a47a8c232ac7894784b8a"
+      "bytes": 279187,
+      "sha256": "5481682795993956b99c8020efd2742552cfe66960bb728774b9553d7f02c39c"
     },
     {
       "path": "motions/run-start.html",
@@ -372,13 +372,13 @@
     },
     {
       "path": "motions/sad-slump.html",
-      "bytes": 274096,
-      "sha256": "0742b95b276059be18d39af286c6a3787314d04d70e81007ea010905c34eeedc"
+      "bytes": 277714,
+      "sha256": "38e9e5004ea5d254596220a1e3313a59ebcf7a3df9891a2e98d9be6b0447da7c"
     },
     {
       "path": "motions/scratch-head.html",
-      "bytes": 273264,
-      "sha256": "5f4a90655df4d9ab369c9dc0f657b43a1708e2599da0b98ce6b46374e28ea51b"
+      "bytes": 273476,
+      "sha256": "cf7b042f5b81f6a35f93c6ae54864a0845887c859aa6af2cef01ab9c25bdb474"
     },
     {
       "path": "motions/seated-idle.html",
@@ -427,8 +427,8 @@
     },
     {
       "path": "motions/step-up.html",
-      "bytes": 265662,
-      "sha256": "4212404ac7f324f838f07cafadc30c776440e054dcd7b0e039ba8b6bec925a6d"
+      "bytes": 265588,
+      "sha256": "5eb3c95f0449238c90756ffc6f535da446c4d2b590dce9b674babf8e09834f9b"
     },
     {
       "path": "motions/stop-hand.html",
@@ -447,8 +447,8 @@
     },
     {
       "path": "motions/swipe-next.html",
-      "bytes": 271666,
-      "sha256": "0758a1ab71ceb1b9b172c27c212008060e5c64d1a1180b3325c42be1be4c4e86"
+      "bytes": 271888,
+      "sha256": "593fd456d852f796aab6e7c942be76406f5873eb4639fbc091831e46ac9ee807"
     },
     {
       "path": "motions/tablet-tap.html",
@@ -457,8 +457,8 @@
     },
     {
       "path": "motions/tap-element.html",
-      "bytes": 269415,
-      "sha256": "2ac263e3adc905d9739ab8b4bec8cdbb7d60ce63a93f1b5db838bb00a3124b69"
+      "bytes": 269709,
+      "sha256": "3b526b8acde003879fa8c63c6045d78e95dcb1093a9397847be0df1880b89ff5"
     },
     {
       "path": "motions/think.html",
@@ -567,13 +567,13 @@
     },
     {
       "path": "posters/arms-crossed.svg",
-      "bytes": 1214,
-      "sha256": "e7064deda71dc765f1bb40371f5e6cd88705b080b7c02b8e1240a5ba5d346f15"
+      "bytes": 1208,
+      "sha256": "efb02499910416879c42c650001ff2b3bfbcc7d1de738a181b4545b65eb3985f"
     },
     {
       "path": "posters/balance.svg",
-      "bytes": 1185,
-      "sha256": "5f74b2ee4d84133d4d670728e5d6c14b536b2d6727be832c896af2969df15d92"
+      "bytes": 1188,
+      "sha256": "c173ebc542082ef8b7c502cc477861a14e04c595666f6eb01db751d211a54343"
     },
     {
       "path": "posters/basketball-shot.svg",
@@ -582,13 +582,13 @@
     },
     {
       "path": "posters/beckon.svg",
-      "bytes": 1222,
-      "sha256": "f75318dfd6b417a662149dbd80ebbc776e5b1b0eed8bae4612e301696e7c1291"
+      "bytes": 1225,
+      "sha256": "8af0c7442da216e0419116870760867ecfa500d2ebb3607ff403be62f34b4712"
     },
     {
       "path": "posters/bow.svg",
-      "bytes": 1215,
-      "sha256": "e8b6226a6d3398ffd79580317f2a6fe1169ac5add49e3461cc98cd92bd9d76e3"
+      "bytes": 1217,
+      "sha256": "72623a23d912a77a18dfa770452cab10e3ef113cb582291e9414ea965c0a3808"
     },
     {
       "path": "posters/catch.svg",
@@ -597,8 +597,8 @@
     },
     {
       "path": "posters/check-watch.svg",
-      "bytes": 1571,
-      "sha256": "baf08cb0682260c07ce8457b17da6473a3b4ec7e560ecf72da0c4213d43cfcec"
+      "bytes": 1570,
+      "sha256": "4f1d9e3f63464d3ce98f5ea2f0ae682c768015cc2ed77cbe5e991c927de6b3f7"
     },
     {
       "path": "posters/cheer.svg",
@@ -632,8 +632,8 @@
     },
     {
       "path": "posters/crouch.svg",
-      "bytes": 1233,
-      "sha256": "246b313d823c4139e832e7c56932ad40e576d7c9988f57e5a983f1cfd73a30ad"
+      "bytes": 1232,
+      "sha256": "65553759bcbe7a2f318897572b5858fee7b2c4075326694ecf3bb5e6d34cfadc"
     },
     {
       "path": "posters/dodge.svg",
@@ -688,7 +688,7 @@
     {
       "path": "posters/hand-over.svg",
       "bytes": 1746,
-      "sha256": "505ac1977bce3d50885fdef910529b6ce55a065eca9ff4779eb76edb532c3c40"
+      "sha256": "f2b42ce2dec832348eaa4f0623e37acecc5948800fd3d09950e48bec291a4ac0"
     },
     {
       "path": "posters/hang-swing.svg",
@@ -697,8 +697,8 @@
     },
     {
       "path": "posters/head-shake.svg",
-      "bytes": 1168,
-      "sha256": "c1c0b51ca2727068fb19d3fbf75d11501fb25f24eef3165f5b11253a3c621e8b"
+      "bytes": 1164,
+      "sha256": "09dbfe7c4e3640d7d9efce98ba242b29dba6dac579c238dd951c3e01f59d6019"
     },
     {
       "path": "posters/hold-sign.svg",
@@ -717,8 +717,8 @@
     },
     {
       "path": "posters/idea.svg",
-      "bytes": 1205,
-      "sha256": "f31d76257deab8332ff0be64733ee388ae79dd0503c74cb4713e95bb37475f87"
+      "bytes": 1196,
+      "sha256": "e1cf13895dcc4236be5de87979f6222103cce839d67d32ea33ce3ad759c021d8"
     },
     {
       "path": "posters/idle.svg",
@@ -777,8 +777,8 @@
     },
     {
       "path": "posters/nod.svg",
-      "bytes": 1162,
-      "sha256": "e0f11b81400d222b948e98e4352d45e69dfb09d4a8f0693fb64b9ce2daaf8528"
+      "bytes": 1176,
+      "sha256": "dd48a51bca7704aa5a51bccca36abc016d6da89427870deec305044ce5106fc7"
     },
     {
       "path": "posters/open-door.svg",
@@ -792,8 +792,8 @@
     },
     {
       "path": "posters/phone-call.svg",
-      "bytes": 1754,
-      "sha256": "938cb6be5f678e84e07d0925ba1d312d85f157e7659a90b758bca1920793ca02"
+      "bytes": 1756,
+      "sha256": "6721b818dca00361bec6b95d3ab7fdcd72c8220ec8bfa214bfd8b1796f6cf22b"
     },
     {
       "path": "posters/pick-up.svg",
@@ -847,8 +847,8 @@
     },
     {
       "path": "posters/punch.svg",
-      "bytes": 2010,
-      "sha256": "b816a73619fe3892821fd47a0d3c866a0bcf01627f9f6c778c3e10afdcc9bb17"
+      "bytes": 2065,
+      "sha256": "1eafd0d72d8a7268aaa8d3281d2248d89f315aefc4c353e004b6dd81852ef36c"
     },
     {
       "path": "posters/push-walk.svg",
@@ -872,8 +872,8 @@
     },
     {
       "path": "posters/reveal.svg",
-      "bytes": 1224,
-      "sha256": "36ecfd08a3766e396d679123451d24c9d28ebe9b4bb04cab8689f3413faa0d18"
+      "bytes": 1226,
+      "sha256": "69ad1cb86fb804f9e3b09635e8ba74b41f0c616bbf87aaa827aab7f0d96d1191"
     },
     {
       "path": "posters/run-start.svg",
@@ -887,13 +887,13 @@
     },
     {
       "path": "posters/sad-slump.svg",
-      "bytes": 1235,
-      "sha256": "a4a38b490f753eea2ba95e1148f202f606803f2c6343f99002454fd13ab63292"
+      "bytes": 1227,
+      "sha256": "521ba3c5add27db609ab6aaea3726e141a4cdb2b4c1014034e0fe592bc60165f"
     },
     {
       "path": "posters/scratch-head.svg",
-      "bytes": 1234,
-      "sha256": "e9615c852d76e377cbda5db6e07a8f8bded78593e6bb02c2687d5f3a5cf5da9c"
+      "bytes": 1228,
+      "sha256": "3e9b1f2cf97f7e7c51211d86bc8e20f070043742343f76a916e3ec84488bbc55"
     },
     {
       "path": "posters/seated-idle.svg",
@@ -942,8 +942,8 @@
     },
     {
       "path": "posters/step-up.svg",
-      "bytes": 1424,
-      "sha256": "f4b6d8d43137fe3891cf02d844ea49837658999ba28293a6b4d778fbe6343301"
+      "bytes": 1419,
+      "sha256": "9a04a74256dd6d7c9aeeff4a54a1d867a559b3706483e872dbed053bd483a662"
     },
     {
       "path": "posters/stop-hand.svg",
@@ -962,8 +962,8 @@
     },
     {
       "path": "posters/swipe-next.svg",
-      "bytes": 1224,
-      "sha256": "fb57de2cea89c4303d9035400f5cb69cb5d707ab4c64c3aeaa26f61bc8d0cd4f"
+      "bytes": 1233,
+      "sha256": "8f8bece0d5f70f18c9a94659c3759e183538ac3475938d74ad1cdc255e7765f9"
     },
     {
       "path": "posters/tablet-tap.svg",
@@ -972,8 +972,8 @@
     },
     {
       "path": "posters/tap-element.svg",
-      "bytes": 1230,
-      "sha256": "d8c348f410ad5369eb49229e2785aa001f83a69588553d97ecae0772c060ecd6"
+      "bytes": 1227,
+      "sha256": "6a1e406b03017030e025008311f5896bca259bb6421e0b8a13bdab89ab199d26"
     },
     {
       "path": "posters/think.svg",
@@ -1132,13 +1132,13 @@
     },
     {
       "path": "specs/arms-crossed.json",
-      "bytes": 8178,
-      "sha256": "22131e82c03e303bcd8a3778368986f3ff79def0071db2d01aa1bbb0d722f376"
+      "bytes": 8270,
+      "sha256": "45cc6a7e011cfc7572b95f10b8009802d89673f60bd6d14ae4718ffc539c757d"
     },
     {
       "path": "specs/balance.json",
-      "bytes": 11603,
-      "sha256": "4721f8b01f9f99f96ff247425dc7175ce7a5268121093f97dfe9cba9df73443e"
+      "bytes": 27108,
+      "sha256": "b6b26661f32947d2fb3878e25945735411d4c19eb08c62c4ec4c3ef9ee2ba9a5"
     },
     {
       "path": "specs/basketball-shot.json",
@@ -1147,13 +1147,13 @@
     },
     {
       "path": "specs/beckon.json",
-      "bytes": 9111,
-      "sha256": "17402d123f11400617dbc1aa97ed80ba9abfa73a388f0dc49e3945622f3f5bf0"
+      "bytes": 9218,
+      "sha256": "ef921f03a5e04c0d96793472fd2a90fc660eaff4957f3c530d559d72640264c0"
     },
     {
       "path": "specs/bow.json",
-      "bytes": 7724,
-      "sha256": "aaeebeddd47097a9265bead434732bfe1c8de5885b1feba33a42a23f913519a2"
+      "bytes": 7802,
+      "sha256": "9f4d5153ca2825d00f1b4812ad4daa42e88ff863a87ccdd419a902ba0b7949ae"
     },
     {
       "path": "specs/catch.json",
@@ -1162,8 +1162,8 @@
     },
     {
       "path": "specs/check-watch.json",
-      "bytes": 8326,
-      "sha256": "5ebc46c6692b5d450a061da4258401423957622d61668a4a3da4438fa6ad360c"
+      "bytes": 8518,
+      "sha256": "8ea9d94a604e5b711d3d31f209496e7128eaadc6d5f6eaa6bbc37d873d0e8ea7"
     },
     {
       "path": "specs/cheer.json",
@@ -1197,8 +1197,8 @@
     },
     {
       "path": "specs/crouch.json",
-      "bytes": 6389,
-      "sha256": "327b2b5becb8361dcd06e8a39e4cae057870feed0033cc3cd4d25ba0f563631e"
+      "bytes": 6446,
+      "sha256": "b835e6c6551874ac547b93d355be8cced655aa37efc3c36ec234c8f524623b83"
     },
     {
       "path": "specs/dodge.json",
@@ -1252,8 +1252,8 @@
     },
     {
       "path": "specs/hand-over.json",
-      "bytes": 9524,
-      "sha256": "3152dc2420d85b5ea5c937503472ea52f9f006f72920002c580366e0dd70f617"
+      "bytes": 19576,
+      "sha256": "f4b69715fc92a5a354eb26c6f43393a3c83d25b14541425a950374dc384c7907"
     },
     {
       "path": "specs/hang-swing.json",
@@ -1262,8 +1262,8 @@
     },
     {
       "path": "specs/head-shake.json",
-      "bytes": 7824,
-      "sha256": "08b968911327a3926806d2937394862dd872515bf6e1286d399f0bd09cc29cd6"
+      "bytes": 8740,
+      "sha256": "982e8379b7a5760193e52a40e3bc5e23ff8d9258f7e103a6d4057c173d740c6a"
     },
     {
       "path": "specs/hold-sign.json",
@@ -1282,8 +1282,8 @@
     },
     {
       "path": "specs/idea.json",
-      "bytes": 12975,
-      "sha256": "1fe693bdc22307c7fe5da22deabfba13fbe1397412be0456fe67e769232f0b7b"
+      "bytes": 13059,
+      "sha256": "084e357ea3b3522866748c221407290d3ef79ef322e8a338d05f043a3c82968b"
     },
     {
       "path": "specs/idle.json",
@@ -1342,8 +1342,8 @@
     },
     {
       "path": "specs/nod.json",
-      "bytes": 5851,
-      "sha256": "5c8e01f91f2cf544765b298da01f044ac4374dab2fb7cc5b75aae75309ef4778"
+      "bytes": 5923,
+      "sha256": "88f7c3af98b1dd9499e14572656de4ad82459d659774da22334c3b9e968e4ee0"
     },
     {
       "path": "specs/open-door.json",
@@ -1357,8 +1357,8 @@
     },
     {
       "path": "specs/phone-call.json",
-      "bytes": 18721,
-      "sha256": "b60fc28196b016155babbc40ab4480e94ef60d4e9fbc39d9293952328d864e7e"
+      "bytes": 29113,
+      "sha256": "1da40fbe677a8dc697c982872bb54254ceda0d9a532b57fdd09e28d9bbd8510e"
     },
     {
       "path": "specs/pick-up.json",
@@ -1412,8 +1412,8 @@
     },
     {
       "path": "specs/punch.json",
-      "bytes": 11354,
-      "sha256": "dc65163da5f8e6ea4ecbab940e66bfb6ab4fc18095b29de7a78941563f1da216"
+      "bytes": 11396,
+      "sha256": "b79238cd07e206a7e33cd83521e7753dda9b2896fe4c883c670f74a5c8707763"
     },
     {
       "path": "specs/push-walk.json",
@@ -1437,8 +1437,8 @@
     },
     {
       "path": "specs/reveal.json",
-      "bytes": 6302,
-      "sha256": "4db54db3efc5c0981cd803dacf7710050751e6d45fa9171e042114c44782959e"
+      "bytes": 10933,
+      "sha256": "215c63d3ff9ba3b587e6c89b5eda9a4014cc9e18ec1bb96cc448345d0dfd2150"
     },
     {
       "path": "specs/run-start.json",
@@ -1452,13 +1452,13 @@
     },
     {
       "path": "specs/sad-slump.json",
-      "bytes": 7123,
-      "sha256": "fbf77d37f410eb826a45dfce47017e69214f71fd9d5be70db5106866cdbd86d0"
+      "bytes": 11086,
+      "sha256": "6f0388487fd8ce6fafb6595bad9d533e39ddef5fb02280c4ae3e56267505824b"
     },
     {
       "path": "specs/scratch-head.json",
-      "bytes": 9109,
-      "sha256": "011ea9ec628205a9daf280e93500a7b17caaa64ee0000ee75c30037a5948ffd5"
+      "bytes": 9215,
+      "sha256": "bcec151d1140cb919cdea2a6745381defeaf61b2b9057c7585e55128b5fb5fa0"
     },
     {
       "path": "specs/seated-idle.json",
@@ -1507,8 +1507,8 @@
     },
     {
       "path": "specs/step-up.json",
-      "bytes": 7112,
-      "sha256": "365ed7f31b63caafced0ddf7b049dcb7ef06e0228dabd4018caede21c219366e"
+      "bytes": 6999,
+      "sha256": "bab563d6a1bbe3afb2c14ec8de9ddd3ae2c894e61c0ebe2751af46641ae6091f"
     },
     {
       "path": "specs/stop-hand.json",
@@ -1527,8 +1527,8 @@
     },
     {
       "path": "specs/swipe-next.json",
-      "bytes": 7356,
-      "sha256": "ccd48783d9c4609a0dcab9805636be536b2796c5ff661673fff6132eb6923aaf"
+      "bytes": 7467,
+      "sha256": "adb0a3ff5a1d7f8a0fbe1918a06dfd2ffbd0ce9f379c39aff3768b959384cb7c"
     },
     {
       "path": "specs/tablet-tap.json",
@@ -1537,8 +1537,8 @@
     },
     {
       "path": "specs/tap-element.json",
-      "bytes": 7274,
-      "sha256": "d714a2d703a69976428c13157d45f6b4804f9b208f07626d009697828be782db"
+      "bytes": 7421,
+      "sha256": "c9af986ddd4b2c2a0c4d3290077bfa8139ef3c43a2d8df4d792919a5f5f708bd"
     },
     {
       "path": "specs/think.json",
