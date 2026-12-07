@@ -32,7 +32,7 @@
         "speed": 1,
         "audio": false
       },
-      "sha256": "69fc955f81b079469ec06ec214a087a7fef6aabbe9c24bc29574dcd2fffcc1cf",
+      "sha256": "cf3d9c7c6e32d906a3c3b055aac93ccbeb61d244a9aab311438e3c191a779930",
       "sources": [
         "https://opensource.org/osd"
       ],
@@ -63,7 +63,7 @@
           "kind": "authored-key-pose",
           "frames": 76,
           "mechanicalCheck": "passed",
-          "specSha256": "6af2018cb8fb89be4090cb653219aa3c01cb2031e71687a3accfd2901bd6b3ea"
+          "specSha256": "c2bdec42e9c1beaa1e8880d141a684496f4886e4b13d79a11dcf00f8619ece22"
         },
         {
           "id": "sit-down",
@@ -98,7 +98,7 @@
           "kind": "authored-key-pose",
           "frames": 120,
           "mechanicalCheck": "passed",
-          "specSha256": "14328b4abd344fdf97186692dda741defc7936d600616f722aa5f5b97b32dc7c"
+          "specSha256": "313f195759d3250ef672b197b62e5a17ff0702e4a2a865a09ff8bafaf106ab2d"
         },
         {
           "id": "basketball-shot",
@@ -293,7 +293,7 @@
         "speed": 1,
         "audio": false
       },
-      "sha256": "fef7ef67ce2e32c7e0f8cd7f2bb32a02a02677241e9cfc6fc1659ac62aca378d",
+      "sha256": "9ea0d10e094e2a5a4e281312e599f0ddcbfccfd969d35ffbaf682184f4743897",
       "sources": [
         "https://www.worldhistory.org/Julius_Caesar/",
         "https://en.wikipedia.org/wiki/Julian_calendar"
@@ -318,14 +318,14 @@
           "kind": "authored-key-pose",
           "frames": 68,
           "mechanicalCheck": "passed",
-          "specSha256": "6890ac2c4e98f37d025c94b54a2e5acdbb81a59c675aec30eb24c03461ac0e8f"
+          "specSha256": "68b24a8be663b51929abf2b49907345fef04d0a2c5e969dd0aff02764486bb16"
         },
         {
           "id": "arms-crossed",
           "kind": "authored-key-pose",
           "frames": 50,
           "mechanicalCheck": "passed",
-          "specSha256": "7ab016a5ac49f5a0e1b138340df421cd2f5ade0ce412b428bfd68db7b0a5aeb0"
+          "specSha256": "c067cd6cf1624a9c01476db56b0559dbd02730c9bf15d97e870dde0be32ad6b3"
         },
         {
           "id": "think",
@@ -339,14 +339,14 @@
           "kind": "authored-key-pose",
           "frames": 84,
           "mechanicalCheck": "passed",
-          "specSha256": "aef7737c5a0147620c4ca4c8ed87a0d5699c592c41bf201b1cca864aae022fba"
+          "specSha256": "8da235ea1e9f72574e543f59b2e3a957135584fd6fae25028a7720e7b26713f4"
         },
         {
           "id": "proud-chest",
           "kind": "authored-key-pose",
-          "frames": 75,
+          "frames": 76,
           "mechanicalCheck": "passed",
-          "specSha256": "73b627aa429cda0453ebbc5d14e0a2427acf636c8a9a5b21f99cee57a6385173"
+          "specSha256": "e3da4bcd80e898bef2224611752ab5a7d974ddb29225cb6ae48c171b1f39a53b"
         },
         {
           "id": "surprised",
@@ -365,16 +365,16 @@
         {
           "id": "proclaim-scroll",
           "kind": "authored-key-pose",
-          "frames": 84,
+          "frames": 86,
           "mechanicalCheck": "passed",
-          "specSha256": "c899a78e7212ee3c4db58f8279f772454957b9a660a7ab6ac51334b844071095"
+          "specSha256": "a595c2dde58ca8623b417878d4f2de7fc647c22ead9a5190d72e4e39e9a6bda2"
         },
         {
           "id": "nod",
           "kind": "authored-key-pose",
           "frames": 36,
           "mechanicalCheck": "passed",
-          "specSha256": "815ef345c737632db40c13625284f2e24ecc34848b429538d03ffdff667cc796"
+          "specSha256": "9f3cf6d56487ed55d4fc9792a225a5eaf246515c7a9e14b10a7bfccc0d241897"
         },
         {
           "id": "thumbs-up",
@@ -388,7 +388,7 @@
           "kind": "authored-key-pose",
           "frames": 60,
           "mechanicalCheck": "passed",
-          "specSha256": "e3292ee88ece528d241f8462ba9e4d01e08030c334f7911bae80da830b73ad5e"
+          "specSha256": "a65af2a7bc3f6bdb7840953f60c1f649e59537d0fdd97920522ab8c5c6d477da"
         },
         {
           "id": "generated-walk",
@@ -406,13 +406,13 @@
         {
           "id": "film-performance",
           "kind": "continuous-composite",
-          "frames": 1792,
-          "maxJointStep": 13.82,
+          "frames": 1797,
+          "maxJointStep": 13.66,
           "camera": "locked"
         }
       ],
-      "seconds": 59.73,
-      "frames": 1792,
+      "seconds": 59.9,
+      "frames": 1797,
       "fps": 30,
       "scenes": [
         {
@@ -492,12 +492,12 @@
             {
               "frame": 140,
               "text": "He crosses with his army. Civil war follows.",
-              "endFrame": 380
+              "endFrame": 368
             }
           ],
           "caption": "49 BCE: Caesar reaches the Rubicon. He crosses with his army. Civil war follows.",
           "startFrame": 792,
-          "frames": 380
+          "frames": 368
         },
         {
           "id": "power",
@@ -513,12 +513,12 @@
             {
               "frame": 95,
               "text": "44 BCE: dictator for life. Not an emperor.",
-              "endFrame": 183
+              "endFrame": 188
             }
           ],
           "caption": "He reforms Rome's calendar. 44 BCE: dictator for life. Not an emperor.",
-          "startFrame": 1172,
-          "frames": 183
+          "startFrame": 1160,
+          "frames": 188
         },
         {
           "id": "ides",
@@ -534,12 +534,12 @@
             {
               "frame": 80,
               "text": "They kill him. His death does not end the crisis.",
-              "endFrame": 173
+              "endFrame": 181
             }
           ],
           "caption": "15 March, 44 BCE. Senators surround Caesar. They kill him. His death does not end the crisis.",
-          "startFrame": 1355,
-          "frames": 173
+          "startFrame": 1348,
+          "frames": 181
         },
         {
           "id": "legacy",
@@ -555,12 +555,12 @@
             {
               "frame": 110,
               "text": "27 BCE: his heir Octavian becomes Augustus.",
-              "endFrame": 264
+              "endFrame": 268
             }
           ],
           "caption": "More civil wars follow. 27 BCE: his heir Octavian becomes Augustus.",
-          "startFrame": 1528,
-          "frames": 264
+          "startFrame": 1529,
+          "frames": 268
         }
       ],
       "src": "julius-caesar.mp4",

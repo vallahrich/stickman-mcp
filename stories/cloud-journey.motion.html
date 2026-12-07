@@ -73,7 +73,7 @@ button{cursor:pointer}button:hover,select:hover{border-color:var(--cp-accent)}bu
 </style>
 <main><nav><label>Motion mode <select id="mode"><option value="normal">Normal</option><option value="reduced">Reduced</option><option value="static">Static</option></select></label><label>Playhead <input id="seek" type="range" min="0" max="17500" step="1" value="0"></label><output id="timecode" class="cp-timecode" data-timecode="true" for="seek">0.00s / 17.50s</output><button id="toggle" type="button">Pause</button></nav><div id="stage"><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Stick figure walk at 0 milliseconds" viewBox="0 0 1000 720" width="1000" height="720">
 <rect width="100%" height="100%" fill="#ffffff"/><path id="ground" d="M0 560H1000" stroke="#d8dbe0" stroke-width="1"/>
-<g fill="none" stroke="#202124" stroke-width="2.97" stroke-linecap="round" stroke-linejoin="round"><path id="left-arm" d="M120 445Q113.745 472.718 97.279 495.878"/><path id="left-leg" d="M120 490Q129.631 526.817 111 560"/><path id="left-foot" d="M102.75 560L119.25 560"/><path id="torso" d="M120 490Q119.153 467.5 120 445"/><circle id="head" cx="120" cy="428.5" r="16.5" fill="#ffffff" stroke="#202124" stroke-width="2.97"/><path id="right-leg" d="M120 490Q138.631 523.183 129 560"/><path id="right-foot" d="M120.75 560L137.25 560"/><path id="right-arm" d="M120 445Q126.255 472.718 142.721 495.878"/><path id="point-finger" d="M142.721 495.878L142.721 495.878"/></g>
+<g fill="none" stroke="#202124" stroke-width="2.97" stroke-linecap="round" stroke-linejoin="round"><path id="left-arm" d="M120 445Q113.745 472.718 97.279 495.878"/><path id="left-leg" d="M120 490Q129.631 526.817 111 560"/><path id="left-foot" d="M102.75 560L119.25 560"/><path id="torso" d="M120 490Q119.73 467.5 120 445"/><circle id="head" cx="120" cy="428.5" r="16.5" fill="#ffffff" stroke="#202124" stroke-width="2.97"/><path id="right-leg" d="M120 490Q138.631 523.183 129 560"/><path id="right-foot" d="M120.75 560L137.25 560"/><path id="right-arm" d="M120 445Q126.255 472.718 142.721 495.878"/><path id="point-finger" d="M142.721 495.878L142.721 495.878"/></g>
 </svg></div></main><script id="stickman-player">(()=>{"use strict";const program={"contractVersion":"stickman.animation/v1","spec":{"version":"stickman.animation/v1","canvas":{"width":1000,"height":720,"fps":30},"durationMs":17500,"actor":{"x":120,"groundY":560},"targets":{"app":{"x":310,"y":560},"appLabel":{"x":380,"y":435},"cloud":{"x":720,"y":560},"cloudLabel":{"x":790,"y":435}},"actions":[{"action":"walk","startMs":0,"durationMs":4000,"target":"app"},{"action":"point","startMs":4000,"durationMs":2500,"target":"appLabel"},{"action":"walk","startMs":6500,"durationMs":6500,"target":"cloud"},{"action":"point","startMs":13000,"durationMs":2500,"target":"cloudLabel"},{"action":"wave","startMs":15500,"durationMs":2000}]},"events":[{"timeMs":4000,"actionIndex":1,"action":"point","marker":"anticipation","frame":0},{"timeMs":5000,"actionIndex":1,"action":"point","marker":"hold","frame":16},{"timeMs":6500,"actionIndex":1,"action":"point","marker":"release","frame":40},{"timeMs":13000,"actionIndex":3,"action":"point","marker":"anticipation","frame":0},{"timeMs":14000,"actionIndex":3,"action":"point","marker":"hold","frame":16},{"timeMs":15500,"actionIndex":3,"action":"point","marker":"release","frame":40},{"timeMs":15703,"actionIndex":4,"action":"wave","marker":"anticipation","frame":6},{"timeMs":15975,"actionIndex":4,"action":"wave","marker":"turnToAudience","frame":14},{"timeMs":16246,"actionIndex":4,"action":"wave","marker":"armUp","frame":22},{"timeMs":16381,"actionIndex":4,"action":"wave","marker":"wave1","frame":26},{"timeMs":16585,"actionIndex":4,"action":"wave","marker":"wave2","frame":32},{"timeMs":16788,"actionIndex":4,"action":"wave","marker":"wave3","frame":38},{"timeMs":17127,"actionIndex":4,"action":"wave","marker":"lower","frame":48},{"timeMs":17500,"actionIndex":4,"action":"wave","marker":"stand","frame":59}]};const geometry=function frameGeometry(frame) {
     // Serialized via .toString() into standalone HTML previews — keep self-contained.
     const segs = Object.create(null);
@@ -190,16 +190,16 @@ button{cursor:pointer}button:hover,select:hover{border-color:var(--cp-accent)}bu
     const crouchRatio = Math.max(0, Math.min(1, 1 - (avgAnkleY - torso.y1) / (48 * scale)));
     let spineBendRatio;
     if (forwardCurveActions.has(frame.action)) {
-        spineBendRatio = -Math.min(0.11, Math.max(0.045, 0.055 + Math.max(0, torsoLeanForward) * 0.09 + crouchRatio * 0.05 + Math.max(0, headLead) * 0.015));
+        spineBendRatio = -Math.min(0.085, Math.max(0.03, 0.035 + Math.max(0, torsoLeanForward) * 0.075 + crouchRatio * 0.04));
     }
     else if (openChestActions.has(frame.action)) {
-        spineBendRatio = Math.min(0.095, Math.max(0.035, 0.045 + Math.max(0, -torsoLeanForward) * 0.08 + Math.max(0, -headLead) * 0.015));
+        spineBendRatio = Math.min(0.085, Math.max(0.036, 0.04 + Math.max(0, -torsoLeanForward) * 0.085));
     }
     else if (torsoLeanForward >= 0) {
-        spineBendRatio = -Math.min(0.08, Math.max(0.018, 0.018 + torsoLeanForward * 0.12 + crouchRatio * 0.03));
+        spineBendRatio = -Math.min(0.035, Math.max(0.006, torsoLeanForward * 0.06));
     }
     else {
-        spineBendRatio = Math.min(0.07, Math.max(0.018, 0.018 + (-torsoLeanForward) * 0.12));
+        spineBendRatio = Math.min(0.035, Math.max(0.006, (-torsoLeanForward) * 0.06));
     }
     if (frontView) {
         spineBendRatio *= 0.55;

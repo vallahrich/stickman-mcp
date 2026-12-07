@@ -122,7 +122,7 @@
           "elbow": 40.1
         },
         "lArm": {
-          "shoulder": -9.3,
+          "shoulder": 0.3,
           "elbow": 54
         }
       }
@@ -158,7 +158,7 @@
           "elbow": 41.5
         },
         "lArm": {
-          "shoulder": -10.3,
+          "shoulder": -0.1,
           "elbow": 57.9
         }
       }
@@ -194,8 +194,8 @@
           "elbow": 41.7
         },
         "lArm": {
-          "shoulder": -11.2,
-          "elbow": 59.4
+          "shoulder": -0.7,
+          "elbow": 59.3
         }
       }
     },
@@ -230,7 +230,7 @@
           "elbow": 24.6
         },
         "lArm": {
-          "shoulder": -19.1,
+          "shoulder": -5.9,
           "elbow": 63.5
         }
       }
@@ -266,7 +266,7 @@
           "elbow": 19.7
         },
         "lArm": {
-          "shoulder": -19.9,
+          "shoulder": -6.5,
           "elbow": 64.4
         }
       }
@@ -302,7 +302,7 @@
           "elbow": 18.9
         },
         "lArm": {
-          "shoulder": -18.1,
+          "shoulder": -5.3,
           "elbow": 64.3
         }
       }
@@ -338,7 +338,7 @@
           "elbow": 40.6
         },
         "lArm": {
-          "shoulder": -9.9,
+          "shoulder": 0,
           "elbow": 60.7
         }
       }
@@ -374,7 +374,7 @@
           "elbow": 53.1
         },
         "lArm": {
-          "shoulder": -8.1,
+          "shoulder": 1.2,
           "elbow": 59.1
         }
       }
@@ -410,8 +410,8 @@
           "elbow": 58.1
         },
         "lArm": {
-          "shoulder": -7.7,
-          "elbow": 58.4
+          "shoulder": 1.2,
+          "elbow": 58.3
         }
       }
     },
@@ -446,7 +446,7 @@
           "elbow": 63.3
         },
         "lArm": {
-          "shoulder": -5.6,
+          "shoulder": 1.2,
           "elbow": 52.1
         }
       }
@@ -482,7 +482,7 @@
           "elbow": 65.3
         },
         "lArm": {
-          "shoulder": -5.2,
+          "shoulder": 1.2,
           "elbow": 49.9
         }
       }
@@ -518,7 +518,7 @@
           "elbow": 65.6
         },
         "lArm": {
-          "shoulder": -4.6,
+          "shoulder": 1.4,
           "elbow": 48.8
         }
       }
@@ -530,16 +530,16 @@
         "anchor": "both",
         "lean": 3.5,
         "neck": 9.1,
-        "bob": -1.9,
+        "bob": -0.7,
         "dx": 0,
         "facing": 1,
         "rLeg": {
-          "hip": 10.2,
-          "knee": 23.2
+          "hip": 6.5,
+          "knee": 15.7
         },
         "lLeg": {
-          "hip": -4.5,
-          "knee": 23.9
+          "hip": -7.1,
+          "knee": 16.4
         },
         "rFoot": {
           "x": 6,
@@ -554,7 +554,7 @@
           "elbow": 51.5
         },
         "lArm": {
-          "shoulder": -0.6,
+          "shoulder": 2.3,
           "elbow": 40.9
         }
       }
@@ -566,16 +566,16 @@
         "anchor": "both",
         "lean": 3,
         "neck": 9.9,
-        "bob": -1,
+        "bob": 0,
         "dx": 0,
         "facing": 1,
         "rLeg": {
-          "hip": 8.2,
-          "knee": 19.4
+          "hip": 5,
+          "knee": 13
         },
         "lLeg": {
-          "hip": -5.8,
-          "knee": 20.4
+          "hip": -8,
+          "knee": 14
         },
         "rFoot": {
           "x": 6,
@@ -590,7 +590,7 @@
           "elbow": 46
         },
         "lArm": {
-          "shoulder": -0.1,
+          "shoulder": 2.5,
           "elbow": 38.2
         }
       }
@@ -602,16 +602,16 @@
         "anchor": "both",
         "lean": 2.8,
         "neck": 9.4,
-        "bob": -0.8,
+        "bob": 0,
         "dx": 0,
         "facing": 1,
         "rLeg": {
-          "hip": 7.8,
-          "knee": 18.5
+          "hip": 5,
+          "knee": 13
         },
         "lLeg": {
-          "hip": -6.1,
-          "knee": 19.5
+          "hip": -8,
+          "knee": 14
         },
         "rFoot": {
           "x": 6,
@@ -626,7 +626,7 @@
           "elbow": 43.8
         },
         "lArm": {
-          "shoulder": 0.8,
+          "shoulder": 3,
           "elbow": 36.9
         }
       }

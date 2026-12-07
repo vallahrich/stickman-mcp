@@ -740,6 +740,42 @@
       }
     },
     {
+      "frame": 77,
+      "ease": "inOut",
+      "pose": {
+        "anchor": "both",
+        "lean": 3.2,
+        "neck": -1,
+        "bob": -5.2,
+        "dx": 0,
+        "facing": 1,
+        "rLeg": {
+          "hip": 20.6,
+          "knee": 30
+        },
+        "lLeg": {
+          "hip": 9.8,
+          "knee": 28.8
+        },
+        "rFoot": {
+          "x": 6,
+          "y": 0
+        },
+        "lFoot": {
+          "x": -8,
+          "y": 0
+        },
+        "rArm": {
+          "shoulder": 9.8,
+          "elbow": 51
+        },
+        "lArm": {
+          "shoulder": 11.9,
+          "elbow": 47
+        }
+      }
+    },
+    {
       "frame": 83,
       "pose": {
         "anchor": "both",

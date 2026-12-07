@@ -162,16 +162,16 @@
         "anchor": "both",
         "lean": 6.2,
         "neck": 5.3,
-        "bob": -3.8,
+        "bob": -2.1,
         "dx": -0.8,
         "facing": 1,
         "rLeg": {
-          "hip": 14.6,
-          "knee": 31.2
+          "hip": 9.4,
+          "knee": 20.7
         },
         "lLeg": {
-          "hip": 1.8,
-          "knee": 32.2
+          "hip": -1.9,
+          "knee": 21.7
         },
         "rFoot": {
           "x": 5,

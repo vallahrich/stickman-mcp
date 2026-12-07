@@ -305,15 +305,15 @@
         "anchor": "both",
         "lean": 7.7,
         "neck": -4.4,
-        "bob": -2.8,
+        "bob": -2,
         "dx": -2,
         "rLeg": {
-          "hip": 20.6,
-          "knee": 35.2
+          "hip": 18,
+          "knee": 30
         },
         "lLeg": {
-          "hip": 5.8,
-          "knee": 29.2
+          "hip": 4,
+          "knee": 24
         },
         "rFoot": {
           "x": 5,
