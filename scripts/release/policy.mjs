@@ -18,20 +18,29 @@ export const siteInputs = Object.freeze([
   "site/index.html", "site/styles.css", "site/catalogue.js", "site/app.js", "site/scene-player.html",
   "docs/mcp-setup.md", "docs/agent-integration.md", "docs/showcase-sources.md"
 ]);
-const motionIds = `alert-siren arms-crossed balance basketball-shot beckon bow catch check-watch cheer clap climb-down
-climb-ladder climb-ledge code-review connect-nodes crawl crouch dance debug-trace deep-library-bow
-deploy-switch dodge drag-object drag-window enter-door exit-door facepalm fall-get-up firefight-extinguish
-fist-pump frustrated-pc get-up hand-over hang-swing head-shake hold-sign hop hurdle idea idle
-inspect-magnifier jog jump kick kick-ball kneel-down kneel-library-transition kneel-up lie-down
-lift-carry lock-shield log-tail long-jump look-around merge-branch monitor-wall nod open-door open-laptop
-phone-call pick-up pipeline-flow plug-cable point present present-card press-button pull pull-banner
-pull-banner-bottom pull-banner-left pull-banner-right pull-banner-top pull-lever punch push push-walk
-put-down rack-server reveal roll run run-start sad-slump scan-qr scratch-head seated-idle server-restart
-shrug sidestep sit-down sit-floor skip sneak stairs-down stairs-up stand-up static-pose step-up
-sticky-note stop stop-hand surprised swap-drive swipe-next tablet-tap tap-element think throw throw-ball
-thumbs-up trip turn-90 turn-around type-at-desk unlock-vault vault video-call walk walk-backwards
-walk-off walk-on walk-start walk-stop walk-turn wave whiteboard-erase write-board write-notes
-zoom-chart`.split(/\s+/);
+const motionIds = `accept-award agree-shrug alert-siren applaud-seated arms-crossed balance basketball-shot beckon bow
+calm-breathe carry-heavy catch celebrate-jump check-list check-phone check-watch cheer clap
+climb-down climb-ladder climb-ledge close-presentation code-review coffee-sip compare-balance confused-tilt connect-nodes
+count-123 crawl crouch dance debate-point debug-trace deep-library-bow deploy-switch dodge
+drag-object drag-window drink-cup drive-wheel enter-door exhausted-lean exit-door eyeroll-shrug facepalm
+fall-get-up firefight-extinguish fist-bump fist-pump flip-chart frame-callout frustrated-pc get-up greet-bow
+hammer-build hand-over hands-on-hips handshake hang-swing head-shake high-five hold-sign hop
+hurdle idea idle inspect-magnifier interview-sit introduce-partner jog jump kick
+kick-ball kneel-down kneel-library-transition kneel-up knock-door laser-pointer laugh-hard lie-down lift-carry
+lightbulb-snap listen-nod lock-shield log-tail long-jump look-around march-shield merge-branch mic-drop
+mind-blown monitor-wall nervous-fidget nod note-take-standing open-arms-welcome open-book open-door open-laptop
+open-umbrella panic-run pass-baton pass-clipboard phone-call pick-up pipeline-flow plant-flag plug-cable
+podium-speak point point-partner point-up-left point-up-right present present-card press-button proclaim-scroll
+proud-chest pull pull-banner pull-banner-bottom pull-banner-left pull-banner-right pull-banner-top pull-lever punch
+push push-walk put-down rack-server raise-flag read-book reveal reveal-curtain ring-bell
+roll row-boat run run-start sad-slump salute scan-qr scratch-head seated-idle
+server-restart shocked-step-back shoulder-tap show-chart shrug sidestep sigh-relief sit-down sit-floor
+skip sneak stairs-down stairs-up stand-up static-pose step-forward-cue step-up sticky-note
+stop stop-hand stretch-yawn surprised swap-drive sweat-wipe sweep-broom swipe-next tablet-tap
+tap-element team-huddle think throw throw-ball thumbs-up timeline-sweep tiptoe toast
+trip triumph-pose turn-90 turn-around type-at-desk underline-board unlock-vault vault video-call
+walk walk-backwards walk-off walk-on walk-start walk-stop walk-turn wave wave-both
+whisper whiteboard-erase write-board write-notes write-scroll zoom-chart`.split(/\s+/);
 export const motionFiles = Object.freeze(motionIds.map(id => `motions/specs/${id}.json`));
 // These older original key-pose records predate the dataset field. Exact names,
 // not a blanket assumption that any source-less file is original.

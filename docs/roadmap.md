@@ -32,10 +32,10 @@ Target milestone to expand the shipping catalog from **106 → ~200 runtime acti
 1. **Stage 0 & Wave 1 (Done):**
    - Built `npm run motions:audit` (30fps runtime audit) and `npm run motions:from-video` (`scripts/motions/extract-pose.py` + `scripts/motions/from-video.mjs`) to extract MediaPipe Pose landmarks from open-license human videos into distilled biomechanical archetypes ([`motions/templates/human-reference.json`](../motions/templates/human-reference.json)).
    - Compacted `src/generated/motion-library.ts` by **77%** (3.3 MB → 751 KB) via `frameCount` hydration and surfaced `category`, `group`, and `tags` directly on `actionCatalog` and `stickman_discover`.
-2. **Wave 2 — IT & Engineering (+20 motions):**
-   - `deploy-switch`, `debug-trace`, `merge-branch`, `firefight-extinguish`, `lock-shield`, `unlock-vault`, `connect-nodes`, `monitor-wall`, `server-restart`, `code-review`, `whiteboard-erase`, `sticky-note`, `alert-siren`, `scan-qr`, `pull-lever`, `press-button`, `swap-drive`, `zoom-chart`, `log-tail`, `pipeline-flow`.
-3. **Waves 3–6 (+74 motions → 200 total):**
-   - **Two-Actor & Social (+20)**, **Presentation & Explainer (+20)**, **Expressive Emotions (+18)**, and **Narrative, Historical & Everyday (+16)**, plus requalifying `sneak`, `dance`, and `roll`.
+2. **Waves 2–6 — 94 New Motions Shipped (106 → 200 Runtime Actions):**
+   - **Wave 2 · IT & Engineering (+20)**, **Wave 3 · Two-Actor & Social (+20)**, **Wave 4 · Presentation & Explainer (+20)**, **Wave 5 · Expressive Emotions (+18)**, and **Wave 6 · Narrative, Historical & Everyday (+16)** — all mechanically verified via `keyPoseGates`, `motions:check`, `motions:audit` (**200/200 valid, 0 floor penetrations, 96.5% clean**), and `release:check` in a **1.0 MB** compact library.
+3. **Remaining `v0.5.0` polish:**
+   - Requalify `sneak`, `dance`, and `roll`, refine remaining 3/4-view forearm silhouettes, and cut the `v0.5.0` release tag & tarball.
 
 ## Historical baseline
 

@@ -3,6 +3,34 @@
   "generatedFrom": "motions/specs/*.json",
   "motions": [
     {
+      "id": "accept-award",
+      "label": "Accept Award",
+      "status": "user-approved",
+      "category": "gestures",
+      "group": "Gestures & emotions",
+      "wave": "V05-W3",
+      "kind": "oneshot",
+      "travel": "in-place",
+      "prop": null,
+      "baseline": false,
+      "runtimeAssembled": true,
+      "spec": "motions/specs/accept-award.json"
+    },
+    {
+      "id": "agree-shrug",
+      "label": "Agree Shrug",
+      "status": "user-approved",
+      "category": "gestures",
+      "group": "Gestures & emotions",
+      "wave": "V05-W3",
+      "kind": "oneshot",
+      "travel": "in-place",
+      "prop": null,
+      "baseline": false,
+      "runtimeAssembled": true,
+      "spec": "motions/specs/agree-shrug.json"
+    },
+    {
       "id": "alert-siren",
       "label": "Alert Siren",
       "status": "user-approved",
@@ -15,6 +43,20 @@
       "baseline": false,
       "runtimeAssembled": true,
       "spec": "motions/specs/alert-siren.json"
+    },
+    {
+      "id": "applaud-seated",
+      "label": "Applaud Seated",
+      "status": "user-approved",
+      "category": "gestures",
+      "group": "Gestures & emotions",
+      "wave": "V05-W3",
+      "kind": "oneshot",
+      "travel": "in-place",
+      "prop": null,
+      "baseline": false,
+      "runtimeAssembled": true,
+      "spec": "motions/specs/applaud-seated.json"
     },
     {
       "id": "arms-crossed",
@@ -87,6 +129,34 @@
       "spec": "motions/specs/bow.json"
     },
     {
+      "id": "calm-breathe",
+      "label": "Calm Breathe",
+      "status": "user-approved",
+      "category": "gestures",
+      "group": "Gestures & emotions",
+      "wave": "V05-W5",
+      "kind": "oneshot",
+      "travel": "in-place",
+      "prop": null,
+      "baseline": false,
+      "runtimeAssembled": true,
+      "spec": "motions/specs/calm-breathe.json"
+    },
+    {
+      "id": "carry-heavy",
+      "label": "Carry Heavy",
+      "status": "user-approved",
+      "category": "work",
+      "group": "Work & objects",
+      "wave": "V05-W6",
+      "kind": "oneshot",
+      "travel": "in-place",
+      "prop": null,
+      "baseline": false,
+      "runtimeAssembled": true,
+      "spec": "motions/specs/carry-heavy.json"
+    },
+    {
       "id": "catch",
       "label": "Catch",
       "status": "user-approved",
@@ -99,6 +169,48 @@
       "baseline": false,
       "runtimeAssembled": true,
       "spec": "motions/specs/catch.json"
+    },
+    {
+      "id": "celebrate-jump",
+      "label": "Celebrate Jump",
+      "status": "user-approved",
+      "category": "gestures",
+      "group": "Gestures & emotions",
+      "wave": "V05-W5",
+      "kind": "oneshot",
+      "travel": "in-place",
+      "prop": null,
+      "baseline": false,
+      "runtimeAssembled": true,
+      "spec": "motions/specs/celebrate-jump.json"
+    },
+    {
+      "id": "check-list",
+      "label": "Check List",
+      "status": "user-approved",
+      "category": "presentation",
+      "group": "Presentation",
+      "wave": "V05-W4",
+      "kind": "oneshot",
+      "travel": "in-place",
+      "prop": null,
+      "baseline": false,
+      "runtimeAssembled": true,
+      "spec": "motions/specs/check-list.json"
+    },
+    {
+      "id": "check-phone",
+      "label": "Check Phone",
+      "status": "user-approved",
+      "category": "work",
+      "group": "Work & objects",
+      "wave": "V05-W6",
+      "kind": "oneshot",
+      "travel": "in-place",
+      "prop": null,
+      "baseline": false,
+      "runtimeAssembled": true,
+      "spec": "motions/specs/check-phone.json"
     },
     {
       "id": "check-watch",
@@ -185,6 +297,20 @@
       "spec": "motions/specs/climb-ledge.json"
     },
     {
+      "id": "close-presentation",
+      "label": "Close Presentation",
+      "status": "user-approved",
+      "category": "presentation",
+      "group": "Presentation",
+      "wave": "V05-W4",
+      "kind": "oneshot",
+      "travel": "in-place",
+      "prop": null,
+      "baseline": false,
+      "runtimeAssembled": true,
+      "spec": "motions/specs/close-presentation.json"
+    },
+    {
       "id": "code-review",
       "label": "Code Review",
       "status": "user-approved",
@@ -199,6 +325,48 @@
       "spec": "motions/specs/code-review.json"
     },
     {
+      "id": "coffee-sip",
+      "label": "Coffee Sip",
+      "status": "user-approved",
+      "category": "gestures",
+      "group": "Gestures & emotions",
+      "wave": "V05-W5",
+      "kind": "oneshot",
+      "travel": "in-place",
+      "prop": null,
+      "baseline": false,
+      "runtimeAssembled": true,
+      "spec": "motions/specs/coffee-sip.json"
+    },
+    {
+      "id": "compare-balance",
+      "label": "Compare Balance",
+      "status": "user-approved",
+      "category": "presentation",
+      "group": "Presentation",
+      "wave": "V05-W4",
+      "kind": "oneshot",
+      "travel": "in-place",
+      "prop": null,
+      "baseline": false,
+      "runtimeAssembled": true,
+      "spec": "motions/specs/compare-balance.json"
+    },
+    {
+      "id": "confused-tilt",
+      "label": "Confused Tilt",
+      "status": "user-approved",
+      "category": "gestures",
+      "group": "Gestures & emotions",
+      "wave": "V05-W5",
+      "kind": "oneshot",
+      "travel": "in-place",
+      "prop": null,
+      "baseline": false,
+      "runtimeAssembled": true,
+      "spec": "motions/specs/confused-tilt.json"
+    },
+    {
       "id": "connect-nodes",
       "label": "Connect Nodes",
       "status": "user-approved",
@@ -211,6 +379,20 @@
       "baseline": false,
       "runtimeAssembled": true,
       "spec": "motions/specs/connect-nodes.json"
+    },
+    {
+      "id": "count-123",
+      "label": "Count 1-2-3",
+      "status": "user-approved",
+      "category": "presentation",
+      "group": "Presentation",
+      "wave": "V05-W4",
+      "kind": "oneshot",
+      "travel": "in-place",
+      "prop": null,
+      "baseline": false,
+      "runtimeAssembled": true,
+      "spec": "motions/specs/count-123.json"
     },
     {
       "id": "crawl",
@@ -253,6 +435,20 @@
       "baseline": false,
       "runtimeAssembled": false,
       "spec": "motions/specs/dance.json"
+    },
+    {
+      "id": "debate-point",
+      "label": "Debate Point",
+      "status": "user-approved",
+      "category": "gestures",
+      "group": "Gestures & emotions",
+      "wave": "V05-W3",
+      "kind": "oneshot",
+      "travel": "in-place",
+      "prop": null,
+      "baseline": false,
+      "runtimeAssembled": true,
+      "spec": "motions/specs/debate-point.json"
     },
     {
       "id": "debug-trace",
@@ -339,6 +535,34 @@
       "spec": "motions/specs/drag-window.json"
     },
     {
+      "id": "drink-cup",
+      "label": "Drink Cup",
+      "status": "user-approved",
+      "category": "work",
+      "group": "Work & objects",
+      "wave": "V05-W6",
+      "kind": "oneshot",
+      "travel": "in-place",
+      "prop": null,
+      "baseline": false,
+      "runtimeAssembled": true,
+      "spec": "motions/specs/drink-cup.json"
+    },
+    {
+      "id": "drive-wheel",
+      "label": "Drive Wheel",
+      "status": "user-approved",
+      "category": "work",
+      "group": "Work & objects",
+      "wave": "V05-W6",
+      "kind": "oneshot",
+      "travel": "in-place",
+      "prop": null,
+      "baseline": false,
+      "runtimeAssembled": true,
+      "spec": "motions/specs/drive-wheel.json"
+    },
+    {
       "id": "enter-door",
       "label": "Enter Door",
       "status": "user-approved",
@@ -353,6 +577,20 @@
       "spec": "motions/specs/enter-door.json"
     },
     {
+      "id": "exhausted-lean",
+      "label": "Exhausted Lean",
+      "status": "user-approved",
+      "category": "gestures",
+      "group": "Gestures & emotions",
+      "wave": "V05-W5",
+      "kind": "oneshot",
+      "travel": "in-place",
+      "prop": null,
+      "baseline": false,
+      "runtimeAssembled": true,
+      "spec": "motions/specs/exhausted-lean.json"
+    },
+    {
       "id": "exit-door",
       "label": "Exit Door",
       "status": "user-approved",
@@ -365,6 +603,20 @@
       "baseline": false,
       "runtimeAssembled": true,
       "spec": "motions/specs/exit-door.json"
+    },
+    {
+      "id": "eyeroll-shrug",
+      "label": "Eyeroll Shrug",
+      "status": "user-approved",
+      "category": "gestures",
+      "group": "Gestures & emotions",
+      "wave": "V05-W5",
+      "kind": "oneshot",
+      "travel": "in-place",
+      "prop": null,
+      "baseline": false,
+      "runtimeAssembled": true,
+      "spec": "motions/specs/eyeroll-shrug.json"
     },
     {
       "id": "facepalm",
@@ -409,6 +661,20 @@
       "spec": "motions/specs/firefight-extinguish.json"
     },
     {
+      "id": "fist-bump",
+      "label": "Fist Bump",
+      "status": "user-approved",
+      "category": "gestures",
+      "group": "Gestures & emotions",
+      "wave": "V05-W3",
+      "kind": "oneshot",
+      "travel": "in-place",
+      "prop": null,
+      "baseline": false,
+      "runtimeAssembled": true,
+      "spec": "motions/specs/fist-bump.json"
+    },
+    {
       "id": "fist-pump",
       "label": "Fist pump",
       "status": "user-approved",
@@ -421,6 +687,34 @@
       "baseline": false,
       "runtimeAssembled": true,
       "spec": "motions/specs/fist-pump.json"
+    },
+    {
+      "id": "flip-chart",
+      "label": "Flip Chart",
+      "status": "user-approved",
+      "category": "presentation",
+      "group": "Presentation",
+      "wave": "V05-W4",
+      "kind": "oneshot",
+      "travel": "in-place",
+      "prop": null,
+      "baseline": false,
+      "runtimeAssembled": true,
+      "spec": "motions/specs/flip-chart.json"
+    },
+    {
+      "id": "frame-callout",
+      "label": "Frame Callout",
+      "status": "user-approved",
+      "category": "presentation",
+      "group": "Presentation",
+      "wave": "V05-W4",
+      "kind": "oneshot",
+      "travel": "in-place",
+      "prop": null,
+      "baseline": false,
+      "runtimeAssembled": true,
+      "spec": "motions/specs/frame-callout.json"
     },
     {
       "id": "frustrated-pc",
@@ -451,6 +745,34 @@
       "spec": "motions/specs/get-up.json"
     },
     {
+      "id": "greet-bow",
+      "label": "Greet Bow",
+      "status": "user-approved",
+      "category": "gestures",
+      "group": "Gestures & emotions",
+      "wave": "V05-W3",
+      "kind": "oneshot",
+      "travel": "in-place",
+      "prop": null,
+      "baseline": false,
+      "runtimeAssembled": true,
+      "spec": "motions/specs/greet-bow.json"
+    },
+    {
+      "id": "hammer-build",
+      "label": "Hammer Build",
+      "status": "user-approved",
+      "category": "work",
+      "group": "Work & objects",
+      "wave": "V05-W6",
+      "kind": "oneshot",
+      "travel": "in-place",
+      "prop": null,
+      "baseline": false,
+      "runtimeAssembled": true,
+      "spec": "motions/specs/hammer-build.json"
+    },
+    {
       "id": "hand-over",
       "label": "Hand Over",
       "status": "user-approved",
@@ -463,6 +785,34 @@
       "baseline": false,
       "runtimeAssembled": true,
       "spec": "motions/specs/hand-over.json"
+    },
+    {
+      "id": "hands-on-hips",
+      "label": "Hands On Hips",
+      "status": "user-approved",
+      "category": "presentation",
+      "group": "Presentation",
+      "wave": "V05-W4",
+      "kind": "oneshot",
+      "travel": "in-place",
+      "prop": null,
+      "baseline": false,
+      "runtimeAssembled": true,
+      "spec": "motions/specs/hands-on-hips.json"
+    },
+    {
+      "id": "handshake",
+      "label": "Handshake",
+      "status": "user-approved",
+      "category": "gestures",
+      "group": "Gestures & emotions",
+      "wave": "V05-W3",
+      "kind": "oneshot",
+      "travel": "in-place",
+      "prop": null,
+      "baseline": false,
+      "runtimeAssembled": true,
+      "spec": "motions/specs/handshake.json"
     },
     {
       "id": "hang-swing",
@@ -491,6 +841,20 @@
       "baseline": false,
       "runtimeAssembled": true,
       "spec": "motions/specs/head-shake.json"
+    },
+    {
+      "id": "high-five",
+      "label": "High Five",
+      "status": "user-approved",
+      "category": "gestures",
+      "group": "Gestures & emotions",
+      "wave": "V05-W3",
+      "kind": "oneshot",
+      "travel": "in-place",
+      "prop": null,
+      "baseline": false,
+      "runtimeAssembled": true,
+      "spec": "motions/specs/high-five.json"
     },
     {
       "id": "hold-sign",
@@ -575,6 +939,34 @@
       "baseline": false,
       "runtimeAssembled": true,
       "spec": "motions/specs/inspect-magnifier.json"
+    },
+    {
+      "id": "interview-sit",
+      "label": "Interview Sit",
+      "status": "user-approved",
+      "category": "gestures",
+      "group": "Gestures & emotions",
+      "wave": "V05-W3",
+      "kind": "oneshot",
+      "travel": "in-place",
+      "prop": null,
+      "baseline": false,
+      "runtimeAssembled": true,
+      "spec": "motions/specs/interview-sit.json"
+    },
+    {
+      "id": "introduce-partner",
+      "label": "Introduce Partner",
+      "status": "user-approved",
+      "category": "gestures",
+      "group": "Gestures & emotions",
+      "wave": "V05-W3",
+      "kind": "oneshot",
+      "travel": "in-place",
+      "prop": null,
+      "baseline": false,
+      "runtimeAssembled": true,
+      "spec": "motions/specs/introduce-partner.json"
     },
     {
       "id": "jog",
@@ -675,6 +1067,48 @@
       "spec": "motions/specs/kneel-up.json"
     },
     {
+      "id": "knock-door",
+      "label": "Knock Door",
+      "status": "user-approved",
+      "category": "work",
+      "group": "Work & objects",
+      "wave": "V05-W6",
+      "kind": "oneshot",
+      "travel": "in-place",
+      "prop": null,
+      "baseline": false,
+      "runtimeAssembled": true,
+      "spec": "motions/specs/knock-door.json"
+    },
+    {
+      "id": "laser-pointer",
+      "label": "Laser Pointer",
+      "status": "user-approved",
+      "category": "presentation",
+      "group": "Presentation",
+      "wave": "V05-W4",
+      "kind": "oneshot",
+      "travel": "in-place",
+      "prop": null,
+      "baseline": false,
+      "runtimeAssembled": true,
+      "spec": "motions/specs/laser-pointer.json"
+    },
+    {
+      "id": "laugh-hard",
+      "label": "Laugh Hard",
+      "status": "user-approved",
+      "category": "gestures",
+      "group": "Gestures & emotions",
+      "wave": "V05-W5",
+      "kind": "oneshot",
+      "travel": "in-place",
+      "prop": null,
+      "baseline": false,
+      "runtimeAssembled": true,
+      "spec": "motions/specs/laugh-hard.json"
+    },
+    {
       "id": "lie-down",
       "label": "Lie Down",
       "status": "user-approved",
@@ -701,6 +1135,34 @@
       "baseline": false,
       "runtimeAssembled": true,
       "spec": "motions/specs/lift-carry.json"
+    },
+    {
+      "id": "lightbulb-snap",
+      "label": "Lightbulb Snap",
+      "status": "user-approved",
+      "category": "gestures",
+      "group": "Gestures & emotions",
+      "wave": "V05-W5",
+      "kind": "oneshot",
+      "travel": "in-place",
+      "prop": null,
+      "baseline": false,
+      "runtimeAssembled": true,
+      "spec": "motions/specs/lightbulb-snap.json"
+    },
+    {
+      "id": "listen-nod",
+      "label": "Listen Nod",
+      "status": "user-approved",
+      "category": "gestures",
+      "group": "Gestures & emotions",
+      "wave": "V05-W3",
+      "kind": "oneshot",
+      "travel": "in-place",
+      "prop": null,
+      "baseline": false,
+      "runtimeAssembled": true,
+      "spec": "motions/specs/listen-nod.json"
     },
     {
       "id": "lock-shield",
@@ -759,6 +1221,20 @@
       "spec": "motions/specs/look-around.json"
     },
     {
+      "id": "march-shield",
+      "label": "March Shield",
+      "status": "user-approved",
+      "category": "work",
+      "group": "Work & objects",
+      "wave": "V05-W6",
+      "kind": "oneshot",
+      "travel": "in-place",
+      "prop": null,
+      "baseline": false,
+      "runtimeAssembled": true,
+      "spec": "motions/specs/march-shield.json"
+    },
+    {
       "id": "merge-branch",
       "label": "Merge Branch",
       "status": "user-approved",
@@ -771,6 +1247,34 @@
       "baseline": false,
       "runtimeAssembled": true,
       "spec": "motions/specs/merge-branch.json"
+    },
+    {
+      "id": "mic-drop",
+      "label": "Mic Drop",
+      "status": "user-approved",
+      "category": "presentation",
+      "group": "Presentation",
+      "wave": "V05-W4",
+      "kind": "oneshot",
+      "travel": "in-place",
+      "prop": null,
+      "baseline": false,
+      "runtimeAssembled": true,
+      "spec": "motions/specs/mic-drop.json"
+    },
+    {
+      "id": "mind-blown",
+      "label": "Mind Blown",
+      "status": "user-approved",
+      "category": "gestures",
+      "group": "Gestures & emotions",
+      "wave": "V05-W5",
+      "kind": "oneshot",
+      "travel": "in-place",
+      "prop": null,
+      "baseline": false,
+      "runtimeAssembled": true,
+      "spec": "motions/specs/mind-blown.json"
     },
     {
       "id": "monitor-wall",
@@ -787,6 +1291,20 @@
       "spec": "motions/specs/monitor-wall.json"
     },
     {
+      "id": "nervous-fidget",
+      "label": "Nervous Fidget",
+      "status": "user-approved",
+      "category": "gestures",
+      "group": "Gestures & emotions",
+      "wave": "V05-W5",
+      "kind": "oneshot",
+      "travel": "in-place",
+      "prop": null,
+      "baseline": false,
+      "runtimeAssembled": true,
+      "spec": "motions/specs/nervous-fidget.json"
+    },
+    {
       "id": "nod",
       "label": "Nod",
       "status": "user-approved",
@@ -799,6 +1317,48 @@
       "baseline": false,
       "runtimeAssembled": true,
       "spec": "motions/specs/nod.json"
+    },
+    {
+      "id": "note-take-standing",
+      "label": "Note Take Standing",
+      "status": "user-approved",
+      "category": "presentation",
+      "group": "Presentation",
+      "wave": "V05-W4",
+      "kind": "oneshot",
+      "travel": "in-place",
+      "prop": null,
+      "baseline": false,
+      "runtimeAssembled": true,
+      "spec": "motions/specs/note-take-standing.json"
+    },
+    {
+      "id": "open-arms-welcome",
+      "label": "Open Arms Welcome",
+      "status": "user-approved",
+      "category": "presentation",
+      "group": "Presentation",
+      "wave": "V05-W4",
+      "kind": "oneshot",
+      "travel": "in-place",
+      "prop": null,
+      "baseline": false,
+      "runtimeAssembled": true,
+      "spec": "motions/specs/open-arms-welcome.json"
+    },
+    {
+      "id": "open-book",
+      "label": "Open Book",
+      "status": "user-approved",
+      "category": "work",
+      "group": "Work & objects",
+      "wave": "V05-W6",
+      "kind": "oneshot",
+      "travel": "in-place",
+      "prop": null,
+      "baseline": false,
+      "runtimeAssembled": true,
+      "spec": "motions/specs/open-book.json"
     },
     {
       "id": "open-door",
@@ -827,6 +1387,62 @@
       "baseline": false,
       "runtimeAssembled": true,
       "spec": "motions/specs/open-laptop.json"
+    },
+    {
+      "id": "open-umbrella",
+      "label": "Open Umbrella",
+      "status": "user-approved",
+      "category": "work",
+      "group": "Work & objects",
+      "wave": "V05-W6",
+      "kind": "oneshot",
+      "travel": "in-place",
+      "prop": null,
+      "baseline": false,
+      "runtimeAssembled": true,
+      "spec": "motions/specs/open-umbrella.json"
+    },
+    {
+      "id": "panic-run",
+      "label": "Panic Run",
+      "status": "user-approved",
+      "category": "gestures",
+      "group": "Gestures & emotions",
+      "wave": "V05-W5",
+      "kind": "oneshot",
+      "travel": "in-place",
+      "prop": null,
+      "baseline": false,
+      "runtimeAssembled": true,
+      "spec": "motions/specs/panic-run.json"
+    },
+    {
+      "id": "pass-baton",
+      "label": "Pass Baton",
+      "status": "user-approved",
+      "category": "gestures",
+      "group": "Gestures & emotions",
+      "wave": "V05-W3",
+      "kind": "oneshot",
+      "travel": "in-place",
+      "prop": null,
+      "baseline": false,
+      "runtimeAssembled": true,
+      "spec": "motions/specs/pass-baton.json"
+    },
+    {
+      "id": "pass-clipboard",
+      "label": "Pass Clipboard",
+      "status": "user-approved",
+      "category": "gestures",
+      "group": "Gestures & emotions",
+      "wave": "V05-W3",
+      "kind": "oneshot",
+      "travel": "in-place",
+      "prop": null,
+      "baseline": false,
+      "runtimeAssembled": true,
+      "spec": "motions/specs/pass-clipboard.json"
     },
     {
       "id": "phone-call",
@@ -871,6 +1487,20 @@
       "spec": "motions/specs/pipeline-flow.json"
     },
     {
+      "id": "plant-flag",
+      "label": "Plant Flag",
+      "status": "user-approved",
+      "category": "work",
+      "group": "Work & objects",
+      "wave": "V05-W6",
+      "kind": "oneshot",
+      "travel": "in-place",
+      "prop": null,
+      "baseline": false,
+      "runtimeAssembled": true,
+      "spec": "motions/specs/plant-flag.json"
+    },
+    {
       "id": "plug-cable",
       "label": "Plug Cable",
       "status": "user-approved",
@@ -885,6 +1515,20 @@
       "spec": "motions/specs/plug-cable.json"
     },
     {
+      "id": "podium-speak",
+      "label": "Podium Speak",
+      "status": "user-approved",
+      "category": "presentation",
+      "group": "Presentation",
+      "wave": "V05-W4",
+      "kind": "oneshot",
+      "travel": "in-place",
+      "prop": null,
+      "baseline": false,
+      "runtimeAssembled": true,
+      "spec": "motions/specs/podium-speak.json"
+    },
+    {
       "id": "point",
       "label": "Point",
       "status": "user-approved",
@@ -897,6 +1541,48 @@
       "baseline": true,
       "runtimeAssembled": true,
       "spec": "motions/specs/point.json"
+    },
+    {
+      "id": "point-partner",
+      "label": "Point Partner",
+      "status": "user-approved",
+      "category": "gestures",
+      "group": "Gestures & emotions",
+      "wave": "V05-W3",
+      "kind": "oneshot",
+      "travel": "in-place",
+      "prop": null,
+      "baseline": false,
+      "runtimeAssembled": true,
+      "spec": "motions/specs/point-partner.json"
+    },
+    {
+      "id": "point-up-left",
+      "label": "Point Up Left",
+      "status": "user-approved",
+      "category": "presentation",
+      "group": "Presentation",
+      "wave": "V05-W4",
+      "kind": "oneshot",
+      "travel": "in-place",
+      "prop": null,
+      "baseline": false,
+      "runtimeAssembled": true,
+      "spec": "motions/specs/point-up-left.json"
+    },
+    {
+      "id": "point-up-right",
+      "label": "Point Up Right",
+      "status": "user-approved",
+      "category": "presentation",
+      "group": "Presentation",
+      "wave": "V05-W4",
+      "kind": "oneshot",
+      "travel": "in-place",
+      "prop": null,
+      "baseline": false,
+      "runtimeAssembled": true,
+      "spec": "motions/specs/point-up-right.json"
     },
     {
       "id": "present",
@@ -939,6 +1625,34 @@
       "baseline": false,
       "runtimeAssembled": true,
       "spec": "motions/specs/press-button.json"
+    },
+    {
+      "id": "proclaim-scroll",
+      "label": "Proclaim Scroll",
+      "status": "user-approved",
+      "category": "work",
+      "group": "Work & objects",
+      "wave": "V05-W6",
+      "kind": "oneshot",
+      "travel": "in-place",
+      "prop": null,
+      "baseline": false,
+      "runtimeAssembled": true,
+      "spec": "motions/specs/proclaim-scroll.json"
+    },
+    {
+      "id": "proud-chest",
+      "label": "Proud Chest",
+      "status": "user-approved",
+      "category": "gestures",
+      "group": "Gestures & emotions",
+      "wave": "V05-W5",
+      "kind": "oneshot",
+      "travel": "in-place",
+      "prop": null,
+      "baseline": false,
+      "runtimeAssembled": true,
+      "spec": "motions/specs/proud-chest.json"
     },
     {
       "id": "pull",
@@ -1109,6 +1823,34 @@
       "spec": "motions/specs/rack-server.json"
     },
     {
+      "id": "raise-flag",
+      "label": "Raise Flag",
+      "status": "user-approved",
+      "category": "work",
+      "group": "Work & objects",
+      "wave": "V05-W6",
+      "kind": "oneshot",
+      "travel": "in-place",
+      "prop": null,
+      "baseline": false,
+      "runtimeAssembled": true,
+      "spec": "motions/specs/raise-flag.json"
+    },
+    {
+      "id": "read-book",
+      "label": "Read Book",
+      "status": "user-approved",
+      "category": "presentation",
+      "group": "Presentation",
+      "wave": "V05-W4",
+      "kind": "oneshot",
+      "travel": "in-place",
+      "prop": null,
+      "baseline": false,
+      "runtimeAssembled": true,
+      "spec": "motions/specs/read-book.json"
+    },
+    {
       "id": "reveal",
       "label": "Reveal (Ta-da)",
       "status": "user-approved",
@@ -1123,6 +1865,34 @@
       "spec": "motions/specs/reveal.json"
     },
     {
+      "id": "reveal-curtain",
+      "label": "Reveal Curtain",
+      "status": "user-approved",
+      "category": "presentation",
+      "group": "Presentation",
+      "wave": "V05-W4",
+      "kind": "oneshot",
+      "travel": "in-place",
+      "prop": null,
+      "baseline": false,
+      "runtimeAssembled": true,
+      "spec": "motions/specs/reveal-curtain.json"
+    },
+    {
+      "id": "ring-bell",
+      "label": "Ring Bell",
+      "status": "user-approved",
+      "category": "work",
+      "group": "Work & objects",
+      "wave": "V05-W6",
+      "kind": "oneshot",
+      "travel": "in-place",
+      "prop": null,
+      "baseline": false,
+      "runtimeAssembled": true,
+      "spec": "motions/specs/ring-bell.json"
+    },
+    {
       "id": "roll",
       "label": "Roll",
       "status": "rework",
@@ -1135,6 +1905,20 @@
       "baseline": false,
       "runtimeAssembled": false,
       "spec": "motions/specs/roll.json"
+    },
+    {
+      "id": "row-boat",
+      "label": "Row Boat",
+      "status": "user-approved",
+      "category": "work",
+      "group": "Work & objects",
+      "wave": "V05-W6",
+      "kind": "oneshot",
+      "travel": "in-place",
+      "prop": null,
+      "baseline": false,
+      "runtimeAssembled": true,
+      "spec": "motions/specs/row-boat.json"
     },
     {
       "id": "run",
@@ -1177,6 +1961,20 @@
       "baseline": false,
       "runtimeAssembled": true,
       "spec": "motions/specs/sad-slump.json"
+    },
+    {
+      "id": "salute",
+      "label": "Salute",
+      "status": "user-approved",
+      "category": "gestures",
+      "group": "Gestures & emotions",
+      "wave": "V05-W3",
+      "kind": "oneshot",
+      "travel": "in-place",
+      "prop": null,
+      "baseline": false,
+      "runtimeAssembled": true,
+      "spec": "motions/specs/salute.json"
     },
     {
       "id": "scan-qr",
@@ -1235,6 +2033,48 @@
       "spec": "motions/specs/server-restart.json"
     },
     {
+      "id": "shocked-step-back",
+      "label": "Shocked Step Back",
+      "status": "user-approved",
+      "category": "gestures",
+      "group": "Gestures & emotions",
+      "wave": "V05-W5",
+      "kind": "oneshot",
+      "travel": "in-place",
+      "prop": null,
+      "baseline": false,
+      "runtimeAssembled": true,
+      "spec": "motions/specs/shocked-step-back.json"
+    },
+    {
+      "id": "shoulder-tap",
+      "label": "Shoulder Tap",
+      "status": "user-approved",
+      "category": "gestures",
+      "group": "Gestures & emotions",
+      "wave": "V05-W3",
+      "kind": "oneshot",
+      "travel": "in-place",
+      "prop": null,
+      "baseline": false,
+      "runtimeAssembled": true,
+      "spec": "motions/specs/shoulder-tap.json"
+    },
+    {
+      "id": "show-chart",
+      "label": "Show Chart",
+      "status": "user-approved",
+      "category": "presentation",
+      "group": "Presentation",
+      "wave": "V05-W4",
+      "kind": "oneshot",
+      "travel": "in-place",
+      "prop": null,
+      "baseline": false,
+      "runtimeAssembled": true,
+      "spec": "motions/specs/show-chart.json"
+    },
+    {
       "id": "shrug",
       "label": "Shrug",
       "status": "user-approved",
@@ -1261,6 +2101,20 @@
       "baseline": false,
       "runtimeAssembled": true,
       "spec": "motions/specs/sidestep.json"
+    },
+    {
+      "id": "sigh-relief",
+      "label": "Sigh Relief",
+      "status": "user-approved",
+      "category": "gestures",
+      "group": "Gestures & emotions",
+      "wave": "V05-W5",
+      "kind": "oneshot",
+      "travel": "in-place",
+      "prop": null,
+      "baseline": false,
+      "runtimeAssembled": true,
+      "spec": "motions/specs/sigh-relief.json"
     },
     {
       "id": "sit-down",
@@ -1375,6 +2229,20 @@
       "spec": "motions/specs/static-pose.json"
     },
     {
+      "id": "step-forward-cue",
+      "label": "Step Forward Cue",
+      "status": "user-approved",
+      "category": "presentation",
+      "group": "Presentation",
+      "wave": "V05-W4",
+      "kind": "oneshot",
+      "travel": "in-place",
+      "prop": null,
+      "baseline": false,
+      "runtimeAssembled": true,
+      "spec": "motions/specs/step-forward-cue.json"
+    },
+    {
       "id": "step-up",
       "label": "Step Up",
       "status": "user-approved",
@@ -1431,6 +2299,20 @@
       "spec": "motions/specs/stop-hand.json"
     },
     {
+      "id": "stretch-yawn",
+      "label": "Stretch Yawn",
+      "status": "user-approved",
+      "category": "gestures",
+      "group": "Gestures & emotions",
+      "wave": "V05-W5",
+      "kind": "oneshot",
+      "travel": "in-place",
+      "prop": null,
+      "baseline": false,
+      "runtimeAssembled": true,
+      "spec": "motions/specs/stretch-yawn.json"
+    },
+    {
       "id": "surprised",
       "label": "Surprised (Whoa!)",
       "status": "user-approved",
@@ -1457,6 +2339,34 @@
       "baseline": false,
       "runtimeAssembled": true,
       "spec": "motions/specs/swap-drive.json"
+    },
+    {
+      "id": "sweat-wipe",
+      "label": "Sweat Wipe",
+      "status": "user-approved",
+      "category": "gestures",
+      "group": "Gestures & emotions",
+      "wave": "V05-W5",
+      "kind": "oneshot",
+      "travel": "in-place",
+      "prop": null,
+      "baseline": false,
+      "runtimeAssembled": true,
+      "spec": "motions/specs/sweat-wipe.json"
+    },
+    {
+      "id": "sweep-broom",
+      "label": "Sweep Broom",
+      "status": "user-approved",
+      "category": "work",
+      "group": "Work & objects",
+      "wave": "V05-W6",
+      "kind": "oneshot",
+      "travel": "in-place",
+      "prop": null,
+      "baseline": false,
+      "runtimeAssembled": true,
+      "spec": "motions/specs/sweep-broom.json"
     },
     {
       "id": "swipe-next",
@@ -1499,6 +2409,20 @@
       "baseline": false,
       "runtimeAssembled": true,
       "spec": "motions/specs/tap-element.json"
+    },
+    {
+      "id": "team-huddle",
+      "label": "Team Huddle",
+      "status": "user-approved",
+      "category": "gestures",
+      "group": "Gestures & emotions",
+      "wave": "V05-W3",
+      "kind": "oneshot",
+      "travel": "in-place",
+      "prop": null,
+      "baseline": false,
+      "runtimeAssembled": true,
+      "spec": "motions/specs/team-huddle.json"
     },
     {
       "id": "think",
@@ -1557,6 +2481,48 @@
       "spec": "motions/specs/thumbs-up.json"
     },
     {
+      "id": "timeline-sweep",
+      "label": "Timeline Sweep",
+      "status": "user-approved",
+      "category": "presentation",
+      "group": "Presentation",
+      "wave": "V05-W4",
+      "kind": "oneshot",
+      "travel": "in-place",
+      "prop": null,
+      "baseline": false,
+      "runtimeAssembled": true,
+      "spec": "motions/specs/timeline-sweep.json"
+    },
+    {
+      "id": "tiptoe",
+      "label": "Tiptoe",
+      "status": "user-approved",
+      "category": "gestures",
+      "group": "Gestures & emotions",
+      "wave": "V05-W5",
+      "kind": "oneshot",
+      "travel": "in-place",
+      "prop": null,
+      "baseline": false,
+      "runtimeAssembled": true,
+      "spec": "motions/specs/tiptoe.json"
+    },
+    {
+      "id": "toast",
+      "label": "Toast",
+      "status": "user-approved",
+      "category": "gestures",
+      "group": "Gestures & emotions",
+      "wave": "V05-W3",
+      "kind": "oneshot",
+      "travel": "in-place",
+      "prop": null,
+      "baseline": false,
+      "runtimeAssembled": true,
+      "spec": "motions/specs/toast.json"
+    },
+    {
       "id": "trip",
       "label": "Trip",
       "status": "user-approved",
@@ -1569,6 +2535,20 @@
       "baseline": false,
       "runtimeAssembled": true,
       "spec": "motions/specs/trip.json"
+    },
+    {
+      "id": "triumph-pose",
+      "label": "Triumph Pose",
+      "status": "user-approved",
+      "category": "gestures",
+      "group": "Gestures & emotions",
+      "wave": "V05-W5",
+      "kind": "oneshot",
+      "travel": "in-place",
+      "prop": null,
+      "baseline": false,
+      "runtimeAssembled": true,
+      "spec": "motions/specs/triumph-pose.json"
     },
     {
       "id": "turn-90",
@@ -1611,6 +2591,20 @@
       "baseline": false,
       "runtimeAssembled": true,
       "spec": "motions/specs/type-at-desk.json"
+    },
+    {
+      "id": "underline-board",
+      "label": "Underline Board",
+      "status": "user-approved",
+      "category": "presentation",
+      "group": "Presentation",
+      "wave": "V05-W4",
+      "kind": "oneshot",
+      "travel": "in-place",
+      "prop": null,
+      "baseline": false,
+      "runtimeAssembled": true,
+      "spec": "motions/specs/underline-board.json"
     },
     {
       "id": "unlock-vault",
@@ -1767,6 +2761,34 @@
       "spec": "motions/specs/wave.json"
     },
     {
+      "id": "wave-both",
+      "label": "Wave Both",
+      "status": "user-approved",
+      "category": "gestures",
+      "group": "Gestures & emotions",
+      "wave": "V05-W3",
+      "kind": "oneshot",
+      "travel": "in-place",
+      "prop": null,
+      "baseline": false,
+      "runtimeAssembled": true,
+      "spec": "motions/specs/wave-both.json"
+    },
+    {
+      "id": "whisper",
+      "label": "Whisper",
+      "status": "user-approved",
+      "category": "gestures",
+      "group": "Gestures & emotions",
+      "wave": "V05-W3",
+      "kind": "oneshot",
+      "travel": "in-place",
+      "prop": null,
+      "baseline": false,
+      "runtimeAssembled": true,
+      "spec": "motions/specs/whisper.json"
+    },
+    {
       "id": "whiteboard-erase",
       "label": "Whiteboard Erase",
       "status": "user-approved",
@@ -1807,6 +2829,20 @@
       "baseline": false,
       "runtimeAssembled": true,
       "spec": "motions/specs/write-notes.json"
+    },
+    {
+      "id": "write-scroll",
+      "label": "Write Scroll",
+      "status": "user-approved",
+      "category": "work",
+      "group": "Work & objects",
+      "wave": "V05-W6",
+      "kind": "oneshot",
+      "travel": "in-place",
+      "prop": null,
+      "baseline": false,
+      "runtimeAssembled": true,
+      "spec": "motions/specs/write-scroll.json"
     },
     {
       "id": "zoom-chart",

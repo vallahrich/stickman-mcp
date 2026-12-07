@@ -177,7 +177,7 @@ describe("native release presentation", () => {
       expect(await page.locator("meta[name=robots]").getAttribute("content")).toBe("index,follow");
       expect(await page.locator(".badge").textContent()).toBe(`v${pkg.version} · Local MCP`);
       expect(await page.locator("#connect").textContent()).toContain(`vallahrich-stickman-mcp-${pkg.version}.tgz`);
-      expect(await page.locator("main").textContent()).toContain("106 runtime actions");
+      expect(await page.locator("main").textContent()).toContain("200 runtime actions");
       expect(await page.locator("main").textContent()).toContain("55 geometric");
       expect(await page.locator("main").textContent()).toContain("stickman.animation/v2");
       expect(await page.locator("main").textContent()).toContain("stickman.movie/v1");

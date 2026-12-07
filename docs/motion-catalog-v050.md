@@ -53,14 +53,16 @@ Every v0.5.0 motion must pass all of:
 | `log-tail` | `two-hand-console` | oneshot | user-approved |
 | `pipeline-flow` | `reach-and-actuate` | oneshot | user-approved |
 
-### Wave 3 — Two-Actor & Social (+20) — Planned
+### Wave 3 — Two-Actor & Social (+20) — Shipped (`user-approved`)
 `handshake`, `high-five`, `fist-bump`, `pass-baton`, `shoulder-tap`, `debate-point`, `listen-nod`, `interview-sit`, `introduce-partner`, `toast`, `salute`, `whisper`, `applaud-seated`, `accept-award`, `pass-clipboard`, `greet-bow`, `team-huddle`, `point-partner`, `wave-both`, `agree-shrug`.
 
-### Wave 4 — Presentation & Explainer (+20) — Planned
+### Wave 4 — Presentation & Explainer (+20) — Shipped (`user-approved`)
 `count-123`, `compare-balance`, `timeline-sweep`, `reveal-curtain`, `point-up-left`, `point-up-right`, `podium-speak`, `laser-pointer`, `flip-chart`, `read-book`, `mic-drop`, `frame-callout`, `underline-board`, `check-list`, `show-chart`, `step-forward-cue`, `open-arms-welcome`, `hands-on-hips`, `note-take-standing`, `close-presentation`.
 
-### Wave 5 — Expressive Emotions (+18) — Planned
+### Wave 5 — Expressive Emotions (+18) — Shipped (`user-approved`)
 `sigh-relief`, `sweat-wipe`, `mind-blown`, `confused-tilt`, `celebrate-jump`, `exhausted-lean`, `coffee-sip`, `stretch-yawn`, `panic-run`, `tiptoe`, `triumph-pose`, `lightbulb-snap`, `laugh-hard`, `eyeroll-shrug`, `nervous-fidget`, `proud-chest`, `shocked-step-back`, `calm-breathe`.
 
-### Wave 6 — Narrative, Historical & Everyday (+16) — Planned
+### Wave 6 — Narrative, Historical & Everyday (+16) — Shipped (`user-approved`)
 `march-shield`, `proclaim-scroll`, `write-scroll`, `raise-flag`, `row-boat`, `hammer-build`, `carry-heavy`, `open-umbrella`, `check-phone`, `drive-wheel`, `drink-cup`, `open-book`, `knock-door`, `ring-bell`, `sweep-broom`, `plant-flag`.
+
+**Total shipping runtime catalog: 200 actions (192 key-pose clips + 6 mocap baselines + static/hold poses).**

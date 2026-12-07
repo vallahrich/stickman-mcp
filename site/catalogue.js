@@ -100,7 +100,7 @@ for (const family of [...new Set(catalogue.motions.map(m => m.family))]) {
   const option = document.createElement("option"); option.value = family; option.textContent = family; $("category").append(option);
 }
 $("category").value = "IT";
-$("heroStatus").textContent = `106 runtime actions · 55 geometric props · 21 MCP tools · 15 resources incl. ui://stickman/player · 4 prompts · ${catalogue.motionCount} gallery cards${catalogue.development ? " · development review mode" : ""}`;
+$("heroStatus").textContent = `${catalogue.runtimeMotionIds.length} runtime actions · 55 geometric props · 21 MCP tools · 15 resources incl. ui://stickman/player · 4 prompts · ${catalogue.motionCount} gallery cards${catalogue.development ? " · development review mode" : ""}`;
 $("search").addEventListener("input", renderCatalogue);
 $("category").addEventListener("change", renderCatalogue);
 $("runtimeOnly").addEventListener("change", renderCatalogue);
