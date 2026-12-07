@@ -1275,7 +1275,31 @@ const figureMarkup=function figureMarkup(frame, geometry, color = "#202124", opa
     const foot = item.kind === "leg" ? footForSide(id.startsWith("left") ? "left" : "right") : "";
     return `<path id="${item.id}" d="${item.d}"/>${foot}`;
   };
-  return `<g data-stickman="exact-pivot" fill="none" stroke="${xml(color)}" stroke-width="${num(geometry.strokeWidth)}" stroke-linecap="round" stroke-linejoin="round" opacity="${num(opacity)}">${limb(geometry.segmentOrder[0])}${limb(geometry.segmentOrder[1])}<path id="torso" d="${detailById.get("torso").d}"/><circle id="head" cx="${num(geometry.head.x)}" cy="${num(geometry.head.y)}" r="${num(geometry.headRadius)}" fill="#fff" stroke="${xml(color)}" stroke-width="${num(geometry.strokeWidth)}"/>${limb(geometry.segmentOrder[3])}${limb(geometry.segmentOrder[4])}${detailById.get("point-finger") ? `<path id="point-finger" d="${detailById.get("point-finger").d}"/>` : ""}</g>`;
+  // Grounded contact shadow beneath the actor's pelvis/feet
+  const lShin = frame.segments.find((s) => s.id === "left-shin");
+  const rShin = frame.segments.find((s) => s.id === "right-shin");
+  const torso = frame.segments.find((s) => s.id === "torso");
+  let shadow = "";
+  if (lShin && rShin && torso && Number.isFinite(frame.groundY)) {
+    const minClear = Math.max(0, Math.min(frame.groundY - lShin.y2, frame.groundY - rShin.y2));
+    const airFactor = Math.max(0.28, 1 - minClear / Math.max(1, 55 * geometry.scale));
+    const cx = (lShin.x2 + rShin.x2) * 0.5;
+    const footSpan = Math.abs(rShin.x2 - lShin.x2);
+    const rx = Math.max(11 * geometry.scale, Math.min(28 * geometry.scale, (footSpan * 0.52 + 8 * geometry.scale))) * airFactor;
+    const ry = 2.6 * geometry.scale * airFactor;
+    shadow = `<ellipse data-part="contact-shadow" cx="${num(cx)}" cy="${num(frame.groundY + 0.6 * geometry.scale)}" rx="${num(rx)}" ry="${num(ry)}" fill="${xml(color)}" stroke="none" opacity="${num(0.14 * airFactor)}"/>`;
+  }
+  // Expressive directional gaze eye dot(s) inside the head
+  const fac = frame.facing !== undefined ? frame.facing : geometry.nearSide === "left" ? -1 : 1;
+  const af = Math.abs(fac);
+  const fds = fac < 0 ? -1 : 1;
+  const hr = geometry.headRadius;
+  const er = Math.max(0.85, hr * 0.11);
+  const eyeY = geometry.head.y - hr * 0.1;
+  const gaze = af >= 0.65
+    ? `<circle data-part="gaze" cx="${num(geometry.head.x + fds * hr * 0.42)}" cy="${num(eyeY)}" r="${num(er)}" fill="${xml(color)}" stroke="none"/>`
+    : `<circle data-part="gaze" cx="${num(geometry.head.x + fac * hr * 0.22 - hr * (0.24 - af * 0.08))}" cy="${num(eyeY)}" r="${num(er)}" fill="${xml(color)}" stroke="none"/><circle data-part="gaze" cx="${num(geometry.head.x + fac * hr * 0.22 + hr * (0.24 - af * 0.08))}" cy="${num(eyeY)}" r="${num(er)}" fill="${xml(color)}" stroke="none"/>`;
+  return `<g data-stickman="exact-pivot" fill="none" stroke="${xml(color)}" stroke-width="${num(geometry.strokeWidth)}" stroke-linecap="round" stroke-linejoin="round" opacity="${num(opacity)}">${shadow}${limb(geometry.segmentOrder[0])}${limb(geometry.segmentOrder[1])}<path id="torso" d="${detailById.get("torso").d}"/><circle id="head" cx="${num(geometry.head.x)}" cy="${num(geometry.head.y)}" r="${num(geometry.headRadius)}" fill="#fff" stroke="${xml(color)}" stroke-width="${num(geometry.strokeWidth)}"/>${gaze}${limb(geometry.segmentOrder[3])}${limb(geometry.segmentOrder[4])}${detailById.get("point-finger") ? `<path id="point-finger" d="${detailById.get("point-finger").d}"/>` : ""}</g>`;
 };
 const figureMarkupWithDoorClip=function figureMarkupWithDoorClip(frame, geometry, door, frameIndex, color = "#202124") {
   if (!doorClipsFigure(door, frameIndex)) return figureMarkup(frame, geometry, color, 1);

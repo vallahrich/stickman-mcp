@@ -32,7 +32,7 @@
         "speed": 1,
         "audio": false
       },
-      "sha256": "32767c25ff3613139e54aab6d43502bf9477056494e7e45f476fabac0df3df8e",
+      "sha256": "69fc955f81b079469ec06ec214a087a7fef6aabbe9c24bc29574dcd2fffcc1cf",
       "sources": [
         "https://opensource.org/osd"
       ],
@@ -293,7 +293,7 @@
         "speed": 1,
         "audio": false
       },
-      "sha256": "de6066ec965500eb9c5ca575bff9079ebe14dfdbcfca252243f248ddda0bad06",
+      "sha256": "fef7ef67ce2e32c7e0f8cd7f2bb32a02a02677241e9cfc6fc1659ac62aca378d",
       "sources": [
         "https://www.worldhistory.org/Julius_Caesar/",
         "https://en.wikipedia.org/wiki/Julian_calendar"
