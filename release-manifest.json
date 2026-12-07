@@ -1,0 +1,3129 @@
+{
+  "schema": "stickman.site-manifest/v1",
+  "version": "0.5.0",
+  "scope": "connected-mcp-library-cli-and-offline-demos",
+  "publicationApproved": true,
+  "nativePresentation": true,
+  "files": [
+    {
+      "path": "capabilities.json",
+      "bytes": 5725,
+      "sha256": "2c45766566a19c08028c2f600e0d487ce93d00e69e81f663287c1b7fa9655a80"
+    },
+    {
+      "path": "catalogue.json",
+      "bytes": 172659,
+      "sha256": "2141f60f927266688a0e4301ee956d5978c2a00e516300ba3bc9e1d1cedde100"
+    },
+    {
+      "path": "connection-guide.md",
+      "bytes": 20330,
+      "sha256": "ce94f45690ae6ee8939ccd69c1287476e460d0618558afea78a959cd5f95c10d"
+    },
+    {
+      "path": "feed.xml",
+      "bytes": 6454,
+      "sha256": "c9618e7ef0587d77ccbeabd6187f5ba1e2668ce14c3a24c7e313649ba7ffb929"
+    },
+    {
+      "path": "hero-stage.svg",
+      "bytes": 8191,
+      "sha256": "b5ba08f18ce0d3545e8b3a10ba52488fa23ade8cc026872908a54a4677e77336"
+    },
+    {
+      "path": "index.html",
+      "bytes": 3522508,
+      "sha256": "622dca96b045829ce2f061a07512bb10c02a842f17dd0c83c4a09df61e8c2b8a"
+    },
+    {
+      "path": "LICENSE",
+      "bytes": 1082,
+      "sha256": "eaf8c9eb40c085baf940dffcb7a834617f654d7ebe25ae91e565a0d668eaeb8c"
+    },
+    {
+      "path": "llms-full.txt",
+      "bytes": 19774,
+      "sha256": "41c9a0a2fb8d85382ffb77742ce6501817a8ce1cc5b19de74eccede784c222b9"
+    },
+    {
+      "path": "llms.txt",
+      "bytes": 5716,
+      "sha256": "3d039d317d0b126085fa1142fd657a6cd83bd83813e350333ff58a32f1c80357"
+    },
+    {
+      "path": "motions/accept-award.html",
+      "bytes": 278614,
+      "sha256": "b251964807d53dac20907a54440708b9fd224fb768ffa8e91d178607a1feafeb"
+    },
+    {
+      "path": "motions/agree-shrug.html",
+      "bytes": 274446,
+      "sha256": "3441827550347bed63b38a3e269631d9885d82adc0cca574c827f5ee19ee46aa"
+    },
+    {
+      "path": "motions/alert-siren.html",
+      "bytes": 277189,
+      "sha256": "c4bda42f08211491a45bb8b9012b87b0ae9c2c81a0572206a2d8ee5aa9ec247b"
+    },
+    {
+      "path": "motions/applaud-seated.html",
+      "bytes": 286022,
+      "sha256": "4592c5f88c6075c3f791ce18aceaca6dad14ede3ab719d1db59b1273ca5a26ed"
+    },
+    {
+      "path": "motions/arms-crossed.html",
+      "bytes": 271866,
+      "sha256": "44aa8fcc4d093ce354c74e584b7cb27f237b4316c23a08981f3962f7a321817f"
+    },
+    {
+      "path": "motions/balance.html",
+      "bytes": 293267,
+      "sha256": "5a72804cea8f41779d205a097b4f47204e8be165b2506dce09d142e227042b36"
+    },
+    {
+      "path": "motions/basketball-shot.html",
+      "bytes": 293003,
+      "sha256": "8dce893b2b79c5bc7b068d44c609440bd9d9c3c4949baf0de7e4b428b15e7fc4"
+    },
+    {
+      "path": "motions/beckon.html",
+      "bytes": 277086,
+      "sha256": "bac3ef10c577c6bf9f510cf31ed790a3b1424f04939d1083d2819b1553b71e91"
+    },
+    {
+      "path": "motions/bow.html",
+      "bytes": 273142,
+      "sha256": "0e6f327abe11c0570a8bbdff3786f617ded5105a68dd6df141e3b2af62ed24d7"
+    },
+    {
+      "path": "motions/calm-breathe.html",
+      "bytes": 279111,
+      "sha256": "c83129553fbac8e08e50399279249fbebaa6b1eb4a273ce85989f3f33edf2701"
+    },
+    {
+      "path": "motions/carry-heavy.html",
+      "bytes": 280514,
+      "sha256": "8e649dd68e430aac66d90e7197353e31244f10b3052539344f3ad9f6934c7e4c"
+    },
+    {
+      "path": "motions/catch.html",
+      "bytes": 294360,
+      "sha256": "0083da7b763594ba3c932cf72bfa7405822a70ac1b27210a0885ccbaf54e28d1"
+    },
+    {
+      "path": "motions/celebrate-jump.html",
+      "bytes": 277843,
+      "sha256": "5aebb7e45a2383d2f6e6deb7d3d57ee574899955bbceb18e2760d9c893dd68a5"
+    },
+    {
+      "path": "motions/check-list.html",
+      "bytes": 286746,
+      "sha256": "2d5e5d5cec559ed0f2edebf79aa77b5c848e991af07446ce391d47c99b75065b"
+    },
+    {
+      "path": "motions/check-phone.html",
+      "bytes": 280418,
+      "sha256": "50aa67e3a412f5b81a68dfe98b7f8cd3542d6c1518e179474fb8f95a37593c8e"
+    },
+    {
+      "path": "motions/check-watch.html",
+      "bytes": 273297,
+      "sha256": "e9f52f75e25d653d6247a43d4844ad8c51a8016ae80ff517f9a6441e098f0bdb"
+    },
+    {
+      "path": "motions/cheer.html",
+      "bytes": 286327,
+      "sha256": "23d4614ed290754299d8e8f86dc1cba551889b795f51741a4e12593e75195051"
+    },
+    {
+      "path": "motions/clap.html",
+      "bytes": 274804,
+      "sha256": "7af6b1f820ac86f7bdc8e3445b12983a7ccffec363a77314327d048fa46c68db"
+    },
+    {
+      "path": "motions/climb-down.html",
+      "bytes": 356834,
+      "sha256": "b703119aa35866e6aa9000c2c695df1294125d27dc53d4ec115f2dfee9649270"
+    },
+    {
+      "path": "motions/climb-ladder.html",
+      "bytes": 373663,
+      "sha256": "ba88168514730de27abcba97a14524b3be4b50209a2f57fdc7fed04557e18a38"
+    },
+    {
+      "path": "motions/climb-ledge.html",
+      "bytes": 299167,
+      "sha256": "14a5341dc4236e79518d4d4d3d9b9c2310d213534e999362dcf41b0419c03c84"
+    },
+    {
+      "path": "motions/close-presentation.html",
+      "bytes": 279272,
+      "sha256": "7e1b354631f6038206f9c1755acbe38a808abce4e774a14c92dab17588beecfe"
+    },
+    {
+      "path": "motions/code-review.html",
+      "bytes": 285273,
+      "sha256": "9e828ca40c847b8ccfbeccf0228a065727b1368e4c569a6e911a819811428156"
+    },
+    {
+      "path": "motions/coffee-sip.html",
+      "bytes": 281996,
+      "sha256": "dbed1be77e93b2d5cfb3fe2519210894ece33a051550ff5a6157e0036951d02c"
+    },
+    {
+      "path": "motions/compare-balance.html",
+      "bytes": 278137,
+      "sha256": "204552888fd58513134506ee6d759dafb2c85a2d4b26daf9a5be58b6eee162e3"
+    },
+    {
+      "path": "motions/confused-tilt.html",
+      "bytes": 277291,
+      "sha256": "a2b3e0db9d14c9266e092016a4e9a822145e8f5326c32bb0580a5f8f96720023"
+    },
+    {
+      "path": "motions/connect-nodes.html",
+      "bytes": 283729,
+      "sha256": "73b229d3f1b746e80f63a6f184e392c22b5206a627c5c2a6c9cf6edb62421182"
+    },
+    {
+      "path": "motions/count-123.html",
+      "bytes": 286783,
+      "sha256": "ae99ac14a82c209ef53f3d578902eabaf68a2aee9a2cdc951cf8f684198b3f79"
+    },
+    {
+      "path": "motions/crawl.html",
+      "bytes": 348967,
+      "sha256": "b0ff1c8cdf6c4b21b1f9eab4424393bdc1f1d1a81aaeb07e9b79abc4c5af70ce"
+    },
+    {
+      "path": "motions/crouch.html",
+      "bytes": 267398,
+      "sha256": "9d56d3bb3c2ae8e0c3aa5c6aa618c93e083ed7a213c32d93c83629c7c3372fc9"
+    },
+    {
+      "path": "motions/debate-point.html",
+      "bytes": 285301,
+      "sha256": "bb380162c6c5b2fb672f21827d25d8bf52dfdb31429104bb332c84e44d132168"
+    },
+    {
+      "path": "motions/debug-trace.html",
+      "bytes": 286936,
+      "sha256": "c73c88d2679c76c6202bdfb4009c9cccb2ab7c8a2f33c43ad6d2248632eacace"
+    },
+    {
+      "path": "motions/deploy-switch.html",
+      "bytes": 280433,
+      "sha256": "a0bff3499812cff518defc634f344c96a1a7c52b68ae928d76d7006374d2845b"
+    },
+    {
+      "path": "motions/dodge.html",
+      "bytes": 273587,
+      "sha256": "2c4e56fe124f072e650db48e99be87bd575a018656be10f9d8f66c298911ad6e"
+    },
+    {
+      "path": "motions/drag-object.html",
+      "bytes": 305515,
+      "sha256": "d9940dc8b8729d5ca5466dd4bd739469493e15e2f70ae3bb7a1311668a57d43e"
+    },
+    {
+      "path": "motions/drag-window.html",
+      "bytes": 293428,
+      "sha256": "775b03516875abd6e2af6961b1aec0c7a3eec427dc9ef2f0bec177b7daef8f55"
+    },
+    {
+      "path": "motions/drink-cup.html",
+      "bytes": 280442,
+      "sha256": "dab8e6aeb13b4da108b8d794a76d6df7ebdf889587916be4937aead11cad1904"
+    },
+    {
+      "path": "motions/drive-wheel.html",
+      "bytes": 282140,
+      "sha256": "67becf7881aa2cab2addcde8e3141b2ad85bd03414681da47322aedc82eba133"
+    },
+    {
+      "path": "motions/enter-door.html",
+      "bytes": 312430,
+      "sha256": "325cbb2d3cb793e7c5614f25386af0d1d56d54155d54d030a99ea000a0ac83f8"
+    },
+    {
+      "path": "motions/exhausted-lean.html",
+      "bytes": 283836,
+      "sha256": "706f9d352451758eeb6deabd53673e7bd75f45471ebce792b45cb6d8f7cffbc0"
+    },
+    {
+      "path": "motions/exit-door.html",
+      "bytes": 333632,
+      "sha256": "8f0bb1d397d286608f9027e0761a6c38ea4a7a0ca78d68028e3b88e5070e6001"
+    },
+    {
+      "path": "motions/eyeroll-shrug.html",
+      "bytes": 276648,
+      "sha256": "981d079e10a8b28153d72d81e24dbe6de30288da9b5651afcf81a956a6c1c579"
+    },
+    {
+      "path": "motions/facepalm.html",
+      "bytes": 278224,
+      "sha256": "304cf37501bdf1a81a5042b2587ced9f01ffc32c8478c202c17cc0068f96db10"
+    },
+    {
+      "path": "motions/fall-get-up.html",
+      "bytes": 339618,
+      "sha256": "111665eabe5a80bb28ad275e9797dcc0d1873a1b9088aad990947145c83b0005"
+    },
+    {
+      "path": "motions/firefight-extinguish.html",
+      "bytes": 285589,
+      "sha256": "e685335493dda3ebebbb6b57e2638606845e92a59e9fe3add96b0716518775ef"
+    },
+    {
+      "path": "motions/fist-bump.html",
+      "bytes": 277333,
+      "sha256": "92615296973c2603c93dc124764bf653f092f879b33afc27476e235117a06500"
+    },
+    {
+      "path": "motions/fist-pump.html",
+      "bytes": 271531,
+      "sha256": "831bc3931fa35c9ed0c72eacd7e53e732e23ae6a2624794100b9ca119103c0fb"
+    },
+    {
+      "path": "motions/flip-chart.html",
+      "bytes": 283851,
+      "sha256": "676edb9c84c9299d67bc6492032f3b846d1e6de8157d4d9d5e515fa524d435d4"
+    },
+    {
+      "path": "motions/frame-callout.html",
+      "bytes": 275955,
+      "sha256": "1b63d0684fd2377d2bd03b1b223f5be047b39836506ae2c590f36f6b5de9d622"
+    },
+    {
+      "path": "motions/frustrated-pc.html",
+      "bytes": 324154,
+      "sha256": "1b35b45294ef13c85f122796be4b3b825966ba6b728b4e6326dfa201ebb01943"
+    },
+    {
+      "path": "motions/get-up.html",
+      "bytes": 275622,
+      "sha256": "783f7930dddda0e20f32ca7124d96fe5802e4d23c2aec9370266c88c054d9cb4"
+    },
+    {
+      "path": "motions/greet-bow.html",
+      "bytes": 279667,
+      "sha256": "32c7daa819bbe0bb6602a4b5671f38c9446f12c4bd9977cffa3a25b2d756bce2"
+    },
+    {
+      "path": "motions/hammer-build.html",
+      "bytes": 283937,
+      "sha256": "b95c7b9d5fdc4f24c78867fa305f316543880a25fb0b09ad2768bef0484d13f2"
+    },
+    {
+      "path": "motions/hand-over.html",
+      "bytes": 299257,
+      "sha256": "be61e0ee870213d9776106aa11a31df5bc1a843908f9abee30c9ac734340b16d"
+    },
+    {
+      "path": "motions/hands-on-hips.html",
+      "bytes": 275435,
+      "sha256": "c7b5060ebcfab3e4ead76eda7af44c073c15126b09b03779e2921a26c0e1066e"
+    },
+    {
+      "path": "motions/handshake.html",
+      "bytes": 282105,
+      "sha256": "1973fbc0072ab1c93047a59cd45ca60b59ad6075d1649feba0beb961b7ca6d8e"
+    },
+    {
+      "path": "motions/hang-swing.html",
+      "bytes": 327688,
+      "sha256": "8675fa3cc44050fb566f76f485ebc83aceca209ad1e238ef9804d5eeccd41898"
+    },
+    {
+      "path": "motions/head-shake.html",
+      "bytes": 272587,
+      "sha256": "c3313721c23b6f1479a717dab38b9e30febcdb06d3ee243565d147b9aabb8c69"
+    },
+    {
+      "path": "motions/high-five.html",
+      "bytes": 277086,
+      "sha256": "e8ef7e8a352665f15e665f1bca40f94bfb7fc3931c868859f97b80eecbe7b0a8"
+    },
+    {
+      "path": "motions/hold-sign.html",
+      "bytes": 288339,
+      "sha256": "ef8a386bbb5f1e2c2b9d758eb52d612a06046c69619592510895f8457bde9c79"
+    },
+    {
+      "path": "motions/hop.html",
+      "bytes": 276333,
+      "sha256": "adc25cf461701af680b706cefd41c27cb9379b644d78f8e2d24773843ec8fe9e"
+    },
+    {
+      "path": "motions/hurdle.html",
+      "bytes": 309003,
+      "sha256": "d79af41c7ece919b163fcf400a040d7b16a13476fe74467a67c232a2bd392ba9"
+    },
+    {
+      "path": "motions/idea.html",
+      "bytes": 278816,
+      "sha256": "7aded400ed1d861281c80eecc36b31ccfd79a296a5d94b701818535c0367c480"
+    },
+    {
+      "path": "motions/idle.html",
+      "bytes": 269793,
+      "sha256": "56da8de405904d0c34b921d5166006652df1aa7d5c2dc1f2e82dde933c754045"
+    },
+    {
+      "path": "motions/inspect-magnifier.html",
+      "bytes": 314239,
+      "sha256": "a27d1549fa4f9f09633658bc8465f87a06c9473172437da1c0e0bc3444b34ae2"
+    },
+    {
+      "path": "motions/interview-sit.html",
+      "bytes": 283734,
+      "sha256": "4153971c69bfbbb79ddddffa10809a582d62099f29d0333b0a85697c490aa87a"
+    },
+    {
+      "path": "motions/introduce-partner.html",
+      "bytes": 280435,
+      "sha256": "3901cd740c50d9b6e73dda1576f4022fb1961f2a3bea9369d4c38aa2ec9dffe8"
+    },
+    {
+      "path": "motions/jog.html",
+      "bytes": 267052,
+      "sha256": "46b314631b3e6d9af238ccdb813b494b2054391bbc824a0fe5c6a6899480f92c"
+    },
+    {
+      "path": "motions/jump.html",
+      "bytes": 273682,
+      "sha256": "6ce8888d9ae41bfe69a768850cac5024c24e12a76ec0f5832e92b3575806253f"
+    },
+    {
+      "path": "motions/kick.html",
+      "bytes": 306235,
+      "sha256": "0e61fc36d252d2fe1077825a128c49d32081154e32cd89ac76271ff8b05dc68c"
+    },
+    {
+      "path": "motions/kneel-down.html",
+      "bytes": 270007,
+      "sha256": "c7bbff0b028e4618e4a823700ca45c82924382eddc9a96f300f5c3fdb19348d8"
+    },
+    {
+      "path": "motions/kneel-up.html",
+      "bytes": 269174,
+      "sha256": "45fcd1e787b4ee35042ddf42b42a6cc3209ee46236d637ab5e7d0fbd3d9f066d"
+    },
+    {
+      "path": "motions/knock-door.html",
+      "bytes": 279853,
+      "sha256": "c97bb306913b2e3c06cbddff1f60af883cc089af9558481f7438d0c401d1a68d"
+    },
+    {
+      "path": "motions/laser-pointer.html",
+      "bytes": 282103,
+      "sha256": "ac297c84488facf010259a241d38b6fc43b455aaca88eff50343488870581a8d"
+    },
+    {
+      "path": "motions/laugh-hard.html",
+      "bytes": 280138,
+      "sha256": "08ef5778647b0c7bc2212d80c853a910bb8d27084fd29c2d4d622122f4650afd"
+    },
+    {
+      "path": "motions/lie-down.html",
+      "bytes": 307376,
+      "sha256": "8344e0019962b66be7e3a39f14d02954eacae2eef8f7f5a365571d19d6a3f27e"
+    },
+    {
+      "path": "motions/lift-carry.html",
+      "bytes": 319252,
+      "sha256": "0d11dbedf0154006e187b51f4cad634714dcde01d89f34a8bdc7b2bb9df982a4"
+    },
+    {
+      "path": "motions/lightbulb-snap.html",
+      "bytes": 275012,
+      "sha256": "91b651574151d03d13fe2092f17452d039b924cc1d2758734201cfc590c21e35"
+    },
+    {
+      "path": "motions/listen-nod.html",
+      "bytes": 285169,
+      "sha256": "233a466b87111099b98493c99ee18a269c1f102bee102ed94279d75cdb47a44b"
+    },
+    {
+      "path": "motions/lock-shield.html",
+      "bytes": 279814,
+      "sha256": "0a0dfe4c528f673823e8e553b1a7a356414f0c47e970f173e03dfcafab8c07f0"
+    },
+    {
+      "path": "motions/log-tail.html",
+      "bytes": 283583,
+      "sha256": "d62eac0c68ebb7da8274692706c63a2124ce31402ebf741632d9f4736fa0379e"
+    },
+    {
+      "path": "motions/long-jump.html",
+      "bytes": 302478,
+      "sha256": "d9f8cfe152a450fea24825772169ee3875cf124b1ec3756447b8ee0573a8d6dd"
+    },
+    {
+      "path": "motions/look-around.html",
+      "bytes": 300745,
+      "sha256": "f0fdb5635ca28bd4ceb362eb850a3a9932ac554168b1e83a1a5a13a049a7f5ef"
+    },
+    {
+      "path": "motions/march-shield.html",
+      "bytes": 283770,
+      "sha256": "4dba0cef5f4274d27956d590e4c69072d95536aec6226c5a95b37ed98d4cf38d"
+    },
+    {
+      "path": "motions/merge-branch.html",
+      "bytes": 279730,
+      "sha256": "398ee6e684b51169b9db38cfafa8b6191ddf6e26e38194b746436c1653c60583"
+    },
+    {
+      "path": "motions/mic-drop.html",
+      "bytes": 277292,
+      "sha256": "d340886502102257b6b3b56a374142eff953ef6ec166baeeda6e4e035b32f708"
+    },
+    {
+      "path": "motions/mind-blown.html",
+      "bytes": 281040,
+      "sha256": "38a97892121e4bce30e0f3ffedbce46fc25d325fdd95ca862c8e9d76a888be4c"
+    },
+    {
+      "path": "motions/monitor-wall.html",
+      "bytes": 286937,
+      "sha256": "688aa5c79990993d545963d3d8a17b060c802e3837e39532fdff55d4743b4e49"
+    },
+    {
+      "path": "motions/nervous-fidget.html",
+      "bytes": 277197,
+      "sha256": "0f956f7000996499531a94e55c4b2dffe3388619dfd5982b3aa51d20304fc364"
+    },
+    {
+      "path": "motions/nod.html",
+      "bytes": 265894,
+      "sha256": "c9c9c0dd8bf9316ff46ab33dd027b4daa8aa060975448ac2d105740ba0bf7e2b"
+    },
+    {
+      "path": "motions/note-take-standing.html",
+      "bytes": 283650,
+      "sha256": "e27b13111a826107877bfa6c2467e21741412e424e274f89c2b2ac5675116eba"
+    },
+    {
+      "path": "motions/open-arms-welcome.html",
+      "bytes": 275436,
+      "sha256": "243a1eb50a605c234dac03197a1f43dc5d2977b45c26ea80bbb741c80269cf69"
+    },
+    {
+      "path": "motions/open-book.html",
+      "bytes": 277953,
+      "sha256": "3fbdd63e38ef2dccef0e4c13398b6ef44804e709a61966abc73eccdf97ffc61e"
+    },
+    {
+      "path": "motions/open-door.html",
+      "bytes": 295377,
+      "sha256": "30d5108593a32df3ae9b4ddd5ed3078aead71608d786f49e10c81dcf010aa00a"
+    },
+    {
+      "path": "motions/open-laptop.html",
+      "bytes": 310304,
+      "sha256": "7be0cfda752f6aad4dc3c16b27eee7c0a58fb8e496b559bc676d18ab78b2397f"
+    },
+    {
+      "path": "motions/open-umbrella.html",
+      "bytes": 280700,
+      "sha256": "d41e61749acee143a2d966036f00cdc7da3ccce8bb67a7496ebc312d037f1ca4"
+    },
+    {
+      "path": "motions/panic-run.html",
+      "bytes": 277015,
+      "sha256": "6c9c6b8a05ac0ed0ae97608a02dc8e6972669f44e4c900e2f33bb19aa89c58d0"
+    },
+    {
+      "path": "motions/pass-baton.html",
+      "bytes": 279811,
+      "sha256": "a62bc497b29a1a8adcf8e479ce60661716510e1bf37a8a5912f30d177848795e"
+    },
+    {
+      "path": "motions/pass-clipboard.html",
+      "bytes": 279648,
+      "sha256": "c48d5639f6a7c80f5e2039eaad42bee021d0bbfb61f837023168ff7ce39d393e"
+    },
+    {
+      "path": "motions/phone-call.html",
+      "bytes": 312303,
+      "sha256": "44564a95648ae6edc17b9ae6262a45c36ac7176e3b912176877e8318b93ba805"
+    },
+    {
+      "path": "motions/pick-up.html",
+      "bytes": 288750,
+      "sha256": "8a41f8ffbfc650668f448857f15c34e00b99f256fefc5f6faa76bd934d496cea"
+    },
+    {
+      "path": "motions/pipeline-flow.html",
+      "bytes": 283602,
+      "sha256": "65c037f40c447a9d26462f75982116ac0efb52bc3b52b02a3a8ed7df9054bb69"
+    },
+    {
+      "path": "motions/plant-flag.html",
+      "bytes": 282204,
+      "sha256": "d62f223c93a34627b72f35f7df2805859e3f40d02f638ebb1334a370db6bab62"
+    },
+    {
+      "path": "motions/plug-cable.html",
+      "bytes": 307357,
+      "sha256": "2647f6d7bc390f239ed5270cde8c34338435d4c135f9dbe686ec6b370d55c792"
+    },
+    {
+      "path": "motions/podium-speak.html",
+      "bytes": 279152,
+      "sha256": "d200c3ce2047f691212f1ea2ee895f17be54dbd85708078b559ba56f29dffac7"
+    },
+    {
+      "path": "motions/point-partner.html",
+      "bytes": 276398,
+      "sha256": "e0a0c132dd69d1354f0a565e13779b6ce4836f74b23c4803e7e4b920daa5e3b4"
+    },
+    {
+      "path": "motions/point-up-left.html",
+      "bytes": 273822,
+      "sha256": "bfa0fb953e36d091c03d6aaca601d2943c6feab9d2932d42fb6bcd097d99deed"
+    },
+    {
+      "path": "motions/point-up-right.html",
+      "bytes": 273822,
+      "sha256": "2ad86cd3567e78a5065dbe7b10010f169988a93cbe7e16a58ac0a9ea465b33ea"
+    },
+    {
+      "path": "motions/point.html",
+      "bytes": 264737,
+      "sha256": "b0c152861b362341d57b550b00a4fc84d03a6f18a7b08bfb03edfdcb64cc1e7d"
+    },
+    {
+      "path": "motions/present-card.html",
+      "bytes": 276651,
+      "sha256": "a1667cb6f82fc0f76e7b5c0ea3c6eb5ff6364710e818defa69dc8d18112c5e71"
+    },
+    {
+      "path": "motions/present.html",
+      "bytes": 277765,
+      "sha256": "bc0ebe73f454f4a46da847e26ae2a9e50f8024fda16f78a1d8d0dbf466aac2f8"
+    },
+    {
+      "path": "motions/press-button.html",
+      "bytes": 278217,
+      "sha256": "70ea1e24a5ce276a36e888e4033b173c9fcb0897469224927e6122d6ff7b5cca"
+    },
+    {
+      "path": "motions/proclaim-scroll.html",
+      "bytes": 278086,
+      "sha256": "d0d19eb96280ac74086ea6d4a99f91d90599aafec979fb973def7ba573c091e6"
+    },
+    {
+      "path": "motions/proud-chest.html",
+      "bytes": 275449,
+      "sha256": "1f2b943a4945a73b8a50c50abfc5093d87be0ff3cf8722ce8ace6568ef0b3af9"
+    },
+    {
+      "path": "motions/pull-banner-bottom.html",
+      "bytes": 281934,
+      "sha256": "70fd76e016ee300dfca6028f4f7ee872c982ac8f7966e545a1f173585d2ea0ec"
+    },
+    {
+      "path": "motions/pull-banner-left.html",
+      "bytes": 296724,
+      "sha256": "57fe57edf4f49c09c07226b15c0de37d33a370c67d8b2af954f71b6f6176b0bb"
+    },
+    {
+      "path": "motions/pull-banner-right.html",
+      "bytes": 296695,
+      "sha256": "6f0a69ee3a7d32c1204b2d850b07f69877e71cc4e83697ad750fb96480a6b7de"
+    },
+    {
+      "path": "motions/pull-banner.html",
+      "bytes": 283785,
+      "sha256": "7b3d3280077ab06b2da504d96d705a924e02fc029f11be7c8d355f6f5bd2b4f9"
+    },
+    {
+      "path": "motions/pull-lever.html",
+      "bytes": 282283,
+      "sha256": "d54ec34f6ec80c39386e93a90505c6c9def30c63bab77ad51437b201a20f61f5"
+    },
+    {
+      "path": "motions/pull.html",
+      "bytes": 296372,
+      "sha256": "71896fbf06f9526f22c1dc3a625ff832f828f9cff515a856c12507a99735d101"
+    },
+    {
+      "path": "motions/punch.html",
+      "bytes": 276915,
+      "sha256": "05652cf3f1ec611ea86fa26571aa820afd9e1d24da53a19a61858b3efa4addf4"
+    },
+    {
+      "path": "motions/push-walk.html",
+      "bytes": 313128,
+      "sha256": "b9de38cf6adb524fa04aa40f3cb1d37f0e0d59f2ed62c11b233618af4619eeea"
+    },
+    {
+      "path": "motions/push.html",
+      "bytes": 296174,
+      "sha256": "b76942f67c703a0de9052440e91b966b81193a345bf670ac3bfce2fd1bd9ff78"
+    },
+    {
+      "path": "motions/put-down.html",
+      "bytes": 283292,
+      "sha256": "185e2c69d9a5ae79acfa756774c61a9361a22d3911fbb98af18fe8d2f38aca9c"
+    },
+    {
+      "path": "motions/rack-server.html",
+      "bytes": 316115,
+      "sha256": "bf0ff6e4bb5b25bb232e149c0d8a3e7352502a9a1634d78004b8e86233eeb666"
+    },
+    {
+      "path": "motions/raise-flag.html",
+      "bytes": 282107,
+      "sha256": "d74d34fb607a628a162b9cefb6a279c503fa14a2308e39a0d11a29815827596b"
+    },
+    {
+      "path": "motions/read-book.html",
+      "bytes": 283490,
+      "sha256": "5dca90112cf103eb7069871f79353c9f8d010a4a938875a6d93a1ea72aad84a3"
+    },
+    {
+      "path": "motions/reveal-curtain.html",
+      "bytes": 279758,
+      "sha256": "a46e3bc44e566c053c954056b13555b745924edf2ef15fcc22ad0dd92446753c"
+    },
+    {
+      "path": "motions/reveal.html",
+      "bytes": 280911,
+      "sha256": "a2787a7b2c8bac47ff4c1a2e0c4375ddd991d5f50d115ad108c6658e9ae77e51"
+    },
+    {
+      "path": "motions/ring-bell.html",
+      "bytes": 282188,
+      "sha256": "d2f20a5213480f9280ae7d1f44b735b80f431a467998e4061be7587f6e56aa66"
+    },
+    {
+      "path": "motions/row-boat.html",
+      "bytes": 283762,
+      "sha256": "31a650d4cd4e9404dbbb4122c4d8eb90cc59a5e962f5eb2204c575b3b0be8d2b"
+    },
+    {
+      "path": "motions/run-start.html",
+      "bytes": 267375,
+      "sha256": "ed097884f8fbff209640b0ffdb4a96ca282b1f9d29688e9a09ae73d30879912f"
+    },
+    {
+      "path": "motions/run.html",
+      "bytes": 267071,
+      "sha256": "d0f0aadd0c073ccc144d6b42586f211524e36e3fa684b3b2846143d2d837bf11"
+    },
+    {
+      "path": "motions/sad-slump.html",
+      "bytes": 279510,
+      "sha256": "97c3016ebb69f86c1baf47baaf4bf487441fcbd8484fb863b87a81587398bb38"
+    },
+    {
+      "path": "motions/salute.html",
+      "bytes": 278828,
+      "sha256": "530138487129f6aaec34b8c2ba9dd33b02ac72313f0ffb76ef3913cdb1353f2e"
+    },
+    {
+      "path": "motions/scan-qr.html",
+      "bytes": 280375,
+      "sha256": "f6a75d6e3d2e999f597a1dd9c2bf89c48dbd2248c43e1e262515b84569e633e8"
+    },
+    {
+      "path": "motions/scratch-head.html",
+      "bytes": 275172,
+      "sha256": "aef8d556d53fce0c64936653576428596b980f043d3f850b5a013b996a7fbee9"
+    },
+    {
+      "path": "motions/seated-idle.html",
+      "bytes": 304462,
+      "sha256": "bef44284fbbba6cc03b11dd420ad838f4ea02f6c117c1f565cb80305fe9510d5"
+    },
+    {
+      "path": "motions/server-restart.html",
+      "bytes": 285513,
+      "sha256": "e5e4a63f041a256123b31ad55c8e48b7ec62dea1fa1cd3d82fa252dcc17b4868"
+    },
+    {
+      "path": "motions/shocked-step-back.html",
+      "bytes": 278341,
+      "sha256": "c910bf91f3ee386d31011c1c67632052f982a47a445fc9427af50649d9c54ea8"
+    },
+    {
+      "path": "motions/shoulder-tap.html",
+      "bytes": 277555,
+      "sha256": "d8cc3c148cb32d4ae6667b15af59edb2f805adc420f926e4a3f3cca27636b865"
+    },
+    {
+      "path": "motions/show-chart.html",
+      "bytes": 284767,
+      "sha256": "06b0d9e9938bcb503ca45556e7d51cdd142f32fc95878d9115299490af7a15c2"
+    },
+    {
+      "path": "motions/shrug.html",
+      "bytes": 273358,
+      "sha256": "41319c83c9eb6e21318e3f403aa060dc3214986454c711a96fa067294f1d9c8a"
+    },
+    {
+      "path": "motions/sidestep.html",
+      "bytes": 280288,
+      "sha256": "ec1cfbd4600a01d3cffcafd437c7f6cd57acc3f16be0a5fc9e7c6121e8ce44f9"
+    },
+    {
+      "path": "motions/sigh-relief.html",
+      "bytes": 277034,
+      "sha256": "e856664ef7d31feaae4d32f4ab817d3ff4776acd45be2131143dae65871db326"
+    },
+    {
+      "path": "motions/sit-down.html",
+      "bytes": 278666,
+      "sha256": "0000f1c400542051ae8d0a6f10c8fe6b45f0012a6a812dd816963f33a7195821"
+    },
+    {
+      "path": "motions/sit-floor.html",
+      "bytes": 275946,
+      "sha256": "ca4c7143334b116805aa94e9524a0ee8e2f34fbd2d2e04d111bc85b0135271cb"
+    },
+    {
+      "path": "motions/skip.html",
+      "bytes": 299006,
+      "sha256": "57f669ee8a025ab69ec4610bd5b411fd3667ab4241452a01ee4c7b9b89829907"
+    },
+    {
+      "path": "motions/stairs-down.html",
+      "bytes": 276141,
+      "sha256": "1ca2866e8f584d1b588fd3d509400bb2e77e36222a66777bde5ed2d1ba23cd63"
+    },
+    {
+      "path": "motions/stairs-up.html",
+      "bytes": 279673,
+      "sha256": "4ed426bd3cfc100e51f30db3aa4c4de7eee5ad952138e03ca18e854997cdeb50"
+    },
+    {
+      "path": "motions/stand-up.html",
+      "bytes": 278718,
+      "sha256": "907d130b06be278bb49ec3f4e962cc2ea8a7ffe2235b0059cde624e75a809621"
+    },
+    {
+      "path": "motions/step-forward-cue.html",
+      "bytes": 273353,
+      "sha256": "1225fde99779e2e3dfb2e4e738092afc8314d10520c95587c70b64887662c5fd"
+    },
+    {
+      "path": "motions/step-up.html",
+      "bytes": 267342,
+      "sha256": "324cb6e817c45b1ded309582a8d7efccf126d03b0203229b0684ce7fa828e4bf"
+    },
+    {
+      "path": "motions/sticky-note.html",
+      "bytes": 282921,
+      "sha256": "3260b7426e0a80d54302f13c5cb4393daf9c7a685a5a35ef7738ca357083ba1f"
+    },
+    {
+      "path": "motions/stop-hand.html",
+      "bytes": 275135,
+      "sha256": "0b6c1425a8d4b7672a3c0cdc684f2e1970639536a32112c70b56130aebadc2db"
+    },
+    {
+      "path": "motions/stop.html",
+      "bytes": 269919,
+      "sha256": "e64f9730ffc439fcfa9f2eae9fc2e04848bb2589053c5e2f9f9d9e78be3f0f95"
+    },
+    {
+      "path": "motions/stretch-yawn.html",
+      "bytes": 280290,
+      "sha256": "58a3d643379e72966720ab52f31473104d195721752c700e0b68f8362d14d91a"
+    },
+    {
+      "path": "motions/surprised.html",
+      "bytes": 276072,
+      "sha256": "2853d716da8b66ea8895e67e7dd1895d69d0785847a1a29666bfd81dd6f235be"
+    },
+    {
+      "path": "motions/swap-drive.html",
+      "bytes": 286875,
+      "sha256": "bf5958a23482c320ea074706df3ddfaad60ee593bfeaf0270eafcdf525a23877"
+    },
+    {
+      "path": "motions/sweat-wipe.html",
+      "bytes": 277624,
+      "sha256": "e09c26e910211649e3524ebc31bfe24d37364e2925418adefcb2f4d075c11507"
+    },
+    {
+      "path": "motions/sweep-broom.html",
+      "bytes": 283795,
+      "sha256": "eb9bf43edd9e554276d1d418a8325064c571a1302f8918162286de9df84751a1"
+    },
+    {
+      "path": "motions/swipe-next.html",
+      "bytes": 273610,
+      "sha256": "c64a6e880d71d52252300091cb860e1396e3f3bdd960f18babcb271cef198317"
+    },
+    {
+      "path": "motions/tablet-tap.html",
+      "bytes": 308444,
+      "sha256": "69ae88a2e50bfae7945175312576785ee78de28381cfcdf3b9ee6518e15333e3"
+    },
+    {
+      "path": "motions/tap-element.html",
+      "bytes": 271211,
+      "sha256": "8aeca27264187a583e7c31fb7e3f6b3a71ad17142c7234976461ce7b78e675a8"
+    },
+    {
+      "path": "motions/team-huddle.html",
+      "bytes": 277608,
+      "sha256": "53b9eccaec1e6517d8082be449254871d08a017de0df9f1e047816dd2936c57c"
+    },
+    {
+      "path": "motions/think.html",
+      "bytes": 280724,
+      "sha256": "a4ed982e88282dfe3f4d188cc5bc2a26fdbbb181de62662cf5b95768fc49c185"
+    },
+    {
+      "path": "motions/throw.html",
+      "bytes": 293907,
+      "sha256": "d8cdbc0ffb28699411093d2dbc626134c257f089702e8813a0c5690dc254b00b"
+    },
+    {
+      "path": "motions/thumbs-up.html",
+      "bytes": 273025,
+      "sha256": "23d4552f5fd55e6b34b97a4f8fd86ab24a7317f5d9239f4c014ba5f172cf80f2"
+    },
+    {
+      "path": "motions/timeline-sweep.html",
+      "bytes": 282085,
+      "sha256": "43275a823926d9af2a8cbc7812725c406e99dd17fc35b4ccad0b8b01be456785"
+    },
+    {
+      "path": "motions/tiptoe.html",
+      "bytes": 280494,
+      "sha256": "a7ab877124989ffc7bb4cef3f556ed48b46d0257262b02d1663ae5853d0bbac7"
+    },
+    {
+      "path": "motions/toast.html",
+      "bytes": 280470,
+      "sha256": "fd8280ba297fd91f5f1a0afe5a3a7c240881734e298cefbf8527fb6127385f46"
+    },
+    {
+      "path": "motions/trip.html",
+      "bytes": 299433,
+      "sha256": "cb0ecd65b19fea802fc727052cf764814cb5ccbae1aeaab0d66826d46123a249"
+    },
+    {
+      "path": "motions/triumph-pose.html",
+      "bytes": 276596,
+      "sha256": "8f65534452eb4d97f339967c784139b3aec97178ea8f13f91b67cb8ac4a780a2"
+    },
+    {
+      "path": "motions/turn-90.html",
+      "bytes": 267842,
+      "sha256": "94d8b68712ff17457731a8998e2643e8aee0155aa17e60b3bd65129071c7d151"
+    },
+    {
+      "path": "motions/turn-around.html",
+      "bytes": 267942,
+      "sha256": "e5754b666a786bdd61170811266a7cd54230332c633ffa4e27edb264af6b046b"
+    },
+    {
+      "path": "motions/type-at-desk.html",
+      "bytes": 274919,
+      "sha256": "a59ffe1d751d6d57109acb7db2c9b3ae99ccb92806bf24bfde749f28d0cbd983"
+    },
+    {
+      "path": "motions/underline-board.html",
+      "bytes": 278041,
+      "sha256": "9dab13f6fea1f68c1112be76795b9050601194f89ec9007595cc62a92d3acc54"
+    },
+    {
+      "path": "motions/unlock-vault.html",
+      "bytes": 288591,
+      "sha256": "d7e5178acbb0c9709dc07c64b2d0607a76aa204206642d2c6f9123aff5004c20"
+    },
+    {
+      "path": "motions/vault.html",
+      "bytes": 299538,
+      "sha256": "0d9cc8f93546bf4549dfab134df6ec21c08342d6fd244f0797da2f3977830c3b"
+    },
+    {
+      "path": "motions/video-call.html",
+      "bytes": 321590,
+      "sha256": "d5ce2d156aef71c6bf494018529f7d84a75497d251244b3ba68585a8733b1d4c"
+    },
+    {
+      "path": "motions/walk-backwards.html",
+      "bytes": 273159,
+      "sha256": "2c78bba655f460732ed94a44727fa95aac6a5394a5beb61d53e7bab2cea27c42"
+    },
+    {
+      "path": "motions/walk-off.html",
+      "bytes": 306698,
+      "sha256": "0270969f834da61534d1ab2f25d066ba6cc47b9d5312efce3f74d162e953a3d7"
+    },
+    {
+      "path": "motions/walk-on.html",
+      "bytes": 312198,
+      "sha256": "72c11c896716cf60eba22a5b216e09eb34a165d1c1292e3b435f938cdcdc3536"
+    },
+    {
+      "path": "motions/walk-start.html",
+      "bytes": 261025,
+      "sha256": "484ab572a8940c883efaff0d9755ee2b2b095f78dffb8bfd080420ed0ab666d8"
+    },
+    {
+      "path": "motions/walk-stop.html",
+      "bytes": 264213,
+      "sha256": "a774264aa58ca2129571d2510cf540180f4db5a37e1a154371b5fa4dd4356eb7"
+    },
+    {
+      "path": "motions/walk-turn.html",
+      "bytes": 301652,
+      "sha256": "ea3423d78e9e609000c2a1de4c4836a0f8560a08b5eae434115abc9b39ea25ae"
+    },
+    {
+      "path": "motions/walk.html",
+      "bytes": 264848,
+      "sha256": "9ba716238d91fcabfed0c094d6ce451f68a7775dadd34d885b530bc74778b7f9"
+    },
+    {
+      "path": "motions/wave-both.html",
+      "bytes": 278892,
+      "sha256": "94e8986a057c40004e5aaab7caace13ef9a6c6587c826699bfa466b254a1091e"
+    },
+    {
+      "path": "motions/wave.html",
+      "bytes": 274300,
+      "sha256": "4d432f2a8f49e0a098bd1d03b97c4225c59463146a3611d5c85943f940bdab6e"
+    },
+    {
+      "path": "motions/whisper.html",
+      "bytes": 281418,
+      "sha256": "25ae42038bef3ef2b346d30cce781362c224075ce8c690df3dc85240adf18bea"
+    },
+    {
+      "path": "motions/whiteboard-erase.html",
+      "bytes": 285398,
+      "sha256": "c3c2032331ac4e219f9dc50c7da5ae7129aa2db075a3326ab0b4ca146c6a2a2d"
+    },
+    {
+      "path": "motions/write-board.html",
+      "bytes": 279114,
+      "sha256": "b350d266701e4beb59319b738281463cd0ac13d0d0e142a03f0ec6ada605cdd4"
+    },
+    {
+      "path": "motions/write-notes.html",
+      "bytes": 373249,
+      "sha256": "d3c299ce1753352a18254bde717d5db2dc00bdebba5cf27fec7284dc38ceea29"
+    },
+    {
+      "path": "motions/write-scroll.html",
+      "bytes": 281973,
+      "sha256": "4ed88ebb925fc2aa8026f63d27b8278ea01ebe82f7eaad2140a10c15fb5475f5"
+    },
+    {
+      "path": "motions/zoom-chart.html",
+      "bytes": 278148,
+      "sha256": "61ebc0c43c9872e9e23f1bcc695877cdb51eba5a83acb76b9aefcde653b9a1e4"
+    },
+    {
+      "path": "NOTICE",
+      "bytes": 1763,
+      "sha256": "80221ff3331c954a370758f00046855d967454dad3860bc43e435b3fd15c74af"
+    },
+    {
+      "path": "og-card.png",
+      "bytes": 61206,
+      "sha256": "73506fd2274fd9f76d977774f6e21cb784ea6b3cd37e6f2b2cb9a9a03f11028b"
+    },
+    {
+      "path": "posters/accept-award.svg",
+      "bytes": 1513,
+      "sha256": "bb65b7dacf40125433e006aca4fa857e28e38cbcfde36f3119f12aa4da993250"
+    },
+    {
+      "path": "posters/agree-shrug.svg",
+      "bytes": 1524,
+      "sha256": "b52d1c904f7a92bd50559996cd70ae885186a32357dba3cb59835bf257679182"
+    },
+    {
+      "path": "posters/alert-siren.svg",
+      "bytes": 1527,
+      "sha256": "935b73ccf1499d177ba927d1be533d2d7c3abb97677ed34db279a8309d8fd2e6"
+    },
+    {
+      "path": "posters/applaud-seated.svg",
+      "bytes": 1445,
+      "sha256": "cbd234575cbd6092ed76f5bb09ae5e66e1e0dd96a651a79a1161ad60213c6eb9"
+    },
+    {
+      "path": "posters/arms-crossed.svg",
+      "bytes": 1523,
+      "sha256": "603e7cf9cb46ebd8a0d08d2136b394ebf45b061a0ea2916e1077f90447a69728"
+    },
+    {
+      "path": "posters/balance.svg",
+      "bytes": 1495,
+      "sha256": "76af2ac170f7c0df856fa223a4f640f5804b14c3cdaaff0d28de7b4a145ade70"
+    },
+    {
+      "path": "posters/basketball-shot.svg",
+      "bytes": 2373,
+      "sha256": "32235f096931f8ca586e3c276aa1680c32aaed35a7837a4dbf294852710a68c4"
+    },
+    {
+      "path": "posters/beckon.svg",
+      "bytes": 1440,
+      "sha256": "7ffc2c73a69d9a3f952c57b27be3263d11dc2b32de3a541c1f4ca0dedeb5d661"
+    },
+    {
+      "path": "posters/bow.svg",
+      "bytes": 1429,
+      "sha256": "5128792ac47f0e58ae5faa80fb65079cb652f2c4f01ae1e28de3add55f43437f"
+    },
+    {
+      "path": "posters/calm-breathe.svg",
+      "bytes": 1520,
+      "sha256": "927a087317a8582d7f25c5d65ec44de3894a81969d19723209d9d7048003a431"
+    },
+    {
+      "path": "posters/carry-heavy.svg",
+      "bytes": 1435,
+      "sha256": "ba9e944b32f7432ca2b13d17b6e73c05fd259e58a77813260fbb80707418f524"
+    },
+    {
+      "path": "posters/catch.svg",
+      "bytes": 2214,
+      "sha256": "57ba47d2ec86fdc4ae19182cf05e07e008b9e74b6fe004140e7d4a7beef71456"
+    },
+    {
+      "path": "posters/celebrate-jump.svg",
+      "bytes": 1516,
+      "sha256": "bf581cdd6d2f983a0772caec278c6cbc285c4ddc60b2005e87b65abbd7b036de"
+    },
+    {
+      "path": "posters/check-list.svg",
+      "bytes": 1433,
+      "sha256": "d26859088d64c602f7efc354c54d30baf89c06389bf0a888c041388d1ec85acd"
+    },
+    {
+      "path": "posters/check-phone.svg",
+      "bytes": 1436,
+      "sha256": "0602dec511b0f3b5dc67c05b3d8c78ee9f962f84e07515ad152d9cf5faf2873e"
+    },
+    {
+      "path": "posters/check-watch.svg",
+      "bytes": 1787,
+      "sha256": "853a5dbb3c573f875b708c731767158b097ad226d0951e71bc5f1de579a27fc3"
+    },
+    {
+      "path": "posters/cheer.svg",
+      "bytes": 1439,
+      "sha256": "4ba4ea9a649d5534dd87d519ebd984834d26cac48f058907a8e8e303fdabbaf2"
+    },
+    {
+      "path": "posters/clap.svg",
+      "bytes": 1507,
+      "sha256": "d37e0103d5327caec3f438b4b86cbbfd43848c8a006357745909d8f6cda95fb4"
+    },
+    {
+      "path": "posters/climb-down.svg",
+      "bytes": 1932,
+      "sha256": "ab609899d0b1792f91cc4bf24ebccdad20107db3ffc624e6d3bdee8feaf9a2a6"
+    },
+    {
+      "path": "posters/climb-ladder.svg",
+      "bytes": 1936,
+      "sha256": "3f88b06773281c470b32bd50810b5c00c4fa4d2339f3411a8e2c114f71048f2e"
+    },
+    {
+      "path": "posters/climb-ledge.svg",
+      "bytes": 1624,
+      "sha256": "36635989f789f5a25b5468264320350a5df455661d545454adcbb9aef0d413e2"
+    },
+    {
+      "path": "posters/close-presentation.svg",
+      "bytes": 1528,
+      "sha256": "a1d6a817a543018af0391eb666d50b92da9e3d6bf4bc5977b1b5c2fdd2683b82"
+    },
+    {
+      "path": "posters/code-review.svg",
+      "bytes": 1434,
+      "sha256": "51de452c971e42bbad85b2e1114a68efed707de06a5abeb88edfbfaabefb5ad3"
+    },
+    {
+      "path": "posters/coffee-sip.svg",
+      "bytes": 1433,
+      "sha256": "a816e0a1c7ddf42afb5d65bf1607c25b1ea1456a170aedec33da8269611ab5bf"
+    },
+    {
+      "path": "posters/compare-balance.svg",
+      "bytes": 1536,
+      "sha256": "9ac41ed234f23dd0859f8de5229ec4278cad8b19a7092f3f7b06de3ad84117a3"
+    },
+    {
+      "path": "posters/confused-tilt.svg",
+      "bytes": 1525,
+      "sha256": "7b9a7b350cd47d0c78186cdea2cb81f0e1abbc2ecaa0f74af35564d61a8397b4"
+    },
+    {
+      "path": "posters/connect-nodes.svg",
+      "bytes": 1440,
+      "sha256": "d04512023399d69a1c93afe970a1988c53b2b8e893e0662b9f6a7129812f5627"
+    },
+    {
+      "path": "posters/count-123.svg",
+      "bytes": 1429,
+      "sha256": "49537ac786af81568ca6dc89b215b826e695ad9f0831751d5d7164c8ce799ffa"
+    },
+    {
+      "path": "posters/crawl.svg",
+      "bytes": 1468,
+      "sha256": "0c02378d7c67e348e7f5063fd9901fbd737eb75082379adf4b953fe70a2aef0e"
+    },
+    {
+      "path": "posters/crouch.svg",
+      "bytes": 1448,
+      "sha256": "661f7ce3ca416010608e044809c91d614d0d681294399fd1d653448783259877"
+    },
+    {
+      "path": "posters/debate-point.svg",
+      "bytes": 1438,
+      "sha256": "5a38ecc04cd3edf50a1058ad4a7e97c32f5e1c56170c5a91c5e186322b175660"
+    },
+    {
+      "path": "posters/debug-trace.svg",
+      "bytes": 1433,
+      "sha256": "4f1c51742ea80e3b6a5d4a09eda59fb7eee9b6fef0640b938e067e50c7a1bff4"
+    },
+    {
+      "path": "posters/deploy-switch.svg",
+      "bytes": 1438,
+      "sha256": "3d8c83f897a060e954f17e4ed074f4db88098cbacd7e22deedf748f1f8b7b264"
+    },
+    {
+      "path": "posters/dodge.svg",
+      "bytes": 1598,
+      "sha256": "8e2b944feed6307b34400e8c8368f34e1c89a5d15f4b1500479d592b62488324"
+    },
+    {
+      "path": "posters/drag-object.svg",
+      "bytes": 1607,
+      "sha256": "b1649c0b43cc8e787df8e9169372010efb99a46d88eab1fe72cf671397da65d4"
+    },
+    {
+      "path": "posters/drag-window.svg",
+      "bytes": 2871,
+      "sha256": "d3da05211331a1273538a65da708f7500d6c85ff1b9006cdbcba5a36882fe5c6"
+    },
+    {
+      "path": "posters/drink-cup.svg",
+      "bytes": 1433,
+      "sha256": "76c5ac91c92c9f517f583c53ccbd16047807065b5479a6c429cba0db465a47f6"
+    },
+    {
+      "path": "posters/drive-wheel.svg",
+      "bytes": 1439,
+      "sha256": "31b745eeff750b343950c75cab8b14b7bc91d123e9d0b978df0bf778bac5e57c"
+    },
+    {
+      "path": "posters/enter-door.svg",
+      "bytes": 2312,
+      "sha256": "a699c5c29f8be1b47fbb7631fab7337759e31f79082bc3117f486e0a2493987b"
+    },
+    {
+      "path": "posters/exhausted-lean.svg",
+      "bytes": 1441,
+      "sha256": "b49d68e441195e285f7753b9a43f8ea03fab964c680a0a62ad40f23a28a3e2df"
+    },
+    {
+      "path": "posters/exit-door.svg",
+      "bytes": 2341,
+      "sha256": "d70f79850b6b74ca54668073b487a623a7b4a2572c7655cd0a63e862b45a5b74"
+    },
+    {
+      "path": "posters/eyeroll-shrug.svg",
+      "bytes": 1528,
+      "sha256": "1ce249632d0e7d4c8870f0382c35e890cf843dbf683148fdb0650f19bb853d6a"
+    },
+    {
+      "path": "posters/facepalm.svg",
+      "bytes": 1424,
+      "sha256": "35fd267e2e5af740d8a8540c57b79ee059927f6f5d36b47d4eea347d6fd62d57"
+    },
+    {
+      "path": "posters/fall-get-up.svg",
+      "bytes": 2244,
+      "sha256": "31b6f7e9a984c9996d9b7e4ca69c3da8507b4b2c916280472fa1f0e4bc220286"
+    },
+    {
+      "path": "posters/firefight-extinguish.svg",
+      "bytes": 1444,
+      "sha256": "a84c78bea44227e50af5e5383c245da8dbd382c05c17e0bd97c82983a4a7a8fa"
+    },
+    {
+      "path": "posters/fist-bump.svg",
+      "bytes": 1431,
+      "sha256": "3f731c199352f703aa07ff7dc63db28ae44f008e0c0d840cb1c4f0bc7629195a"
+    },
+    {
+      "path": "posters/fist-pump.svg",
+      "bytes": 1496,
+      "sha256": "8f6a86ca8e498f4256569e68069dfc797c2bd145d336f07360a7b059fcf62af0"
+    },
+    {
+      "path": "posters/flip-chart.svg",
+      "bytes": 1432,
+      "sha256": "71419dad600aff1b2801411eae62bb6d5186747c72f2beacb3b4dfd3d73caeb4"
+    },
+    {
+      "path": "posters/frame-callout.svg",
+      "bytes": 1516,
+      "sha256": "7f3d7e17d16ab83e9f1a271277e08c281c6c237afd8d20660589a33fa0f891e3"
+    },
+    {
+      "path": "posters/frustrated-pc.svg",
+      "bytes": 2836,
+      "sha256": "3c71045b2e903cc50fa0eb996d85ad2a6a720dbd053cf31898573b881504e266"
+    },
+    {
+      "path": "posters/get-up.svg",
+      "bytes": 1456,
+      "sha256": "de7a558b7092d0ce944665da94e0eacd46f6fbe2bd1d85bca819c55a01bd3c47"
+    },
+    {
+      "path": "posters/greet-bow.svg",
+      "bytes": 1433,
+      "sha256": "6d86e9c9899da4284a461dc1d52c34f5bccdbfe2bb2a098eee032822dfe307a7"
+    },
+    {
+      "path": "posters/hammer-build.svg",
+      "bytes": 1438,
+      "sha256": "4cdf0cf078afe1c11bacdb95b7b6780a93a486336a2b321c6bf39a962397ac2e"
+    },
+    {
+      "path": "posters/hand-over.svg",
+      "bytes": 1965,
+      "sha256": "646d862fe0de7b194fe5c9bcf3f766d17035ecff6ecf4cef0caa7fc32ebbb418"
+    },
+    {
+      "path": "posters/hands-on-hips.svg",
+      "bytes": 1526,
+      "sha256": "f88e397d69a718553cb4a70bf12a7a72725777ed2e6ec3ac80bd5e54f0798a8a"
+    },
+    {
+      "path": "posters/handshake.svg",
+      "bytes": 1436,
+      "sha256": "27ada63fbdbf449e8ca64320f241dc6c324fcdbe98d6f512b15b608819df830c"
+    },
+    {
+      "path": "posters/hang-swing.svg",
+      "bytes": 1633,
+      "sha256": "2b05423e7017f282fe819c39d862e75ad1a635f0c918a6d580ff1ab1de589ad8"
+    },
+    {
+      "path": "posters/head-shake.svg",
+      "bytes": 1475,
+      "sha256": "bd52509d597a59c45369251f7974d6736de2c64cdd1b37c2b6d7f28ea7dcb642"
+    },
+    {
+      "path": "posters/high-five.svg",
+      "bytes": 1428,
+      "sha256": "aec64d3d2b1ea33d3a6bb3a2d42a647cb8ff8c6f13a2e88c947be42f54d89fe6"
+    },
+    {
+      "path": "posters/hold-sign.svg",
+      "bytes": 2010,
+      "sha256": "1b4bf234b56b40113a463724b6dd56c206d88431510d66426704932b05189895"
+    },
+    {
+      "path": "posters/hop.svg",
+      "bytes": 1456,
+      "sha256": "c3e6e3933cba214bb0e9b910118c6fade65d03256c2d9f59c669dd69f37170e8"
+    },
+    {
+      "path": "posters/hurdle.svg",
+      "bytes": 1836,
+      "sha256": "f9d6041ae3c78bfe6ca66c26be4c1aea11bddb5024b28dbb52167643506bfe9d"
+    },
+    {
+      "path": "posters/idea.svg",
+      "bytes": 1420,
+      "sha256": "590c69896da22c59f74229f0b9c739cfe4e1eaf27434e5de770342ade49bdee4"
+    },
+    {
+      "path": "posters/idle.svg",
+      "bytes": 1432,
+      "sha256": "9192738cd9fff50842e6a83cfa143df1c1243d7c2ab4bbfa073281fb016fbf2b"
+    },
+    {
+      "path": "posters/inspect-magnifier.svg",
+      "bytes": 4047,
+      "sha256": "f6cb7e3f2bb7d04194bd0d9c70c2d98770dffc3f0976807eb4e2bf20075d7d39"
+    },
+    {
+      "path": "posters/interview-sit.svg",
+      "bytes": 1437,
+      "sha256": "0cebe3edbaa5820baf6087bc8a90f0f6d72b6396ebdc79123b871089ab2c5286"
+    },
+    {
+      "path": "posters/introduce-partner.svg",
+      "bytes": 1447,
+      "sha256": "90845afd2f234c80aa1fc4103b790bc2c92564324ac821958a620c47eabf3287"
+    },
+    {
+      "path": "posters/jog.svg",
+      "bytes": 1468,
+      "sha256": "f76a7ae4bec6e5573120fc376a26e88b3e848c63483b0b47a0f839d26b034847"
+    },
+    {
+      "path": "posters/jump.svg",
+      "bytes": 1444,
+      "sha256": "5e9dbf0fe11574d64072c3d8c946a48056468c0d1da2a5596d0fd103198eb02c"
+    },
+    {
+      "path": "posters/kick.svg",
+      "bytes": 2403,
+      "sha256": "9655d550dc93ea5c2ac75be1f5ec338072637999de0f0acb76db4cf407e6259a"
+    },
+    {
+      "path": "posters/kneel-down.svg",
+      "bytes": 1455,
+      "sha256": "c87d248881789301a130df1f8fd9abdb45a7217025eec92003ad56d654d0376d"
+    },
+    {
+      "path": "posters/kneel-up.svg",
+      "bytes": 1441,
+      "sha256": "38ae5e685b82ca5c666d730f9a1ae4e83026d5ecc9fd71b69c40cbc960079ced"
+    },
+    {
+      "path": "posters/knock-door.svg",
+      "bytes": 1428,
+      "sha256": "0b97d188c8fdf0d857628e8c16390523469229249b3ca3cf1058e643e7d87221"
+    },
+    {
+      "path": "posters/laser-pointer.svg",
+      "bytes": 1439,
+      "sha256": "50196e0f5621e3b398beb4db1ac4aeff02e70f633fda3129513596e3fcfa6fe9"
+    },
+    {
+      "path": "posters/laugh-hard.svg",
+      "bytes": 1522,
+      "sha256": "e6b39f4d37ec02a1b7f89ff5e5eb258fe0808c7d563ecb6e5d7f6e3e4c949a72"
+    },
+    {
+      "path": "posters/lie-down.svg",
+      "bytes": 1436,
+      "sha256": "97acb80f62e9b5251db95a5782d3ef4a44fdd0fee11b9ed86a820e288bbca6a6"
+    },
+    {
+      "path": "posters/lift-carry.svg",
+      "bytes": 1616,
+      "sha256": "85fd31a8bba9a00376c46de935b267b9b643c676fdad0ad637a2d92cab7bdd94"
+    },
+    {
+      "path": "posters/lightbulb-snap.svg",
+      "bytes": 1532,
+      "sha256": "3a6e0f186af12635dbb72ec01e14097b6a40bcd9ae72613b45d1fa405be9698d"
+    },
+    {
+      "path": "posters/listen-nod.svg",
+      "bytes": 1434,
+      "sha256": "235ca92057180d8ccb2fe3a7de0f2e804bdbcf9b16fcdaabd9fd4c6400e47139"
+    },
+    {
+      "path": "posters/lock-shield.svg",
+      "bytes": 1430,
+      "sha256": "19c7f4e3a3b09ddd4447be5b0ab974e45d703cf7a62111177323bcff561a7d79"
+    },
+    {
+      "path": "posters/log-tail.svg",
+      "bytes": 1428,
+      "sha256": "70a5c37f4f56bf2e132eba76be37afe7251ef159ef5649a442e91bda4ddd15df"
+    },
+    {
+      "path": "posters/long-jump.svg",
+      "bytes": 2477,
+      "sha256": "fa3b4f071030a02a6d6ecf01d1fa3243f94667dda02b19173bdc2691808fa863"
+    },
+    {
+      "path": "posters/look-around.svg",
+      "bytes": 1976,
+      "sha256": "57bb948effd070e3ff8a7ce88554cb5a1280d1fa37e5c097c46449c4985d384f"
+    },
+    {
+      "path": "posters/march-shield.svg",
+      "bytes": 1455,
+      "sha256": "eb624a561638497ef32191e391b601aec5f67dadff88820ec2d6c34db72ee0e2"
+    },
+    {
+      "path": "posters/merge-branch.svg",
+      "bytes": 1520,
+      "sha256": "e70822970f4d52f7033cfda34f564cc99ae2444b1a927ec108fb78e127580afb"
+    },
+    {
+      "path": "posters/mic-drop.svg",
+      "bytes": 1518,
+      "sha256": "d336450e8028a03b8ef50b78a0d6c8cfc1c2160411794a911fe9fa18a8adfd46"
+    },
+    {
+      "path": "posters/mind-blown.svg",
+      "bytes": 1516,
+      "sha256": "72828c03403764921782a002d7ed2b1398c32c23430075a9cf6ea13ebbd9227a"
+    },
+    {
+      "path": "posters/monitor-wall.svg",
+      "bytes": 1439,
+      "sha256": "4c0ef5be78c4dece7ff0c37faecf8c3e1444912681a7c67fd3c48d487d443a4b"
+    },
+    {
+      "path": "posters/nervous-fidget.svg",
+      "bytes": 1536,
+      "sha256": "cc4ac6ec14e5d659bcb49531dbbc691615eeaa2e0207ae7a5147d316c31e6856"
+    },
+    {
+      "path": "posters/nod.svg",
+      "bytes": 1472,
+      "sha256": "313a3695e4979269c746cd5c941d79fc7826c6d21f3f060f7bac52e308d20c49"
+    },
+    {
+      "path": "posters/note-take-standing.svg",
+      "bytes": 1442,
+      "sha256": "ac21df9da1b108ac0c94b5f48ad4ce0ca03b53e9137c153f7b5ecd13cd5453e1"
+    },
+    {
+      "path": "posters/open-arms-welcome.svg",
+      "bytes": 1530,
+      "sha256": "ffc33feafa9f0d0ee4e0861937567316a0f74adce8920060487a369f43577094"
+    },
+    {
+      "path": "posters/open-book.svg",
+      "bytes": 1429,
+      "sha256": "afa3bde45255788e337f4a4df4b32db7a726b252ea7a84293a095aefefdec4e4"
+    },
+    {
+      "path": "posters/open-door.svg",
+      "bytes": 2362,
+      "sha256": "1764cfd2142091bf1467a945e21e0dadd7b083f8d8c008c370648ac7b18efdb7"
+    },
+    {
+      "path": "posters/open-laptop.svg",
+      "bytes": 4086,
+      "sha256": "b84b1149afb6ed15e976f14edf2da07da869f6416a3ad396eefbc4c8aab85fce"
+    },
+    {
+      "path": "posters/open-umbrella.svg",
+      "bytes": 1437,
+      "sha256": "f617c1556ff394e240847e407aecb61e0c3088ad9ff2d22981e81e6d7bff3815"
+    },
+    {
+      "path": "posters/panic-run.svg",
+      "bytes": 1452,
+      "sha256": "45c13e43e5497acba79019434f9c4fae4ed9e82aaaf47463cc0538acced78e52"
+    },
+    {
+      "path": "posters/pass-baton.svg",
+      "bytes": 1434,
+      "sha256": "7bb2623d4177fc94ca617ad26c933592730df91f74390a8383ecf6aa5fd06c47"
+    },
+    {
+      "path": "posters/pass-clipboard.svg",
+      "bytes": 1440,
+      "sha256": "67400ae498cda55acf8e60caf92ef69f7a26486a2968aa0c79dd9ad47a2acac8"
+    },
+    {
+      "path": "posters/phone-call.svg",
+      "bytes": 2058,
+      "sha256": "0f7f0221016c64e1416a5022f01330135d84dd561c39c8289321b3c9cbea81d5"
+    },
+    {
+      "path": "posters/pick-up.svg",
+      "bytes": 1617,
+      "sha256": "bc42e0bf4c212a86ddf4bd1dcfb4781ee337895c90ab14b4d3074f9d17c115ab"
+    },
+    {
+      "path": "posters/pipeline-flow.svg",
+      "bytes": 1440,
+      "sha256": "715d9971f7d391c77908c229ae39145dc5c4b22bc3a6744347d05b165cb79e07"
+    },
+    {
+      "path": "posters/plant-flag.svg",
+      "bytes": 1430,
+      "sha256": "1f80fd4ba72efef8dfdcd870bd3e3fa45be2992a2d735dc5d612594ee9c1ecde"
+    },
+    {
+      "path": "posters/plug-cable.svg",
+      "bytes": 2642,
+      "sha256": "add5147d3392479863cd476dec0740b0f8d475a742ccd1223fa1921433d887f6"
+    },
+    {
+      "path": "posters/podium-speak.svg",
+      "bytes": 1523,
+      "sha256": "df7c923a4edb4d498e2be936686ebd8c461253bec4532a2ccc0f4365a6a01ca0"
+    },
+    {
+      "path": "posters/point-partner.svg",
+      "bytes": 1438,
+      "sha256": "62d53a86204c0028eda34ee00e9e1683124afe803d9a920183427890e308940e"
+    },
+    {
+      "path": "posters/point-up-left.svg",
+      "bytes": 1484,
+      "sha256": "14d017d2e25032bef6b5868a1dba4723e69cde7093fb9c6ec0f349685c57b784"
+    },
+    {
+      "path": "posters/point-up-right.svg",
+      "bytes": 1486,
+      "sha256": "fa1e81bb63dcccb6da9f07006440aed02f2723a5313573d142fabc0d6b8dd0e2"
+    },
+    {
+      "path": "posters/point.svg",
+      "bytes": 1388,
+      "sha256": "fa9c6ae273d5de816b62840e94f2d6a3a8f000279e32f1b2f919fd5da5829583"
+    },
+    {
+      "path": "posters/present-card.svg",
+      "bytes": 1765,
+      "sha256": "4ba6dbac589be5012045081422ecd79165bb48b892f43109293b98ba4f9796d5"
+    },
+    {
+      "path": "posters/present.svg",
+      "bytes": 1445,
+      "sha256": "75080241150d3078e6f8b393ff6a498b892d00a8d019609ade3b7df215bfa18b"
+    },
+    {
+      "path": "posters/press-button.svg",
+      "bytes": 1436,
+      "sha256": "4cb38fffceea2402644e28142b94e931b43afd10936b1a30cdb6a9b1bf2a490b"
+    },
+    {
+      "path": "posters/proclaim-scroll.svg",
+      "bytes": 1528,
+      "sha256": "27d28e05e4e3fa4e2cd75d7cdf7f76399c1acf30e64593d06897289f9be5d7a5"
+    },
+    {
+      "path": "posters/proud-chest.svg",
+      "bytes": 1505,
+      "sha256": "97a08dc5be7d75064a837634c5af7932d2a7eaffea95e67d72c0432b0cca71fa"
+    },
+    {
+      "path": "posters/pull-banner-bottom.svg",
+      "bytes": 1897,
+      "sha256": "88f7b2e654a2ee516b9fb269fca46bf2d561d1f7c2d2192198f4200d1143ad55"
+    },
+    {
+      "path": "posters/pull-banner-left.svg",
+      "bytes": 1640,
+      "sha256": "2a65830e3b6cc8bfea3f2d00d49d8f0ae4b1d1765f72462617fa8a0cfddb5243"
+    },
+    {
+      "path": "posters/pull-banner-right.svg",
+      "bytes": 1675,
+      "sha256": "f95fffbb44a01e8b4ace7e37eb318256abc9b9a24310634bb2d691baae016812"
+    },
+    {
+      "path": "posters/pull-banner.svg",
+      "bytes": 1896,
+      "sha256": "af4160d9a0444c6ca98477a6263a2b0139fff7720e2ca53c6aec367dfa87c4f0"
+    },
+    {
+      "path": "posters/pull-lever.svg",
+      "bytes": 1433,
+      "sha256": "d60435393897c91da606b8b42546d7d6b08f6fadd0b3a1322cfc78e94bb72d63"
+    },
+    {
+      "path": "posters/pull.svg",
+      "bytes": 1639,
+      "sha256": "ef6a613460e60584205b5d5112a56cc3dcdc721c919b944c5c9ccc50191bb6c8"
+    },
+    {
+      "path": "posters/punch.svg",
+      "bytes": 2289,
+      "sha256": "b692c957afc349a2d57de22a722f261a00e7c1ab76f0e149e691b18c5c46b8ab"
+    },
+    {
+      "path": "posters/push-walk.svg",
+      "bytes": 1624,
+      "sha256": "04f9e13b2461176c68b01d7fff788d32af99cf8801c82f21751f6b175f9d438a"
+    },
+    {
+      "path": "posters/push.svg",
+      "bytes": 1607,
+      "sha256": "d06e53988495b487686654b802ac793982289dc1c766f3543c2857474064a7d5"
+    },
+    {
+      "path": "posters/put-down.svg",
+      "bytes": 1638,
+      "sha256": "d940e91ee9b94032a8a605cab8d5cbad0fa2dcde4a5e5e80d5bc1999b6bbb1b8"
+    },
+    {
+      "path": "posters/rack-server.svg",
+      "bytes": 6831,
+      "sha256": "38bcee4b0554849fa014abf2029303ff98b4846446d994febe097f6b25dba289"
+    },
+    {
+      "path": "posters/raise-flag.svg",
+      "bytes": 1429,
+      "sha256": "10c4c4d3815a52413e4e17417c7ac1d95eca46a25b588f63b1228fd9e45793c3"
+    },
+    {
+      "path": "posters/read-book.svg",
+      "bytes": 1425,
+      "sha256": "a497d09ceb466c9cc3dbb84b01adb0aaaf0abc98f06315b41c839d4de956872a"
+    },
+    {
+      "path": "posters/reveal-curtain.svg",
+      "bytes": 1524,
+      "sha256": "4e50a6ec8808f912cbb709b2152bed3ec7bea4bab4da18b91662e318cccc3fa9"
+    },
+    {
+      "path": "posters/reveal.svg",
+      "bytes": 1439,
+      "sha256": "909ae435df8e49434a5b297a37fd8b3469eecbd3d110ea0a9b49cd06e81407ea"
+    },
+    {
+      "path": "posters/ring-bell.svg",
+      "bytes": 1430,
+      "sha256": "6a91bd1fed2d056047c0009131b815f440bf44d38fb9e327df1861629f8ef68d"
+    },
+    {
+      "path": "posters/row-boat.svg",
+      "bytes": 1433,
+      "sha256": "1e47856683a3c4a6cb28e5b6270851a7264c7bc474dc18437fa15b162edb118b"
+    },
+    {
+      "path": "posters/run-start.svg",
+      "bytes": 1434,
+      "sha256": "f2fdbbb25b3249bbaead5733168f2e44866b4b08e561e2eada010dd20379a589"
+    },
+    {
+      "path": "posters/run.svg",
+      "bytes": 1469,
+      "sha256": "a3fcc679f35164f139bd4e41d17f5d8aff09962f153c9a12fafbd17d1103ded7"
+    },
+    {
+      "path": "posters/sad-slump.svg",
+      "bytes": 1445,
+      "sha256": "774ad0e4956acfcd4e9846320b289f2d595cc4119d59fc61cb0b3d82e820adba"
+    },
+    {
+      "path": "posters/salute.svg",
+      "bytes": 1424,
+      "sha256": "a1d5815a0cf005e1077ae0a36f32ac2cb96b930ada0a4890ba4a9b9a63a0aaf6"
+    },
+    {
+      "path": "posters/scan-qr.svg",
+      "bytes": 1426,
+      "sha256": "76ec624a192dce25f3aabc4f659472d9d5238fc5ab2574749d030371043f4bf9"
+    },
+    {
+      "path": "posters/scratch-head.svg",
+      "bytes": 1450,
+      "sha256": "771bce021fa888ba8cda026ba01f56f0ebf5f285bc23ee84b4319e1cf2546a1e"
+    },
+    {
+      "path": "posters/seated-idle.svg",
+      "bytes": 1652,
+      "sha256": "53d6cdcf806e8c116f54900e27825172d1c0db9e0ac8697f0222dd610835484b"
+    },
+    {
+      "path": "posters/server-restart.svg",
+      "bytes": 1445,
+      "sha256": "c5953548de0206450b682fc45035055898072d4d22139001e47c2bb3df3c1a8f"
+    },
+    {
+      "path": "posters/shocked-step-back.svg",
+      "bytes": 1454,
+      "sha256": "03f9f1b504b346c4d858bb5f723491f18a40dbfec8e9d181a9d547a52155d9ce"
+    },
+    {
+      "path": "posters/shoulder-tap.svg",
+      "bytes": 1437,
+      "sha256": "1a8fbb9d1f15e5fd5028f5b10c4f15beafa1335a5ec5ba60844a6a8cfdb6a4c9"
+    },
+    {
+      "path": "posters/show-chart.svg",
+      "bytes": 1435,
+      "sha256": "53338b9410d39aace5bfdc3e5a579f68d8db5967d5bf3b8083db0b28845d0674"
+    },
+    {
+      "path": "posters/shrug.svg",
+      "bytes": 1507,
+      "sha256": "2bcfed8ce0c1b355bff038dab7bc2ad6075667c933010d64e539836ac3b0e370"
+    },
+    {
+      "path": "posters/sidestep.svg",
+      "bytes": 1456,
+      "sha256": "ce5a2c41adcaf250b3ffc6892d9cce581293a985aa33e857c35b5da552a2a7f2"
+    },
+    {
+      "path": "posters/sigh-relief.svg",
+      "bytes": 1524,
+      "sha256": "84bbf5b35909dd71dd98037084bf27540841a2a9cc67863f661c3113a4631ed9"
+    },
+    {
+      "path": "posters/sit-down.svg",
+      "bytes": 1669,
+      "sha256": "324568506221578008787e08f823efa90f5b72ab31d344645f55671a5d81ad10"
+    },
+    {
+      "path": "posters/sit-floor.svg",
+      "bytes": 1453,
+      "sha256": "b43f8570efce0533b44f665b857f0cf1f4a008a925c220d9629b45b2d7b6e170"
+    },
+    {
+      "path": "posters/skip.svg",
+      "bytes": 1465,
+      "sha256": "d4c8fd17b87ba6f80df5607b1d4c04d4b95accd2e81f4bb4ed15404f9f6c02dd"
+    },
+    {
+      "path": "posters/stairs-down.svg",
+      "bytes": 1988,
+      "sha256": "938631b08f4875ede7faf1e4a752662a3745f22d74e7a85ddeb21152744da063"
+    },
+    {
+      "path": "posters/stairs-up.svg",
+      "bytes": 1821,
+      "sha256": "1b596a9ed0d9938fc6e4b73ab718abb6baab6a9798468e0542f2032a4fe31ded"
+    },
+    {
+      "path": "posters/stand-up.svg",
+      "bytes": 1681,
+      "sha256": "458ffaf4cc87c055e04b61daa1567be4ee3c7037a89038d1dafefad679722a70"
+    },
+    {
+      "path": "posters/step-forward-cue.svg",
+      "bytes": 1447,
+      "sha256": "c86e10593a86eb5532b42fbcf7048451d58a475599b71df27edd3a0c930694f7"
+    },
+    {
+      "path": "posters/step-up.svg",
+      "bytes": 1643,
+      "sha256": "d71f3d2c0142776c151edb6a7e2877cee0b17e96ffc94d1753a139f3beedaf73"
+    },
+    {
+      "path": "posters/sticky-note.svg",
+      "bytes": 1434,
+      "sha256": "7b43951400a46e53bc91b75e926273bc96da2c936e4ce1a35fc3606eb6faf57c"
+    },
+    {
+      "path": "posters/stop-hand.svg",
+      "bytes": 2456,
+      "sha256": "1b5dd782cc3d790ca751c6ab7e7d78c7311d097f25da54a11b524329c424a0d4"
+    },
+    {
+      "path": "posters/stop.svg",
+      "bytes": 1446,
+      "sha256": "be0f7d3eda802587208050ed3c1b8c0cbce8f727a83a9a65a7fa7ab257efdca8"
+    },
+    {
+      "path": "posters/stretch-yawn.svg",
+      "bytes": 1518,
+      "sha256": "ffb069caf0585c00e985f7edd438083c4d02d156f8dd0e0174f85de0916ac156"
+    },
+    {
+      "path": "posters/surprised.svg",
+      "bytes": 1497,
+      "sha256": "4599a6b14cd0180a243cda3c32b30409656f07321ac366fb5d504e58f341f960"
+    },
+    {
+      "path": "posters/swap-drive.svg",
+      "bytes": 1435,
+      "sha256": "e2657589963a07888afcf2d827ccd003df10e82ef49a3e9275d9e392c12296f9"
+    },
+    {
+      "path": "posters/sweat-wipe.svg",
+      "bytes": 1522,
+      "sha256": "3496f4c224d155dcfbaf2dcbb1eadd21409f09d27ae92d9ae7ff1423de6a1f0b"
+    },
+    {
+      "path": "posters/sweep-broom.svg",
+      "bytes": 1432,
+      "sha256": "05b34810c47930bdc11f1d19bd6e0af142285fe461879b4498f345067387b188"
+    },
+    {
+      "path": "posters/swipe-next.svg",
+      "bytes": 1447,
+      "sha256": "9c03fcfa6fdd5ed2305ddb3b9dc945ffbc8b4d8ac0ecafc9dd7f153267abb58f"
+    },
+    {
+      "path": "posters/tablet-tap.svg",
+      "bytes": 1949,
+      "sha256": "73caef2d4f794d71014fd36fa90a3fbafc763338db3dfd4a1d4f94a97664dbdf"
+    },
+    {
+      "path": "posters/tap-element.svg",
+      "bytes": 1448,
+      "sha256": "462adbec0bec6f8e86dee31ce4ac0ca30615de35848a4ba2c2a631fc95aec712"
+    },
+    {
+      "path": "posters/team-huddle.svg",
+      "bytes": 1528,
+      "sha256": "1c2dd66f8adc12857fa06c635fa5f8ccff5d2094dfa8e0d6797b109abde2d266"
+    },
+    {
+      "path": "posters/think.svg",
+      "bytes": 1406,
+      "sha256": "15f6f05fea4dfe3c5588c8a2e8acd54a37932ffdcdd6f9ea8b439971d7d89163"
+    },
+    {
+      "path": "posters/throw.svg",
+      "bytes": 2225,
+      "sha256": "1e097760e153c5ccaaab7a2941d641f5100df37fc0defde2af3d51f0fb7da2b8"
+    },
+    {
+      "path": "posters/thumbs-up.svg",
+      "bytes": 2109,
+      "sha256": "5c993ea4131658124126b244ccddc1143c9fec3e7b4900fab593a64c491ad2db"
+    },
+    {
+      "path": "posters/timeline-sweep.svg",
+      "bytes": 1444,
+      "sha256": "fed3bbc72e19e17fba7fbf0486331203db46e577ab7580f389810b0fa0d2fcec"
+    },
+    {
+      "path": "posters/tiptoe.svg",
+      "bytes": 1437,
+      "sha256": "e14a93b48cff2a91469fcd4f704d758bf30d30aa7370be9400e2ff8fdd33a8f8"
+    },
+    {
+      "path": "posters/toast.svg",
+      "bytes": 1424,
+      "sha256": "bbe7008c2fd580ff00e4bc0ab4904d4087c49e9136d70dde4d0d4c6b42097e61"
+    },
+    {
+      "path": "posters/trip.svg",
+      "bytes": 1448,
+      "sha256": "3bab283844fa127d1343cc4ea213810c858bac52286e5b7ce72de7e341ea1d0b"
+    },
+    {
+      "path": "posters/triumph-pose.svg",
+      "bytes": 1520,
+      "sha256": "8261e3ea573027939bcc07e6b11311eff5ffa4bfc58fad8e24e96dfc34251102"
+    },
+    {
+      "path": "posters/turn-90.svg",
+      "bytes": 1514,
+      "sha256": "86d6f4341b2e122729a14904a4d04dc778f654190c12fd6cf924a406fccdf890"
+    },
+    {
+      "path": "posters/turn-around.svg",
+      "bytes": 1526,
+      "sha256": "2ea6232728c4783342c2db02038a20279408b7b794ce9a478d3eee4515ac44d1"
+    },
+    {
+      "path": "posters/type-at-desk.svg",
+      "bytes": 2162,
+      "sha256": "5e9e979052f8c3f0cf8474f2e48af8731b7b83213473c2323c97fd81e5e95e96"
+    },
+    {
+      "path": "posters/underline-board.svg",
+      "bytes": 1444,
+      "sha256": "1913b46f88532b6636910fda3e0e8a36ce6ef904405c32e7a3d7a937ca960da5"
+    },
+    {
+      "path": "posters/unlock-vault.svg",
+      "bytes": 1438,
+      "sha256": "690d048c283466117832a7e5ff6eca401477649357198d0a7b39d9fce5f81c41"
+    },
+    {
+      "path": "posters/vault.svg",
+      "bytes": 1642,
+      "sha256": "c3e3c082a4e21dbc9fe3389cba78871de0c8516f3c63db94f0764d92d19be015"
+    },
+    {
+      "path": "posters/video-call.svg",
+      "bytes": 3025,
+      "sha256": "eb7446c0cfc1b5200a6aeed95ba8ab3ae83f8cc54f4f1c50cb436ebaad02b02e"
+    },
+    {
+      "path": "posters/walk-backwards.svg",
+      "bytes": 1471,
+      "sha256": "7a20f4d01c8f6cd043a0b4c0de1a4164d5582b1cccbf3a7640f53e228c6d7b41"
+    },
+    {
+      "path": "posters/walk-off.svg",
+      "bytes": 1464,
+      "sha256": "dfb8ee574696ff1483d0f2e5417561a67dca83ad0c26fdb1278aa551579ca84b"
+    },
+    {
+      "path": "posters/walk-on.svg",
+      "bytes": 1429,
+      "sha256": "b4f1eb17caef2eacab1c20e786162706a1e343314a3063cf5d80d49921e01317"
+    },
+    {
+      "path": "posters/walk-start.svg",
+      "bytes": 1444,
+      "sha256": "fca1fe75cdaaaf15958622abda3a01219ce85545977319feff510cd7c22745e3"
+    },
+    {
+      "path": "posters/walk-stop.svg",
+      "bytes": 1452,
+      "sha256": "098309b74c8c4a97e92de0cabe9edad0439f50cb41edc8ecb3708a34930eff25"
+    },
+    {
+      "path": "posters/walk-turn.svg",
+      "bytes": 1470,
+      "sha256": "d2fdcf5be39a0334b02ba4769598199a8586721bbf58a66dabc44216ff215d24"
+    },
+    {
+      "path": "posters/walk.svg",
+      "bytes": 1474,
+      "sha256": "241309b437353b2f9ac8701cc1a6a7420ffa1681e7b396070f80fc36a6ddbdc0"
+    },
+    {
+      "path": "posters/wave-both.svg",
+      "bytes": 1523,
+      "sha256": "2bf46a64384a33eed24841c2009a83f5f5d0a46ec5b1ca782d10e17b65fb141f"
+    },
+    {
+      "path": "posters/wave.svg",
+      "bytes": 1459,
+      "sha256": "31bc0ab2bccf719f518b1ae1edc40f762090d18bb3ecfe1eedec829f7060ad2e"
+    },
+    {
+      "path": "posters/whisper.svg",
+      "bytes": 1429,
+      "sha256": "0409011b02525ead0d19e97837f1645118770a293a3972ae6cfd2ed3b7f89f28"
+    },
+    {
+      "path": "posters/whiteboard-erase.svg",
+      "bytes": 1443,
+      "sha256": "0a27896fc724ae45c1bae384b3d37723f2749019059364443855fc2c0d2a9c9c"
+    },
+    {
+      "path": "posters/write-board.svg",
+      "bytes": 2023,
+      "sha256": "c41168f780c4892b8c9f0b1fa1cad7cde1dc9a2cec3974aebde42aebc968907f"
+    },
+    {
+      "path": "posters/write-notes.svg",
+      "bytes": 3640,
+      "sha256": "0d7cb3190c85808dd5db4cae79f5070a2600e35bc6669071c7da39acfad0d77a"
+    },
+    {
+      "path": "posters/write-scroll.svg",
+      "bytes": 1440,
+      "sha256": "54edfb0471d0639705d57f87dadf26e029a5fc80ae5c1e5a9e4ac25a210856c8"
+    },
+    {
+      "path": "posters/zoom-chart.svg",
+      "bytes": 1516,
+      "sha256": "5957673eddd932fdf2f5652dbdc624db056c674499eab9ac4cc69d48554056cd"
+    },
+    {
+      "path": "rights.md",
+      "bytes": 3225,
+      "sha256": "2937c45a4824ab4fcf4f34b012406242aa0818e6fdca7bdc31715e8e58279a9a"
+    },
+    {
+      "path": "robots.txt",
+      "bytes": 26,
+      "sha256": "331ea9090db0c9f6f597bd9840fd5b171830f6e0b3ba1cb24dfa91f0c95aedc1"
+    },
+    {
+      "path": "showcase/julius-caesar.mp4",
+      "bytes": 4703133,
+      "sha256": "9ea0d10e094e2a5a4e281312e599f0ddcbfccfd969d35ffbaf682184f4743897"
+    },
+    {
+      "path": "showcase/julius-caesar.png",
+      "bytes": 50393,
+      "sha256": "99c686e00b3c744020bf430d4d8eb3dddf2cacb897ffa7ab22a63bc662874030"
+    },
+    {
+      "path": "showcase/julius-caesar.vtt",
+      "bytes": 1000,
+      "sha256": "ff47d1490bfd2cb34fe608242b78dd6eab6f82a24d069754b13f3b3dd1b82ef4"
+    },
+    {
+      "path": "showcase/manifest.json",
+      "bytes": 17704,
+      "sha256": "9f1267162a7bc439e09866c050b000ba5d33e8a8f43cc193aed5f92e7014285c"
+    },
+    {
+      "path": "showcase/on-prem-to-cloud.html",
+      "bytes": 443011,
+      "sha256": "1e039f2d5992d5bb5de2353c0fd13bb1c650e60da3f822bd1338cd7277f2bf89"
+    },
+    {
+      "path": "showcase/open-source.mp4",
+      "bytes": 1626012,
+      "sha256": "cf3d9c7c6e32d906a3c3b055aac93ccbeb61d244a9aab311438e3c191a779930"
+    },
+    {
+      "path": "showcase/open-source.png",
+      "bytes": 49185,
+      "sha256": "ff0de7c2fc841f338d07a0a9bac1da1efd07db99f1538509b76ee729ac3ceb07"
+    },
+    {
+      "path": "showcase/open-source.vtt",
+      "bytes": 838,
+      "sha256": "fdbae76457afefb8ff06b536321210a80b82864c429c6e3ef6f26b750b3a4cf8"
+    },
+    {
+      "path": "sitemap.xml",
+      "bytes": 1011,
+      "sha256": "1c73057e714dc42e7427b454462afeb7dbf347c08d75b20353d1d08407dd89f7"
+    },
+    {
+      "path": "source-notices.md",
+      "bytes": 4668,
+      "sha256": "abfac668956aa21f1129839dd9baab8e560159323678c86a123af015c8c94901"
+    },
+    {
+      "path": "specs/accept-award.json",
+      "bytes": 4662,
+      "sha256": "a95251f44cdd22d8f35f2b319d787a51af64201ace791f41c2fa79a31082bda4"
+    },
+    {
+      "path": "specs/agree-shrug.json",
+      "bytes": 4691,
+      "sha256": "af13a01d702645d7604f851e9cd333ba0f16021c8287661023ccf364528066b6"
+    },
+    {
+      "path": "specs/alert-siren.json",
+      "bytes": 5422,
+      "sha256": "ef65ba4daf23597dd5fb7e3017be665fb1b2af14e63900656e01621dd1e8beeb"
+    },
+    {
+      "path": "specs/applaud-seated.json",
+      "bytes": 14383,
+      "sha256": "9d4347ed391a34b92dc7a6851573f3b2c2b8320781e2a92cd77a27bbb2a77a59"
+    },
+    {
+      "path": "specs/arms-crossed.json",
+      "bytes": 8178,
+      "sha256": "22131e82c03e303bcd8a3778368986f3ff79def0071db2d01aa1bbb0d722f376"
+    },
+    {
+      "path": "specs/balance.json",
+      "bytes": 11603,
+      "sha256": "4721f8b01f9f99f96ff247425dc7175ce7a5268121093f97dfe9cba9df73443e"
+    },
+    {
+      "path": "specs/basketball-shot.json",
+      "bytes": 11116,
+      "sha256": "b6833baa67f93c1f00a9f625e9e302f6f65c7c5684628411a828cf67b48dc25e"
+    },
+    {
+      "path": "specs/beckon.json",
+      "bytes": 9111,
+      "sha256": "17402d123f11400617dbc1aa97ed80ba9abfa73a388f0dc49e3945622f3f5bf0"
+    },
+    {
+      "path": "specs/bow.json",
+      "bytes": 7767,
+      "sha256": "d178e9f647d242f261022a0e40264384d2779249237b55ab6fb588bf972431c4"
+    },
+    {
+      "path": "specs/calm-breathe.json",
+      "bytes": 4640,
+      "sha256": "d3b3808ff7e542329bfbddfeb9bd9e969bc93d6435b6f1822c8d71395aa10dc4"
+    },
+    {
+      "path": "specs/carry-heavy.json",
+      "bytes": 8040,
+      "sha256": "d6145cf76bee710f7976fe961da38a12cdca1b2c63ffc493eae4d86ae7db80f9"
+    },
+    {
+      "path": "specs/catch.json",
+      "bytes": 14749,
+      "sha256": "a8a102b743cc0d2b30c4b7d8c6c8f3e93a4b8c4be9bcd2d7a0c4705adfd54602"
+    },
+    {
+      "path": "specs/celebrate-jump.json",
+      "bytes": 6164,
+      "sha256": "41969dd071d512cabd49d14b0cbd1bf6ebdd49e45d6ae3bb9fff979985ef0ebb"
+    },
+    {
+      "path": "specs/check-list.json",
+      "bytes": 13597,
+      "sha256": "54a1aedf19dd58452883f2116c5f10b68d97a7b76c86d07ddb72b364fc625d24"
+    },
+    {
+      "path": "specs/check-phone.json",
+      "bytes": 9866,
+      "sha256": "646388e7b22845a74aeef7dc790c3d660d323a0d055fba6b649e2a4f66edfdcd"
+    },
+    {
+      "path": "specs/check-watch.json",
+      "bytes": 8440,
+      "sha256": "24f2fa60320516ed55a22475485e611da56d94fece4a89c523dabb7e49ef0d83"
+    },
+    {
+      "path": "specs/cheer.json",
+      "bytes": 16378,
+      "sha256": "fa4aa08ba3226a9ac57a1990c5090b73e43edb1db9b872228b5ee876843931be"
+    },
+    {
+      "path": "specs/clap.json",
+      "bytes": 10514,
+      "sha256": "0cb0fca9df19722d3ea971bbfe4238480047169a4c72d41043106799a1ee8d4a"
+    },
+    {
+      "path": "specs/climb-down.json",
+      "bytes": 32162,
+      "sha256": "54385493e7de7e8c4dc66c151972de641b285a84569c37f96f317f1c5634c462"
+    },
+    {
+      "path": "specs/climb-ladder.json",
+      "bytes": 41182,
+      "sha256": "9d24c730537968f547c915701370a5ba3d0599a8c9831d57783280c191d9aa17"
+    },
+    {
+      "path": "specs/climb-ledge.json",
+      "bytes": 18162,
+      "sha256": "13ec3747a52ceae0b7ce3a61ab0f62b3d77c80a6cca49fcfacea4a42fce8bf0d"
+    },
+    {
+      "path": "specs/close-presentation.json",
+      "bytes": 5386,
+      "sha256": "5cfc2d95e5e27799131200b8837282c88921ee91250fffe86995ee3c75537ba4"
+    },
+    {
+      "path": "specs/code-review.json",
+      "bytes": 11801,
+      "sha256": "5b907e22b21eebf67a060a55c5af09fae3f488c73ef71077f8b7a9906c1f6bc9"
+    },
+    {
+      "path": "specs/coffee-sip.json",
+      "bytes": 9857,
+      "sha256": "13d192a9282b616fcae2d6b074a157eb4e21dc60d8f2f2689b649735a93e6595"
+    },
+    {
+      "path": "specs/compare-balance.json",
+      "bytes": 4702,
+      "sha256": "00923b64eef4ce5fc7c5e46568311ae43fec0c7aaf57c1263584749de1633ddd"
+    },
+    {
+      "path": "specs/confused-tilt.json",
+      "bytes": 5505,
+      "sha256": "bcb0ce0fd18f716767251bb913103c653669fd5dad686ae092ac51e452b847b3"
+    },
+    {
+      "path": "specs/connect-nodes.json",
+      "bytes": 11798,
+      "sha256": "fc6c6aa76ed81a1722a4d5cff2dbcc84ac9ea0fb65203a3a6abcffa8b09fa989"
+    },
+    {
+      "path": "specs/count-123.json",
+      "bytes": 13622,
+      "sha256": "75493da8e17260b99bb97766532c3b6987acdff055ef3ddafeb1de7e3d984bfd"
+    },
+    {
+      "path": "specs/crawl.json",
+      "bytes": 43531,
+      "sha256": "9fb5bfcf64e8f4018c3a2c36d622ef7797730e2b233f8f6963ac3be780a7bc10"
+    },
+    {
+      "path": "specs/crouch.json",
+      "bytes": 6436,
+      "sha256": "b2df4f9b8f069c56759b7fb4afe8094b4e6ce09d5a0355360ffaa1455f8efd55"
+    },
+    {
+      "path": "specs/debate-point.json",
+      "bytes": 11803,
+      "sha256": "5d72b2743458d6124e78a774971218a5bcb42156b278628a7a77158f388f5da6"
+    },
+    {
+      "path": "specs/debug-trace.json",
+      "bytes": 13694,
+      "sha256": "ac279f9549e56ce4527b785ccfc0292ba7456397abc5f777cb7981407beeb27b"
+    },
+    {
+      "path": "specs/deploy-switch.json",
+      "bytes": 9853,
+      "sha256": "4f4f3082cdd8c12399fc1d41e861df0335a3dc96b1c9ef38a4b2166b9664437a"
+    },
+    {
+      "path": "specs/dodge.json",
+      "bytes": 10136,
+      "sha256": "0acc708c3fba1260a988895af36457541240b37362fab6fb26b83cb70cd0ec94"
+    },
+    {
+      "path": "specs/drag-object.json",
+      "bytes": 16005,
+      "sha256": "1cacb17a1e9ab1b66970078973bb88f2f28b76b07fa4c287d7ee3b5156712b9b"
+    },
+    {
+      "path": "specs/drag-window.json",
+      "bytes": 14906,
+      "sha256": "6a006c71a09743b42a937764891a28674c57ef8ecd282340dc7e6a8ca2243924"
+    },
+    {
+      "path": "specs/drink-cup.json",
+      "bytes": 9863,
+      "sha256": "94d357b92b55a62c0fa318b982b19c2d8433071bd9a8188124b11a5512265eb7"
+    },
+    {
+      "path": "specs/drive-wheel.json",
+      "bytes": 9928,
+      "sha256": "784dd17846dc727a7b913cc3b9841db27d2945bd0452f6ef22b755da6d033a50"
+    },
+    {
+      "path": "specs/enter-door.json",
+      "bytes": 23037,
+      "sha256": "c2548144fb209aa13f90b3220e71826f438ae14d9b2c68578dc7f51330692c8f"
+    },
+    {
+      "path": "specs/exhausted-lean.json",
+      "bytes": 10004,
+      "sha256": "6f9990989510dcac67eba4275214120fd925dd64de41bc7d15bc3587bee796d2"
+    },
+    {
+      "path": "specs/exit-door.json",
+      "bytes": 28670,
+      "sha256": "70061ce1525ac4a380901532131fa38a84f286602ef99ed10c27e46fd61167a2"
+    },
+    {
+      "path": "specs/eyeroll-shrug.json",
+      "bytes": 4786,
+      "sha256": "d2385202d3454ab067159c21331ae1e76600c35f8285ce0d7ac6e023ff2e4da0"
+    },
+    {
+      "path": "specs/facepalm.json",
+      "bytes": 11590,
+      "sha256": "06ff28e90215809118aaa2c28db0b5251235b8e27613fbaeebcf17730adc661a"
+    },
+    {
+      "path": "specs/fall-get-up.json",
+      "bytes": 38224,
+      "sha256": "ae9df791df9983a548333b086827f97210d6d91f158b554c1b775658e720799b"
+    },
+    {
+      "path": "specs/firefight-extinguish.json",
+      "bytes": 11943,
+      "sha256": "4b0d9f10a7206a034dec42d2cb831bee405a994384702ea547b24c74aa5ef836"
+    },
+    {
+      "path": "specs/fist-bump.json",
+      "bytes": 9895,
+      "sha256": "88f19a5e3b32cf39b857b8b709c4774a158487343d5a294e25171a742629ef84"
+    },
+    {
+      "path": "specs/fist-pump.json",
+      "bytes": 8982,
+      "sha256": "f08e44348157c8618b3b1d1ea9aaf22baf9b8ae77223a80dfe88d6728052a46d"
+    },
+    {
+      "path": "specs/flip-chart.json",
+      "bytes": 11869,
+      "sha256": "de5ec318acd4656189711053863933c35acde9c5d2d03aa034e9ec22e1666b04"
+    },
+    {
+      "path": "specs/frame-callout.json",
+      "bytes": 4630,
+      "sha256": "c10383d71d4fe66bd0bb927d6072a122a794e535def91a60b3b61a35046a3cd7"
+    },
+    {
+      "path": "specs/frustrated-pc.json",
+      "bytes": 38520,
+      "sha256": "bb285c865052a52bd41ec85be8843f3ad35d92311590cb1586af6901c0e72693"
+    },
+    {
+      "path": "specs/get-up.json",
+      "bytes": 8560,
+      "sha256": "f8a8ec6688f2e579102a7f68984b67d34611208c115a5c831aebf94298ec4f41"
+    },
+    {
+      "path": "specs/greet-bow.json",
+      "bytes": 9880,
+      "sha256": "2af4d53c3f764cc664ba1536def8bc879046dff836d4f31195a6f761418be74d"
+    },
+    {
+      "path": "specs/hammer-build.json",
+      "bytes": 11911,
+      "sha256": "424dd065c29f14f00ba91b9ac5910affcf5b5ef8fa2ad4ed329d14a1be46549a"
+    },
+    {
+      "path": "specs/hand-over.json",
+      "bytes": 19428,
+      "sha256": "06e52a197fdcf7da3f3ea478e07e89e1ee499c3de427dce720f8e74ea4bb3a7c"
+    },
+    {
+      "path": "specs/hands-on-hips.json",
+      "bytes": 4631,
+      "sha256": "a4b27272328d26d61090488782cd895ed1c4f8bd10cfc9d9e7424fb8f221b153"
+    },
+    {
+      "path": "specs/handshake.json",
+      "bytes": 11789,
+      "sha256": "fa19a1ba2cb9597c0d7fa0b27c7bed22f798d1b6decd2f58c084cc639d71be25"
+    },
+    {
+      "path": "specs/hang-swing.json",
+      "bytes": 32496,
+      "sha256": "5a0a52211e0091b8da2e381b72e77e219c96e53bd96f5df91eb64e048fb314ae"
+    },
+    {
+      "path": "specs/head-shake.json",
+      "bytes": 7824,
+      "sha256": "08b968911327a3926806d2937394862dd872515bf6e1286d399f0bd09cc29cd6"
+    },
+    {
+      "path": "specs/high-five.json",
+      "bytes": 8657,
+      "sha256": "8347f3d92121ffea58f014e2ffbfdfacccce2a86a240824ca9be0d1f5b5544ab"
+    },
+    {
+      "path": "specs/hold-sign.json",
+      "bytes": 10904,
+      "sha256": "88d212a8a5a167a66291773e4be6de6aa87e599cba13a2a0bf683ce0eff73fec"
+    },
+    {
+      "path": "specs/hop.json",
+      "bytes": 10765,
+      "sha256": "ece8a9cbcc42ee607309fa19f254b3d3bc77e386ad7048c41a3e237a989fa694"
+    },
+    {
+      "path": "specs/hurdle.json",
+      "bytes": 28495,
+      "sha256": "ba5bff37a1ee01f5b99a55d8cff2a57a7811627da96ce136b95682da6ae69ddd"
+    },
+    {
+      "path": "specs/idea.json",
+      "bytes": 13020,
+      "sha256": "c188a5d0246211a092897588374c941feecf2b3ac5950fe6242463f2070ee43a"
+    },
+    {
+      "path": "specs/idle.json",
+      "bytes": 640,
+      "sha256": "4ce228d36424153782269c4cff5b82d16fe9059e2ed51fc2bc52fa88c1539f05"
+    },
+    {
+      "path": "specs/inspect-magnifier.json",
+      "bytes": 43066,
+      "sha256": "0d2cc885b48b760445e4b18d35f0f13421ffa700c1ba9da29ca5bd420cf39d3b"
+    },
+    {
+      "path": "specs/interview-sit.json",
+      "bytes": 9951,
+      "sha256": "6df968e31bc3a662a35b652120d8c542ed5ad9845dc603b10779aa1a6244a2db"
+    },
+    {
+      "path": "specs/introduce-partner.json",
+      "bytes": 9857,
+      "sha256": "68688e38b63f245166115c7c149cfa81221499e8562dba7c895e8ed1dda85877"
+    },
+    {
+      "path": "specs/jog.json",
+      "bytes": 9580,
+      "sha256": "382d436d618fabc64292a15769cd2c5944b01d5faef5bfd2f076da898a28603b"
+    },
+    {
+      "path": "specs/jump.json",
+      "bytes": 647,
+      "sha256": "29e50dceb43354868bfefe960738198ec87a81e081fbd4ad438d52dcf0712987"
+    },
+    {
+      "path": "specs/kick.json",
+      "bytes": 25357,
+      "sha256": "5551ef095ffae7562536cf68806a0d5c28e487615cb376a814824e2a30df33c7"
+    },
+    {
+      "path": "specs/kneel-down.json",
+      "bytes": 7849,
+      "sha256": "65dd199052674f1c81742aa96a68ef193182e968db6a74ce1c5115e90641360c"
+    },
+    {
+      "path": "specs/kneel-up.json",
+      "bytes": 7877,
+      "sha256": "8c16483d25ed3a28aa4ed52cc88b1a2cb02b8c36e6ff9dbb5d45b73fecb318ed"
+    },
+    {
+      "path": "specs/knock-door.json",
+      "bytes": 9217,
+      "sha256": "58154e3cb8542580803b024f1b204d565b7b93550b311df95f013e9f60ce10ba"
+    },
+    {
+      "path": "specs/laser-pointer.json",
+      "bytes": 9920,
+      "sha256": "6d419f39644f67652edeb9a591f8bd0b0d3f11f47036e4c7f00175ec0df00a5a"
+    },
+    {
+      "path": "specs/laugh-hard.json",
+      "bytes": 6334,
+      "sha256": "09e68f7f9f21a2b15cb613ea4c1d5f25cf0b50d5bd7e1ebb80b55767adbe8bb9"
+    },
+    {
+      "path": "specs/lie-down.json",
+      "bytes": 20457,
+      "sha256": "a0b815547cfebeaa22a1fc9677325b7048a3d0daf09558618ff1650426f4a5e1"
+    },
+    {
+      "path": "specs/lift-carry.json",
+      "bytes": 25251,
+      "sha256": "4bc41c7f20c796fd922b9785b236a0a4801ed39ccfead18f617edcd206b21e1f"
+    },
+    {
+      "path": "specs/lightbulb-snap.json",
+      "bytes": 4720,
+      "sha256": "c58ff3582c6234e3c817eca69f3a17d605c17a69e6195f9af8927777017aaf91"
+    },
+    {
+      "path": "specs/listen-nod.json",
+      "bytes": 13605,
+      "sha256": "6961a2ba34d8f1d4e595c2a4005bd247fc2b0193f975bf5b1066750d11bf2ceb"
+    },
+    {
+      "path": "specs/lock-shield.json",
+      "bytes": 9934,
+      "sha256": "45bbb676fab8d5cb889ef20a2186696bc0550affb29e6d465f065758f7bf59e0"
+    },
+    {
+      "path": "specs/log-tail.json",
+      "bytes": 11735,
+      "sha256": "cf888f5da61926b488729830552030a08b951af78f5ccff06ae9836c336cbb91"
+    },
+    {
+      "path": "specs/long-jump.json",
+      "bytes": 22761,
+      "sha256": "f083584e89404884bc1de9f08cd4cf40ad8beb8eb07799e01619f381bebbdc12"
+    },
+    {
+      "path": "specs/look-around.json",
+      "bytes": 16357,
+      "sha256": "5946021745e49c3a2ff34adeab7ede0074672ae083c1bc4de2ef8dbe1904a364"
+    },
+    {
+      "path": "specs/march-shield.json",
+      "bytes": 11823,
+      "sha256": "2cdf5ddac44f0cf5991d143393f2e8b9f648ce696a674bb928ff89930a2cdef1"
+    },
+    {
+      "path": "specs/merge-branch.json",
+      "bytes": 5341,
+      "sha256": "b6328d6eb6fd7f130b15fe9c8a789397c8a27db795e920d485921721b28249fe"
+    },
+    {
+      "path": "specs/mic-drop.json",
+      "bytes": 5530,
+      "sha256": "4534e89651d30bfe8c72a786db22f0195bb11a5e26f07ca2c5ba3f02f68a0ab1"
+    },
+    {
+      "path": "specs/mind-blown.json",
+      "bytes": 6834,
+      "sha256": "9aa4712eb1b2c16039b58256f1149860d4bc0bccd5cdef5c12edc323dc2f49a7"
+    },
+    {
+      "path": "specs/monitor-wall.json",
+      "bytes": 11837,
+      "sha256": "6d875bb2b532acd9b8d3708d12ec27f62a73374e3ea2a3962dafcecf7e98180f"
+    },
+    {
+      "path": "specs/nervous-fidget.json",
+      "bytes": 4791,
+      "sha256": "c6d6ecdcbba2ea4d3abc2a6a0b84d0766cd538cb0c41314caf6257d3d5b9f3ba"
+    },
+    {
+      "path": "specs/nod.json",
+      "bytes": 5851,
+      "sha256": "5c8e01f91f2cf544765b298da01f044ac4374dab2fb7cc5b75aae75309ef4778"
+    },
+    {
+      "path": "specs/note-take-standing.json",
+      "bytes": 11756,
+      "sha256": "7d8704c0e2eee322836dff931fccfc62fb641b5584c28cbbacfa86da5d73f4da"
+    },
+    {
+      "path": "specs/open-arms-welcome.json",
+      "bytes": 4622,
+      "sha256": "cca33db5fb9f36e10a4e52156824cb5ef99f83d7a7a394c610a766dffe618c52"
+    },
+    {
+      "path": "specs/open-book.json",
+      "bytes": 7938,
+      "sha256": "4b277a68108fad20be447056da18759e537ebd45a19f314e2001d42d166a1e13"
+    },
+    {
+      "path": "specs/open-door.json",
+      "bytes": 21375,
+      "sha256": "79be7483ea57a2711d715a95101fb43a8da42a6e8b599c73962c5c735dea6e2e"
+    },
+    {
+      "path": "specs/open-laptop.json",
+      "bytes": 14351,
+      "sha256": "ebbfa88e16f164768e447d05484f00c52ed2e12c1b2d392cedefa6ef6fec3b22"
+    },
+    {
+      "path": "specs/open-umbrella.json",
+      "bytes": 9250,
+      "sha256": "c1573402c71660f04306031cbe8adcb0179cfea8bbae37fa68f28615b743fc4b"
+    },
+    {
+      "path": "specs/panic-run.json",
+      "bytes": 6005,
+      "sha256": "a903aa52728ad04ce85870f3883ae9ac85f682913bc08e279e81ed786f730649"
+    },
+    {
+      "path": "specs/pass-baton.json",
+      "bytes": 9945,
+      "sha256": "1934a9e521685876dcb86be6cb6791acd1e3d20f883fcc4484d5a0338c64765e"
+    },
+    {
+      "path": "specs/pass-clipboard.json",
+      "bytes": 9863,
+      "sha256": "188b8079b9d00a6f6c07465a0acd68aee8611ffa82dc0eabc01fa50166d482a9"
+    },
+    {
+      "path": "specs/phone-call.json",
+      "bytes": 28997,
+      "sha256": "f06fe094180219686d425d4f5cabb2ec58a4273ca677e7c244a4e579d0a103bd"
+    },
+    {
+      "path": "specs/pick-up.json",
+      "bytes": 14814,
+      "sha256": "29617cc3368473fc11e2761ccdc4acf0782e4cf9ba04c0571a215742f5f827bc"
+    },
+    {
+      "path": "specs/pipeline-flow.json",
+      "bytes": 9861,
+      "sha256": "6c28371feaa479175d734b73abafdd663be87fab8466e9ae3c41d1ceb96f613c"
+    },
+    {
+      "path": "specs/plant-flag.json",
+      "bytes": 9972,
+      "sha256": "f4635b464e3e29547edea6b43cbd6ef68850e930abc5e29ed98436d22b526447"
+    },
+    {
+      "path": "specs/plug-cable.json",
+      "bytes": 10632,
+      "sha256": "5683b46fc84c553d898a87080972a5bd8368c51ad0014ff974e6215e0910429c"
+    },
+    {
+      "path": "specs/podium-speak.json",
+      "bytes": 4684,
+      "sha256": "1a409f63af962839d31cada294a47631dfa47b7478635b05d400c31763ec3aaf"
+    },
+    {
+      "path": "specs/point-partner.json",
+      "bytes": 7949,
+      "sha256": "c43e3d11dc7091ae43292c329050c9d07133fcbead4a19e055d1c72bcde894a0"
+    },
+    {
+      "path": "specs/point-up-left.json",
+      "bytes": 3971,
+      "sha256": "0f3e556fe99d6d33218077a22ea2a0eff2aa69e522132e0afdffcfa7740ca63f"
+    },
+    {
+      "path": "specs/point-up-right.json",
+      "bytes": 3971,
+      "sha256": "0ccceb1612967a91a89b9904b324eb59771763ab4321e130f8aa9f63befb2deb"
+    },
+    {
+      "path": "specs/point.json",
+      "bytes": 666,
+      "sha256": "3314c0a7ee88f8b218413359d1bd69c079f2f3423eb31b2ac0ff356ef197ebda"
+    },
+    {
+      "path": "specs/present-card.json",
+      "bytes": 8766,
+      "sha256": "c57276d731592102ee58b5fbb61700bc4adf425abc12ca6d45563a77fac7dc90"
+    },
+    {
+      "path": "specs/present.json",
+      "bytes": 8683,
+      "sha256": "792091878ea62bab15ea695a7f5b14383397f66ccd65b13f95efce32d7da22a7"
+    },
+    {
+      "path": "specs/press-button.json",
+      "bytes": 9932,
+      "sha256": "f9f5904dde934fcc190aba4172151068cb374bdf8c03333087ab1d17c53007a5"
+    },
+    {
+      "path": "specs/proclaim-scroll.json",
+      "bytes": 4648,
+      "sha256": "4244c8a4d396917f6d5be162d107371130c66c9cc625dcad1d5aeb23010535ae"
+    },
+    {
+      "path": "specs/proud-chest.json",
+      "bytes": 4644,
+      "sha256": "f823dbfe8c2e6ee81003edd2a203c4e68bca543f9f87c266ee2b2e8193ad82f1"
+    },
+    {
+      "path": "specs/pull-banner-bottom.json",
+      "bytes": 10517,
+      "sha256": "2168428d449963244af9d74c4afe6dacf2bc2c249d828e875e64d169042b0e54"
+    },
+    {
+      "path": "specs/pull-banner-left.json",
+      "bytes": 19033,
+      "sha256": "9cb07220793ab23cbbbe99a2fb3103e66db43532e9bca78d75685d949279db06"
+    },
+    {
+      "path": "specs/pull-banner-right.json",
+      "bytes": 19023,
+      "sha256": "3256f2566c29eceae8ac6327dab8c57f48504b9550ae264ec06a5184496d3dec"
+    },
+    {
+      "path": "specs/pull-banner.json",
+      "bytes": 12769,
+      "sha256": "eac7aa31efe8a2fd4285d99a4ba21ce9945873391dcc02c63c8a461600f97036"
+    },
+    {
+      "path": "specs/pull-lever.json",
+      "bytes": 10002,
+      "sha256": "b1fe2c76a9ba545bc50d4eae4b034a3316d6f606a1ede76a1a746c74394d8970"
+    },
+    {
+      "path": "specs/pull.json",
+      "bytes": 18909,
+      "sha256": "9c11f143c36a5980bff528e8b2834a620fdcf75dc7764e1ae64a3e37f70c83b2"
+    },
+    {
+      "path": "specs/punch.json",
+      "bytes": 11382,
+      "sha256": "94d6daa879d7b8b8aecf5f9c9571a564667eced58a46010bdf5a4f5289b496c7"
+    },
+    {
+      "path": "specs/push-walk.json",
+      "bytes": 21617,
+      "sha256": "b5a659a6ca37fa80389ef05bb2528083590edad083815613ba29d6e8e99d3819"
+    },
+    {
+      "path": "specs/push.json",
+      "bytes": 16597,
+      "sha256": "ca7d5050b08af133eae23c07c924a3cb46bfe7e57ea98559adba6e3e49e23c02"
+    },
+    {
+      "path": "specs/put-down.json",
+      "bytes": 10260,
+      "sha256": "7e6ea94b4bc494f7b8c2abcaf189fbe39c49fbad3bcc307a26fa3fade6873cb1"
+    },
+    {
+      "path": "specs/rack-server.json",
+      "bytes": 12295,
+      "sha256": "e8b5b0102dcdd018b5b705826c0f9b7aaecb90b1b374baab9db1b3cdcbbac9b7"
+    },
+    {
+      "path": "specs/raise-flag.json",
+      "bytes": 9916,
+      "sha256": "9af86c535551ba38633e68b0b113260f075a1794b0f26469c1ba6c0478fe456f"
+    },
+    {
+      "path": "specs/read-book.json",
+      "bytes": 9824,
+      "sha256": "80b562a2b0377931ff99412e6f7c93e7fb70f1964eef2d714c2bbbdd2f936582"
+    },
+    {
+      "path": "specs/reveal-curtain.json",
+      "bytes": 5360,
+      "sha256": "703d80279489a9ada0aea16f1f7b363c96d70ba2c3966c2d78428fcfb61dba9d"
+    },
+    {
+      "path": "specs/reveal.json",
+      "bytes": 10897,
+      "sha256": "b53be2a2761f7d61ec4fc3e0d6e23d8534ee854f78df94d0c2e0b5a06ac4ddd0"
+    },
+    {
+      "path": "specs/ring-bell.json",
+      "bytes": 11822,
+      "sha256": "6b1580ec569ac819e97e245fe3be069e2718274f67e92a3cb9873c95742758a0"
+    },
+    {
+      "path": "specs/row-boat.json",
+      "bytes": 9965,
+      "sha256": "96590e23e428afe52a4408e599bb511b041bf41f3ee6f6a7cf8969fd12d72646"
+    },
+    {
+      "path": "specs/run-start.json",
+      "bytes": 8797,
+      "sha256": "a8cdf251da5820e8dd6e949054082c5ebc8865569be4b220ae6e90ee6ae7b489"
+    },
+    {
+      "path": "specs/run.json",
+      "bytes": 10748,
+      "sha256": "d6661778fd0f9bccc21c0c0535b3b3f17b9a204782264826e1ce8fbdd13415f6"
+    },
+    {
+      "path": "specs/sad-slump.json",
+      "bytes": 11086,
+      "sha256": "634e07abbdf80669f862fc128231a87e561128c7d34bb0ef692e5bea67f5f524"
+    },
+    {
+      "path": "specs/salute.json",
+      "bytes": 9866,
+      "sha256": "39d97744f09ee1eb750b933c1633937a9b5e038c8f9e7f1f8f3bc5566760bef6"
+    },
+    {
+      "path": "specs/scan-qr.json",
+      "bytes": 9828,
+      "sha256": "f94e808d9a194cb97ed7889480001c9e5186bb76ff890e182063d19854f51c36"
+    },
+    {
+      "path": "specs/scratch-head.json",
+      "bytes": 9165,
+      "sha256": "af0076b9ea83792ea4ea738e1bff60c76b140893c5af1248e66b10513f2d3be0"
+    },
+    {
+      "path": "specs/seated-idle.json",
+      "bytes": 6971,
+      "sha256": "6affff3e580d78006431ea1b0c757aa6f0513da0fd3227d64a40caa432402dd3"
+    },
+    {
+      "path": "specs/server-restart.json",
+      "bytes": 11905,
+      "sha256": "e82e8528a51cbfc599255a1406e2f063acd0f4dae98c8e8303b4ed96b208cf84"
+    },
+    {
+      "path": "specs/shocked-step-back.json",
+      "bytes": 7995,
+      "sha256": "9a83d4529672b1a212574e8be1ca9e8f38187b4412513917d2e34a8814ebb771"
+    },
+    {
+      "path": "specs/shoulder-tap.json",
+      "bytes": 9244,
+      "sha256": "b495c1a951a833b6fc652126225c018e2d98ab2392db56b92b9c3f8641c11894"
+    },
+    {
+      "path": "specs/show-chart.json",
+      "bytes": 11800,
+      "sha256": "9532c8280ceba53f7499c7c7f9869a4b3f8db63ab2b552e02bb4a462594e575d"
+    },
+    {
+      "path": "specs/shrug.json",
+      "bytes": 5916,
+      "sha256": "d56a6df964576555517a3ed6d6eb5a4ea84688ddf60a524f141f0878e7c1cc2a"
+    },
+    {
+      "path": "specs/sidestep.json",
+      "bytes": 11585,
+      "sha256": "e639e739389005e903c3b08b860403979255111844271c8ce5a94fc5a1856e27"
+    },
+    {
+      "path": "specs/sigh-relief.json",
+      "bytes": 4656,
+      "sha256": "06f1cdd0dfb00928280be335957c018ff407a6bf4f219ea7b72cfcf288fef241"
+    },
+    {
+      "path": "specs/sit-down.json",
+      "bytes": 8651,
+      "sha256": "a858b3b221bd9f043dc81f5325855e46b56069d9f63c4f392f79238a888d3a49"
+    },
+    {
+      "path": "specs/sit-floor.json",
+      "bytes": 8391,
+      "sha256": "7d82aac3b934af6acf00759244fc58e0d731d367a39bf84859086badbf73599d"
+    },
+    {
+      "path": "specs/skip.json",
+      "bytes": 26232,
+      "sha256": "2968ae809c509126efdd3102dbcf390578b31ca0e1e65d51d381926c6570b903"
+    },
+    {
+      "path": "specs/stairs-down.json",
+      "bytes": 12144,
+      "sha256": "ded987135a5ff9c41b514c67118d5293c6cc81609b5f6e62ae4a118b337c4ed9"
+    },
+    {
+      "path": "specs/stairs-up.json",
+      "bytes": 9945,
+      "sha256": "8e8ca33eac18ee2cd1c9fed38b49fcf61a533abed4e13ed6ca8f2079564fe654"
+    },
+    {
+      "path": "specs/stand-up.json",
+      "bytes": 10556,
+      "sha256": "ac2c73de7bfe9487addd25b7bb96a25ecf34a246519e547af7b2a5efcea3b8e0"
+    },
+    {
+      "path": "specs/step-forward-cue.json",
+      "bytes": 3514,
+      "sha256": "33f4a65a9894ab842f2799faf3f013e1a48edab0a9c69e6c49fd3b73c6d1d5ab"
+    },
+    {
+      "path": "specs/step-up.json",
+      "bytes": 6978,
+      "sha256": "a25e8861b2dc940a422655020674cf588aacd1b25f8c02984420ad7531980a8c"
+    },
+    {
+      "path": "specs/sticky-note.json",
+      "bytes": 11792,
+      "sha256": "729f2fbac8fa12ca4602afbbd4d8c246202b80ada110220d7438cacb1164df5f"
+    },
+    {
+      "path": "specs/stop-hand.json",
+      "bytes": 9282,
+      "sha256": "abe685c32826f1559cdac8a6c537f8322fc095a416f07f78d7f47b0e1b068785"
+    },
+    {
+      "path": "specs/stop.json",
+      "bytes": 668,
+      "sha256": "0242650453d911c8a8306eb93f726d59e5b00329b61453d8b23b876d991c3df7"
+    },
+    {
+      "path": "specs/stretch-yawn.json",
+      "bytes": 5375,
+      "sha256": "5df68fee714f8fdebe2799ee74364bdf3652c48df2ec6a4bc08a0ec029ae1f11"
+    },
+    {
+      "path": "specs/surprised.json",
+      "bytes": 8716,
+      "sha256": "0300caf8263d3325d8cfc9aa5c06623f6657ff75209155b114ad16e7f869f9be"
+    },
+    {
+      "path": "specs/swap-drive.json",
+      "bytes": 11809,
+      "sha256": "85478d7c2d65b66989a05e5faae6fc712e4d01d6ff4cdd8ff08bd6e4355edaeb"
+    },
+    {
+      "path": "specs/sweat-wipe.json",
+      "bytes": 4718,
+      "sha256": "f057a3fc95d612b72eaf9464f5efa03f376aa1e2320274b1fab4e9f361ba1d8d"
+    },
+    {
+      "path": "specs/sweep-broom.json",
+      "bytes": 9973,
+      "sha256": "b5c6e6fa9d5852dfc53b0fc975fa10729f1739f76d802ba47c84d6b22e8450fe"
+    },
+    {
+      "path": "specs/swipe-next.json",
+      "bytes": 7430,
+      "sha256": "4c35abaff5f8d6458f47e3ed37f5ea2199336571aec6f48a053e22b853d679a7"
+    },
+    {
+      "path": "specs/tablet-tap.json",
+      "bytes": 28188,
+      "sha256": "a3a33e10325a95a2c954e0c52a41dc1239baa8647c0f0815889c3fbeb84e13c1"
+    },
+    {
+      "path": "specs/tap-element.json",
+      "bytes": 7274,
+      "sha256": "d714a2d703a69976428c13157d45f6b4804f9b208f07626d009697828be782db"
+    },
+    {
+      "path": "specs/team-huddle.json",
+      "bytes": 4701,
+      "sha256": "1a3a38d7c39af3a37191e309f20c580d68748249491011a1ed94d8d39dd373cd"
+    },
+    {
+      "path": "specs/think.json",
+      "bytes": 10726,
+      "sha256": "03fd0d4bb430f60b033a2e886a1b8e73e2b9a77eba7045ca571da867fdb40d2e"
+    },
+    {
+      "path": "specs/throw.json",
+      "bytes": 15649,
+      "sha256": "a9aac841a26b233a4c4b51208dcbb35beec45a89f9ad991a9242acab6ebcc4d6"
+    },
+    {
+      "path": "specs/thumbs-up.json",
+      "bytes": 8427,
+      "sha256": "3eff3f905c21df0a3e9500b886153d55bd20efd80d43bd245317df2ac108212b"
+    },
+    {
+      "path": "specs/timeline-sweep.json",
+      "bytes": 9899,
+      "sha256": "952496a0221a7375f9664b3423330b0181ddea3167ab317787ef545249ce7f27"
+    },
+    {
+      "path": "specs/tiptoe.json",
+      "bytes": 8040,
+      "sha256": "f72b694fdb782f518cad09d7b13353a6598ff103c16086f07342b2793b423ed4"
+    },
+    {
+      "path": "specs/toast.json",
+      "bytes": 9895,
+      "sha256": "6f036c41be87f509f9f7efa2dc35735f6375e9de6e0cb6999d1f8ab2fb3329f0"
+    },
+    {
+      "path": "specs/trip.json",
+      "bytes": 18874,
+      "sha256": "5b1036b808e9f749986acb1c17332d991831c7e8086632f8d13a970648de3be0"
+    },
+    {
+      "path": "specs/triumph-pose.json",
+      "bytes": 5361,
+      "sha256": "8b6be1ba046ef7563d39454acb7ec981d0ad5d11e840549440f2fe7e6a18b798"
+    },
+    {
+      "path": "specs/turn-90.json",
+      "bytes": 8010,
+      "sha256": "1b6fc5d05a0d6cc3a4f2ecd85a6b6d68748065232bdb58b67664e9ebdb00dda9"
+    },
+    {
+      "path": "specs/turn-around.json",
+      "bytes": 7581,
+      "sha256": "8871be8f5de890962850662010ff1595177e321fc9fe23e246fdccca8f92548f"
+    },
+    {
+      "path": "specs/type-at-desk.json",
+      "bytes": 13007,
+      "sha256": "0fcc998e6ce26999151a1882f51215277041c61d190c296cdad16e08fc23e645"
+    },
+    {
+      "path": "specs/underline-board.json",
+      "bytes": 7986,
+      "sha256": "9182870c444efdd5404b2758a813f605fe2c6641e54dee91c272c32f769c7e7a"
+    },
+    {
+      "path": "specs/unlock-vault.json",
+      "bytes": 13734,
+      "sha256": "6059c57ec472a94617b9f31e88fa8ddfdccea74fa4ec1cee271a179738a37672"
+    },
+    {
+      "path": "specs/vault.json",
+      "bytes": 22106,
+      "sha256": "fdf83338569ef7524662079a11eff55b43ae175480200c88c67d5dc541fe5109"
+    },
+    {
+      "path": "specs/video-call.json",
+      "bytes": 33191,
+      "sha256": "3950f86b8ab049dceab3b06e17ddf7f55420e29b5e1fed39d546d9dc3b01560a"
+    },
+    {
+      "path": "specs/walk-backwards.json",
+      "bytes": 6916,
+      "sha256": "d1cf2479e0ad11d6049b317103641bbb47e926d8c2b27fdbd0a3780a16b22ad3"
+    },
+    {
+      "path": "specs/walk-off.json",
+      "bytes": 20027,
+      "sha256": "45e3ac5406b8cd99f587011ffd322a47debe0a74ed1d69dc8d7900afb311a99d"
+    },
+    {
+      "path": "specs/walk-on.json",
+      "bytes": 22662,
+      "sha256": "2af7453d0a4830f041d0604af6f0db98e660a1aa8a178dae5911aeb4f4b16c62"
+    },
+    {
+      "path": "specs/walk-start.json",
+      "bytes": 5409,
+      "sha256": "e63a5b315040375d54b3268e9434b53385d3c3c6d7851fd3c209aad6e1f26cd8"
+    },
+    {
+      "path": "specs/walk-stop.json",
+      "bytes": 5749,
+      "sha256": "e0261fd7d2d9faee570edc8a7fa91c2b2bc1e5eb346b0d6640a91ac570d732e6"
+    },
+    {
+      "path": "specs/walk-turn.json",
+      "bytes": 19309,
+      "sha256": "0eeff2b0ef8d69f9c03929e912b0507e52faf61a00acf1d55b7d696f5649efc9"
+    },
+    {
+      "path": "specs/walk.json",
+      "bytes": 633,
+      "sha256": "692fddc0c8f88cb9cc876ac296bed288b3fd27552a72faacbf3da552187acec8"
+    },
+    {
+      "path": "specs/wave-both.json",
+      "bytes": 6170,
+      "sha256": "f05fe89d6c49d02d66caa0306b787372d81f4b3f8d70f0b1e5a15f43d7de5129"
+    },
+    {
+      "path": "specs/wave.json",
+      "bytes": 7931,
+      "sha256": "36e5bf831ac5208850c65588444674f6db0b8f07b5aa5f788c0d60745f58f57d"
+    },
+    {
+      "path": "specs/whisper.json",
+      "bytes": 9973,
+      "sha256": "ef98b581dea82f84821125c91554986b794545679cdae3129c57ded56ccdcc8e"
+    },
+    {
+      "path": "specs/whiteboard-erase.json",
+      "bytes": 11854,
+      "sha256": "e8dcf759558e29b660a298acb05dd512dfe32b830ea8b534a262b38ef10b3276"
+    },
+    {
+      "path": "specs/write-board.json",
+      "bytes": 9547,
+      "sha256": "accc5ebffb0fcead05e3214ceab10c5de46936feb26bbfbbc52aaed1f6d8caaa"
+    },
+    {
+      "path": "specs/write-notes.json",
+      "bytes": 104657,
+      "sha256": "ccdae994027b7ee1b257e0647f17cba5fd8b075a9d3ef7195fda75f08e3d3af4"
+    },
+    {
+      "path": "specs/write-scroll.json",
+      "bytes": 9852,
+      "sha256": "df618a5bc20ec308fdc4a781bfb6a7bb9ac126a7304fae5d0ba925bae2b7d6ae"
+    },
+    {
+      "path": "specs/zoom-chart.json",
+      "bytes": 5343,
+      "sha256": "71e0db8a37ae590452e129e646a2ec315a83edfb38b90e9f188f620a35e3e96e"
+    },
+    {
+      "path": "stories/cloud-journey.animation.json",
+      "bytes": 974,
+      "sha256": "ef9e39e9632ced28a5faa26a286bbbb1847105fc28ccb9a6cf23fb1ff005f754"
+    },
+    {
+      "path": "stories/cloud-journey.html",
+      "bytes": 1873090,
+      "sha256": "b8c71fdb4b861c311fd3da161d9a4ac2593f4b441d6dd20628b5dece9888ca97"
+    },
+    {
+      "path": "stories/cloud-journey.json",
+      "bytes": 2257,
+      "sha256": "3d88db8bd37c6d913844bef85b92addf8eec89f8b7a48bfc8c478f68e4458715"
+    },
+    {
+      "path": "stories/cloud-journey.motion.html",
+      "bytes": 282650,
+      "sha256": "2a60706a629d55d3f762a60e89299a3655888739250792aaa98d627004b24053"
+    },
+    {
+      "path": "stories/cloud-journey.svg",
+      "bytes": 2842,
+      "sha256": "382574b6bf766c4c6998e3d7da1c6ddc45e2e20b69d47647ad25eb974a154270"
+    },
+    {
+      "path": "stories/deployment-rollout.animation.json",
+      "bytes": 776,
+      "sha256": "c841e307dcd8c9f41b635f7992e24d97cfb995676ba5b4a64f006890a6290bc1"
+    },
+    {
+      "path": "stories/deployment-rollout.html",
+      "bytes": 1262747,
+      "sha256": "b6dbad4ac08e4b13b799bf4dc7f27829f7ddb46c5b3c27c9b9978036ac4b7227"
+    },
+    {
+      "path": "stories/deployment-rollout.json",
+      "bytes": 1711,
+      "sha256": "7a10c3513e32c60701ab2b6eb57951f0816260a796539bd16eb98285c882d10e"
+    },
+    {
+      "path": "stories/deployment-rollout.motion.html",
+      "bytes": 321972,
+      "sha256": "24eb3325ba278e0eb443a65e9d2f30aad005d01568b6cf943dc575fd7124ee59"
+    },
+    {
+      "path": "stories/deployment-rollout.svg",
+      "bytes": 3094,
+      "sha256": "28058bc698b651c7d45677298a4acbe43be8fd483aed2bebe3c733c5a022035f"
+    },
+    {
+      "path": "stories/incident-resolution.animation.json",
+      "bytes": 973,
+      "sha256": "25285dcecd175b824dd726a9a96a8845b8e3f7a749984da56121cbf4ae0d443d"
+    },
+    {
+      "path": "stories/incident-resolution.html",
+      "bytes": 1842822,
+      "sha256": "00787e4a888225aef14763ec3170a7760f4f7671945bc7b6ef17c14acd67e37a"
+    },
+    {
+      "path": "stories/incident-resolution.json",
+      "bytes": 2295,
+      "sha256": "24c6af9b85d223d89941ba9db34b53fad94c4afa577c4e8358cd812c85954c48"
+    },
+    {
+      "path": "stories/incident-resolution.motion.html",
+      "bytes": 282650,
+      "sha256": "35b7803e4a23d0875bfc9545228c8cf45b6056da33c70e6830b089e5edf85d4d"
+    },
+    {
+      "path": "stories/incident-resolution.svg",
+      "bytes": 3063,
+      "sha256": "7a4aa52816c417abe2b35caec47930a1a35f200c40d2e7183e9887929129a729"
+    },
+    {
+      "path": "stories.json",
+      "bytes": 1986,
+      "sha256": "896f240b417efaa30ca9ddd0a7257539ab2759ddf6b5fa5acdc82ede0849a396"
+    }
+  ]
+}
