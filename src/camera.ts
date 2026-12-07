@@ -114,15 +114,15 @@ interface ActorFocusMetrics {
 }
 
 function actorMetricsFromSampled(actor: SampledActorFrame): ActorFocusMetrics {
-  const torso = actor.segments.find((s) => s.id === "torso");
   const headRadius = 11 * actor.scale;
-  const headTop = actor.head.y - headRadius;
   const lShin = actor.segments.find((s) => s.id === "left-shin");
   const rShin = actor.segments.find((s) => s.id === "right-shin");
+  // Anchor camera vertical framing to the actor's stable ground plane rather than live jump/walk torso bob,
+  // preventing distracting vertical camera shake while still accommodating elevated surfaces (e.g. stairs).
   const feetBottom = Math.max(actor.groundY, lShin?.y2 ?? actor.groundY, rShin?.y2 ?? actor.groundY);
-  const midTorsoY = torso
-    ? (torso.y1 + torso.y2) / 2
-    : (headTop + feetBottom) / 2;
+  const stableHeadTop = actor.groundY - 144 * actor.scale;
+  const headTop = Math.min(stableHeadTop, actor.head.y - headRadius);
+  const midTorsoY = actor.groundY - 84 * actor.scale;
   return {
     id: actor.id,
     x: actor.x,
@@ -360,7 +360,7 @@ export function buildAutoDirectorKeyframes(program: CompiledAnimation): CameraKe
   candidates.sort((a, b) => a.startMs - b.startMs || b.priority - a.priority || a.actorId.localeCompare(b.actorId));
 
   // Filter overlapping candidates to avoid erratic whip-pans while honoring hero beats and speaker switches
-  const minBeatGapMs = Math.min(520, Math.max(260, Math.round(durationMs * 0.14)));
+  const minBeatGapMs = Math.min(1100, Math.max(520, Math.round(durationMs * 0.16)));
   const selectedBeats: DirectorBeat[] = [];
   for (const beat of candidates) {
     if (beat.startMs >= resolveStartMs - 120 && durationMs >= 1400) continue;
@@ -386,21 +386,25 @@ export function buildAutoDirectorKeyframes(program: CompiledAnimation): CameraKe
     return [wideOpen];
   }
 
-  const keyframes: CameraKeyframe[] = [wideOpen];
-  const minKeyframeStep = 140;
+  // Keep every camera pan/zoom glide >= 650ms (when timeline allows) so auto-director never whip-pans or shakes.
+  const minGlideMs = Math.min(700, Math.max(360, Math.round(durationMs * 0.14)));
+  const keyframes: CameraKeyframe[] = [{ ...wideOpen, holdMs: Math.min(240, Math.round(durationMs * 0.06)) }];
+  const minKeyframeStep = minGlideMs;
 
   for (let i = 0; i < selectedBeats.length; i++) {
     const beat = selectedBeats[i]!;
-    const rawTime = Math.max(establishMs + minKeyframeStep, beat.peakMs);
+    const prevKf = keyframes[keyframes.length - 1]!;
+    const prevTime = prevKf.timeMs ?? 0;
+    const earliestTime = prevTime + (prevKf.holdMs ?? 0) + minKeyframeStep;
+    const rawTime = Math.max(earliestTime, beat.peakMs);
     const clampedTime = durationMs >= 1400
       ? Math.min(resolveStartMs - 100, rawTime)
       : Math.min(durationMs, rawTime);
-    const lastKfTime = keyframes[keyframes.length - 1]?.timeMs ?? 0;
-    if (clampedTime <= lastKfTime + 80) continue;
+    if (clampedTime <= prevTime + Math.round(minKeyframeStep * 0.6)) continue;
 
     const actorHeight = 144 * beat.actorScale;
     const maxSafeZoom = clamp((height - 44) / Math.max(100, actorHeight), 1.15, 1.32);
-    const desiredZoom = beat.isHero ? 1.28 : beat.hasSpeechOrCue ? 1.22 : 1.18;
+    const desiredZoom = beat.isHero ? 1.25 : beat.hasSpeechOrCue ? 1.18 : 1.15;
     const zoom = round(clamp(desiredZoom, 1.15, Math.min(1.32, maxSafeZoom)), 3);
 
     let framing: CameraFraming = "center";
@@ -414,7 +418,7 @@ export function buildAutoDirectorKeyframes(program: CompiledAnimation): CameraKe
       ? selectedBeats[i + 1]!.peakMs
       : resolveStartMs;
     const availableWindow = Math.max(0, nextBeatTime - clampedTime);
-    const holdMs = Math.min(Math.round((beat.endMs - beat.startMs) * 0.45), Math.round(availableWindow * 0.5), 700);
+    const holdMs = Math.max(0, Math.min(Math.round((beat.endMs - beat.startMs) * 0.4), availableWindow - minGlideMs, 700));
 
     keyframes.push({
       timeMs: clampedTime,

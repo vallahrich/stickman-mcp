@@ -427,10 +427,11 @@
       const w = activePayload.w || 800;
       const h = activePayload.h || 450;
       const firstSc = activePayload.sc[0] || { bg: "#ffffff", gy: Math.round(h * 0.82) };
+      const hasInnerGround = activePayload.kind === "movie" || Boolean(firstSc.cam && firstSc.cam.length);
       const defsHtml = isBp ? `<defs>${bpDefsMarkup}</defs>` : "";
       const bgMarkup = isBp
         ? `<rect width="100%" height="100%" fill="#f8fafc"/><rect width="100%" height="100%" fill="url(#sm-bp-grid)"/><rect x="1.5" y="1.5" width="${Math.max(1, w - 3)}" height="${Math.max(1, h - 3)}" fill="none" stroke="#cbd5e1" stroke-width="1"/><path id="studioGround" d="M0 ${firstSc.gy}H${w}" fill="none" stroke="#1e3a5f" stroke-width="1" stroke-dasharray="4 3"/>`
-        : `<rect width="100%" height="100%" fill="${firstSc.bg || "#ffffff"}"/><path id="studioGround" d="M0 ${firstSc.gy}H${w}" stroke="#d8dbe0" stroke-width="1"/>`;
+        : `<rect width="100%" height="100%" fill="${firstSc.bg || "#ffffff"}"/>${hasInnerGround ? "" : `<path id="studioGround" d="M0 ${firstSc.gy}H${w}" stroke="#d8dbe0" stroke-width="1"/>`}`;
 
       stageEl.setAttribute("data-active-preset", activePresetId);
       stageEl.setAttribute("data-active-style", activeStyle);

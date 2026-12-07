@@ -433,11 +433,43 @@ export function blendTransitionFrames(
       rLegOut = buildFkLeg(pelvis, kp.rightLeg, kn.rightLeg);
     }
 
-    const solvePinnedLeg = (fkLeg: SolvedFkLeg, target: Point2D | null): SolvedFkLeg =>
-      target ? { ...fkLeg, ...solveTwoBoneIK(fkLeg.root, target, fkLeg.tLen, fkLeg.sLen, fkLeg.pole) } : fkLeg;
+    const solvePinnedLeg = (
+      fkLeg: SolvedFkLeg,
+      pLeg: LegRig,
+      nLeg: LegRig,
+      target: Point2D | null
+    ): SolvedFkLeg => {
+      if (!target) return fkLeg;
+      if (pLeg.pole === nLeg.pole) {
+        return { ...fkLeg, ...solveTwoBoneIK(fkLeg.root, target, fkLeg.tLen, fkLeg.sLen, fkLeg.pole) };
+      }
+      // Smoothly glide the knee across the midline when transitioning between opposite knee poles (e.g. side <-> front)
+      // while re-projecting onto exact thigh/shin lengths so bones never shrink or snap 25px at u = 0.5.
+      const a = solveTwoBoneIK(fkLeg.root, target, fkLeg.tLen, fkLeg.sLen, pLeg.pole);
+      const b = solveTwoBoneIK(fkLeg.root, target, fkLeg.tLen, fkLeg.sLen, nLeg.pole);
+      const midJ = { x: lerp(a.joint.x, b.joint.x, w), y: lerp(a.joint.y, b.joint.y, w) };
+      const jDx = midJ.x - fkLeg.root.x;
+      const jDy = midJ.y - fkLeg.root.y;
+      const jD = Math.hypot(jDx, jDy) || 1;
+      const joint = { x: fkLeg.root.x + (jDx / jD) * fkLeg.tLen, y: fkLeg.root.y + (jDy / jD) * fkLeg.tLen };
+      const midE = { x: lerp(a.end.x, b.end.x, w), y: lerp(a.end.y, b.end.y, w) };
+      const eDx = midE.x - joint.x;
+      const eDy = midE.y - joint.y;
+      const eD = Math.hypot(eDx, eDy) || 1;
+      const rawEy = joint.y + (eDy / eD) * fkLeg.sLen;
+      let end: Point2D;
+      if (rawEy > floorY) {
+        const clampedDy = floorY - joint.y;
+        const remX = Math.sqrt(Math.max(0, fkLeg.sLen * fkLeg.sLen - clampedDy * clampedDy));
+        end = { x: joint.x + (eDx >= 0 ? remX : -remX), y: floorY };
+      } else {
+        end = { x: joint.x + (eDx / eD) * fkLeg.sLen, y: rawEy };
+      }
+      return { ...fkLeg, joint, end };
+    };
 
-    lLegOut = solvePinnedLeg(lLegOut, pinTargets[0]!);
-    rLegOut = solvePinnedLeg(rLegOut, pinTargets[1]!);
+    lLegOut = solvePinnedLeg(lLegOut, kp.leftLeg, kn.leftLeg, pinTargets[0]!);
+    rLegOut = solvePinnedLeg(rLegOut, kp.rightLeg, kn.rightLeg, pinTargets[1]!);
   }
 
   const torsoLen = lerp(kp.torsoLen, kn.torsoLen, w);

@@ -9,9 +9,13 @@
     "accentColor": "#2563eb",
     "background": "#ffffff"
   },
-  "livingMotion": "expressive",
+  "livingMotion": "subtle",
   "transitionMode": "contact-matched",
-  "motionAccents": true,
+  "motionAccents": {
+    "trails": false,
+    "impacts": false,
+    "dynamicShadow": true
+  },
   "camera": "auto-director",
   "spotlight": "auto",
   "actors": [
@@ -29,30 +33,33 @@
           "id": "walk-wave",
           "action": "wave",
           "mask": "rightArm",
-          "startMs": 150,
-          "endMs": 1350,
-          "weight": 0.9,
-          "blendInMs": 180,
-          "blendOutMs": 180,
-          "loop": true
+          "startMs": 200,
+          "endMs": 1650,
+          "weight": 0.85,
+          "blendInMs": 320,
+          "blendOutMs": 360,
+          "loop": false
         }
       ],
       "actions": [
         {
           "action": "walk",
           "to": "center-left",
+          "durationMs": 1900,
           "say": "Hey there!",
           "emitCue": "arrived"
         },
         {
-          "action": "jump",
+          "action": "celebrate-jump",
           "afterCue": "arrived",
+          "durationMs": 2400,
           "emitCue": "landed"
         },
         {
           "action": "cheer",
           "afterCue": "landed",
-          "badge": "v0.4 Living Motion",
+          "durationMs": 2400,
+          "badge": "v0.5 Living Motion",
           "emitCue": "celebrated"
         }
       ]
@@ -78,20 +85,24 @@
       "actions": [
         {
           "action": "wave",
+          "durationMs": 1900,
           "say": "Smooth entrance!"
         },
         {
           "action": "surprised",
-          "afterCue": "arrived"
+          "afterCue": "arrived",
+          "durationMs": 2100
         },
         {
           "action": "thumbs-up",
           "afterCue": "landed",
+          "durationMs": 2000,
           "badge": "Contact-Matched"
         },
         {
           "action": "fist-pump",
-          "afterCue": "celebrated"
+          "afterCue": "celebrated",
+          "durationMs": 1800
         }
       ]
     }

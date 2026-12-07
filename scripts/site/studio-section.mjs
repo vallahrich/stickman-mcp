@@ -66,13 +66,13 @@ async function buildPreset(repoRoot, config) {
 
   const standardPayload = buildCompactPlayerPayload(target, {
     style: "default",
-    keyframeFps: 24,
-    posThresholdPx: 0.4
+    keyframeFps: 30,
+    posThresholdPx: 0.25
   });
   const blueprintPayload = buildCompactPlayerPayload(target, {
     style: "blueprint",
-    keyframeFps: 24,
-    posThresholdPx: 0.4
+    keyframeFps: 30,
+    posThresholdPx: 0.25
   });
 
   return {
@@ -165,7 +165,7 @@ export async function studioSection(repoRoot) {
       <p class="eyebrow">Live Vector Studio</p>
       <h2>Interactive scenes.</h2>
     </div>
-    <p class="quiet">24 fps deterministic SVG — play, scrub, or switch to Blueprint CAD.</p>
+    <p class="quiet">30 fps deterministic SVG — play, scrub, or switch to Blueprint CAD.</p>
   </div>
   <div class="studio-shell">
     <div class="studio-toolbar">
