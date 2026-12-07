@@ -42,7 +42,7 @@
     "sre",
     "on-call"
   ],
-  "notes": "Wave 2 IT & Engineering motion authored with v0.5.0 human-reference biomechanical archetypes (motions/templates/human-reference.json). Naturalized via 12-video human corpus feedback (kinetic-chain overlap, coupled weight-shift, counter-arm balance).",
+  "notes": "Wave 2 IT & Engineering motion authored with v0.5.0 human-reference biomechanical archetypes (motions/templates/human-reference.json). Naturalized via 12-video human corpus feedback (kinetic-chain overlap, coupled weight-shift, counter-arm balance). Improved via 12-video human-corpus automation.",
   "approvedBaseline": false,
   "frames": 90,
   "loop": false,
@@ -533,16 +533,16 @@
         "anchor": "both",
         "lean": 5.6,
         "neck": 0.5,
-        "bob": -2.4,
+        "bob": -4.3,
         "dx": 0,
         "facing": 1,
         "rLeg": {
-          "hip": 8.6,
-          "knee": 19.9
+          "hip": 14.9,
+          "knee": 32.5
         },
         "lLeg": {
-          "hip": -7.5,
-          "knee": 20.4
+          "hip": -3.1,
+          "knee": 33
         },
         "rFoot": {
           "x": 6.6,
@@ -569,16 +569,16 @@
         "anchor": "both",
         "lean": 4.9,
         "neck": -1.7,
-        "bob": -1.8,
+        "bob": -3.4,
         "dx": 0,
         "facing": 1,
         "rLeg": {
-          "hip": 6.8,
-          "knee": 17
+          "hip": 12,
+          "knee": 27.4
         },
         "lLeg": {
-          "hip": -6.8,
-          "knee": 18
+          "hip": -3.2,
+          "knee": 28.4
         },
         "rFoot": {
           "x": 6,
@@ -605,16 +605,16 @@
         "anchor": "both",
         "lean": 4.3,
         "neck": -1.9,
-        "bob": -1.5,
+        "bob": -2.9,
         "dx": 0,
         "facing": 1,
         "rLeg": {
-          "hip": 6.6,
-          "knee": 16.5
+          "hip": 11.1,
+          "knee": 25.5
         },
         "lLeg": {
-          "hip": -7,
-          "knee": 17.5
+          "hip": -3.9,
+          "knee": 26.5
         },
         "rFoot": {
           "x": 6,

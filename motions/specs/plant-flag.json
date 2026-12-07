@@ -42,7 +42,7 @@
     "flag",
     "achieve"
   ],
-  "notes": "Wave 6 Narrative, Historical & Everyday motion authored with v0.5.0 human-reference biomechanical archetypes. Naturalized via 12-video human corpus feedback (kinetic-chain overlap, coupled weight-shift, counter-arm balance).",
+  "notes": "Wave 6 Narrative, Historical & Everyday motion authored with v0.5.0 human-reference biomechanical archetypes. Naturalized via 12-video human corpus feedback (kinetic-chain overlap, coupled weight-shift, counter-arm balance). Improved via 12-video human-corpus automation.",
   "approvedBaseline": false,
   "frames": 84,
   "loop": false,
@@ -461,16 +461,16 @@
         "anchor": "both",
         "lean": -2.9,
         "neck": -7.7,
-        "bob": -2.3,
+        "bob": -5.9,
         "dx": 0,
         "facing": 1,
         "rLeg": {
-          "hip": 10.4,
-          "knee": 25
+          "hip": 19.4,
+          "knee": 43
         },
         "lLeg": {
-          "hip": -4.4,
-          "knee": 26
+          "hip": 1.9,
+          "knee": 44
         },
         "rFoot": {
           "x": 6,
@@ -497,16 +497,16 @@
         "anchor": "both",
         "lean": -1.9,
         "neck": -7.6,
-        "bob": -2,
+        "bob": -5.6,
         "dx": 0,
         "facing": 1,
         "rLeg": {
-          "hip": 9.7,
-          "knee": 23.4
+          "hip": 18.7,
+          "knee": 41.4
         },
         "lLeg": {
-          "hip": -4.9,
-          "knee": 24.4
+          "hip": 1.4,
+          "knee": 42.4
         },
         "rFoot": {
           "x": 6,

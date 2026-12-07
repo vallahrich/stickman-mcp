@@ -42,7 +42,7 @@
     "baton",
     "team"
   ],
-  "notes": "Wave 3 Two-Actor & Social motion authored with v0.5.0 human-reference biomechanical archetypes. Naturalized via 12-video human corpus feedback (kinetic-chain overlap, coupled weight-shift, counter-arm balance).",
+  "notes": "Wave 3 Two-Actor & Social motion authored with v0.5.0 human-reference biomechanical archetypes. Naturalized via 12-video human corpus feedback (kinetic-chain overlap, coupled weight-shift, counter-arm balance). Improved via 12-video human-corpus automation.",
   "approvedBaseline": false,
   "frames": 75,
   "loop": false,
@@ -460,16 +460,16 @@
         "anchor": "both",
         "lean": 6.9,
         "neck": 0.1,
-        "bob": -2.2,
+        "bob": -4.8,
         "dx": 0,
         "facing": 1,
         "rLeg": {
-          "hip": 7.9,
-          "knee": 19.5
+          "hip": 16.3,
+          "knee": 36.2
         },
         "lLeg": {
-          "hip": -6.1,
-          "knee": 20.5
+          "hip": -0.2,
+          "knee": 37.2
         },
         "rFoot": {
           "x": 6,
@@ -496,16 +496,16 @@
         "anchor": "both",
         "lean": 5.7,
         "neck": -0.1,
-        "bob": -1.9,
+        "bob": -4.1,
         "dx": 0,
         "facing": 1,
         "rLeg": {
-          "hip": 7.5,
-          "knee": 18.5
+          "hip": 14.6,
+          "knee": 32.6
         },
         "lLeg": {
-          "hip": -6.4,
-          "knee": 19.5
+          "hip": -1.5,
+          "knee": 33.6
         },
         "rFoot": {
           "x": 6,

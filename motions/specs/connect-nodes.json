@@ -42,7 +42,7 @@
     "api",
     "integration"
   ],
-  "notes": "Wave 2 IT & Engineering motion authored with v0.5.0 human-reference biomechanical archetypes (motions/templates/human-reference.json). Naturalized via 12-video human corpus feedback (kinetic-chain overlap, coupled weight-shift, counter-arm balance).",
+  "notes": "Wave 2 IT & Engineering motion authored with v0.5.0 human-reference biomechanical archetypes (motions/templates/human-reference.json). Naturalized via 12-video human corpus feedback (kinetic-chain overlap, coupled weight-shift, counter-arm balance). Improved via 12-video human-corpus automation.",
   "approvedBaseline": false,
   "frames": 84,
   "loop": false,
@@ -604,16 +604,16 @@
         "anchor": "both",
         "lean": 6.6,
         "neck": 7.5,
-        "bob": -2.3,
+        "bob": -5.9,
         "dx": 0,
         "facing": 1,
         "rLeg": {
-          "hip": 10.4,
-          "knee": 25
+          "hip": 19.4,
+          "knee": 43
         },
         "lLeg": {
-          "hip": -4.4,
-          "knee": 26
+          "hip": 1.9,
+          "knee": 44
         },
         "rFoot": {
           "x": 6,

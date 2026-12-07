@@ -80,6 +80,8 @@
     "motions:from-video": "node scripts/motions/from-video.mjs",
     "motions:compare-human": "npm run -s build && node scripts/motions/compare-human.mjs",
     "motions:naturalize": "node scripts/motions/naturalize-from-human.mjs",
+    "motions:report": "npm run -s build && node scripts/motions/improve-all.mjs",
+    "motions:improve-all": "npm run -s build && node scripts/motions/improve-all.mjs --apply",
     "motions:assemble": "node scripts/motions/assemble.mjs",
     "motions:shots": "node scripts/motions/shots.mjs",
     "motions:demo": "node scripts/motions/presentation-demo.mjs",

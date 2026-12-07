@@ -42,7 +42,7 @@
     "diagram",
     "up"
   ],
-  "notes": "Wave 4 Presentation & Explainer motion authored with v0.5.0 human-reference biomechanical archetypes. Naturalized via 12-video human corpus feedback (kinetic-chain overlap, coupled weight-shift, counter-arm balance).",
+  "notes": "Wave 4 Presentation & Explainer motion authored with v0.5.0 human-reference biomechanical archetypes. Naturalized via 12-video human corpus feedback (kinetic-chain overlap, coupled weight-shift, counter-arm balance). Improved via 12-video human-corpus automation.",
   "approvedBaseline": false,
   "frames": 69,
   "loop": false,
@@ -119,8 +119,8 @@
           "y": 0
         },
         "rArm": {
-          "shoulder": -7.5,
-          "elbow": 44.4
+          "shoulder": -34.8,
+          "elbow": 54.3
         },
         "lArm": {
           "shoulder": 130.1,
@@ -155,8 +155,8 @@
           "y": 0
         },
         "rArm": {
-          "shoulder": -7.4,
-          "elbow": 47.1
+          "shoulder": -36.9,
+          "elbow": 57.8
         },
         "lArm": {
           "shoulder": 140,
@@ -191,8 +191,8 @@
           "y": 0
         },
         "rArm": {
-          "shoulder": -7.4,
-          "elbow": 48
+          "shoulder": -36.9,
+          "elbow": 58.7
         },
         "lArm": {
           "shoulder": 140,
@@ -227,8 +227,8 @@
           "y": 0
         },
         "rArm": {
-          "shoulder": -7.4,
-          "elbow": 48
+          "shoulder": -36.9,
+          "elbow": 58.7
         },
         "lArm": {
           "shoulder": 140,
@@ -263,8 +263,8 @@
           "y": 0
         },
         "rArm": {
-          "shoulder": -7.4,
-          "elbow": 48
+          "shoulder": -36.9,
+          "elbow": 58.7
         },
         "lArm": {
           "shoulder": 140,
@@ -299,8 +299,8 @@
           "y": 0
         },
         "rArm": {
-          "shoulder": -7.1,
-          "elbow": 47.8
+          "shoulder": -34,
+          "elbow": 57.6
         },
         "lArm": {
           "shoulder": 128.1,
@@ -315,16 +315,16 @@
         "anchor": "both",
         "lean": -2.3,
         "neck": -8.2,
-        "bob": -2.1,
+        "bob": -5.7,
         "dx": 0,
         "facing": 1,
         "rLeg": {
-          "hip": 9.8,
-          "knee": 23.8
+          "hip": 18.8,
+          "knee": 41.8
         },
         "lLeg": {
-          "hip": -4.8,
-          "knee": 24.8
+          "hip": 1.5,
+          "knee": 42.8
         },
         "rFoot": {
           "x": 6,
@@ -335,8 +335,8 @@
           "y": 0
         },
         "rArm": {
-          "shoulder": -5.6,
-          "elbow": 42.4
+          "shoulder": -21,
+          "elbow": 48
         },
         "lArm": {
           "shoulder": 75.9,
@@ -351,16 +351,16 @@
         "anchor": "both",
         "lean": -1.8,
         "neck": -6.3,
-        "bob": -1.7,
+        "bob": -5.3,
         "dx": 0,
         "facing": 1,
         "rLeg": {
-          "hip": 9,
-          "knee": 21.9
+          "hip": 18,
+          "knee": 39.9
         },
         "lLeg": {
-          "hip": -5.3,
-          "knee": 22.9
+          "hip": 1,
+          "knee": 40.9
         },
         "rFoot": {
           "x": 6,
@@ -371,8 +371,8 @@
           "y": 0
         },
         "rArm": {
-          "shoulder": -5.3,
-          "elbow": 39.2
+          "shoulder": -18.1,
+          "elbow": 43.8
         },
         "lArm": {
           "shoulder": 64,
@@ -387,16 +387,16 @@
         "anchor": "both",
         "lean": -0.6,
         "neck": -5.5,
-        "bob": -1.3,
+        "bob": -4.1,
         "dx": 0,
         "facing": 1,
         "rLeg": {
-          "hip": 8,
-          "knee": 19.7
+          "hip": 17,
+          "knee": 37.7
         },
         "lLeg": {
-          "hip": -6,
-          "knee": 20.7
+          "hip": 0.3,
+          "knee": 38.7
         },
         "rFoot": {
           "x": 6,
@@ -407,8 +407,8 @@
           "y": 0
         },
         "rArm": {
-          "shoulder": -5.6,
-          "elbow": 37.8
+          "shoulder": -15.6,
+          "elbow": 41.4
         },
         "lArm": {
           "shoulder": 51.5,

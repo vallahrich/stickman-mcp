@@ -42,7 +42,7 @@
     "ipo",
     "launch"
   ],
-  "notes": "Wave 6 Narrative, Historical & Everyday motion authored with v0.5.0 human-reference biomechanical archetypes. Naturalized via 12-video human corpus feedback (kinetic-chain overlap, coupled weight-shift, counter-arm balance).",
+  "notes": "Wave 6 Narrative, Historical & Everyday motion authored with v0.5.0 human-reference biomechanical archetypes. Naturalized via 12-video human corpus feedback (kinetic-chain overlap, coupled weight-shift, counter-arm balance). Improved via 12-video human-corpus automation.",
   "approvedBaseline": false,
   "frames": 78,
   "loop": false,
@@ -125,8 +125,8 @@
           "elbow": 46.5
         },
         "lArm": {
-          "shoulder": -26.8,
-          "elbow": 38.2
+          "shoulder": -48,
+          "elbow": 47.4
         }
       }
     },
@@ -161,8 +161,8 @@
           "elbow": 50.6
         },
         "lArm": {
-          "shoulder": -30.2,
-          "elbow": 41
+          "shoulder": -48,
+          "elbow": 51.1
         }
       }
     },
@@ -197,8 +197,8 @@
           "elbow": 51.4
         },
         "lArm": {
-          "shoulder": -30.8,
-          "elbow": 42
+          "shoulder": -48,
+          "elbow": 52.3
         }
       }
     },
@@ -233,8 +233,8 @@
           "elbow": 38.4
         },
         "lArm": {
-          "shoulder": -33.7,
-          "elbow": 43.1
+          "shoulder": -48,
+          "elbow": 54.1
         }
       }
     },
@@ -269,8 +269,8 @@
           "elbow": 31
         },
         "lArm": {
-          "shoulder": -34.4,
-          "elbow": 43.8
+          "shoulder": -48,
+          "elbow": 55
         }
       }
     },
@@ -305,8 +305,8 @@
           "elbow": 28.6
         },
         "lArm": {
-          "shoulder": -33.5,
-          "elbow": 43.9
+          "shoulder": -48,
+          "elbow": 54.9
         }
       }
     },
@@ -341,8 +341,8 @@
           "elbow": 51.7
         },
         "lArm": {
-          "shoulder": -27.5,
-          "elbow": 41.4
+          "shoulder": -48,
+          "elbow": 50.9
         }
       }
     },
@@ -377,8 +377,8 @@
           "elbow": 60.7
         },
         "lArm": {
-          "shoulder": -26.6,
-          "elbow": 40.4
+          "shoulder": -48,
+          "elbow": 49.7
         }
       }
     },
@@ -413,8 +413,8 @@
           "elbow": 63.4
         },
         "lArm": {
-          "shoulder": -27.4,
-          "elbow": 40.1
+          "shoulder": -48,
+          "elbow": 49.6
         }
       }
     },
@@ -449,8 +449,8 @@
           "elbow": 41.6
         },
         "lArm": {
-          "shoulder": -33.2,
-          "elbow": 42.6
+          "shoulder": -48,
+          "elbow": 53.4
         }
       }
     },
@@ -485,8 +485,8 @@
           "elbow": 33.2
         },
         "lArm": {
-          "shoulder": -34.1,
-          "elbow": 43.6
+          "shoulder": -48,
+          "elbow": 54.6
         }
       }
     },
@@ -521,8 +521,8 @@
           "elbow": 30.5
         },
         "lArm": {
-          "shoulder": -30.6,
-          "elbow": 43.8
+          "shoulder": -48,
+          "elbow": 53.9
         }
       }
     },
@@ -533,16 +533,16 @@
         "anchor": "both",
         "lean": 0.2,
         "neck": -3.1,
-        "bob": -2.1,
+        "bob": -5.7,
         "dx": 0,
         "facing": 1,
         "rLeg": {
-          "hip": 10,
-          "knee": 24.1
+          "hip": 19,
+          "knee": 42.1
         },
         "lLeg": {
-          "hip": -4.7,
-          "knee": 25.1
+          "hip": 1.6,
+          "knee": 43.1
         },
         "rFoot": {
           "x": 6,
@@ -557,8 +557,8 @@
           "elbow": 41.3
         },
         "lArm": {
-          "shoulder": -15.1,
-          "elbow": 38.4
+          "shoulder": -31,
+          "elbow": 44.2
         }
       }
     },
@@ -569,16 +569,16 @@
         "anchor": "both",
         "lean": 0.1,
         "neck": -2.1,
-        "bob": -1.8,
+        "bob": -5.4,
         "dx": 0,
         "facing": 1,
         "rLeg": {
-          "hip": 9.2,
-          "knee": 22.3
+          "hip": 18.2,
+          "knee": 40.3
         },
         "lLeg": {
-          "hip": -5.2,
-          "knee": 23.3
+          "hip": 1.1,
+          "knee": 41.3
         },
         "rFoot": {
           "x": 6,
@@ -593,8 +593,8 @@
           "elbow": 47.5
         },
         "lArm": {
-          "shoulder": -11.6,
-          "elbow": 35.2
+          "shoulder": -24.8,
+          "elbow": 40
         }
       }
     },

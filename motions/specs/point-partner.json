@@ -42,7 +42,7 @@
     "handoff",
     "dialogue"
   ],
-  "notes": "Wave 3 Two-Actor & Social motion authored with v0.5.0 human-reference biomechanical archetypes. Naturalized via 12-video human corpus feedback (kinetic-chain overlap, coupled weight-shift, counter-arm balance).",
+  "notes": "Wave 3 Two-Actor & Social motion authored with v0.5.0 human-reference biomechanical archetypes. Naturalized via 12-video human corpus feedback (kinetic-chain overlap, coupled weight-shift, counter-arm balance). Improved via 12-video human-corpus automation.",
   "approvedBaseline": false,
   "frames": 69,
   "loop": false,
@@ -352,16 +352,16 @@
         "anchor": "both",
         "lean": 6,
         "neck": 11.5,
-        "bob": -2.4,
+        "bob": -6,
         "dx": 0,
         "facing": 1,
         "rLeg": {
-          "hip": 10.7,
-          "knee": 25.6
+          "hip": 19.7,
+          "knee": 43.6
         },
         "lLeg": {
-          "hip": -4.2,
-          "knee": 26.6
+          "hip": 2.1,
+          "knee": 44.6
         },
         "rFoot": {
           "x": 6,
@@ -388,16 +388,16 @@
         "anchor": "both",
         "lean": 5.5,
         "neck": 11.6,
-        "bob": -2.3,
+        "bob": -5.9,
         "dx": 0,
         "facing": 1,
         "rLeg": {
-          "hip": 10.3,
-          "knee": 24.7
+          "hip": 19.3,
+          "knee": 42.7
         },
         "lLeg": {
-          "hip": -4.5,
-          "knee": 25.7
+          "hip": 1.8,
+          "knee": 43.7
         },
         "rFoot": {
           "x": 6,

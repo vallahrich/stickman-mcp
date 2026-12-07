@@ -42,7 +42,7 @@
     "milestone",
     "cheers"
   ],
-  "notes": "Wave 3 Two-Actor & Social motion authored with v0.5.0 human-reference biomechanical archetypes. Naturalized via 12-video human corpus feedback (kinetic-chain overlap, coupled weight-shift, counter-arm balance).",
+  "notes": "Wave 3 Two-Actor & Social motion authored with v0.5.0 human-reference biomechanical archetypes. Naturalized via 12-video human corpus feedback (kinetic-chain overlap, coupled weight-shift, counter-arm balance). Improved via 12-video human-corpus automation.",
   "approvedBaseline": false,
   "frames": 78,
   "loop": false,
@@ -100,16 +100,16 @@
         "anchor": "both",
         "lean": 3.9,
         "neck": -3.6,
-        "bob": -2,
+        "bob": -5.5,
         "dx": 0,
         "facing": 1,
         "rLeg": {
-          "hip": 9.6,
-          "knee": 23.3
+          "hip": 18.6,
+          "knee": 41.3
         },
         "lLeg": {
-          "hip": -4.9,
-          "knee": 24.3
+          "hip": 1.4,
+          "knee": 42.3
         },
         "rFoot": {
           "x": 6,
@@ -136,16 +136,16 @@
         "anchor": "both",
         "lean": 4,
         "neck": -4,
-        "bob": -2.1,
+        "bob": -5.7,
         "dx": 0,
         "facing": 1,
         "rLeg": {
-          "hip": 10,
-          "knee": 24.1
+          "hip": 19,
+          "knee": 42.1
         },
         "lLeg": {
-          "hip": -4.7,
-          "knee": 25.1
+          "hip": 1.6,
+          "knee": 43.1
         },
         "rFoot": {
           "x": 6,
@@ -172,16 +172,16 @@
         "anchor": "both",
         "lean": 4.5,
         "neck": -4.2,
-        "bob": -2.2,
+        "bob": -5.8,
         "dx": 0,
         "facing": 1,
         "rLeg": {
-          "hip": 10.2,
-          "knee": 24.6
+          "hip": 19.2,
+          "knee": 42.6
         },
         "lLeg": {
-          "hip": -4.5,
-          "knee": 25.6
+          "hip": 1.8,
+          "knee": 43.6
         },
         "rFoot": {
           "x": 6,
@@ -424,16 +424,16 @@
         "anchor": "both",
         "lean": 2.3,
         "neck": -4.6,
-        "bob": -2.1,
+        "bob": -5.7,
         "dx": 0,
         "facing": 1,
         "rLeg": {
-          "hip": 10,
-          "knee": 24.1
+          "hip": 19,
+          "knee": 42.1
         },
         "lLeg": {
-          "hip": -4.7,
-          "knee": 25.1
+          "hip": 1.6,
+          "knee": 43.1
         },
         "rFoot": {
           "x": 6,
@@ -460,16 +460,16 @@
         "anchor": "both",
         "lean": 2,
         "neck": -4.1,
-        "bob": -1.9,
+        "bob": -5.2,
         "dx": 0,
         "facing": 1,
         "rLeg": {
-          "hip": 9.4,
-          "knee": 22.9
+          "hip": 18.4,
+          "knee": 40.9
         },
         "lLeg": {
-          "hip": -5,
-          "knee": 23.9
+          "hip": 1.3,
+          "knee": 41.9
         },
         "rFoot": {
           "x": 6,
@@ -496,16 +496,16 @@
         "anchor": "both",
         "lean": 2,
         "neck": -3.9,
-        "bob": -1.7,
+        "bob": -4.8,
         "dx": 0,
         "facing": 1,
         "rLeg": {
-          "hip": 9.1,
-          "knee": 22.1
+          "hip": 18.1,
+          "knee": 40.1
         },
         "lLeg": {
-          "hip": -5.3,
-          "knee": 23.1
+          "hip": 1,
+          "knee": 41.1
         },
         "rFoot": {
           "x": 6,

@@ -42,7 +42,7 @@
     "hero",
     "posture"
   ],
-  "notes": "Wave 5 Expressive Emotions motion authored with v0.5.0 human-reference biomechanical archetypes. Naturalized via 12-video human corpus feedback (kinetic-chain overlap, coupled weight-shift, counter-arm balance).",
+  "notes": "Wave 5 Expressive Emotions motion authored with v0.5.0 human-reference biomechanical archetypes. Naturalized via 12-video human corpus feedback (kinetic-chain overlap, coupled weight-shift, counter-arm balance). Improved via 12-video human-corpus automation.",
   "approvedBaseline": false,
   "frames": 75,
   "loop": false,
@@ -99,16 +99,16 @@
         "anchor": "both",
         "lean": -5.8,
         "neck": -9.1,
-        "bob": 0.9,
+        "bob": -2.1,
         "dx": 0,
         "facing": 1,
         "rLeg": {
-          "hip": 5,
-          "knee": 13
+          "hip": 14,
+          "knee": 31
         },
         "lLeg": {
-          "hip": -8,
-          "knee": 14
+          "hip": -1.7,
+          "knee": 32
         },
         "rFoot": {
           "x": 6,
@@ -279,16 +279,16 @@
         "anchor": "both",
         "lean": -5.3,
         "neck": -9.8,
-        "bob": 0.9,
+        "bob": -1.9,
         "dx": 0,
         "facing": 1,
         "rLeg": {
-          "hip": 5,
-          "knee": 13
+          "hip": 14,
+          "knee": 31
         },
         "lLeg": {
-          "hip": -8,
-          "knee": 14
+          "hip": -1.7,
+          "knee": 32
         },
         "rFoot": {
           "x": 6,

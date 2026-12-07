@@ -42,7 +42,7 @@
     "break",
     "relax"
   ],
-  "notes": "Wave 5 Expressive Emotions motion authored with v0.5.0 human-reference biomechanical archetypes. Naturalized via 12-video human corpus feedback (kinetic-chain overlap, coupled weight-shift, counter-arm balance).",
+  "notes": "Wave 5 Expressive Emotions motion authored with v0.5.0 human-reference biomechanical archetypes. Naturalized via 12-video human corpus feedback (kinetic-chain overlap, coupled weight-shift, counter-arm balance). Improved via 12-video human-corpus automation.",
   "approvedBaseline": false,
   "frames": 90,
   "loop": false,
@@ -388,16 +388,16 @@
         "anchor": "both",
         "lean": -5.2,
         "neck": -9.4,
-        "bob": 0.9,
+        "bob": -2.7,
         "dx": 0,
         "facing": 1,
         "rLeg": {
-          "hip": 5,
-          "knee": 13
+          "hip": 14,
+          "knee": 31
         },
         "lLeg": {
-          "hip": -8,
-          "knee": 14
+          "hip": -1.7,
+          "knee": 32
         },
         "rFoot": {
           "x": 6,
@@ -424,16 +424,16 @@
         "anchor": "both",
         "lean": 1.5,
         "neck": -0.6,
-        "bob": -1.8,
+        "bob": -5.4,
         "dx": 0,
         "facing": 1,
         "rLeg": {
-          "hip": 9.6,
-          "knee": 23.1
+          "hip": 18.6,
+          "knee": 41.1
         },
         "lLeg": {
-          "hip": -5,
-          "knee": 24.1
+          "hip": 1.3,
+          "knee": 42.1
         },
         "rFoot": {
           "x": 6,
@@ -460,16 +460,16 @@
         "anchor": "both",
         "lean": 2,
         "neck": 1.7,
-        "bob": -1.7,
+        "bob": -5.1,
         "dx": 0,
         "facing": 1,
         "rLeg": {
-          "hip": 8.9,
-          "knee": 21.6
+          "hip": 17.9,
+          "knee": 39.6
         },
         "lLeg": {
-          "hip": -5.4,
-          "knee": 22.6
+          "hip": 0.9,
+          "knee": 40.6
         },
         "rFoot": {
           "x": 6,
@@ -496,16 +496,16 @@
         "anchor": "both",
         "lean": 2,
         "neck": 1.8,
-        "bob": -1.4,
+        "bob": -4.4,
         "dx": 0,
         "facing": 1,
         "rLeg": {
-          "hip": 8.4,
-          "knee": 20.5
+          "hip": 17.4,
+          "knee": 38.5
         },
         "lLeg": {
-          "hip": -5.8,
-          "knee": 21.5
+          "hip": 0.5,
+          "knee": 39.5
         },
         "rFoot": {
           "x": 6,
