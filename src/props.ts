@@ -1364,12 +1364,12 @@ const ACTION_DEFAULT_ADDONS: Readonly<Record<string, readonly AddonConfig[]>> = 
       exitAt: 0.9,
       exitDuration: 0.086,
       keyframes: [
-        { at: 0.058, rotation: -10 },
-        { at: 0.17, rotation: -35 },
-        { at: 0.24, rotation: -82 },
-        { at: 0.78, rotation: -82 },
-        { at: 0.85, rotation: -35 },
-        { at: 0.92, rotation: -6 }
+        { at: 0.058, rotation: 8 },
+        { at: 0.17, rotation: -6 },
+        { at: 0.24, rotation: -22 },
+        { at: 0.78, rotation: -22 },
+        { at: 0.85, rotation: -6 },
+        { at: 0.92, rotation: 6 }
       ]
     }
   ],

@@ -49,7 +49,7 @@ export const videoRecipes = [
       caesar({ motion: "beckon", beat: "consul" }), caesar({ walk: { to: 1340, pace: 15 } }),
       { relocate: -90, beat: "gaul" }, caesar({ walk: { to: 460, pace: 15 } }), caesar({ motion: "arms-crossed" }),
       caesar({ walk: { to: 1340, pace: 15 } }),
-      { relocate: -90, beat: "rubicon" }, caesar({ walk: { to: 380, pace: 15 } }), caesar({ motion: "think" }), caesar({ walk: { to: 840, pace: 15 }, hold: 44 }),
+      { relocate: -90, beat: "rubicon" }, caesar({ walk: { to: 380, pace: 15 } }), caesar({ motion: "think" }), caesar({ walk: { to: 840, pace: 15 }, hold: 38 }),
       caesar({ motion: "write-scroll", beat: "power" }), caesar({ motion: "proud-chest", hold: 2 }),
       caesar({ motion: "surprised", beat: "ides" }), caesar({ motion: "fall-get-up", until: 90, fadeOut: 40 }),
       { relocate: -90, beat: "legacy" }, { walk: { to: 560, pace: 15 } }, { motion: "proclaim-scroll", hold: 6 }
