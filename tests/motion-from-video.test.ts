@@ -6,6 +6,12 @@ import { actionCatalog, describeAction } from "../src/catalog.js";
 import { buildKeyPoseClip, keyPoseGates } from "../scripts/motions/keypose.mjs";
 // @ts-expect-error Motion retargeter is authored in plain ESM.
 import { normalizeLandmarkFrame, retargetLandmarksToSpec } from "../scripts/motions/from-video.mjs";
+// @ts-expect-error Corpus analyzer is authored in plain ESM.
+import { measureBiomechanics } from "../scripts/motions/analyze-human-corpus.mjs";
+// @ts-expect-error Naturalizer is authored in plain ESM.
+import { naturalizeSpecFromHuman } from "../scripts/motions/naturalize-from-human.mjs";
+// @ts-expect-error Human comparator is authored in plain ESM.
+import { scoreAgainstHumanCorpus } from "../scripts/motions/compare-human.mjs";
 
 function makeStandingNamedFrame({
   pelvisX = 320,
@@ -150,5 +156,49 @@ describe("Wave 1: catalog metadata & human-video landmark retargeter", () => {
     const clip = buildKeyPoseClip(spec, neutral);
     const gates = await keyPoseGates(clip, spec);
     expect(gates.passed, JSON.stringify(gates.failures)).toBe(true);
+  });
+
+  it("applies 12-video empirical human biomechanics feedback to improve kinetic-chain overlap while preserving keyPoseGates", async () => {
+    const ref = JSON.parse(await readFile(path.resolve("motions", "templates", "human-reference.json"), "utf8"));
+    expect(ref.empiricalSignatures.corpusVideosAccepted).toBeGreaterThanOrEqual(12);
+    expect(ref.empiricalSignatures.shoulderToElbowLagFrames).toBeGreaterThan(0);
+
+    const neutral = {
+      anchor: "both", lean: 2, neck: -1, bob: 0, dx: 0, facing: 1,
+      rLeg: { hip: 5, knee: 13 }, lLeg: { hip: -8, knee: 14 },
+      rFoot: { x: 6, y: 0 }, lFoot: { x: -8, y: 0 },
+      rArm: { shoulder: -8, elbow: 32 }, lArm: { shoulder: 6, elbow: 28 }
+    };
+    const rawSpec = {
+      id: "naturalize-test",
+      kind: "oneshot",
+      travel: "in-place",
+      frames: 60,
+      loop: false,
+      poseKeys: [
+        { frame: 0, ease: "inOut", pose: neutral },
+        { frame: 24, ease: "inOut", pose: { ...neutral, lean: 12, neck: 6, rArm: { shoulder: 92, elbow: 18 } } },
+        { frame: 40, ease: "inOut", pose: { ...neutral, lean: 10, neck: 4, rArm: { shoulder: 84, elbow: 26 } } },
+        { frame: 59, ease: "inOut", pose: neutral }
+      ]
+    };
+
+    const naturalized = naturalizeSpecFromHuman(rawSpec, ref.empiricalSignatures, 1.0);
+    expect(naturalized.poseKeys[0].pose).toEqual(neutral);
+    expect(naturalized.poseKeys[naturalized.poseKeys.length - 1].pose).toEqual(neutral);
+    expect(naturalized.poseKeys.length).toBeGreaterThan(rawSpec.poseKeys.length);
+
+    const baselines = JSON.parse(await readFile(path.resolve("motions", "baselines.json"), "utf8"));
+    const idleFrame = (baselines.clips ?? baselines).idle.frames[0];
+    const clip = buildKeyPoseClip(naturalized, idleFrame);
+    const gates = await keyPoseGates(clip, naturalized);
+    expect(gates.passed, JSON.stringify(gates.failures)).toBe(true);
+
+    const bio = measureBiomechanics(
+      naturalized.poseKeys.map((k: { pose: unknown }) => k.pose),
+      30
+    );
+    const score = scoreAgainstHumanCorpus(bio, ref.empiricalSignatures);
+    expect(score.overall).toBeGreaterThan(50);
   });
 });

@@ -1,44 +1,329 @@
 {
-  "schema": "stickman.human-reference-templates/v1",
-  "generatedFrom": "Open-license Wikimedia Commons human videos analyzed via MediaPipe PoseLandmarker (scripts/motions/extract-pose.py + scripts/motions/from-video.mjs) and CMU neutral rig proportions.",
+  "schema": "stickman.human-reference-templates/v2",
+  "generatedFrom": "Quality-gated corpus of 12 open-license Wikimedia Commons human videos (out of 14 screened) analyzed via MediaPipe PoseLandmarker (scripts/motions/extract-pose.py + scripts/motions/analyze-human-corpus.mjs).",
   "references": [
     {
-      "id": "wikimedia-man-ascending-stairs",
-      "title": "File:Man ascending stairs.ogv",
-      "url": "https://commons.wikimedia.org/wiki/File:Man_ascending_stairs.ogv",
-      "license": "CC BY-SA 3.0",
-      "framesDetected": 62,
-      "observed": {
-        "leanDeg": [-3.9, 10.1],
-        "leadHipDeg": 34.3,
-        "trailHipDeg": -32.6,
-        "leadKneeFlexDeg": 37.4,
-        "armCounterSwingDeg": [-50.5, 36.4]
+      "id": "deadlift",
+      "title": "File:Deadlift - exercise demonstration video.webm",
+      "url": "https://commons.wikimedia.org/wiki/File:Deadlift_-_exercise_demonstration_video.webm",
+      "license": "CC BY 3.0",
+      "family": "lifting",
+      "framesDetected": 179,
+      "avgVisibility": 0.768,
+      "torsoCv": 0.12,
+      "biomechanics": {
+        "frames": 179,
+        "torsoToShoulderLagFrames": 0,
+        "torsoToShoulderCorr": 0.454,
+        "shoulderToElbowLagFrames": 0,
+        "shoulderToElbowCorr": 0.616,
+        "torsoToHeadLagFrames": 6,
+        "attackRatio": 0.695,
+        "velocityBellRatio": 5.24,
+        "freeArmCounterRatio": 0.469,
+        "leanRangeDeg": 72.4,
+        "activeShoulderRangeDeg": 49.9,
+        "activeElbowRangeDeg": 51.9,
+        "bobRangeUnits": 10.5,
+        "bobPerLeanDeg": 0.145,
+        "kneePerLeanDeg": 0.583
       }
     },
     {
-      "id": "wikimedia-hand-wave",
+      "id": "gesture-hello",
+      "title": "File:\"Hello\" in Nigerian sign language.webm",
+      "url": "https://commons.wikimedia.org/wiki/File:%22Hello%22_in_Nigerian_sign_language.webm",
+      "license": "CC BY-SA 4.0",
+      "family": "gesture",
+      "framesDetected": 65,
+      "avgVisibility": 0.877,
+      "torsoCv": 0.025,
+      "biomechanics": {
+        "frames": 65,
+        "torsoToShoulderLagFrames": 2,
+        "torsoToShoulderCorr": 0.24,
+        "shoulderToElbowLagFrames": 2.5,
+        "shoulderToElbowCorr": 0.103,
+        "torsoToHeadLagFrames": 0,
+        "attackRatio": 0.5,
+        "velocityBellRatio": 2.49,
+        "freeArmCounterRatio": 0.132,
+        "leanRangeDeg": 1.1,
+        "activeShoulderRangeDeg": 25.7,
+        "activeElbowRangeDeg": 155,
+        "bobRangeUnits": 7.1,
+        "bobPerLeanDeg": 2,
+        "kneePerLeanDeg": 3
+      }
+    },
+    {
+      "id": "gesture-hi-arsl",
+      "title": "File:Armenian Sign Language (ArSL) - ողջույն - hi!.webm",
+      "url": "https://commons.wikimedia.org/wiki/File:Armenian_Sign_Language_(ArSL)_-_%D5%B8%D5%B2%D5%BB%D5%B8%D6%82%D5%B5%D5%B6_-_hi!.webm",
+      "license": "CC BY-SA 4.0",
+      "family": "gesture",
+      "framesDetected": 151,
+      "avgVisibility": 0.706,
+      "torsoCv": 0.014,
+      "biomechanics": {
+        "frames": 151,
+        "torsoToShoulderLagFrames": 4.8,
+        "torsoToShoulderCorr": 0.338,
+        "shoulderToElbowLagFrames": 0,
+        "shoulderToElbowCorr": 0.309,
+        "torsoToHeadLagFrames": 7.2,
+        "attackRatio": 0.5,
+        "velocityBellRatio": 2.67,
+        "freeArmCounterRatio": 0.387,
+        "leanRangeDeg": 2.9,
+        "activeShoulderRangeDeg": 6.2,
+        "activeElbowRangeDeg": 155,
+        "bobRangeUnits": 4.5,
+        "bobPerLeanDeg": 1.552,
+        "kneePerLeanDeg": 1.862
+      }
+    },
+    {
+      "id": "gesture-thanks-nsl",
+      "title": "File:‘thank you’ in Nigerian Sign Language.webm",
+      "url": "https://commons.wikimedia.org/wiki/File:%E2%80%98thank_you%E2%80%99_in_Nigerian_Sign_Language.webm",
+      "license": "CC BY-SA 4.0",
+      "family": "gesture",
+      "framesDetected": 180,
+      "avgVisibility": 0.736,
+      "torsoCv": 0.044,
+      "biomechanics": {
+        "frames": 180,
+        "torsoToShoulderLagFrames": 0,
+        "torsoToShoulderCorr": 0.201,
+        "shoulderToElbowLagFrames": -3,
+        "shoulderToElbowCorr": 0.171,
+        "torsoToHeadLagFrames": 0,
+        "attackRatio": 0.5,
+        "velocityBellRatio": 2.17,
+        "freeArmCounterRatio": 1,
+        "leanRangeDeg": 2,
+        "activeShoulderRangeDeg": 5,
+        "activeElbowRangeDeg": 141.3,
+        "bobRangeUnits": 14.3,
+        "bobPerLeanDeg": 2,
+        "kneePerLeanDeg": 3.1
+      }
+    },
+    {
+      "id": "hand-wave",
       "title": "File:HandWaveExample.webm",
       "url": "https://commons.wikimedia.org/wiki/File:HandWaveExample.webm",
       "license": "CC BY-SA 4.0",
-      "framesDetected": 150,
-      "observed": {
-        "leanRangeDeg": [-17, -3.3],
-        "bobUnits": [0, 0.7],
-        "restingArmShoulderDeg": [-7, -3.7],
-        "restingArmElbowDeg": [4, 18.2],
-        "neckTiltDeg": [-1.2, 14.7]
+      "family": "gesture",
+      "framesDetected": 156,
+      "avgVisibility": 0.856,
+      "torsoCv": 0.018,
+      "biomechanics": {
+        "frames": 156,
+        "torsoToShoulderLagFrames": -3,
+        "torsoToShoulderCorr": 0.708,
+        "shoulderToElbowLagFrames": 0,
+        "shoulderToElbowCorr": 0.362,
+        "torsoToHeadLagFrames": 0,
+        "attackRatio": 0.994,
+        "velocityBellRatio": 8.45,
+        "freeArmCounterRatio": 0.997,
+        "leanRangeDeg": 19.1,
+        "activeShoulderRangeDeg": 31.4,
+        "activeElbowRangeDeg": 155,
+        "bobRangeUnits": 2.7,
+        "bobPerLeanDeg": 0.141,
+        "kneePerLeanDeg": 0.304
       }
     },
     {
-      "id": "wikimedia-jogging-arakawa",
+      "id": "jogging",
       "title": "File:Jogging - near arakawa river - tokyo japan - 2022 may 3.webm",
       "url": "https://commons.wikimedia.org/wiki/File:Jogging_-_near_arakawa_river_-_tokyo_japan_-_2022_may_3.webm",
       "license": "CC BY 4.0",
-      "framesDetected": 133,
-      "observed": {
-        "swingKneeFlexMaxDeg": 136.5,
-        "armDriveElbowDeg": [75.9, 143.6]
+      "family": "locomotion",
+      "framesDetected": 163,
+      "avgVisibility": 0.831,
+      "torsoCv": 0.193,
+      "biomechanics": {
+        "frames": 164,
+        "torsoToShoulderLagFrames": 6.01,
+        "torsoToShoulderCorr": 0.173,
+        "shoulderToElbowLagFrames": -6.01,
+        "shoulderToElbowCorr": 0.164,
+        "torsoToHeadLagFrames": 2,
+        "attackRatio": 0.714,
+        "velocityBellRatio": 4.52,
+        "freeArmCounterRatio": 1,
+        "leanRangeDeg": 120,
+        "activeShoulderRangeDeg": 315,
+        "activeElbowRangeDeg": 155,
+        "bobRangeUnits": 60,
+        "bobPerLeanDeg": 0.5,
+        "kneePerLeanDeg": 1.208
+      }
+    },
+    {
+      "id": "overhead-press",
+      "title": "File:Shoulder press - exercise demonstration video.webm",
+      "url": "https://commons.wikimedia.org/wiki/File:Shoulder_press_-_exercise_demonstration_video.webm",
+      "license": "CC BY 3.0",
+      "family": "reach",
+      "framesDetected": 180,
+      "avgVisibility": 0.778,
+      "torsoCv": 0.058,
+      "biomechanics": {
+        "frames": 180,
+        "torsoToShoulderLagFrames": -6,
+        "torsoToShoulderCorr": 0.194,
+        "shoulderToElbowLagFrames": 0,
+        "shoulderToElbowCorr": 0.817,
+        "torsoToHeadLagFrames": 0,
+        "attackRatio": 0.849,
+        "velocityBellRatio": 9.05,
+        "freeArmCounterRatio": 0.349,
+        "leanRangeDeg": 10.9,
+        "activeShoulderRangeDeg": 304.2,
+        "activeElbowRangeDeg": 155,
+        "bobRangeUnits": 6.2,
+        "bobPerLeanDeg": 0.569,
+        "kneePerLeanDeg": 4
+      }
+    },
+    {
+      "id": "power-jump",
+      "title": "File:Conditioning Drill 1- Power Jump.webm",
+      "url": "https://commons.wikimedia.org/wiki/File:Conditioning_Drill_1-_Power_Jump.webm",
+      "license": "Public domain",
+      "family": "jump",
+      "framesDetected": 180,
+      "avgVisibility": 0.988,
+      "torsoCv": 0.043,
+      "biomechanics": {
+        "frames": 180,
+        "torsoToShoulderLagFrames": 4,
+        "torsoToShoulderCorr": 0.362,
+        "shoulderToElbowLagFrames": 0,
+        "shoulderToElbowCorr": 0.965,
+        "torsoToHeadLagFrames": -1,
+        "attackRatio": 0.53,
+        "velocityBellRatio": 2.65,
+        "freeArmCounterRatio": 1,
+        "leanRangeDeg": 2.4,
+        "activeShoulderRangeDeg": 44.4,
+        "activeElbowRangeDeg": 76.1,
+        "bobRangeUnits": 4,
+        "bobPerLeanDeg": 1.667,
+        "kneePerLeanDeg": 3.542
+      }
+    },
+    {
+      "id": "pull-up",
+      "title": "File:Pull-ups - exercise demonstration video.webm",
+      "url": "https://commons.wikimedia.org/wiki/File:Pull-ups_-_exercise_demonstration_video.webm",
+      "license": "CC BY 3.0",
+      "family": "pull",
+      "framesDetected": 179,
+      "avgVisibility": 0.854,
+      "torsoCv": 0.046,
+      "biomechanics": {
+        "frames": 179,
+        "torsoToShoulderLagFrames": -3,
+        "torsoToShoulderCorr": 0.092,
+        "shoulderToElbowLagFrames": -1,
+        "shoulderToElbowCorr": 0.4,
+        "torsoToHeadLagFrames": 0,
+        "attackRatio": 0.105,
+        "velocityBellRatio": 24.04,
+        "freeArmCounterRatio": 0.277,
+        "leanRangeDeg": 18.3,
+        "activeShoulderRangeDeg": 315,
+        "activeElbowRangeDeg": 155,
+        "bobRangeUnits": 44.8,
+        "bobPerLeanDeg": 2,
+        "kneePerLeanDeg": 1.284
+      }
+    },
+    {
+      "id": "squat",
+      "title": "File:Squat - exercise demonstration video.webm",
+      "url": "https://commons.wikimedia.org/wiki/File:Squat_-_exercise_demonstration_video.webm",
+      "license": "CC BY 3.0",
+      "family": "posture",
+      "framesDetected": 180,
+      "avgVisibility": 0.85,
+      "torsoCv": 0.045,
+      "biomechanics": {
+        "frames": 180,
+        "torsoToShoulderLagFrames": 0,
+        "torsoToShoulderCorr": 0.189,
+        "shoulderToElbowLagFrames": 5,
+        "shoulderToElbowCorr": 0.214,
+        "torsoToHeadLagFrames": 2,
+        "attackRatio": 0.416,
+        "velocityBellRatio": 3.78,
+        "freeArmCounterRatio": 0.974,
+        "leanRangeDeg": 23.9,
+        "activeShoulderRangeDeg": 34.2,
+        "activeElbowRangeDeg": 155,
+        "bobRangeUnits": 34,
+        "bobPerLeanDeg": 1.423,
+        "kneePerLeanDeg": 4
+      }
+    },
+    {
+      "id": "staggered-jump",
+      "title": "File:Conditioning Drill 3- Alternate Staggered Squat Jump.webm",
+      "url": "https://commons.wikimedia.org/wiki/File:Conditioning_Drill_3-_Alternate_Staggered_Squat_Jump.webm",
+      "license": "Public domain",
+      "family": "jump",
+      "framesDetected": 180,
+      "avgVisibility": 0.992,
+      "torsoCv": 0.005,
+      "biomechanics": {
+        "frames": 180,
+        "torsoToShoulderLagFrames": 0,
+        "torsoToShoulderCorr": 0.226,
+        "shoulderToElbowLagFrames": 0,
+        "shoulderToElbowCorr": 0.617,
+        "torsoToHeadLagFrames": 0,
+        "attackRatio": 0.5,
+        "velocityBellRatio": 1,
+        "freeArmCounterRatio": 0.5,
+        "leanRangeDeg": 1,
+        "activeShoulderRangeDeg": 1.6,
+        "activeElbowRangeDeg": 1.9,
+        "bobRangeUnits": 0.8,
+        "bobPerLeanDeg": 0.8,
+        "kneePerLeanDeg": 0.9
+      }
+    },
+    {
+      "id": "stairs",
+      "title": "File:Man ascending stairs.ogv",
+      "url": "https://commons.wikimedia.org/wiki/File:Man_ascending_stairs.ogv",
+      "license": "CC BY-SA 3.0",
+      "family": "locomotion",
+      "framesDetected": 62,
+      "avgVisibility": 0.788,
+      "torsoCv": 0.14,
+      "biomechanics": {
+        "frames": 62,
+        "torsoToShoulderLagFrames": 3,
+        "torsoToShoulderCorr": 0.499,
+        "shoulderToElbowLagFrames": 2,
+        "shoulderToElbowCorr": 0.543,
+        "torsoToHeadLagFrames": 6,
+        "attackRatio": 0.3,
+        "velocityBellRatio": 10.12,
+        "freeArmCounterRatio": 1,
+        "leanRangeDeg": 18.2,
+        "activeShoulderRangeDeg": 80.9,
+        "activeElbowRangeDeg": 132.9,
+        "bobRangeUnits": 3.8,
+        "bobPerLeanDeg": 0.209,
+        "kneePerLeanDeg": 2.231
       }
     }
   ],
@@ -52,12 +337,30 @@
         "bob": 0,
         "dx": 0,
         "facing": 1,
-        "rLeg": { "hip": 5, "knee": 13 },
-        "lLeg": { "hip": -8, "knee": 14 },
-        "rFoot": { "x": 6, "y": 0 },
-        "lFoot": { "x": -8, "y": 0 },
-        "rArm": { "shoulder": -8, "elbow": 32 },
-        "lArm": { "shoulder": 6, "elbow": 28 }
+        "rLeg": {
+          "hip": 5,
+          "knee": 13
+        },
+        "lLeg": {
+          "hip": -8,
+          "knee": 14
+        },
+        "rFoot": {
+          "x": 6,
+          "y": 0
+        },
+        "lFoot": {
+          "x": -8,
+          "y": 0
+        },
+        "rArm": {
+          "shoulder": -8,
+          "elbow": 32
+        },
+        "lArm": {
+          "shoulder": 6,
+          "elbow": 28
+        }
       }
     },
     "reach-and-actuate": {
@@ -71,7 +374,10 @@
     },
     "braced-pull-push": {
       "notes": "Grounded weight shift with knee flexion (22..32 deg), pelvis drop (-3..-6u), torso counter-lean (-10..+14 deg).",
-      "wideStanceFeet": { "rFootX": 14, "lFootX": -14 },
+      "wideStanceFeet": {
+        "rFootX": 14,
+        "lFootX": -14
+      },
       "bracedKneeDeg": 26,
       "pelvisDipUnits": -4,
       "pullLeanDeg": -10,
@@ -80,9 +386,18 @@
     "two-hand-console": {
       "notes": "Steady side/3-quarter work stance with relaxed alternating forearm micro-motion and subtle head scanning.",
       "leanDeg": 8,
-      "elbowBandDeg": [68, 96],
-      "shoulderBandDeg": [24, 54],
-      "headScanDeg": [-8, 10]
+      "elbowBandDeg": [
+        68,
+        96
+      ],
+      "shoulderBandDeg": [
+        24,
+        54
+      ],
+      "headScanDeg": [
+        -8,
+        10
+      ]
     },
     "elevated-alert": {
       "notes": "Upward sightline (neck -12..-20 deg), slight chest-open lean (-4..+3 deg), high reach (shoulder 110..150 deg).",
@@ -92,11 +407,37 @@
     },
     "stair-climb-cadence": {
       "notes": "Distilled from File:Man ascending stairs.ogv: forward lean 6..10 deg, leading hip +34 deg / knee 38..55 deg, trailing hip -30 deg, opposite arm counter-swing.",
-      "leanDeg": [6, 10],
+      "leanDeg": [
+        6,
+        10
+      ],
       "leadHipDeg": 34,
       "trailHipDeg": -30,
       "leadKneeDeg": 44,
-      "armSwingDeg": [-42, 36]
+      "armSwingDeg": [
+        -42,
+        36
+      ]
     }
-  }
+  },
+  "empiricalSignatures": {
+    "corpusVideosAccepted": 12,
+    "corpusVideosRejected": 2,
+    "torsoToShoulderLagFrames": 1,
+    "shoulderToElbowLagFrames": 2.5,
+    "targetAttackRatio": 0.5,
+    "targetVelocityBellRatio": 2.67,
+    "targetFreeArmCounterRatio": 0.368,
+    "targetBobPerLeanDeg": 0.355
+  },
+  "rejectedScreenings": [
+    {
+      "id": "boxing-pd",
+      "reason": "low-tracking (detection=0.52, vis=0.84)"
+    },
+    {
+      "id": "gesture-thanks-cc0",
+      "reason": "low-tracking (detection=1, vis=0.37)"
+    }
+  ]
 }
