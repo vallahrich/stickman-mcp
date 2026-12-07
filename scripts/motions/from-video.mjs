@@ -314,8 +314,26 @@ function resampleJointFrames(jointFrames, sourceFps, targetFps = 30) {
   return out;
 }
 
+function median3(a, b, c) {
+  return a + b + c - Math.min(a, b, c) - Math.max(a, b, c);
+}
+
 function smoothJointFrames(jointFrames, passes = 1) {
-  let curr = jointFrames;
+  if (jointFrames.length < 3) return jointFrames;
+  // 3-frame median despike removes single-frame detector jitter on real-world video.
+  let curr = jointFrames.map((frame, i) => {
+    if (i === 0 || i === jointFrames.length - 1) return frame;
+    const prev = jointFrames[i - 1];
+    const next = jointFrames[i + 1];
+    const out = {};
+    for (const name of REQUIRED_JOINTS) {
+      out[name] = {
+        x: median3(prev[name].x, frame[name].x, next[name].x),
+        y: median3(prev[name].y, frame[name].y, next[name].y)
+      };
+    }
+    return out;
+  });
   for (let p = 0; p < passes; p++) {
     curr = curr.map((frame, i) => {
       if (i === 0 || i === curr.length - 1) return frame;
@@ -503,10 +521,36 @@ async function runCli() {
     return;
   }
 
-  const inputPath = getArg("--landmarks");
+  const videoPath = getArg("--video");
+  let inputPath = getArg("--landmarks");
+  if (videoPath && !inputPath) {
+    const tmpOut = path.resolve(
+      getArg("--landmarks-out") ??
+        path.join(repo, ".release-local", "refs", `${path.parse(videoPath).name}.landmarks.json`)
+    );
+    const uvArgs = [
+      "run",
+      "--with",
+      "mediapipe",
+      "--with",
+      "opencv-python",
+      "python",
+      path.join(repo, "scripts", "motions", "extract-pose.py"),
+      "--video",
+      path.resolve(videoPath),
+      "--out",
+      tmpOut
+    ];
+    if (getArg("--start-sec")) uvArgs.push("--start-sec", getArg("--start-sec"));
+    if (getArg("--max-frames")) uvArgs.push("--max-frames", getArg("--max-frames"));
+    await execFileAsync("uv", uvArgs, { cwd: repo, maxBuffer: 10 * 1024 * 1024 });
+    inputPath = tmpOut;
+  }
+
   if (!inputPath) {
     console.error(
       "Usage:\n" +
+        "  node scripts/motions/from-video.mjs --video <human.mp4|webm> --id <motion-id> [--out <spec.json>] [--start-sec 0] [--max-frames 120] [--travel in-place|travel] [--loop]\n" +
         "  node scripts/motions/from-video.mjs --landmarks <pose.json> --id <motion-id> [--out <spec.json>] [--travel in-place|travel] [--loop] [--category gestures]\n" +
         "  node scripts/motions/from-video.mjs --extract-frames <reference.mp4> --out-dir <dir> [--fps 30] [--max-seconds 8]"
     );

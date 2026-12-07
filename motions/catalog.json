@@ -3,6 +3,20 @@
   "generatedFrom": "motions/specs/*.json",
   "motions": [
     {
+      "id": "alert-siren",
+      "label": "Alert Siren",
+      "status": "user-approved",
+      "category": "it",
+      "group": "IT",
+      "wave": "V05-W2",
+      "kind": "oneshot",
+      "travel": "in-place",
+      "prop": null,
+      "baseline": false,
+      "runtimeAssembled": true,
+      "spec": "motions/specs/alert-siren.json"
+    },
+    {
       "id": "arms-crossed",
       "label": "Arms Crossed",
       "status": "user-approved",
@@ -171,6 +185,34 @@
       "spec": "motions/specs/climb-ledge.json"
     },
     {
+      "id": "code-review",
+      "label": "Code Review",
+      "status": "user-approved",
+      "category": "it",
+      "group": "IT",
+      "wave": "V05-W2",
+      "kind": "oneshot",
+      "travel": "in-place",
+      "prop": null,
+      "baseline": false,
+      "runtimeAssembled": true,
+      "spec": "motions/specs/code-review.json"
+    },
+    {
+      "id": "connect-nodes",
+      "label": "Connect Nodes",
+      "status": "user-approved",
+      "category": "it",
+      "group": "IT",
+      "wave": "V05-W2",
+      "kind": "oneshot",
+      "travel": "in-place",
+      "prop": null,
+      "baseline": false,
+      "runtimeAssembled": true,
+      "spec": "motions/specs/connect-nodes.json"
+    },
+    {
       "id": "crawl",
       "label": "Crawl",
       "status": "user-approved",
@@ -213,6 +255,20 @@
       "spec": "motions/specs/dance.json"
     },
     {
+      "id": "debug-trace",
+      "label": "Debug Trace",
+      "status": "user-approved",
+      "category": "it",
+      "group": "IT",
+      "wave": "V05-W2",
+      "kind": "oneshot",
+      "travel": "in-place",
+      "prop": null,
+      "baseline": false,
+      "runtimeAssembled": true,
+      "spec": "motions/specs/debug-trace.json"
+    },
+    {
       "id": "deep-library-bow",
       "label": "Deep respectful bow",
       "status": "draft",
@@ -225,6 +281,20 @@
       "baseline": false,
       "runtimeAssembled": false,
       "spec": "motions/specs/deep-library-bow.json"
+    },
+    {
+      "id": "deploy-switch",
+      "label": "Deploy Switch",
+      "status": "user-approved",
+      "category": "it",
+      "group": "IT",
+      "wave": "V05-W2",
+      "kind": "oneshot",
+      "travel": "in-place",
+      "prop": null,
+      "baseline": false,
+      "runtimeAssembled": true,
+      "spec": "motions/specs/deploy-switch.json"
     },
     {
       "id": "dodge",
@@ -323,6 +393,20 @@
       "baseline": false,
       "runtimeAssembled": true,
       "spec": "motions/specs/fall-get-up.json"
+    },
+    {
+      "id": "firefight-extinguish",
+      "label": "Firefight Extinguish",
+      "status": "user-approved",
+      "category": "it",
+      "group": "IT",
+      "wave": "V05-W2",
+      "kind": "oneshot",
+      "travel": "in-place",
+      "prop": null,
+      "baseline": false,
+      "runtimeAssembled": true,
+      "spec": "motions/specs/firefight-extinguish.json"
     },
     {
       "id": "fist-pump",
@@ -619,6 +703,34 @@
       "spec": "motions/specs/lift-carry.json"
     },
     {
+      "id": "lock-shield",
+      "label": "Lock Shield",
+      "status": "user-approved",
+      "category": "it",
+      "group": "IT",
+      "wave": "V05-W2",
+      "kind": "oneshot",
+      "travel": "in-place",
+      "prop": null,
+      "baseline": false,
+      "runtimeAssembled": true,
+      "spec": "motions/specs/lock-shield.json"
+    },
+    {
+      "id": "log-tail",
+      "label": "Log Tail",
+      "status": "user-approved",
+      "category": "it",
+      "group": "IT",
+      "wave": "V05-W2",
+      "kind": "oneshot",
+      "travel": "in-place",
+      "prop": null,
+      "baseline": false,
+      "runtimeAssembled": true,
+      "spec": "motions/specs/log-tail.json"
+    },
+    {
       "id": "long-jump",
       "label": "Long Jump",
       "status": "user-approved",
@@ -645,6 +757,34 @@
       "baseline": false,
       "runtimeAssembled": true,
       "spec": "motions/specs/look-around.json"
+    },
+    {
+      "id": "merge-branch",
+      "label": "Merge Branch",
+      "status": "user-approved",
+      "category": "it",
+      "group": "IT",
+      "wave": "V05-W2",
+      "kind": "oneshot",
+      "travel": "in-place",
+      "prop": null,
+      "baseline": false,
+      "runtimeAssembled": true,
+      "spec": "motions/specs/merge-branch.json"
+    },
+    {
+      "id": "monitor-wall",
+      "label": "Monitor Wall",
+      "status": "user-approved",
+      "category": "it",
+      "group": "IT",
+      "wave": "V05-W2",
+      "kind": "oneshot",
+      "travel": "in-place",
+      "prop": null,
+      "baseline": false,
+      "runtimeAssembled": true,
+      "spec": "motions/specs/monitor-wall.json"
     },
     {
       "id": "nod",
@@ -717,6 +857,20 @@
       "spec": "motions/specs/pick-up.json"
     },
     {
+      "id": "pipeline-flow",
+      "label": "Pipeline Flow",
+      "status": "user-approved",
+      "category": "it",
+      "group": "IT",
+      "wave": "V05-W2",
+      "kind": "oneshot",
+      "travel": "in-place",
+      "prop": null,
+      "baseline": false,
+      "runtimeAssembled": true,
+      "spec": "motions/specs/pipeline-flow.json"
+    },
+    {
       "id": "plug-cable",
       "label": "Plug Cable",
       "status": "user-approved",
@@ -771,6 +925,20 @@
       "baseline": false,
       "runtimeAssembled": true,
       "spec": "motions/specs/present-card.json"
+    },
+    {
+      "id": "press-button",
+      "label": "Press Button",
+      "status": "user-approved",
+      "category": "it",
+      "group": "IT",
+      "wave": "V05-W2",
+      "kind": "oneshot",
+      "travel": "in-place",
+      "prop": null,
+      "baseline": false,
+      "runtimeAssembled": true,
+      "spec": "motions/specs/press-button.json"
     },
     {
       "id": "pull",
@@ -855,6 +1023,20 @@
       "baseline": false,
       "runtimeAssembled": true,
       "spec": "motions/specs/pull-banner-top.json"
+    },
+    {
+      "id": "pull-lever",
+      "label": "Pull Lever",
+      "status": "user-approved",
+      "category": "it",
+      "group": "IT",
+      "wave": "V05-W2",
+      "kind": "oneshot",
+      "travel": "in-place",
+      "prop": null,
+      "baseline": false,
+      "runtimeAssembled": true,
+      "spec": "motions/specs/pull-lever.json"
     },
     {
       "id": "punch",
@@ -997,6 +1179,20 @@
       "spec": "motions/specs/sad-slump.json"
     },
     {
+      "id": "scan-qr",
+      "label": "Scan QR",
+      "status": "user-approved",
+      "category": "it",
+      "group": "IT",
+      "wave": "V05-W2",
+      "kind": "oneshot",
+      "travel": "in-place",
+      "prop": null,
+      "baseline": false,
+      "runtimeAssembled": true,
+      "spec": "motions/specs/scan-qr.json"
+    },
+    {
       "id": "scratch-head",
       "label": "Scratch Head",
       "status": "user-approved",
@@ -1023,6 +1219,20 @@
       "baseline": false,
       "runtimeAssembled": true,
       "spec": "motions/specs/seated-idle.json"
+    },
+    {
+      "id": "server-restart",
+      "label": "Server Restart",
+      "status": "user-approved",
+      "category": "it",
+      "group": "IT",
+      "wave": "V05-W2",
+      "kind": "oneshot",
+      "travel": "in-place",
+      "prop": null,
+      "baseline": false,
+      "runtimeAssembled": true,
+      "spec": "motions/specs/server-restart.json"
     },
     {
       "id": "shrug",
@@ -1179,6 +1389,20 @@
       "spec": "motions/specs/step-up.json"
     },
     {
+      "id": "sticky-note",
+      "label": "Sticky Note",
+      "status": "user-approved",
+      "category": "it",
+      "group": "IT",
+      "wave": "V05-W2",
+      "kind": "oneshot",
+      "travel": "in-place",
+      "prop": null,
+      "baseline": false,
+      "runtimeAssembled": true,
+      "spec": "motions/specs/sticky-note.json"
+    },
+    {
       "id": "stop",
       "label": "Stop",
       "status": "user-approved",
@@ -1219,6 +1443,20 @@
       "baseline": false,
       "runtimeAssembled": true,
       "spec": "motions/specs/surprised.json"
+    },
+    {
+      "id": "swap-drive",
+      "label": "Swap Drive",
+      "status": "user-approved",
+      "category": "it",
+      "group": "IT",
+      "wave": "V05-W2",
+      "kind": "oneshot",
+      "travel": "in-place",
+      "prop": null,
+      "baseline": false,
+      "runtimeAssembled": true,
+      "spec": "motions/specs/swap-drive.json"
     },
     {
       "id": "swipe-next",
@@ -1375,6 +1613,20 @@
       "spec": "motions/specs/type-at-desk.json"
     },
     {
+      "id": "unlock-vault",
+      "label": "Unlock Vault",
+      "status": "user-approved",
+      "category": "it",
+      "group": "IT",
+      "wave": "V05-W2",
+      "kind": "oneshot",
+      "travel": "in-place",
+      "prop": null,
+      "baseline": false,
+      "runtimeAssembled": true,
+      "spec": "motions/specs/unlock-vault.json"
+    },
+    {
       "id": "vault",
       "label": "Vault",
       "status": "user-approved",
@@ -1515,6 +1767,20 @@
       "spec": "motions/specs/wave.json"
     },
     {
+      "id": "whiteboard-erase",
+      "label": "Whiteboard Erase",
+      "status": "user-approved",
+      "category": "it",
+      "group": "IT",
+      "wave": "V05-W2",
+      "kind": "oneshot",
+      "travel": "in-place",
+      "prop": null,
+      "baseline": false,
+      "runtimeAssembled": true,
+      "spec": "motions/specs/whiteboard-erase.json"
+    },
+    {
       "id": "write-board",
       "label": "Write on Board",
       "status": "user-approved",
@@ -1541,6 +1807,20 @@
       "baseline": false,
       "runtimeAssembled": true,
       "spec": "motions/specs/write-notes.json"
+    },
+    {
+      "id": "zoom-chart",
+      "label": "Zoom Chart",
+      "status": "user-approved",
+      "category": "it",
+      "group": "IT",
+      "wave": "V05-W2",
+      "kind": "oneshot",
+      "travel": "in-place",
+      "prop": null,
+      "baseline": false,
+      "runtimeAssembled": true,
+      "spec": "motions/specs/zoom-chart.json"
     }
   ]
 }

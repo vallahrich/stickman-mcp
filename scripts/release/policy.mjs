@@ -18,17 +18,20 @@ export const siteInputs = Object.freeze([
   "site/index.html", "site/styles.css", "site/catalogue.js", "site/app.js", "site/scene-player.html",
   "docs/mcp-setup.md", "docs/agent-integration.md", "docs/showcase-sources.md"
 ]);
-const motionIds = `arms-crossed balance basketball-shot beckon bow catch check-watch cheer clap climb-down
-climb-ladder climb-ledge crawl crouch dance deep-library-bow dodge drag-object drag-window enter-door
-exit-door facepalm fall-get-up fist-pump frustrated-pc get-up hand-over hang-swing head-shake hold-sign hop
-hurdle idea idle inspect-magnifier jog jump kick kick-ball kneel-down kneel-library-transition kneel-up
-lie-down lift-carry long-jump look-around nod open-door open-laptop phone-call pick-up plug-cable point
-present present-card pull pull-banner pull-banner-bottom pull-banner-left pull-banner-right pull-banner-top
-punch push push-walk put-down rack-server reveal roll run run-start sad-slump scratch-head seated-idle
-shrug sidestep sit-down sit-floor skip sneak stairs-down stairs-up stand-up static-pose step-up stop
-stop-hand surprised swipe-next tablet-tap tap-element think throw throw-ball thumbs-up trip turn-90
-turn-around type-at-desk vault video-call walk walk-backwards walk-off walk-on walk-start walk-stop
-walk-turn wave write-board write-notes`.split(/\s+/);
+const motionIds = `alert-siren arms-crossed balance basketball-shot beckon bow catch check-watch cheer clap climb-down
+climb-ladder climb-ledge code-review connect-nodes crawl crouch dance debug-trace deep-library-bow
+deploy-switch dodge drag-object drag-window enter-door exit-door facepalm fall-get-up firefight-extinguish
+fist-pump frustrated-pc get-up hand-over hang-swing head-shake hold-sign hop hurdle idea idle
+inspect-magnifier jog jump kick kick-ball kneel-down kneel-library-transition kneel-up lie-down
+lift-carry lock-shield log-tail long-jump look-around merge-branch monitor-wall nod open-door open-laptop
+phone-call pick-up pipeline-flow plug-cable point present present-card press-button pull pull-banner
+pull-banner-bottom pull-banner-left pull-banner-right pull-banner-top pull-lever punch push push-walk
+put-down rack-server reveal roll run run-start sad-slump scan-qr scratch-head seated-idle server-restart
+shrug sidestep sit-down sit-floor skip sneak stairs-down stairs-up stand-up static-pose step-up
+sticky-note stop stop-hand surprised swap-drive swipe-next tablet-tap tap-element think throw throw-ball
+thumbs-up trip turn-90 turn-around type-at-desk unlock-vault vault video-call walk walk-backwards
+walk-off walk-on walk-start walk-stop walk-turn wave whiteboard-erase write-board write-notes
+zoom-chart`.split(/\s+/);
 export const motionFiles = Object.freeze(motionIds.map(id => `motions/specs/${id}.json`));
 // These older original key-pose records predate the dataset field. Exact names,
 // not a blanket assumption that any source-less file is original.
@@ -40,8 +43,8 @@ export const licenseFiles = Object.freeze(["LICENSE", "NOTICE", "docs/rights.md"
 export const supportFiles = Object.freeze([
   "DESIGN.md", "scripts/design/lint.mjs",
   "llms.txt", "server.json", "CITATION.cff", "docs/hero-banner.svg",
-  "motions/poses/poses.json", "motions/review-props.json", "motions/props-catalog.json", "motions/join-matrix.json",
-  "docs/motion-catalog-plan.md", "examples/wave.json", "examples/v2-presentation-story.json",
+  "motions/poses/poses.json", "motions/templates/human-reference.json", "motions/review-props.json", "motions/props-catalog.json", "motions/join-matrix.json",
+  "docs/motion-catalog-plan.md", "docs/motion-catalog-v050.md", "examples/wave.json", "examples/v2-presentation-story.json",
   "examples/v2-two-actors-collab.json", "examples/v2-sports-addons.json",
   "examples/v3-incident-warroom-movie.json", "examples/v3-handoff-and-stairs.json",
   "examples/v4-living-motion-showcase.json",

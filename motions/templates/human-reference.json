@@ -1,0 +1,102 @@
+{
+  "schema": "stickman.human-reference-templates/v1",
+  "generatedFrom": "Open-license Wikimedia Commons human videos analyzed via MediaPipe PoseLandmarker (scripts/motions/extract-pose.py + scripts/motions/from-video.mjs) and CMU neutral rig proportions.",
+  "references": [
+    {
+      "id": "wikimedia-man-ascending-stairs",
+      "title": "File:Man ascending stairs.ogv",
+      "url": "https://commons.wikimedia.org/wiki/File:Man_ascending_stairs.ogv",
+      "license": "CC BY-SA 3.0",
+      "framesDetected": 62,
+      "observed": {
+        "leanDeg": [-3.9, 10.1],
+        "leadHipDeg": 34.3,
+        "trailHipDeg": -32.6,
+        "leadKneeFlexDeg": 37.4,
+        "armCounterSwingDeg": [-50.5, 36.4]
+      }
+    },
+    {
+      "id": "wikimedia-hand-wave",
+      "title": "File:HandWaveExample.webm",
+      "url": "https://commons.wikimedia.org/wiki/File:HandWaveExample.webm",
+      "license": "CC BY-SA 4.0",
+      "framesDetected": 150,
+      "observed": {
+        "leanRangeDeg": [-17, -3.3],
+        "bobUnits": [0, 0.7],
+        "restingArmShoulderDeg": [-7, -3.7],
+        "restingArmElbowDeg": [4, 18.2],
+        "neckTiltDeg": [-1.2, 14.7]
+      }
+    },
+    {
+      "id": "wikimedia-jogging-arakawa",
+      "title": "File:Jogging - near arakawa river - tokyo japan - 2022 may 3.webm",
+      "url": "https://commons.wikimedia.org/wiki/File:Jogging_-_near_arakawa_river_-_tokyo_japan_-_2022_may_3.webm",
+      "license": "CC BY 4.0",
+      "framesDetected": 133,
+      "observed": {
+        "swingKneeFlexMaxDeg": 136.5,
+        "armDriveElbowDeg": [75.9, 143.6]
+      }
+    }
+  ],
+  "archetypes": {
+    "standing-neutral": {
+      "notes": "Grounded neutral stance matching shipping idle/walk boundaries for clean chaining.",
+      "pose": {
+        "anchor": "both",
+        "lean": 2,
+        "neck": -1,
+        "bob": 0,
+        "dx": 0,
+        "facing": 1,
+        "rLeg": { "hip": 5, "knee": 13 },
+        "lLeg": { "hip": -8, "knee": 14 },
+        "rFoot": { "x": 6, "y": 0 },
+        "lFoot": { "x": -8, "y": 0 },
+        "rArm": { "shoulder": -8, "elbow": 32 },
+        "lArm": { "shoulder": 6, "elbow": 28 }
+      }
+    },
+    "reach-and-actuate": {
+      "notes": "Anticipation lean-back (-1..0 deg), forward reach (+8..+12 deg lean, head tracks hand), brief actuation hold, cushioned settle.",
+      "anticipationLeanDeg": -1,
+      "peakLeanDeg": 10,
+      "peakNeckDeg": 8,
+      "counterArmShoulderDeg": -16,
+      "counterArmElbowDeg": 42,
+      "holdFrames": 10
+    },
+    "braced-pull-push": {
+      "notes": "Grounded weight shift with knee flexion (22..32 deg), pelvis drop (-3..-6u), torso counter-lean (-10..+14 deg).",
+      "wideStanceFeet": { "rFootX": 14, "lFootX": -14 },
+      "bracedKneeDeg": 26,
+      "pelvisDipUnits": -4,
+      "pullLeanDeg": -10,
+      "pushLeanDeg": 14
+    },
+    "two-hand-console": {
+      "notes": "Steady side/3-quarter work stance with relaxed alternating forearm micro-motion and subtle head scanning.",
+      "leanDeg": 8,
+      "elbowBandDeg": [68, 96],
+      "shoulderBandDeg": [24, 54],
+      "headScanDeg": [-8, 10]
+    },
+    "elevated-alert": {
+      "notes": "Upward sightline (neck -12..-20 deg), slight chest-open lean (-4..+3 deg), high reach (shoulder 110..150 deg).",
+      "neckUpDeg": -16,
+      "leanOpenDeg": -3,
+      "highShoulderDeg": 132
+    },
+    "stair-climb-cadence": {
+      "notes": "Distilled from File:Man ascending stairs.ogv: forward lean 6..10 deg, leading hip +34 deg / knee 38..55 deg, trailing hip -30 deg, opposite arm counter-swing.",
+      "leanDeg": [6, 10],
+      "leadHipDeg": 34,
+      "trailHipDeg": -30,
+      "leadKneeDeg": 44,
+      "armSwingDeg": [-42, 36]
+    }
+  }
+}

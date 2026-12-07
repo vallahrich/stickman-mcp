@@ -1728,7 +1728,15 @@ export function renderHtml(program: CompiledAnimation, options?: RenderStyleOpti
   const { canvas } = program.spec;
   const svg = v1FrameMarkup(sampleAnimation(program, 0), program.spec.actor?.color ?? "#202124", canvas.width, canvas.height);
   const controls = `<label>Motion mode <select id="mode"><option value="normal">Normal</option><option value="reduced">Reduced</option><option value="static">Static</option></select></label><label>Playhead <input id="seek" type="range" min="0" max="${program.spec.durationMs}" step="1" value="0"></label><output id="timecode" class="cp-timecode" data-timecode="true" for="seek">0.00s / ${(program.spec.durationMs / 1000).toFixed(2)}s</output><button id="toggle" type="button">Pause</button>`;
-  const script = `(()=>{"use strict";const program=${scriptJson(program)};const geometry=${frameGeometry.toString()};const sample=(program,timeMs,mode)=>{const RUNTIME_MOTION_LIBRARY=${scriptJson(RUNTIME_MOTION_LIBRARY)};globalThis.__stickmanMotionLibrary=RUNTIME_MOTION_LIBRARY;const sampleClipMotion=${sampleClipMotion.toString()};globalThis.__stickmanSampleClipMotion=sampleClipMotion;return (${sampleAnimation.toString()})(program,timeMs,mode);};const svg=document.querySelector("#stage svg");
+  const neededClipIds = new Set<string>(["idle", "walk", "run", "jump", "stop", "point"]);
+  for (const act of v1Spec?.actions ?? []) neededClipIds.add(act.action);
+  const subsetClips: Record<string, (typeof RUNTIME_MOTION_LIBRARY.clips)[string]> = {};
+  for (const id of neededClipIds) {
+    const clip = RUNTIME_MOTION_LIBRARY.clips[id];
+    if (clip) subsetClips[id] = clip;
+  }
+  const subsetLibrary = { ...RUNTIME_MOTION_LIBRARY, clips: subsetClips };
+  const script = `(()=>{"use strict";const program=${scriptJson(program)};const geometry=${frameGeometry.toString()};const sample=(program,timeMs,mode)=>{const RUNTIME_MOTION_LIBRARY=${scriptJson(subsetLibrary)};globalThis.__stickmanMotionLibrary=RUNTIME_MOTION_LIBRARY;const sampleClipMotion=${sampleClipMotion.toString()};globalThis.__stickmanSampleClipMotion=sampleClipMotion;return (${sampleAnimation.toString()})(program,timeMs,mode);};const svg=document.querySelector("#stage svg");
 const modeSelect=document.querySelector("#mode"),seek=document.querySelector("#seek"),toggle=document.querySelector("#toggle"),timecode=document.getElementById?document.getElementById("timecode"):null;
 const duration=program.spec.durationMs;
 let mode=matchMedia("(prefers-reduced-motion: reduce)").matches?"reduced":"normal";

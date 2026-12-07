@@ -30,7 +30,7 @@ const defaultRig = {
 let existingLibrary = { version: 1, fps: 30, rig: defaultRig, clips: {} };
 if (existsSync(existingSeedPath)) {
   const text = readFileSync(existingSeedPath, "utf8");
-  const match = text.match(/GENERATED_MOTION_LIBRARY(?:: any)? = (.*);/s);
+  const match = text.match(/export const GENERATED_MOTION_LIBRARY(?:_DATA)?(?:: any)? = (\{[^\r\n]*\});/);
   if (match) {
     existingLibrary = JSON.parse(match[1]);
   }

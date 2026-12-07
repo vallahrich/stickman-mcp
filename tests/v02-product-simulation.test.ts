@@ -362,8 +362,8 @@ describe("v0.3.0 End-to-End Product Simulation Suite", () => {
     }
   });
 
-  it("Scenario C (Full 106-Action Catalog Sweep): compiles and samples all 106 actions deterministically in v1 and v2", () => {
-    expect(actionCatalog).toHaveLength(106);
+  it("Scenario C (Full Runtime Catalog Sweep): compiles and samples all runtime actions deterministically in v1 and v2", () => {
+    expect(actionCatalog).toHaveLength(126);
     const pureLocomotion = new Set(["walk", "run", "jog", "walk-backwards", "crawl", "push-walk"]);
 
     for (const entry of actionCatalog) {
