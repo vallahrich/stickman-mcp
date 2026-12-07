@@ -1103,9 +1103,5 @@
     "directional",
     "right"
   ],
-  "reason": "Changed from banner/card to box pull per user direction.",
-  "source": {
-    "dataset": "authored",
-    "provenance": "Original repository key-pose specification; see LICENSE and docs/rights.md"
-  }
+  "reason": "Changed from banner/card to box pull per user direction."
 }

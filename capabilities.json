@@ -1,7 +1,7 @@
 {
   "name": "Stickman MCP",
   "description": "Local deterministic stick-figure SVG/HTML animation for IT and digital-services presentations, websites and videos",
-  "publication": "local-release-candidate-not-published",
+  "publication": "private",
   "transport": "stdio",
   "transports": [
     "stdio",

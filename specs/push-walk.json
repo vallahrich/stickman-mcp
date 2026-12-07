@@ -2,9 +2,7 @@
   "id": "push-walk",
   "label": "Push Walk",
   "source": {
-    "authored": "Original world-target key poses; push candidate studied for grip and support placement",
-    "dataset": "authored",
-    "provenance": "Original repository key-pose specification; see LICENSE and docs/rights.md"
+    "authored": "Original world-target key poses; push candidate studied for grip and support placement"
   },
   "summary": "Walk a heavy orange box forward with four alternating supported steps, then release and return to neutral.",
   "kind": "oneshot",

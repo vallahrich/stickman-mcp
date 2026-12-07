@@ -1,7 +1,7 @@
 {
   "name": "Stickman MCP",
   "version": 2,
-  "publication": "local-release-candidate-not-published",
+  "publication": "private-preview",
   "development": false,
   "ledgerCount": 100,
   "ledgerSha256": "53362dc2d0e27d4b4468c35a45a30dd487e0e7181311146e6d10b243370484e9",

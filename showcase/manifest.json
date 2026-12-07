@@ -1,8 +1,9 @@
 {
   "slide": {
-    "title": "Native Stickman workload comparison",
+    "title": "On-premises to cloud",
     "src": "on-prem-to-cloud.html",
     "seconds": 56.7,
+    "frames": 1701,
     "runtime": "stickman-native",
     "continuity": {
       "maxJointStep": 2.25,
@@ -22,103 +23,110 @@
   "videos": [
     {
       "id": "open-source",
-      "src": "open-source.mp4",
-      "poster": "open-source.png",
-      "captions": "open-source.vtt",
-      "seconds": 59.17,
-      "frames": 1775,
+      "title": "Open source: a small fix, shared",
+      "summary": "A silent animated short: one continuous performance takes a missing feature to a reviewed fix and a release other people reuse.",
+      "style": "silent-short-film",
+      "audio": false,
+      "playbackProfile": {
+        "fps": 30,
+        "speed": 1,
+        "audio": false
+      },
       "sha256": "4e16cdd0e0644174569e0e731459c28212c5c35cc2e12163b6113f915696887e",
+      "sources": [
+        "https://opensource.org/osd"
+      ],
       "provenance": [
         {
           "id": "frustrated-pc",
           "kind": "authored-key-pose",
           "frames": 198,
           "mechanicalCheck": "passed",
-          "specSha256": "827f6e071dc3075411bbd621dd5c30d13a8cd134dfc305f96e58ebe765193652"
+          "specSha256": "de94619e7e518aaab98806eb90efa58acda739a5dbd10f612e8db5e39d0b7f4e"
         },
         {
           "id": "stand-up",
           "kind": "authored-key-pose",
           "frames": 70,
           "mechanicalCheck": "passed",
-          "specSha256": "559fd6fd884a056c1223c9377f14e5aeb8ca5555ae0ffe5905cf66f163fd2f29"
+          "specSha256": "7f2aaae95b96ec2f1a47435f2e870f36e571e3a4fd9d1f649fb2bd9afa7c0cab"
         },
         {
           "id": "inspect-magnifier",
           "kind": "authored-key-pose",
           "frames": 162,
           "mechanicalCheck": "passed",
-          "specSha256": "badb708847e527054fd9668053156f92dd9836ab9d062371e99ace69b91f1c6a"
+          "specSha256": "0093902008f6fc13a599b35edbe27d11c04f9a1d2adc75dacd24b38ab3ef9904"
         },
         {
           "id": "reveal",
           "kind": "authored-key-pose",
           "frames": 76,
           "mechanicalCheck": "passed",
-          "specSha256": "82e80f19707de6b1d261b9c261fd11799eb27b67b8ab63187ae213861b964212"
+          "specSha256": "c2bdec42e9c1beaa1e8880d141a684496f4886e4b13d79a11dcf00f8619ece22"
         },
         {
           "id": "sit-down",
           "kind": "authored-key-pose",
           "frames": 76,
           "mechanicalCheck": "passed",
-          "specSha256": "2a6b4c7d3f28fcce956e09e217edc5e58d0ee9460651d0e7d47affc8c63d95eb"
+          "specSha256": "38e1de1f8da569b6822bfcf746bcdd992fc3f1f00f1d33262be2d9258a7374bc"
         },
         {
           "id": "type-at-desk",
           "kind": "authored-key-pose",
           "frames": 48,
           "mechanicalCheck": "passed",
-          "specSha256": "d4b5ca551da7ac4f7e41faeb70ea4f533c1b087a85d73729d9b6763d7021c13e"
+          "specSha256": "ce615780c3f0ae380d08221512f29fbfeb0d72c3e35ca08f221acfbc3d208622"
         },
         {
           "id": "video-call",
           "kind": "authored-key-pose",
           "frames": 198,
           "mechanicalCheck": "passed",
-          "specSha256": "9d003231e89546b51b41b66ed10851bb9c19a240f4e781925953871947f235fe"
+          "specSha256": "4d5cb000c1c17707b2af2953f7b51b0870ec03a8e3bd45bfc5bc30c46efc3fd9"
         },
         {
           "id": "thumbs-up",
           "kind": "authored-key-pose",
           "frames": 60,
           "mechanicalCheck": "passed",
-          "specSha256": "f0c9c6744c32d488963ef3c62528ad1bf419b45d705cb306b52a21733b666641"
+          "specSha256": "f3f8174ba372bd77f087376092d83ec66a1a06e5fa4d4daea8ce5fab270e3445"
         },
         {
           "id": "hand-over",
           "kind": "authored-key-pose",
           "frames": 120,
           "mechanicalCheck": "passed",
-          "specSha256": "2d3112f819e8adc364e2adcfd0329e08e6f50bd75c3fd64afa89ca4b6ca4e3b1"
+          "specSha256": "313f195759d3250ef672b197b62e5a17ff0702e4a2a865a09ff8bafaf106ab2d"
         },
         {
           "id": "basketball-shot",
           "kind": "authored-key-pose",
           "frames": 125,
           "mechanicalCheck": "passed",
-          "specSha256": "d53e0794cf62e841cda0add4c77f9a74c1272f14349d8d5e452affdfef77f120"
+          "specSha256": "57b16e7e765dd6f99831ee5734c6942c1f4cf3a2bcc714c3e30ba2e25f973de1"
         },
         {
           "id": "cheer",
           "kind": "authored-key-pose",
           "frames": 78,
           "mechanicalCheck": "passed",
-          "specSha256": "a351548b99fd11901765f0518b6f3414c93e18db7fdc400972c16af460d46ab1"
+          "specSha256": "8612caccc9e09f4b7c4c01156da1fa8afd2b018a3f1980daff7a0984d0ecb948"
         },
         {
           "id": "wave",
           "kind": "authored-key-pose",
           "frames": 60,
           "mechanicalCheck": "passed",
-          "specSha256": "add58be566c56c5de16c469e91a8b7d1fcd2d3e70ea636830bcd20826df7dbf0"
+          "specSha256": "5670ccd8d965d993539a26a8ec7f483710638a71ce86ccc612a883f5307237fb"
         },
         {
           "id": "clap",
           "kind": "authored-key-pose",
           "frames": 54,
           "mechanicalCheck": "passed",
-          "specSha256": "90aab5c6bb37f3ab2b5250c57f01f9c276424936dd5e5e1941822b78b79a64eb"
+          "specSha256": "2ccdcd8c6bd6b257241ec2898a69382cad636ffd81a925e33e8681fd718c0dda"
         },
         {
           "id": "generated-walk",
@@ -134,109 +142,253 @@
           "camera": "locked"
         }
       ],
-      "sources": [
-        "https://opensource.org/osd"
-      ]
+      "seconds": 59.17,
+      "frames": 1775,
+      "fps": 30,
+      "scenes": [
+        {
+          "id": "need",
+          "title": "The missing feature",
+          "state": "missing-feature",
+          "place": "office",
+          "cues": [
+            {
+              "frame": 0,
+              "text": "This tool cannot export my work.",
+              "endFrame": 130
+            },
+            {
+              "frame": 130,
+              "text": "What if I could change it myself?",
+              "endFrame": 277
+            }
+          ],
+          "caption": "This tool cannot export my work. What if I could change it myself?",
+          "startFrame": 0,
+          "frames": 277
+        },
+        {
+          "id": "rights",
+          "title": "Code plus permission",
+          "state": "licensed-source",
+          "place": "office",
+          "cues": [
+            {
+              "frame": 0,
+              "text": "Open source shares the code...",
+              "endFrame": 150
+            },
+            {
+              "frame": 150,
+              "text": "...and a license to use it.",
+              "endFrame": 280
+            },
+            {
+              "frame": 280,
+              "text": "I may use, study, modify and share.",
+              "endFrame": 364
+            }
+          ],
+          "caption": "Open source shares the code... ...and a license to use it. I may use, study, modify and share.",
+          "startFrame": 277,
+          "frames": 364
+        },
+        {
+          "id": "change",
+          "title": "A working copy",
+          "state": "working-copy",
+          "place": "office",
+          "cues": [
+            {
+              "frame": 0,
+              "text": "I make my own copy.",
+              "endFrame": 130
+            },
+            {
+              "frame": 130,
+              "text": "I add the export feature and test it.",
+              "endFrame": 315
+            }
+          ],
+          "caption": "I make my own copy. I add the export feature and test it.",
+          "startFrame": 641,
+          "frames": 315
+        },
+        {
+          "id": "review",
+          "title": "The review",
+          "state": "reviewed-contribution",
+          "place": "office",
+          "cues": [
+            {
+              "frame": 0,
+              "text": "I send the fix back to the project.",
+              "endFrame": 110
+            },
+            {
+              "frame": 110,
+              "text": "A maintainer reviews it. Approval is not automatic.",
+              "endFrame": 250
+            },
+            {
+              "frame": 250,
+              "text": "Accepted!",
+              "endFrame": 363
+            }
+          ],
+          "caption": "I send the fix back to the project. A maintainer reviews it. Approval is not automatic. Accepted!",
+          "startFrame": 956,
+          "frames": 363
+        },
+        {
+          "id": "release",
+          "title": "A shared release",
+          "state": "new-release",
+          "place": "office",
+          "cues": [
+            {
+              "frame": 0,
+              "text": "The fix ships in a new release.",
+              "endFrame": 227
+            }
+          ],
+          "caption": "The fix ships in a new release.",
+          "startFrame": 1319,
+          "frames": 227
+        },
+        {
+          "id": "reuse",
+          "title": "The improvement spreads",
+          "state": "community-reuse",
+          "place": "office",
+          "cues": [
+            {
+              "frame": 0,
+              "text": "Others reuse it and share improvements.",
+              "endFrame": 115
+            },
+            {
+              "frame": 115,
+              "text": "Follow the license: obligations vary.",
+              "endFrame": 229
+            }
+          ],
+          "caption": "Others reuse it and share improvements. Follow the license: obligations vary.",
+          "startFrame": 1546,
+          "frames": 229
+        }
+      ],
+      "src": "open-source.mp4",
+      "poster": "open-source.png",
+      "captions": "open-source.vtt"
     },
     {
       "id": "julius-caesar",
-      "src": "julius-caesar.mp4",
-      "poster": "julius-caesar.png",
-      "captions": "julius-caesar.vtt",
-      "seconds": 59.83,
-      "frames": 1795,
+      "title": "Julius Caesar: ambition changes Rome",
+      "summary": "A silent historical short: one continuous performance through Rome, Gaul, the Rubicon and the Senate.",
+      "style": "silent-short-film",
+      "audio": false,
+      "playbackProfile": {
+        "fps": 30,
+        "speed": 1,
+        "audio": false
+      },
       "sha256": "d3eafa3e6dcb19bc1dbec642ad6e838bd62d0e6aad835e8aed68e385de1dc341",
+      "sources": [
+        "https://www.worldhistory.org/Julius_Caesar/",
+        "https://en.wikipedia.org/wiki/Julian_calendar"
+      ],
       "provenance": [
         {
           "id": "wave",
           "kind": "authored-key-pose",
           "frames": 60,
           "mechanicalCheck": "passed",
-          "specSha256": "add58be566c56c5de16c469e91a8b7d1fcd2d3e70ea636830bcd20826df7dbf0"
+          "specSha256": "5670ccd8d965d993539a26a8ec7f483710638a71ce86ccc612a883f5307237fb"
         },
         {
           "id": "present",
           "kind": "authored-key-pose",
           "frames": 72,
           "mechanicalCheck": "passed",
-          "specSha256": "740f2329136558b8a32bd92191c63476bf47429cec27917e8c8cd682d2b97034"
+          "specSha256": "a60641f619b810007a1ed6ddc6e585732c4f0376d6779afd12cfa3c8b168cc7c"
         },
         {
           "id": "beckon",
           "kind": "authored-key-pose",
           "frames": 68,
           "mechanicalCheck": "passed",
-          "specSha256": "9ee968802fb8bace4fe7339ffd37bbef0bca02d67aa591254b21af4a68920995"
+          "specSha256": "68b24a8be663b51929abf2b49907345fef04d0a2c5e969dd0aff02764486bb16"
         },
         {
           "id": "arms-crossed",
           "kind": "authored-key-pose",
           "frames": 50,
           "mechanicalCheck": "passed",
-          "specSha256": "6699bc59658219924fc74724ca90c24d38c7b632818b3c4e2abd2a4f37a118a1"
+          "specSha256": "c067cd6cf1624a9c01476db56b0559dbd02730c9bf15d97e870dde0be32ad6b3"
         },
         {
           "id": "think",
           "kind": "authored-key-pose",
           "frames": 78,
           "mechanicalCheck": "passed",
-          "specSha256": "6fd2c3a587339c2308cebd8bc24ce2c15eba5958335f42e04008a4b20836ab47"
+          "specSha256": "67fc194ce98f577a82db1d2e4c48efbea43179e6a91ce2adfd16c5af412bb754"
         },
         {
           "id": "write-scroll",
           "kind": "authored-key-pose",
           "frames": 84,
           "mechanicalCheck": "passed",
-          "specSha256": "b6a7a979551ba49a5ce551e1967e2498740b459a51f61e54fd962f955d077560"
+          "specSha256": "8da235ea1e9f72574e543f59b2e3a957135584fd6fae25028a7720e7b26713f4"
         },
         {
           "id": "proud-chest",
           "kind": "authored-key-pose",
           "frames": 76,
           "mechanicalCheck": "passed",
-          "specSha256": "08ef0ff2fcf8177551d7502d2e32c46d0231146176501e14b294c6559d7c417f"
+          "specSha256": "e3da4bcd80e898bef2224611752ab5a7d974ddb29225cb6ae48c171b1f39a53b"
         },
         {
           "id": "surprised",
           "kind": "authored-key-pose",
           "frames": 68,
           "mechanicalCheck": "passed",
-          "specSha256": "b3ad6f04e54e18566bec52fffca45ccbbf961c5ead79c85879b4483d1581bb03"
+          "specSha256": "9663f44784be3c86743049c2c8703434a850e7e7224308fa771279d542ed619c"
         },
         {
           "id": "fall-get-up",
           "kind": "authored-key-pose",
           "frames": 212,
           "mechanicalCheck": "passed",
-          "specSha256": "4fcadf0c5112800cf91495060f07b98efac85d5fb564d9620b38bcdb35df3a1b"
+          "specSha256": "5ec400b4c754cf91ac9a325a51845e360371d14a2d4cf4c36cd7e1fd207c4679"
         },
         {
           "id": "proclaim-scroll",
           "kind": "authored-key-pose",
           "frames": 86,
           "mechanicalCheck": "passed",
-          "specSha256": "cda359721a371cc32f82273991cefd8a4e958e1de8af9263b2a8e31b5481d575"
+          "specSha256": "a595c2dde58ca8623b417878d4f2de7fc647c22ead9a5190d72e4e39e9a6bda2"
         },
         {
           "id": "nod",
           "kind": "authored-key-pose",
           "frames": 36,
           "mechanicalCheck": "passed",
-          "specSha256": "d6e1cb426bc3ec7bfe1fadfdb0fbd6be4efeb43c4d5a0024678f02127b1d2b72"
+          "specSha256": "9f3cf6d56487ed55d4fc9792a225a5eaf246515c7a9e14b10a7bfccc0d241897"
         },
         {
           "id": "thumbs-up",
           "kind": "authored-key-pose",
           "frames": 60,
           "mechanicalCheck": "passed",
-          "specSha256": "f0c9c6744c32d488963ef3c62528ad1bf419b45d705cb306b52a21733b666641"
+          "specSha256": "f3f8174ba372bd77f087376092d83ec66a1a06e5fa4d4daea8ce5fab270e3445"
         },
         {
           "id": "punch",
           "kind": "authored-key-pose",
           "frames": 60,
           "mechanicalCheck": "passed",
-          "specSha256": "89691b70bb5891a6ddfdb8fdb03458199ac2cbdb002eff431ced9c90ad2e2acb"
+          "specSha256": "a65af2a7bc3f6bdb7840953f60c1f649e59537d0fdd97920522ab8c5c6d477da"
         },
         {
           "id": "generated-walk",
@@ -259,10 +411,161 @@
           "camera": "locked"
         }
       ],
-      "sources": [
-        "https://www.worldhistory.org/Julius_Caesar/",
-        "https://en.wikipedia.org/wiki/Julian_calendar"
-      ]
+      "seconds": 59.83,
+      "frames": 1795,
+      "fps": 30,
+      "scenes": [
+        {
+          "id": "rome",
+          "title": "A Roman beginning",
+          "state": "roman-republic",
+          "place": "city",
+          "cues": [
+            {
+              "frame": 0,
+              "text": "Rome, 100 BCE. Julius Caesar is born.",
+              "endFrame": 76
+            },
+            {
+              "frame": 76,
+              "text": "A patrician family. An ambitious future.",
+              "endFrame": 153
+            }
+          ],
+          "caption": "Rome, 100 BCE. Julius Caesar is born. A patrician family. An ambitious future.",
+          "startFrame": 0,
+          "frames": 153
+        },
+        {
+          "id": "consul",
+          "title": "Allies and ambition",
+          "state": "political-alliance",
+          "place": "senate",
+          "cues": [
+            {
+              "frame": 0,
+              "text": "59 BCE: Caesar becomes consul.",
+              "endFrame": 100
+            },
+            {
+              "frame": 100,
+              "text": "Allies Pompey and Crassus help him rise.",
+              "endFrame": 215
+            }
+          ],
+          "caption": "59 BCE: Caesar becomes consul. Allies Pompey and Crassus help him rise.",
+          "startFrame": 153,
+          "frames": 215
+        },
+        {
+          "id": "gaul",
+          "title": "The campaigns",
+          "state": "gallic-campaigns",
+          "place": "gaul",
+          "cues": [
+            {
+              "frame": 0,
+              "text": "58–50 BCE: wars in Gaul bring wealth and power.",
+              "endFrame": 150
+            },
+            {
+              "frame": 150,
+              "text": "Conquest also brings death and enslavement.",
+              "endFrame": 424
+            }
+          ],
+          "caption": "58–50 BCE: wars in Gaul bring wealth and power. Conquest also brings death and enslavement.",
+          "startFrame": 368,
+          "frames": 424
+        },
+        {
+          "id": "rubicon",
+          "title": "The crossing",
+          "state": "crossing-rubicon",
+          "place": "rubicon",
+          "cues": [
+            {
+              "frame": 0,
+              "text": "49 BCE: Caesar reaches the Rubicon.",
+              "endFrame": 140
+            },
+            {
+              "frame": 140,
+              "text": "He crosses with his army. Civil war follows.",
+              "endFrame": 362
+            }
+          ],
+          "caption": "49 BCE: Caesar reaches the Rubicon. He crosses with his army. Civil war follows.",
+          "startFrame": 792,
+          "frames": 362
+        },
+        {
+          "id": "power",
+          "title": "No end to power",
+          "state": "dictator-for-life",
+          "place": "senate",
+          "cues": [
+            {
+              "frame": 0,
+              "text": "He reforms Rome's calendar.",
+              "endFrame": 95
+            },
+            {
+              "frame": 95,
+              "text": "44 BCE: dictator for life. Not an emperor.",
+              "endFrame": 188
+            }
+          ],
+          "caption": "He reforms Rome's calendar. 44 BCE: dictator for life. Not an emperor.",
+          "startFrame": 1154,
+          "frames": 188
+        },
+        {
+          "id": "ides",
+          "title": "The Ides of March",
+          "state": "assassination",
+          "place": "senate",
+          "cues": [
+            {
+              "frame": 0,
+              "text": "15 March, 44 BCE. Senators surround Caesar.",
+              "endFrame": 80
+            },
+            {
+              "frame": 80,
+              "text": "They kill him. His death does not end the crisis.",
+              "endFrame": 185
+            }
+          ],
+          "caption": "15 March, 44 BCE. Senators surround Caesar. They kill him. His death does not end the crisis.",
+          "startFrame": 1342,
+          "frames": 185
+        },
+        {
+          "id": "legacy",
+          "title": "After Caesar",
+          "state": "augustus-and-empire",
+          "place": "city",
+          "cues": [
+            {
+              "frame": 0,
+              "text": "More civil wars follow.",
+              "endFrame": 110
+            },
+            {
+              "frame": 110,
+              "text": "27 BCE: his heir Octavian becomes Augustus.",
+              "endFrame": 268
+            }
+          ],
+          "caption": "More civil wars follow. 27 BCE: his heir Octavian becomes Augustus.",
+          "startFrame": 1527,
+          "frames": 268
+        }
+      ],
+      "src": "julius-caesar.mp4",
+      "poster": "julius-caesar.png",
+      "captions": "julius-caesar.vtt"
     }
   ]
 }
