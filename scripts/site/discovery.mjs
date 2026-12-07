@@ -63,6 +63,13 @@ export const MCP_PROMPTS = Object.freeze([
 
 const RELEASE_HISTORY = Object.freeze([
   {
+    version: "0.5.1",
+    updated: "2026-12-07T12:05:00Z",
+    title: "Stickman MCP v0.5.1 — Frontal-Plane Silhouettes, Phone Call & Motion Polish, Dark-Native Films & Lean Site",
+    summary:
+      "Refines 45+ motions across the 200-action catalog (re-authoring 31 expressive/emotional/presentation/social motions plus phone-call, fist-pump, thumbs-up, stop-hand, surprised, carry-heavy, row-boat, scan-qr, check-phone, pass-clipboard, listen-nod, read-book, count-123, debate-point, cheer, turn-around, and look-around), eliminates standing knee-buckling and backward spine bowing (99.5% 30fps runtime audit pass rate, 0 floor penetrations), upgrades Julius Caesar & Open Source to dark-native films with directional gaze & ground shadows, modernizes the interactive On-premises to cloud slide, and streamlines the website into a leaner, evaluation-free showcase."
+  },
+  {
     version: "0.5.0",
     updated: "2026-12-07T10:30:00Z",
     title: "Stickman MCP v0.5.0 — 200-Action Human-Naturalized Catalog, 12-Video Biomechanics Loop & Arcade Dark UI",

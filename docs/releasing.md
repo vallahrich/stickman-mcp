@@ -421,3 +421,28 @@ tests in `tests/release.test.ts` via
 and live GitHub Pages deployment featuring 191 interactive motion cards and freshly
 rendered `open-source.mp4` and `julius-caesar.mp4` showcase films.
 
+## Verified release: 0.5.1 (2026-12-07)
+
+Prepared and verified in `.release-local/0.5.1/`:
+
+| Artifact | Bytes | SHA-256 |
+| --- | ---: | --- |
+| `vallahrich-stickman-mcp-0.5.1.tgz` | 967,895 | `4eb922bc33d13719ea3fe0767b2086bed207806f303f96340c836763ab3c2f95` |
+| `stickman-source-0.5.1.zip` | 9,001,525 | `863e9c324dda5aad0bad79630f2a498d7b511dc546eaafd1d0ab006df98b4a90` |
+| `stickman-site-0.5.1.zip` | 75,142,869 | `b7845d4d289042f1878ea8b8a26eaa8810d54461b0cfba38889c9144f4091174` |
+| `provenance.json` | 134,542 | `5f4e35321363cd0039085926a8ae22038907e18ae5f3d7c75dfbf9257c313f69` |
+| `showcase/open-source.mp4` (dark-native v0.5.1 render, 1,775 frames) | 1,681,750 | `4e16cdd0e0644174569e0e731459c28212c5c35cc2e12163b6113f915696887e` |
+| `showcase/julius-caesar.mp4` (dark-native v0.5.1 render, 1,795 frames) | 4,666,151 | `d3eafa3e6dcb19bc1dbec642ad6e838bd62d0e6aad835e8aed68e385de1dc341` |
+
+Verified with `npm run build`, `npm run typecheck`, `npm run design:check` (`valid: true`),
+`npm run motions:check` (198 clips: 192 key-pose + 6 baselines),
+`npm run motions:audit` (200/200 valid, 0 floor penetrations, 99.5% clean),
+`npm run release:check` (`ready: true`), full Vitest suite (**55 files / 712 tests passed**),
+`node scripts/release/verify-candidate.mjs .release-local/0.5.1`
+(`archiveChecksums: "passed"`, `siteFiles: 624`, `motions: 191`, `runtimeIds: 200`,
+`nativePresentation: true`, `keyboardPreview: true`, `mobile: true`,
+`noExternalRequests: true`, `errors: []`, `failed: []`), and all 6 outside-checkout
+install/MCP/CLI tests in `tests/release.test.ts` via
+`STICKMAN_CANDIDATE_TARBALL=.release-local/0.5.1/vallahrich-stickman-mcp-0.5.1.tgz`.
+
+

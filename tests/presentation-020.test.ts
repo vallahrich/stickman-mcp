@@ -14,7 +14,7 @@ describe("MCP 0.2.0 isolated presentation test", () => {
     expect(storyboard.slides[1].scene.staticDescription).toContain("not real consent");
   });
   it("has a syntax-valid offline provider with cancellation and finite playback", async () => {
-    const client = await fs.readFile("scripts\\site\\presentation-020-client.js", "utf8");
+    const client = await fs.readFile("scripts/site/presentation-020-client.js", "utf8");
     expect(() => new Script(client)).not.toThrow();
     expect(client).toContain("cancelAnimationFrame");
     expect(client).toContain('adapterVersion: "1.0"');

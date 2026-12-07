@@ -7,7 +7,7 @@
   <rect x="1" y="1" width="1198" height="4" rx="2" fill="#c3ff00"/>
 
   <rect x="44" y="42" width="388" height="24" rx="3" fill="#c3ff00"/>
-  <text x="54" y="58" font-family="Consolas, 'Courier New', monospace" font-size="11.5" font-weight="800" letter-spacing="1.0" fill="#09090b">STICKMAN.MOVIE/V1 · STDIO + HTTP · v0.5.0</text>
+  <text x="54" y="58" font-family="Consolas, 'Courier New', monospace" font-size="11.5" font-weight="800" letter-spacing="1.0" fill="#09090b">STICKMAN.MOVIE/V1 · STDIO + HTTP · v0.5.1</text>
 
   <text x="44" y="128" font-family="Georgia, 'Times New Roman', serif" font-size="50" font-weight="400" letter-spacing="-1" fill="#f4f4f6">Stickman <tspan font-family="Consolas, 'Courier New', monospace" font-size="34" font-weight="700" fill="#c3ff00">MCP</tspan></text>
 

@@ -78,6 +78,7 @@ try {
   if (!await page.locator("#motionDialog").isVisible()) throw new Error("Keyboard preview failed.");
   await page.locator("#closeDialog").click();
   await page.locator("#runtimeOnly").uncheck();
+  await page.locator("#cloudSlide").scrollIntoViewIfNeeded();
   const frame = page.frameLocator("#cloudSlide");
   await frame.locator("#play").waitFor();
   if (await frame.locator("#play").textContent() !== "Play") throw new Error("Native demo must start paused.");

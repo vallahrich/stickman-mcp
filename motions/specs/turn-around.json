@@ -230,11 +230,15 @@
         },
         "rArm": {
           "shoulder": -2,
-          "elbow": 45
+          "elbow": 24,
+          "spread": 16,
+          "elbowSpread": -4
         },
         "lArm": {
           "shoulder": 2,
-          "elbow": 45
+          "elbow": 24,
+          "spread": 16,
+          "elbowSpread": -4
         },
         "rFoot": {
           "x": 6,
@@ -268,11 +272,15 @@
         },
         "rArm": {
           "shoulder": 14,
-          "elbow": 50
+          "elbow": 24,
+          "spread": 16,
+          "elbowSpread": -4
         },
         "lArm": {
           "shoulder": -12,
-          "elbow": 50
+          "elbow": 24,
+          "spread": 16,
+          "elbowSpread": -4
         },
         "lFoot": {
           "x": -7,
@@ -306,11 +314,15 @@
         },
         "rArm": {
           "shoulder": 16,
-          "elbow": 50
+          "elbow": 24,
+          "spread": 16,
+          "elbowSpread": -4
         },
         "lArm": {
           "shoulder": -16,
-          "elbow": 50
+          "elbow": 24,
+          "spread": 16,
+          "elbowSpread": -4
         },
         "lFoot": {
           "x": -7,

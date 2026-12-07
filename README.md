@@ -2,7 +2,7 @@
 
 # Stickman MCP
 
-[![Release v0.5.0](https://img.shields.io/badge/release-v0.5.0-c3ff00?labelColor=09090b)](https://github.com/vallahrich/stickman-mcp/releases/tag/v0.5.0)
+[![Release v0.5.1](https://img.shields.io/badge/release-v0.5.1-c3ff00?labelColor=09090b)](https://github.com/vallahrich/stickman-mcp/releases/tag/v0.5.1)
 [![License: MIT + NOTICE](https://img.shields.io/badge/license-MIT%20%2B%20NOTICE-242424)](LICENSE)
 [![Node.js 20+](https://img.shields.io/badge/node-20%2B-16a34a)](package.json)
 [![Live Gallery](https://img.shields.io/badge/live_gallery-GitHub_Pages-0078d4)](https://vallahrich.github.io/stickman-mcp/)
@@ -17,12 +17,12 @@
 
 ## Quick Start
 
-### Option A — Install from the `v0.5.0` GitHub Release (no build required)
+### Option A — Install from the `v0.5.1` GitHub Release (no build required)
 
-Download `vallahrich-stickman-mcp-0.5.0.tgz` from the [v0.5.0 release](https://github.com/vallahrich/stickman-mcp/releases/tag/v0.5.0):
+Download `vallahrich-stickman-mcp-0.5.1.tgz` from the [v0.5.1 release](https://github.com/vallahrich/stickman-mcp/releases/tag/v0.5.1):
 
 ```sh
-npm install ./vallahrich-stickman-mcp-0.5.0.tgz
+npm install ./vallahrich-stickman-mcp-0.5.1.tgz
 npx stickman doctor
 npx stickman connect vscode --root ./stickman-output
 npx stickman-mcp --root ./stickman-output

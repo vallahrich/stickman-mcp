@@ -3,7 +3,7 @@
   "name": "io.github.vallahrich/stickman-mcp",
   "title": "Stickman MCP",
   "description": "2D stick-figure Living Motion engine with stdio & Streamable HTTP MCP and portable exports.",
-  "version": "0.5.0",
+  "version": "0.5.1",
   "websiteUrl": "https://vallahrich.github.io/stickman-mcp/",
   "repository": {
     "url": "https://github.com/vallahrich/stickman-mcp",
@@ -13,7 +13,7 @@
     {
       "registryType": "npm",
       "identifier": "@vallahrich/stickman-mcp",
-      "version": "0.5.0",
+      "version": "0.5.1",
       "runtimeHint": "npx",
       "transport": {
         "type": "stdio"

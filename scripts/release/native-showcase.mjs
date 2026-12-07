@@ -1,7 +1,8 @@
 // Native playback shell, authored here. Never reads a rendered external deck.
+import { realpathSync } from "node:fs";
 import { readFile, mkdir, writeFile } from "node:fs/promises";
 import { join, resolve } from "node:path";
-import { pathToFileURL } from "node:url";
+import { fileURLToPath } from "node:url";
 import { createHash } from "node:crypto";
 import { composePerformance, createPerformanceRenderer, performanceContinuity } from "../site/performance.mjs";
 import { buildKeyPoseClip, keyPoseGates } from "../motions/keypose.mjs";
@@ -197,7 +198,7 @@ export async function buildNativeShowcase(output) {
   return manifest;
 }
 
-if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
+if (process.argv[1] && realpathSync(fileURLToPath(import.meta.url)) === realpathSync(resolve(process.argv[1]))) {
   if (process.argv.length !== 3) throw new Error("Use node scripts/release/native-showcase.mjs <fresh-site-output>");
   await buildNativeShowcase(resolve(process.argv[2]));
 }
