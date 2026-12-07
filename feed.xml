@@ -3,13 +3,20 @@
   <id>https://vallahrich.github.io/stickman-mcp/feed.xml</id>
   <title>Stickman MCP Releases</title>
   <subtitle>Deterministic 2D stick-figure Living Motion animation and multi-scene movie engine with a local stdio &amp; Streamable HTTP MCP server.</subtitle>
-  <updated>2026-12-03T18:00:00Z</updated>
+  <updated>2026-12-07T10:30:00Z</updated>
   <link rel="self" type="application/atom+xml" href="https://vallahrich.github.io/stickman-mcp/feed.xml"/>
   <link rel="alternate" type="text/html" href="https://vallahrich.github.io/stickman-mcp/"/>
   <author>
     <name>Stickman MCP Maintainers</name>
     <uri>https://github.com/vallahrich/stickman-mcp</uri>
   </author>
+  <entry>
+    <id>https://github.com/vallahrich/stickman-mcp/releases/tag/v0.5.0</id>
+    <title>Stickman MCP v0.5.0 — 200-Action Human-Naturalized Catalog, 12-Video Biomechanics Loop &amp; Arcade Dark UI</title>
+    <updated>2026-12-07T10:30:00Z</updated>
+    <link rel="alternate" type="text/html" href="https://github.com/vallahrich/stickman-mcp/releases/tag/v0.5.0"/>
+    <summary>Expands the shipping catalog from 106 to 200 deterministic runtime actions (+94 new motions across IT &amp; Engineering, Two-Actor &amp; Social, Presentation, Expressive Emotions, and Narrative/Historical) inside a 70%-smaller compact library, closes a 12-video open-license human biomechanics feedback loop upgrading 96 motions (+21.7 pelvis weight-shift, +7.9 Gestures &amp; emotions naturalism), introduces articulated limbs across all motions and a front-view 2D silhouette IK floor, surfaces category/group/tags on stickman_discover, re-renders the Julius Caesar &amp; Open Source short films with v0.5.0 motions, and launches the Arcade-inspired dark website with a 24fps Studio and 191-motion interactive gallery.</summary>
+  </entry>
   <entry>
     <id>https://github.com/vallahrich/stickman-mcp/releases/tag/v0.4.0</id>
     <title>Stickman MCP v0.4.0 — Living Motion Engine, Streamable HTTP MCP &amp; Zero-Binary Portable Exports</title>
