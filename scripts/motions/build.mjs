@@ -76,9 +76,18 @@ function applyProcessing(frames, processing) {
 async function currentGeneratedClip(id) {
   try {
     const text = await readFile(path.join(repo, "src", "generated", "motion-library.ts"), "utf8");
-    const m = text.match(/GENERATED_MOTION_LIBRARY(?:: any)? = (.*);/s);
+    const m = text.match(/export const GENERATED_MOTION_LIBRARY(?:_DATA)?(?:: any)? = (\{[^\r\n]*\});/);
     if (!m) return null;
-    return JSON.parse(m[1]).clips?.[id] ?? null;
+    const rawLib = JSON.parse(m[1]);
+    const clip = rawLib.clips?.[id];
+    if (!clip) return null;
+    if (!Array.isArray(clip.frames) && typeof clip.frameCount === "number") {
+      const neutral = rawLib.clips?.idle?.frames?.[0];
+      const stub = neutral ? { root: { x: 0, y: neutral.root.y }, angles: neutral.angles, contacts: { l: true, r: true } } : null;
+      const { frameCount, ...rest } = clip;
+      return stub ? { ...rest, frames: Array.from({ length: frameCount }, () => stub) } : clip;
+    }
+    return clip;
   } catch { return null; }
 }
 if (Array.isArray(spec.poseKeys) && spec.poseKeys.length && !baselineIds.has(only)) {

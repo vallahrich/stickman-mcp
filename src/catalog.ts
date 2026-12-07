@@ -6,6 +6,9 @@ export interface ActionDescription {
   action: ActionName;
   label: string;
   summary: string;
+  category: string;
+  group: string;
+  tags: string[];
   kind: "loop" | "oneshot" | "hold";
   travel: "travel" | "in-place";
   prop: string | null;
@@ -42,21 +45,27 @@ const catalogIndexed: CatalogIndexedEntry[] = RUNTIME_ACTION_NAMES.map((action) 
   const kind = meta?.kind ?? "oneshot";
   const travel = meta?.travel ?? "in-place";
   const prop = meta?.prop ?? null;
+  const category = meta?.category ?? "basic";
+  const group = meta?.group ?? "Basic (moving & postures)";
+  const tags = meta?.tags ? [...meta.tags] : [];
   return {
     description: {
       id: `${action}@${legacyVersionedIds.has(action) ? "1.0.0" : "1.1.0"}`,
       action,
       label: meta?.label ?? action,
       summary: meta?.summary ?? `${action} motion clip.`,
+      category,
+      group,
+      tags,
       kind,
       travel,
       prop,
       requiredBinding: binding(action, travel, meta?.aim ?? null, prop),
       reducedMotion: travel === "travel" ? "Shows the actor at the destination." : "Shows the final readable pose."
     },
-    category: meta?.category ?? "basic",
-    group: meta?.group ?? "Basic (moving & postures)",
-    tags: meta?.tags ?? []
+    category,
+    group,
+    tags
   };
 });
 

@@ -153,12 +153,15 @@ const point2DSchema: ObjectSchema = {
 const descriptionSchema: ObjectSchema = {
   type: "object",
   additionalProperties: false,
-  required: ["id", "action", "label", "summary", "kind", "travel", "prop", "requiredBinding", "reducedMotion"],
+  required: ["id", "action", "label", "summary", "category", "group", "tags", "kind", "travel", "prop", "requiredBinding", "reducedMotion"],
   properties: {
     id: { type: "string" },
     action: { type: "string" },
     label: { type: "string" },
     summary: { type: "string" },
+    category: { type: "string" },
+    group: { type: "string" },
+    tags: { type: "array", items: { type: "string" } },
     kind: { type: "string" },
     travel: { type: "string" },
     prop: { oneOf: [{ type: "string" }, { type: "null" }] },

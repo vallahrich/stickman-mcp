@@ -107,7 +107,7 @@ export async function audit(root, version) {
   const fixtureOrigins = [];
   for (const path of ["src/motion-clips.ts", "src/generated/motion-library.ts"]) {
     const text = (await readAllowed(root, path)).toString();
-    const literal = text.match(/export const (?:MOTION_CLIP_LIBRARY|GENERATED_MOTION_LIBRARY)(?::[^=]+)? = (\{[^\r\n]*\})(?: as MotionClipLibrary)?;/);
+    const literal = text.match(/export const (?:MOTION_CLIP_LIBRARY|GENERATED_MOTION_LIBRARY(?:_DATA)?)(?::[^=]+)? = (\{[^\r\n]*\})(?: as MotionClipLibrary)?;/);
     if (!literal) throw new Error(`Cannot inspect embedded provenance: ${path}`);
     for (const [id, clip] of Object.entries(JSON.parse(literal[1]).clips)) {
       const origin = motionOrigin({ id, source: { dataset: "CMU", ...clip.source } }, path);

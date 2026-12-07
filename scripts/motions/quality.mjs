@@ -15,9 +15,23 @@ const ALIASES = {
 };
 
 const text = await readFile(path.join(repo, "src", "generated", "motion-library.ts"), "utf8");
-const match = text.match(/GENERATED_MOTION_LIBRARY(?:: any)? = (.*);/s);
+const match = text.match(/export const GENERATED_MOTION_LIBRARY(?:_DATA)?(?:: any)? = (\{[^\r\n]*\});/);
 if (!match) throw new Error("Generated library not found; run npm run motions:assemble first.");
-const lib = JSON.parse(match[1]);
+const rawLib = JSON.parse(match[1]);
+const neutralBase = rawLib.clips?.idle?.frames?.[0];
+const neutralStub = neutralBase ? { root: { x: 0, y: neutralBase.root.y }, angles: neutralBase.angles, contacts: { l: true, r: true } } : null;
+const lib = {
+  ...rawLib,
+  clips: Object.fromEntries(
+    Object.entries(rawLib.clips ?? {}).map(([id, clip]) => {
+      if (!Array.isArray(clip.frames) && typeof clip.frameCount === "number" && neutralStub) {
+        const { frameCount, ...rest } = clip;
+        return [id, { ...rest, frames: Array.from({ length: frameCount }, () => neutralStub) }];
+      }
+      return [id, clip];
+    })
+  )
+};
 
 const baselinesRaw = JSON.parse(await readFile(path.join(repo, "motions", "baselines.json"), "utf8"));
 const baselineClips = baselinesRaw.clips ?? baselinesRaw;
