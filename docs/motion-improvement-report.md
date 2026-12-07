@@ -14,60 +14,60 @@ Generated automatically by `scripts/motions/improve-all.mjs` against our quality
 
 | Metric (All 200 Runtime Actions) | Before | After | Delta |
 | --- | ---: | ---: | ---: |
-| **Overall Human Naturalism (0–100)** | 71 | **76.6** | **+5.6** |
-| Kinetic-Chain Overlap (`chainScore`) | 73.5 | **75.5** | **+2.0** |
-| Pelvis Weight-Shift (`bobScore`) | 48.1 | **69.8** | **+21.7** |
-| Free-Arm Counter-Balance (`freeScore`) | 81.4 | **83.7** | **+2.3** |
-| Velocity Smoothness (`bellScore`) | 77.4 | **77.6** | **+0.2** |
-| Motions with Real Kinetic-Chain Lag | 114 / 200 | **121 / 200** | **+7** |
-| Motions Scoring Below 70 | 84 | **73** | **-11** |
+| **Overall Human Naturalism (0–100)** | 69.4 | **76.4** | **+7.0** |
+| Kinetic-Chain Overlap (`chainScore`) | 48.8 | **66.5** | **+17.7** |
+| Pelvis Weight-Shift (`bobScore`) | 85.2 | **85.1** | **+-0.1** |
+| Free-Arm Counter-Balance (`freeScore`) | 81.9 | **84.1** | **+2.2** |
+| Velocity Smoothness (`bellScore`) | 75.8 | **76.9** | **+1.1** |
+| Motions with Real Kinetic-Chain Lag | 29 / 200 | **91 / 200** | **+62** |
+| Motions Scoring Below 70 | 97 | **79** | **-18** |
 
 ## 3. Category Breakdown (Including Gestures & Emotions)
 
 | Category | Count | Before | After | Delta | Motions < 70 |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| `basic` | 28 | 62.3 | **63** | **+0.7** | 18 |
-| `gestures` | 57 | 74.3 | **82.2** | **+7.9** | 13 |
-| `it` | 29 | 73.6 | **80** | **+6.4** | 7 |
-| `presentation` | 38 | 71.9 | **79.6** | **+7.7** | 11 |
-| `sport` | 19 | 65.8 | **66.9** | **+1.1** | 13 |
-| `work` | 29 | 72.3 | **77.4** | **+5.1** | 11 |
+| `basic` | 28 | 65.3 | **66** | **+0.7** | 18 |
+| `gestures` | 57 | 69.7 | **78.3** | **+8.6** | 22 |
+| `it` | 29 | 72.4 | **84.2** | **+11.8** | 7 |
+| `presentation` | 38 | 71.9 | **77.1** | **+5.2** | 10 |
+| `sport` | 19 | 66.5 | **67.4** | **+0.9** | 12 |
+| `work` | 29 | 68.7 | **79.4** | **+10.7** | 10 |
 
-## 4. Top Motion Improvements (96 Specs Upgraded, 0 Gate Regressions)
+## 4. Top Motion Improvements (75 Specs Upgraded, 0 Gate Regressions)
 
 | Motion | Category | Before | After | Gain | Mode |
 | --- | --- | ---: | ---: | ---: | --- |
-| `hand-over` | `gestures` | 48.2 | **96.4** | **+48.2** | full-human-feedback |
-| `reveal` | `gestures` | 59 | **96.2** | **+37.2** | full-human-feedback |
-| `scratch-head` | `gestures` | 58.2 | **89.9** | **+31.7** | full-human-feedback |
-| `point-up-left` | `presentation` | 63.5 | **90.9** | **+27.4** | bob+free-polish |
-| `head-shake` | `gestures` | 27.1 | **53.4** | **+26.3** | full-human-feedback-0.75 |
-| `arms-crossed` | `gestures` | 57.9 | **81.7** | **+23.8** | full-human-feedback |
-| `count-123` | `presentation` | 67.3 | **89.8** | **+22.5** | bob+free-polish |
-| `log-tail` | `it` | 74.2 | **96.1** | **+21.9** | bob+free-polish |
-| `sad-slump` | `gestures` | 70.8 | **92.7** | **+21.9** | full-human-feedback |
-| `swipe-next` | `gestures` | 75.8 | **97.5** | **+21.7** | chain+bob-0.6 |
-| `punch` | `gestures` | 67.6 | **87.2** | **+19.6** | full-human-feedback-0.75 |
-| `step-up` | `gestures` | 63.7 | **82.9** | **+19.2** | full-human-feedback |
-| `tap-element` | `gestures` | 54.4 | **72.6** | **+18.2** | full-human-feedback-0.75 |
-| `hammer-build` | `work` | 76.4 | **94.4** | **+18** | bob+free-polish |
-| `nervous-fidget` | `gestures` | 78.2 | **95.1** | **+16.9** | bob-polish |
-| `zoom-chart` | `it` | 81 | **97.9** | **+16.9** | bob+free-polish |
-| `confused-tilt` | `gestures` | 75 | **90.8** | **+15.8** | bob+free-polish |
-| `eyeroll-shrug` | `gestures` | 77.2 | **92.4** | **+15.2** | bob+free-polish |
-| `proud-chest` | `gestures` | 70.7 | **85.4** | **+14.7** | bob+free-polish |
-| `stretch-yawn` | `gestures` | 79 | **93.2** | **+14.2** | bob+free-polish |
-| `write-scroll` | `work` | 82.4 | **96.4** | **+14** | bob+free-polish |
-| `calm-breathe` | `gestures` | 76.6 | **90.4** | **+13.8** | bob+free-polish |
-| `note-take-standing` | `presentation` | 83.2 | **97** | **+13.8** | bob+free-polish |
-| `reveal-curtain` | `presentation` | 79.7 | **93.3** | **+13.6** | bob+free-polish |
-| `compare-balance` | `presentation` | 80.3 | **93.7** | **+13.4** | bob+free-polish |
+| `drink-cup` | `work` | 61.9 | **94** | **+32.1** | full-human-feedback |
+| `salute` | `gestures` | 65.3 | **97.3** | **+32** | full-human-feedback |
+| `hand-over` | `gestures` | 64.2 | **95.5** | **+31.3** | full-human-feedback |
+| `server-restart` | `it` | 64.8 | **94.8** | **+30** | full-human-feedback |
+| `shoulder-tap` | `gestures` | 68.8 | **96.8** | **+28** | full-human-feedback |
+| `knock-door` | `work` | 69.9 | **97.6** | **+27.7** | full-human-feedback |
+| `flip-chart` | `presentation` | 69.4 | **96.7** | **+27.3** | full-human-feedback |
+| `ring-bell` | `work` | 71.9 | **98.1** | **+26.2** | full-human-feedback |
+| `laser-pointer` | `presentation` | 73 | **98.8** | **+25.8** | full-human-feedback |
+| `connect-nodes` | `it` | 72 | **97.1** | **+25.1** | full-human-feedback-0.75 |
+| `point-partner` | `gestures` | 69.6 | **94.7** | **+25.1** | full-human-feedback |
+| `interview-sit` | `gestures` | 57.6 | **82.4** | **+24.8** | full-human-feedback |
+| `monitor-wall` | `it` | 73.1 | **97.8** | **+24.7** | full-human-feedback |
+| `toast` | `gestures` | 70.4 | **94.7** | **+24.3** | full-human-feedback |
+| `reveal` | `gestures` | 72.2 | **96.4** | **+24.2** | full-human-feedback-0.75 |
+| `exhausted-lean` | `gestures` | 66.2 | **89.8** | **+23.6** | full-human-feedback |
+| `lock-shield` | `it` | 68.2 | **91.6** | **+23.4** | full-human-feedback |
+| `coffee-sip` | `gestures` | 72.2 | **95.4** | **+23.2** | full-human-feedback |
+| `fist-bump` | `gestures` | 72.4 | **95.6** | **+23.2** | full-human-feedback-0.75 |
+| `pass-clipboard` | `gestures` | 72.2 | **95.2** | **+23** | full-human-feedback |
+| `raise-flag` | `work` | 72.8 | **95.6** | **+22.8** | full-human-feedback |
+| `introduce-partner` | `gestures` | 73.1 | **95.8** | **+22.7** | full-human-feedback-0.75 |
+| `high-five` | `gestures` | 76.1 | **98.7** | **+22.6** | full-human-feedback |
+| `pass-baton` | `gestures` | 73.4 | **95.8** | **+22.4** | full-human-feedback |
+| `underline-board` | `presentation` | 74.6 | **97** | **+22.4** | full-human-feedback-0.75 |
 
 ## 5. Protected Motions (Preserved Verbatim for Precision Contacts / Baselines)
 
 - **Immutable mocap baselines & static holds (7):** `walk`, `run`, `jump`, `stop`, `point`, `idle`, `static-pose`, `hold-pose`.
 - **Precision prop-contact / elevated / travel specs (66):** kept exact so millimeter hand-to-prop locks (pen nib, tablet bezel, cable socket, server rails, door occlusion, stairs/ladders) never drift.
-- **Already optimal / no strict score gain (34):** retained unchanged when candidate did not strictly improve naturalism + pass all gates.
+- **Already optimal / no strict score gain (55):** retained unchanged when candidate did not strictly improve naturalism + pass all gates.
 
 ## 6. How to Re-Run This Automation
 

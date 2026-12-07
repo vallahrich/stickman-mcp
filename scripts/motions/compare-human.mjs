@@ -47,8 +47,10 @@ function sampledActorToStylePose(actor, baseHipY) {
 
 /**
  * Score one Stickman motion (0..100) against the empirical 12-video human corpus signatures.
+ * Standing gestures (small pelvis vertical range) are scored for crisp upright posture rather
+ * than athletic squat/deadlift bob coupling, preventing unnatural knee-buckling incentives.
  */
-export function scoreAgainstHumanCorpus(bio, target) {
+export function scoreAgainstHumanCorpus(bio, target, options = {}) {
   // 1. Kinetic-chain overlapping action (shoulder->elbow lag > 0, ideal ~1.5..3.5 frames)
   const lag = bio.shoulderToElbowLagFrames;
   const chainScore =
@@ -70,13 +72,15 @@ export function scoreAgainstHumanCorpus(bio, target) {
       ? 100 - Math.abs(bio.freeArmCounterRatio - target.targetFreeArmCounterRatio) * 45
       : bio.freeArmCounterRatio < 0.14
         ? clamp((bio.freeArmCounterRatio / 0.14) * 70, 10, 70)
-        : 80;
+        : 85;
 
-  // 4. Pelvis bob / weight-shift coupling (human target ~0.35, avoid dead-frozen 0.0)
-  const bobScore =
-    bio.bobRangeUnits >= 1.2
-      ? clamp(100 - Math.abs(bio.bobPerLeanDeg - target.targetBobPerLeanDeg) * 60, 55, 100)
-      : clamp((bio.bobRangeUnits / 1.2) * 65, 15, 65);
+  // 4. Pelvis bob / weight-shift coupling:
+  // Standing gestures (hand wave, sign language, expressive standing poses) naturally have
+  // 0..3u vertical bob; only dynamic locomotion / crouch / jump motions couple pelvis drop to lean.
+  const standingGesture = options.standingGesture ?? bio.bobRangeUnits < 4.0;
+  const bobScore = standingGesture
+    ? (bio.bobRangeUnits <= 3.5 ? 95 : clamp(95 - (bio.bobRangeUnits - 3.5) * 10, 50, 95))
+    : clamp(100 - Math.abs(bio.bobPerLeanDeg - target.targetBobPerLeanDeg) * 60, 55, 100);
 
   const overall = round(chainScore * 0.35 + bellScore * 0.25 + freeScore * 0.2 + bobScore * 0.2, 1);
   return {

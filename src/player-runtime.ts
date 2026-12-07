@@ -1212,7 +1212,7 @@ export const COMPACT_CLIENT_RENDERER_JS = [
   `tD=hF?fac:tdx,dir=A(tD)>.1*sc?tD:(lkX+rkX)/2-hx,ds=dir<0?-1:1,nr=dir<0?"l":"r",fv=hF&&A(fac)<.3,fA=act==="point"?"r":nr,`,
   `ord=fv?["ll","rl","t","la","ra"]:[(fA==="l"?"r":"l")+"a",(nr==="l"?"r":"l")+"l","t",nr+"l",fA+"a"],`,
   `tlf=tdx*ds/tL,hl=(hdx-nx)*ds/MX(1,hr),cr=cl(1-((laY+raY)/2-hy)/(48*sc),0,1);`,
-  `let sb=FC.has(act)?-MN(.11,MX(.045,.055+MX(0,tlf)*.09+cr*.05+MX(0,hl)*.015)):OC.has(act)?MN(.095,MX(.035,.045+MX(0,-tlf)*.08+MX(0,-hl)*.015)):tlf>=0?-MN(.08,MX(.018,.018+tlf*.12+cr*.03)):MN(.07,MX(.018,.018-tlf*.12));if(fv)sb*=.55;`,
+  `let sb=FC.has(act)?-MN(.085,MX(.03,.035+MX(0,tlf)*.075+cr*.04)):OC.has(act)?MN(.07,MX(.02,.025+MX(0,-tlf)*.065)):tlf>=0?-MN(.035,MX(.006,tlf*.06)):MN(.035,MX(.006,-tlf*.06));if(fv)sb*=.55;`,
   `const td="M"+f(hx)+" "+f(hy)+"Q"+f((hx+nx)/2-tdy/tL*ds*tL*sb)+" "+f((hy+ny)/2+tdx/tL*ds*tL*sb)+" "+f(nx)+" "+f(ny),`,
   `L={la:P0+lm(lsX,lsY,leX,leY,lwX,lwY,sc,ar)+P1,ra:P0+lm(rsX,rsY,reX,reY,rwX,rwY,sc,ar)+P1,ll:P0+lm(lhX,lhY,lkX,lkY,laX,laY,sc,ar)+P1+P0+ft(lkX,lkY,laX,laY,ac.gy,sc)+P1,rl:P0+lm(rhX,rhY,rkX,rkY,raX,raY,sc,ar)+P1+P0+ft(rkX,rkY,raX,raY,ac.gy,sc)+P1},`,
   `col=xe(ac.c),accC=xe(ac.ac),af=A(fac),fds=fac<0?-1:1,gvx=gx!==null?gx:fds,gvy=gyG!==null?gyG:0,er=MX(.85,hr*.105),mo=MX(.5,hr*.56),`,

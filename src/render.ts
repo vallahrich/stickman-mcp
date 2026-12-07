@@ -149,18 +149,18 @@ export function frameGeometry(frame: SampledFrame) {
   let spineBendRatio: number;
   if (forwardCurveActions.has(frame.action)) {
     spineBendRatio = -Math.min(
-      0.11,
-      Math.max(0.045, 0.055 + Math.max(0, torsoLeanForward) * 0.09 + crouchRatio * 0.05 + Math.max(0, headLead) * 0.015)
+      0.085,
+      Math.max(0.03, 0.035 + Math.max(0, torsoLeanForward) * 0.075 + crouchRatio * 0.04)
     );
   } else if (openChestActions.has(frame.action)) {
     spineBendRatio = Math.min(
-      0.095,
-      Math.max(0.035, 0.045 + Math.max(0, -torsoLeanForward) * 0.08 + Math.max(0, -headLead) * 0.015)
+      0.085,
+      Math.max(0.036, 0.04 + Math.max(0, -torsoLeanForward) * 0.085)
     );
   } else if (torsoLeanForward >= 0) {
-    spineBendRatio = -Math.min(0.08, Math.max(0.018, 0.018 + torsoLeanForward * 0.12 + crouchRatio * 0.03));
+    spineBendRatio = -Math.min(0.035, Math.max(0.006, torsoLeanForward * 0.06));
   } else {
-    spineBendRatio = Math.min(0.07, Math.max(0.018, 0.018 + (-torsoLeanForward) * 0.12));
+    spineBendRatio = Math.min(0.035, Math.max(0.006, (-torsoLeanForward) * 0.06));
   }
   if (frontView) {
     spineBendRatio *= 0.55;

@@ -112,25 +112,13 @@ export function naturalizeSpecFromHuman(spec, empirical, intensity = 1.0) {
       rShoulder = clamp(pNow.rArm.shoulder - activeDelta * 0.16 * intensity * env, -42, 145);
     }
 
-    // Coupled human weight-shift cushioning (soft knee flexion produces a genuine 1.2-2.6u pelvis dip
-    // when both feet are grounded and the torso leans or arms drive strongly).
-    let bob = pNow.bob;
-    let rKnee = pNow.rLeg.knee;
-    let lKnee = pNow.lLeg.knee;
-    let rHip = pNow.rLeg.hip;
-    let lHip = pNow.lLeg.hip;
-    const leanDelta = Math.abs(lean - baseLean);
-    const armDrive = Math.max(Math.abs(rShoulder - baseRSh), Math.abs(lShoulder - baseLSh));
-    const engagement = Math.max(leanDelta, armDrive * 0.12);
-    if (pNow.anchor === "both" && bob > -2.5 && bob < 0.8 && engagement > 2.5) {
-      const targetDip = clamp(engagement * bobRate * 1.45 * env, 0, 3.2);
-      const kneeAdd = clamp(targetDip * 5.2, 0, 14);
-      bob = pNow.bob - targetDip;
-      rKnee = clamp(pNow.rLeg.knee + kneeAdd, 8, 130);
-      lKnee = clamp(pNow.lLeg.knee + kneeAdd, 8, 130);
-      rHip = clamp(pNow.rLeg.hip + kneeAdd * 0.45, -60, 100);
-      lHip = clamp(pNow.lLeg.hip + kneeAdd * 0.3, -60, 100);
-    }
+    // Keep standing legs tall and natural on standing gestures — never buckle knees into a squat
+    // just because the torso leans slightly or arms move. Only preserve authored crouch/bob poses.
+    const bob = pNow.bob;
+    const rKnee = pNow.rLeg.knee;
+    const lKnee = pNow.lLeg.knee;
+    const rHip = pNow.rLeg.hip;
+    const lHip = pNow.lLeg.hip;
 
     return {
       frame: frameIdx,

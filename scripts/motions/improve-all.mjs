@@ -166,6 +166,9 @@ function interpolateRichPose(poseKeys, frameFloat) {
 export function improveSpecFromHumanCorpus(spec, empirical, { intensity = 1.0, boostBob = true, boostFreeArm = true, boostChain = true } = {}) {
   const keys = spec.poseKeys;
   if (!Array.isArray(keys) || keys.length < 3) return spec;
+  // Preserve true-2D frontal-plane spread/elbowSpread silhouettes without injecting depth-axis shoulder/elbow angles.
+  const hasFrontalSpread = keys.some((k) => k.pose.rArm?.spread != null || k.pose.lArm?.spread != null);
+  if (hasFrontalSpread) return spec;
   const n = spec.frames;
   const hasRHand = keys.some((k) => k.pose.rHand && (k.pose.rHandW ?? 1) > 0);
   const hasLHand = keys.some((k) => k.pose.lHand && (k.pose.lHandW ?? 1) > 0);
@@ -235,25 +238,12 @@ export function improveSpecFromHumanCorpus(spec, empirical, { intensity = 1.0, b
       lElbow = clamp(lElbow + 5 * lagPulse, 12, 140);
     }
 
-    let bob = pNow.bob;
-    let rKnee = pNow.rLeg.knee;
-    let lKnee = pNow.lLeg.knee;
-    let rHip = pNow.rLeg.hip;
-    let lHip = pNow.lLeg.hip;
-    if (boostBob && pNow.anchor === "both" && !hasFacingTurn && pNow.dy == null && bob > -2.5 && bob < 1.0) {
-      const leanDelta = Math.abs(lean - baseLean);
-      const armDrive = Math.max(Math.abs(rShoulder - baseRSh), Math.abs(lShoulder - baseLSh));
-      const engagement = Math.max(leanDelta, armDrive * 0.16, bothArmsStill ? 5 * Math.sin(Math.PI * uClip) : 0);
-      if (engagement > 2) {
-        const targetDip = clamp(engagement * bobRate * 1.5 * env, 0, 3.6);
-        const kneeAdd = clamp(targetDip * 6.5, 0, 18);
-        bob = pNow.bob - targetDip;
-        rKnee = clamp(pNow.rLeg.knee + kneeAdd, 8, 130);
-        lKnee = clamp(pNow.lLeg.knee + kneeAdd, 8, 130);
-        rHip = clamp(pNow.rLeg.hip + kneeAdd * 0.5, -60, 100);
-        lHip = clamp(pNow.lLeg.hip + kneeAdd * 0.35, -60, 100);
-      }
-    }
+    // Preserve tall natural standing legs — never buckle knees on standing gestures.
+    const bob = pNow.bob;
+    const rKnee = pNow.rLeg.knee;
+    const lKnee = pNow.lLeg.knee;
+    const rHip = pNow.rLeg.hip;
+    const lHip = pNow.lLeg.hip;
 
     const poseOut = {
       anchor: pNow.anchor,

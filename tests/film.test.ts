@@ -144,7 +144,7 @@ describe("film recipes", () => {
   });
   it("returns mechanically qualified assets and the strict schema", async () => {
     const assets = await listFilmAssets();
-    expect(assets).toMatchObject({ kits: ["legionary", "standard", "dagger"], fps: 30, continuityLimit: 14, joinCount: 9409,
+    expect(assets).toMatchObject({ kits: ["legionary", "standard", "dagger"], fps: 30, continuityLimit: 14, joinCount: 36481,
       recipeSchema: { additionalProperties: false } });
     expect(assets.motions).toEqual(expect.arrayContaining([{ id: "nod", frames: 36, kind: "oneshot" }]));
     expect(assets.places).toContain("office");
