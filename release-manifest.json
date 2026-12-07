@@ -7,13 +7,13 @@
   "files": [
     {
       "path": "capabilities.json",
-      "bytes": 3908,
-      "sha256": "e4873886dcedcdd8a37c633865624c1828ae6520b21e962f0d911b5a50b5567d"
+      "bytes": 5755,
+      "sha256": "aa3f3833dc52874d22dbbf9a312458c16fd9da065fba5cac2a4f0abdd61e1ff6"
     },
     {
       "path": "catalogue.json",
-      "bytes": 82509,
-      "sha256": "b4cb82d063c92a5ccb8f34d956b6c51e7b3768c5c46564d44905777dd1e238c8"
+      "bytes": 84356,
+      "sha256": "cbf037fc0354f660527a9a97a856240345072edf08ec10db9d4898fc42b85c66"
     },
     {
       "path": "connection-guide.md",
@@ -32,8 +32,8 @@
     },
     {
       "path": "index.html",
-      "bytes": 3464806,
-      "sha256": "f0bbd113e303eeaa7602640fa2f3ff676d0893e5ac030bdf5936122c5a1e6ec8"
+      "bytes": 3466203,
+      "sha256": "e0b464aa932e12536c49dbaaede853da31eba8787f6848a73d51d5efa4ce033c"
     },
     {
       "path": "LICENSE",
@@ -43,12 +43,12 @@
     {
       "path": "llms-full.txt",
       "bytes": 19774,
-      "sha256": "d776b701a93936c52725b89420d52655268d176ec3a07f4c55e1144a195a950f"
+      "sha256": "f67e83ef4a9c764bdfa3dbec627ebe015a59e8181e0f85c2e26ae949fcc4cfab"
     },
     {
       "path": "llms.txt",
       "bytes": 5716,
-      "sha256": "57def87f06c48f66bbfae91978ba4bc2cd9f670570ecce4882554c29b0391a66"
+      "sha256": "971df48798a661c75322ab15d6b6fda7e2738aefb1ee1ca3513c6a56799235a6"
     },
     {
       "path": "motions/arms-crossed.html",
@@ -562,8 +562,8 @@
     },
     {
       "path": "og-card.png",
-      "bytes": 61111,
-      "sha256": "fce681cabdf575584edfb74f3363203fd8cdb72b3edd28e6fcf05943c48186f4"
+      "bytes": 61161,
+      "sha256": "0b7bb0fafc06e2728c0ca39d71631abf8038c2a113bd6b6cd1874786caaf7817"
     },
     {
       "path": "posters/arms-crossed.svg",
@@ -1657,8 +1657,8 @@
     },
     {
       "path": "stories/cloud-journey.motion.html",
-      "bytes": 3603817,
-      "sha256": "7202a26eb8fa4ef0d316933178516039b6bba02af89c00313ba343f2003aaf8d"
+      "bytes": 282750,
+      "sha256": "f17210ab54bade36a66598137605337bed77fa582d3b10600a6ad2aa3af91a61"
     },
     {
       "path": "stories/cloud-journey.svg",
@@ -1682,8 +1682,8 @@
     },
     {
       "path": "stories/deployment-rollout.motion.html",
-      "bytes": 3604623,
-      "sha256": "4454452fd2d5d80eeeec28f0be1dcf4bdfc96edee457f62fbe599239f1946806"
+      "bytes": 322071,
+      "sha256": "04256d61618ac09f4d5284c2a1674013e71bab9a63cbc31e2a65a00ebbfe7053"
     },
     {
       "path": "stories/deployment-rollout.svg",
@@ -1707,8 +1707,8 @@
     },
     {
       "path": "stories/incident-resolution.motion.html",
-      "bytes": 3603816,
-      "sha256": "8c0242134980a42548b7057e360ea0e83e220d4505de877dc7ed1eaf26ba62c8"
+      "bytes": 282749,
+      "sha256": "df32a8b6c75992e47a3fe888afe7beb8df291e171be4a7b30e8512d00ae2c118"
     },
     {
       "path": "stories/incident-resolution.svg",

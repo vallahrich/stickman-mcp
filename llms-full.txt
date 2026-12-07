@@ -5,7 +5,7 @@
 - **Live site:** https://vallahrich.github.io/stickman-mcp/
 - **Repository:** https://github.com/vallahrich/stickman-mcp
 - **Release:** https://github.com/vallahrich/stickman-mcp/releases/tag/v0.4.0
-- **Runtime catalog:** 106 deterministic actions, 55 geometric vector props/add-ons, 3 strict JSON contracts (`stickman.animation/v1`, `stickman.animation/v2`, `stickman.movie/v1`).
+- **Runtime catalog:** 200 deterministic actions, 55 geometric vector props/add-ons, 3 strict JSON contracts (`stickman.animation/v1`, `stickman.animation/v2`, `stickman.movie/v1`).
 
 ## What Stickman MCP Solves
 
