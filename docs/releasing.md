@@ -445,4 +445,28 @@ Verified with `npm run build`, `npm run typecheck`, `npm run design:check` (`val
 install/MCP/CLI tests in `tests/release.test.ts` via
 `STICKMAN_CANDIDATE_TARBALL=.release-local/0.5.1/vallahrich-stickman-mcp-0.5.1.tgz`.
 
+## Verified release: 0.5.2 (2026-12-07)
+
+Prepared and verified in `.release-local/0.5.2/`:
+
+| Artifact | Bytes | SHA-256 |
+| --- | ---: | --- |
+| `vallahrich-stickman-mcp-0.5.2.tgz` | 969,106 | `98048da9f0071bb6a1214850ae2d0133210974887de71ab5e0cb7f51f374a37d` |
+| `stickman-source-0.5.2.zip` | 9,005,301 | `d0a7c11b3eeedeb6e1e83e5d5dd9c3da56c5ba0304feeaf791d1cef90dfe25ab` |
+| `stickman-site-0.5.2.zip` | 75,385,855 | `1c3697517cb80c303200bb9d0860ea90596890ab41cd3720febfa13588383aa9` |
+| `provenance.json` | 134,542 | `c9e6c10c351148bac70edd32c4074473b432418e918aee4d8941ef63f426493c` |
+| `showcase/open-source.mp4` (dark-native v0.5.2 render, 1,775 frames) | 1,681,750 | `4e16cdd0e0644174569e0e731459c28212c5c35cc2e12163b6113f915696887e` |
+| `showcase/julius-caesar.mp4` (dark-native v0.5.2 render, 1,795 frames) | 4,666,151 | `d3eafa3e6dcb19bc1dbec642ad6e838bd62d0e6aad835e8aed68e385de1dc341` |
+
+Verified with `npm run build`, `npm run typecheck`, `npm run design:check` (`valid: true`),
+`npm run release:check` (`ready: true`), full Vitest suite (**55 files / 712 tests passed**),
+`node scripts/release/verify-candidate.mjs .release-local/0.5.2`
+(`archiveChecksums: "passed"`, `siteFiles: 624`, `motions: 191`, `runtimeIds: 200`,
+`nativePresentation: true`, `keyboardPreview: true`, `mobile: true`,
+`noExternalRequests: true`, `errors: []`, `failed: []`), live Chromium Studio telemetry
+(`0` camera jitter reversals across all 4 Interactive scenes), and all 6 outside-checkout
+install/MCP/CLI tests in `tests/release.test.ts` via
+`STICKMAN_CANDIDATE_TARBALL=.release-local/0.5.2/vallahrich-stickman-mcp-0.5.2.tgz`.
+
+
 

@@ -6,7 +6,7 @@ authors:
   - name: "Stickman MCP Contributors"
     alias: "vallahrich"
     website: "https://github.com/vallahrich/stickman-mcp"
-version: "0.5.1"
+version: "0.5.2"
 date-released: "2026-12-07"
 repository-code: "https://github.com/vallahrich/stickman-mcp"
 url: "https://vallahrich.github.io/stickman-mcp/"

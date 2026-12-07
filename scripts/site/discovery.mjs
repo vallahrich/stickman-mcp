@@ -63,6 +63,13 @@ export const MCP_PROMPTS = Object.freeze([
 
 const RELEASE_HISTORY = Object.freeze([
   {
+    version: "0.5.2",
+    updated: "2026-12-07T13:25:00Z",
+    title: "Stickman MCP v0.5.2 — Sub-Pixel Camera Zoom, Ground-Anchored Auto-Director & Smooth Contact Transitions",
+    summary:
+      "Eliminates full-screen camera zoom quantization shake in the compact SVG player runtime (upgrading camera transforms to 0.0001 zoom / 0.01px pan precision for 0 jitter reversals across all scenes), anchors auto-director vertical framing to the actor's ground plane with calmer glide windows, smoothly glides opposite-pole knees during contact-matched transitions with exact thigh/shin lengths, adds 0.1px sub-pixel joint encoding and smooth front-view limb-root interpolation, removes duplicate outer ground lines in the live Studio, and syncs all Interactive scenes to 30fps."
+  },
+  {
     version: "0.5.1",
     updated: "2026-12-07T12:05:00Z",
     title: "Stickman MCP v0.5.1 — Frontal-Plane Silhouettes, Phone Call & Motion Polish, Dark-Native Films & Lean Site",

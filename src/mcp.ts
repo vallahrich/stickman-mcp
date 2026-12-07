@@ -99,7 +99,7 @@ import { filmRecipeSchema } from "./film-schema.js";
 import { composeFilmRecipe, renderFilmRecipe, listFilmAssets, checkFilmJoin } from "./film.js";
 import { authorMotionDraft, previewMotionStrip } from "./motion-authoring.js";
 
-export const MCP_SERVER_VERSION = "0.5.1";
+export const MCP_SERVER_VERSION = "0.5.2";
 
 export interface McpServerOptions {
   outputRoot: string;
