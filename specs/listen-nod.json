@@ -15,7 +15,7 @@
   },
   "kind": "oneshot",
   "travel": "in-place",
-  "view": "side",
+  "view": "front",
   "expect": {
     "pose": "readable-human-key-poses",
     "contacts": [
@@ -58,718 +58,283 @@
       "frame": 0,
       "pose": {
         "anchor": "both",
-        "lean": 2,
-        "neck": -1,
+        "lean": 0,
+        "neck": 0,
         "bob": 0,
         "dx": 0,
-        "facing": 1,
+        "facing": 0,
         "rLeg": {
           "hip": 5,
-          "knee": 13
+          "knee": 12
         },
         "lLeg": {
-          "hip": -8,
-          "knee": 14
+          "hip": -5,
+          "knee": 12
         },
         "rFoot": {
-          "x": 6,
+          "x": 5,
           "y": 0
         },
         "lFoot": {
-          "x": -8,
+          "x": -7,
           "y": 0
         },
         "rArm": {
-          "shoulder": -8,
-          "elbow": 32
+          "shoulder": 0,
+          "elbow": 0,
+          "spread": 14,
+          "elbowSpread": -2
         },
         "lArm": {
-          "shoulder": 6,
-          "elbow": 28
+          "shoulder": 0,
+          "elbow": 0,
+          "spread": 14,
+          "elbowSpread": -2
         }
       },
       "ease": "inOut"
     },
     {
-      "frame": 9,
-      "ease": "inOut",
+      "frame": 20,
       "pose": {
         "anchor": "both",
-        "lean": 3.8,
-        "neck": 1.2,
+        "lean": 0,
+        "neck": 10,
         "bob": 0,
         "dx": 0,
-        "facing": 1,
+        "facing": 0,
         "rLeg": {
           "hip": 5,
-          "knee": 13
+          "knee": 12
         },
         "lLeg": {
-          "hip": -8,
-          "knee": 14
+          "hip": -5,
+          "knee": 12
         },
         "rFoot": {
-          "x": 6,
+          "x": 5,
           "y": 0
         },
         "lFoot": {
-          "x": -8,
+          "x": -7,
           "y": 0
         },
         "rArm": {
-          "shoulder": 12.3,
-          "elbow": 52.3
+          "shoulder": 0,
+          "elbow": 0,
+          "spread": 58,
+          "elbowSpread": 138
         },
         "lArm": {
-          "shoulder": 16.1,
-          "elbow": 48.3
-        }
-      }
-    },
-    {
-      "frame": 12,
-      "ease": "inOut",
-      "pose": {
-        "anchor": "both",
-        "lean": 4,
-        "neck": 1.9,
-        "bob": 0,
-        "dx": 0,
-        "facing": 1,
-        "rLeg": {
-          "hip": 5,
-          "knee": 13
+          "shoulder": 0,
+          "elbow": 0,
+          "spread": 36,
+          "elbowSpread": -88
         },
-        "lLeg": {
-          "hip": -8,
-          "knee": 14
-        },
-        "rFoot": {
-          "x": 6,
-          "y": 0
-        },
-        "lFoot": {
-          "x": -8,
-          "y": 0
-        },
-        "rArm": {
-          "shoulder": 16,
-          "elbow": 63.6
-        },
-        "lArm": {
-          "shoulder": 18,
-          "elbow": 59.6
-        }
-      }
-    },
-    {
-      "frame": 15,
-      "ease": "inOut",
-      "pose": {
-        "anchor": "both",
-        "lean": 4.4,
-        "neck": 3.1,
-        "bob": 0,
-        "dx": 0,
-        "facing": 1,
-        "rLeg": {
-          "hip": 5,
-          "knee": 13
-        },
-        "lLeg": {
-          "hip": -8,
-          "knee": 14
-        },
-        "rFoot": {
-          "x": 6,
-          "y": 0
-        },
-        "lFoot": {
-          "x": -8,
-          "y": 0
-        },
-        "rArm": {
-          "shoulder": 16.4,
-          "elbow": 68.1
-        },
-        "lArm": {
-          "shoulder": 18,
-          "elbow": 64
-        }
-      }
-    },
-    {
-      "frame": 19,
-      "ease": "inOut",
-      "pose": {
-        "anchor": "both",
-        "lean": 4.9,
-        "neck": 9.4,
-        "bob": 0,
-        "dx": 0,
-        "facing": 1,
-        "rLeg": {
-          "hip": 5,
-          "knee": 13
-        },
-        "lLeg": {
-          "hip": -8,
-          "knee": 14
-        },
-        "rFoot": {
-          "x": 6,
-          "y": 0
-        },
-        "lFoot": {
-          "x": -8,
-          "y": 0
-        },
-        "rArm": {
-          "shoulder": 17.6,
-          "elbow": 68.9
-        },
-        "lArm": {
-          "shoulder": 18,
-          "elbow": 64
-        }
-      }
-    },
-    {
-      "frame": 22,
-      "ease": "inOut",
-      "pose": {
-        "anchor": "both",
-        "lean": 5,
-        "neck": 13.4,
-        "bob": 0,
-        "dx": 0,
-        "facing": 1,
-        "rLeg": {
-          "hip": 5,
-          "knee": 13
-        },
-        "lLeg": {
-          "hip": -8,
-          "knee": 14
-        },
-        "rFoot": {
-          "x": 6,
-          "y": 0
-        },
-        "lFoot": {
-          "x": -8,
-          "y": 0
-        },
-        "rArm": {
-          "shoulder": 18,
-          "elbow": 69.7
-        },
-        "lArm": {
-          "shoulder": 18,
-          "elbow": 64
-        }
-      }
-    },
-    {
-      "frame": 25,
-      "ease": "inOut",
-      "pose": {
-        "anchor": "both",
-        "lean": 4.6,
-        "neck": 12.7,
-        "bob": 0,
-        "dx": 0,
-        "facing": 1,
-        "rLeg": {
-          "hip": 5,
-          "knee": 13
-        },
-        "lLeg": {
-          "hip": -8,
-          "knee": 14
-        },
-        "rFoot": {
-          "x": 6,
-          "y": 0
-        },
-        "lFoot": {
-          "x": -8,
-          "y": 0
-        },
-        "rArm": {
-          "shoulder": 17.6,
-          "elbow": 69.9
-        },
-        "lArm": {
-          "shoulder": 18,
-          "elbow": 64
-        }
-      }
-    },
-    {
-      "frame": 29,
-      "ease": "inOut",
-      "pose": {
-        "anchor": "both",
-        "lean": 4.1,
-        "neck": 5.3,
-        "bob": 0,
-        "dx": 0,
-        "facing": 1,
-        "rLeg": {
-          "hip": 5,
-          "knee": 13
-        },
-        "lLeg": {
-          "hip": -8,
-          "knee": 14
-        },
-        "rFoot": {
-          "x": 6,
-          "y": 0
-        },
-        "lFoot": {
-          "x": -8,
-          "y": 0
-        },
-        "rArm": {
-          "shoulder": 16.4,
-          "elbow": 69.1
-        },
-        "lArm": {
-          "shoulder": 18,
-          "elbow": 64
-        }
-      }
+        "headShift": 2
+      },
+      "ease": "inOut"
     },
     {
       "frame": 32,
-      "ease": "inOut",
       "pose": {
         "anchor": "both",
-        "lean": 4,
-        "neck": 0.7,
+        "lean": 0,
+        "neck": -4,
         "bob": 0,
         "dx": 0,
-        "facing": 1,
+        "facing": 0,
         "rLeg": {
           "hip": 5,
-          "knee": 13
+          "knee": 12
         },
         "lLeg": {
-          "hip": -8,
-          "knee": 14
+          "hip": -5,
+          "knee": 12
         },
         "rFoot": {
-          "x": 6,
+          "x": 5,
           "y": 0
         },
         "lFoot": {
-          "x": -8,
+          "x": -7,
           "y": 0
         },
         "rArm": {
-          "shoulder": 16,
-          "elbow": 68.3
+          "shoulder": 0,
+          "elbow": 0,
+          "spread": 58,
+          "elbowSpread": 138
         },
         "lArm": {
-          "shoulder": 18,
-          "elbow": 64
-        }
-      }
-    },
-    {
-      "frame": 35,
-      "ease": "inOut",
-      "pose": {
-        "anchor": "both",
-        "lean": 4.3,
-        "neck": 1,
-        "bob": 0,
-        "dx": 0,
-        "facing": 1,
-        "rLeg": {
-          "hip": 5,
-          "knee": 13
+          "shoulder": 0,
+          "elbow": 0,
+          "spread": 36,
+          "elbowSpread": -88
         },
-        "lLeg": {
-          "hip": -8,
-          "knee": 14
-        },
-        "rFoot": {
-          "x": 6,
-          "y": 0
-        },
-        "lFoot": {
-          "x": -8,
-          "y": 0
-        },
-        "rArm": {
-          "shoulder": 16.3,
-          "elbow": 68
-        },
-        "lArm": {
-          "shoulder": 18,
-          "elbow": 64
-        }
-      }
-    },
-    {
-      "frame": 41,
-      "ease": "inOut",
-      "pose": {
-        "anchor": "both",
-        "lean": 4.9,
-        "neck": 10.1,
-        "bob": 0,
-        "dx": 0,
-        "facing": 1,
-        "rLeg": {
-          "hip": 5,
-          "knee": 13
-        },
-        "lLeg": {
-          "hip": -8,
-          "knee": 14
-        },
-        "rFoot": {
-          "x": 6,
-          "y": 0
-        },
-        "lFoot": {
-          "x": -8,
-          "y": 0
-        },
-        "rArm": {
-          "shoulder": 17.7,
-          "elbow": 69.1
-        },
-        "lArm": {
-          "shoulder": 18,
-          "elbow": 64
-        }
-      }
+        "headShift": 1
+      },
+      "ease": "inOut"
     },
     {
       "frame": 44,
-      "ease": "inOut",
       "pose": {
         "anchor": "both",
-        "lean": 5,
-        "neck": 13.5,
+        "lean": 0,
+        "neck": 12,
         "bob": 0,
         "dx": 0,
-        "facing": 1,
+        "facing": 0,
         "rLeg": {
           "hip": 5,
-          "knee": 13
+          "knee": 12
         },
         "lLeg": {
-          "hip": -8,
-          "knee": 14
+          "hip": -5,
+          "knee": 12
         },
         "rFoot": {
-          "x": 6,
+          "x": 5,
           "y": 0
         },
         "lFoot": {
-          "x": -8,
+          "x": -7,
           "y": 0
         },
         "rArm": {
-          "shoulder": 18,
-          "elbow": 69.8
+          "shoulder": 0,
+          "elbow": 0,
+          "spread": 60,
+          "elbowSpread": 136
         },
         "lArm": {
-          "shoulder": 18,
-          "elbow": 64
-        }
-      }
+          "shoulder": 0,
+          "elbow": 0,
+          "spread": 36,
+          "elbowSpread": -88
+        },
+        "headShift": 3
+      },
+      "ease": "inOut"
     },
     {
-      "frame": 47,
-      "ease": "inOut",
+      "frame": 56,
       "pose": {
         "anchor": "both",
-        "lean": 4.6,
-        "neck": 12.7,
+        "lean": 0,
+        "neck": -4,
         "bob": 0,
         "dx": 0,
-        "facing": 1,
+        "facing": 0,
         "rLeg": {
           "hip": 5,
-          "knee": 13
+          "knee": 12
         },
         "lLeg": {
-          "hip": -8,
-          "knee": 14
+          "hip": -5,
+          "knee": 12
         },
         "rFoot": {
-          "x": 6,
+          "x": 5,
           "y": 0
         },
         "lFoot": {
-          "x": -8,
+          "x": -7,
           "y": 0
         },
         "rArm": {
-          "shoulder": 17.6,
-          "elbow": 69.9
+          "shoulder": 0,
+          "elbow": 0,
+          "spread": 58,
+          "elbowSpread": 138
         },
         "lArm": {
-          "shoulder": 18,
-          "elbow": 64
-        }
-      }
-    },
-    {
-      "frame": 51,
-      "ease": "inOut",
-      "pose": {
-        "anchor": "both",
-        "lean": 4.1,
-        "neck": 5.3,
-        "bob": 0,
-        "dx": 0,
-        "facing": 1,
-        "rLeg": {
-          "hip": 5,
-          "knee": 13
+          "shoulder": 0,
+          "elbow": 0,
+          "spread": 36,
+          "elbowSpread": -88
         },
-        "lLeg": {
-          "hip": -8,
-          "knee": 14
-        },
-        "rFoot": {
-          "x": 6,
-          "y": 0
-        },
-        "lFoot": {
-          "x": -8,
-          "y": 0
-        },
-        "rArm": {
-          "shoulder": 16.4,
-          "elbow": 69.1
-        },
-        "lArm": {
-          "shoulder": 18,
-          "elbow": 64
-        }
-      }
-    },
-    {
-      "frame": 54,
-      "ease": "inOut",
-      "pose": {
-        "anchor": "both",
-        "lean": 4,
-        "neck": 0.7,
-        "bob": 0,
-        "dx": 0,
-        "facing": 1,
-        "rLeg": {
-          "hip": 5,
-          "knee": 13
-        },
-        "lLeg": {
-          "hip": -8,
-          "knee": 14
-        },
-        "rFoot": {
-          "x": 6,
-          "y": 0
-        },
-        "lFoot": {
-          "x": -8,
-          "y": 0
-        },
-        "rArm": {
-          "shoulder": 16,
-          "elbow": 68.3
-        },
-        "lArm": {
-          "shoulder": 18,
-          "elbow": 64
-        }
-      }
-    },
-    {
-      "frame": 57,
-      "ease": "inOut",
-      "pose": {
-        "anchor": "both",
-        "lean": 4.3,
-        "neck": 0.8,
-        "bob": 0,
-        "dx": 0,
-        "facing": 1,
-        "rLeg": {
-          "hip": 5,
-          "knee": 13
-        },
-        "lLeg": {
-          "hip": -8,
-          "knee": 14
-        },
-        "rFoot": {
-          "x": 6,
-          "y": 0
-        },
-        "lFoot": {
-          "x": -8,
-          "y": 0
-        },
-        "rArm": {
-          "shoulder": 16,
-          "elbow": 68
-        },
-        "lArm": {
-          "shoulder": 18,
-          "elbow": 64
-        }
-      }
-    },
-    {
-      "frame": 63,
-      "ease": "inOut",
-      "pose": {
-        "anchor": "both",
-        "lean": 4.9,
-        "neck": 8.6,
-        "bob": 0,
-        "dx": 0,
-        "facing": 1,
-        "rLeg": {
-          "hip": 5,
-          "knee": 13
-        },
-        "lLeg": {
-          "hip": -8,
-          "knee": 14
-        },
-        "rFoot": {
-          "x": 6,
-          "y": 0
-        },
-        "lFoot": {
-          "x": -8,
-          "y": 0
-        },
-        "rArm": {
-          "shoulder": 16,
-          "elbow": 68
-        },
-        "lArm": {
-          "shoulder": 18,
-          "elbow": 64
-        }
-      }
+        "headShift": 1
+      },
+      "ease": "inOut"
     },
     {
       "frame": 66,
-      "ease": "inOut",
       "pose": {
         "anchor": "both",
-        "lean": 5,
-        "neck": 11.6,
+        "lean": 0,
+        "neck": 10,
         "bob": 0,
         "dx": 0,
-        "facing": 1,
+        "facing": 0,
         "rLeg": {
           "hip": 5,
-          "knee": 13
+          "knee": 12
         },
         "lLeg": {
-          "hip": -8,
-          "knee": 14
+          "hip": -5,
+          "knee": 12
         },
         "rFoot": {
-          "x": 6,
+          "x": 5,
           "y": 0
         },
         "lFoot": {
-          "x": -8,
+          "x": -7,
           "y": 0
         },
         "rArm": {
-          "shoulder": 16,
-          "elbow": 68
+          "shoulder": 0,
+          "elbow": 0,
+          "spread": 56,
+          "elbowSpread": 136
         },
         "lArm": {
-          "shoulder": 18,
-          "elbow": 64
-        }
-      }
-    },
-    {
-      "frame": 69,
-      "ease": "inOut",
-      "pose": {
-        "anchor": "both",
-        "lean": 4.6,
-        "neck": 11.5,
-        "bob": 0,
-        "dx": 0,
-        "facing": 1,
-        "rLeg": {
-          "hip": 5,
-          "knee": 13
+          "shoulder": 0,
+          "elbow": 0,
+          "spread": 34,
+          "elbowSpread": -84
         },
-        "lLeg": {
-          "hip": -8,
-          "knee": 14
-        },
-        "rFoot": {
-          "x": 6,
-          "y": 0
-        },
-        "lFoot": {
-          "x": -8,
-          "y": 0
-        },
-        "rArm": {
-          "shoulder": 14,
-          "elbow": 67.5
-        },
-        "lArm": {
-          "shoulder": 17,
-          "elbow": 63.5
-        }
-      }
+        "headShift": 2
+      },
+      "ease": "inOut"
     },
     {
       "frame": 83,
       "pose": {
         "anchor": "both",
-        "lean": 2,
-        "neck": -1,
+        "lean": 0,
+        "neck": 0,
         "bob": 0,
         "dx": 0,
-        "facing": 1,
+        "facing": 0,
         "rLeg": {
           "hip": 5,
-          "knee": 13
+          "knee": 12
         },
         "lLeg": {
-          "hip": -8,
-          "knee": 14
+          "hip": -5,
+          "knee": 12
         },
         "rFoot": {
-          "x": 6,
+          "x": 5,
           "y": 0
         },
         "lFoot": {
-          "x": -8,
+          "x": -7,
           "y": 0
         },
         "rArm": {
-          "shoulder": -8,
-          "elbow": 32
+          "shoulder": 0,
+          "elbow": 0,
+          "spread": 14,
+          "elbowSpread": -2
         },
         "lArm": {
-          "shoulder": 6,
-          "elbow": 28
+          "shoulder": 0,
+          "elbow": 0,
+          "spread": 14,
+          "elbowSpread": -2
         }
       },
       "ease": "inOut"

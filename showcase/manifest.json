@@ -32,7 +32,7 @@
         "speed": 1,
         "audio": false
       },
-      "sha256": "cf3d9c7c6e32d906a3c3b055aac93ccbeb61d244a9aab311438e3c191a779930",
+      "sha256": "b109e1f13d2a9d0422a49a88cd10b3e2308b106005013373f4e6d9ac63e0dbbd",
       "sources": [
         "https://opensource.org/osd"
       ],
@@ -89,9 +89,9 @@
         {
           "id": "thumbs-up",
           "kind": "authored-key-pose",
-          "frames": 54,
+          "frames": 60,
           "mechanicalCheck": "passed",
-          "specSha256": "4f32ddce3962e82469f8bc34be8274683d60cba02ac7faa0115e12e1e2a8b493"
+          "specSha256": "f3f8174ba372bd77f087376092d83ec66a1a06e5fa4d4daea8ce5fab270e3445"
         },
         {
           "id": "hand-over",
@@ -137,13 +137,13 @@
         {
           "id": "film-performance",
           "kind": "continuous-composite",
-          "frames": 1753,
+          "frames": 1775,
           "maxJointStep": 13.06,
           "camera": "locked"
         }
       ],
-      "seconds": 58.43,
-      "frames": 1753,
+      "seconds": 59.17,
+      "frames": 1775,
       "fps": 30,
       "scenes": [
         {
@@ -233,12 +233,12 @@
             {
               "frame": 250,
               "text": "Accepted!",
-              "endFrame": 349
+              "endFrame": 363
             }
           ],
           "caption": "I send the fix back to the project. A maintainer reviews it. Approval is not automatic. Accepted!",
           "startFrame": 956,
-          "frames": 349
+          "frames": 363
         },
         {
           "id": "release",
@@ -249,12 +249,12 @@
             {
               "frame": 0,
               "text": "The fix ships in a new release.",
-              "endFrame": 219
+              "endFrame": 227
             }
           ],
           "caption": "The fix ships in a new release.",
-          "startFrame": 1305,
-          "frames": 219
+          "startFrame": 1319,
+          "frames": 227
         },
         {
           "id": "reuse",
@@ -274,7 +274,7 @@
             }
           ],
           "caption": "Others reuse it and share improvements. Follow the license: obligations vary.",
-          "startFrame": 1524,
+          "startFrame": 1546,
           "frames": 229
         }
       ],
@@ -293,7 +293,7 @@
         "speed": 1,
         "audio": false
       },
-      "sha256": "9ea0d10e094e2a5a4e281312e599f0ddcbfccfd969d35ffbaf682184f4743897",
+      "sha256": "d3eafa3e6dcb19bc1dbec642ad6e838bd62d0e6aad835e8aed68e385de1dc341",
       "sources": [
         "https://www.worldhistory.org/Julius_Caesar/",
         "https://en.wikipedia.org/wiki/Julian_calendar"
@@ -351,9 +351,9 @@
         {
           "id": "surprised",
           "kind": "authored-key-pose",
-          "frames": 64,
+          "frames": 68,
           "mechanicalCheck": "passed",
-          "specSha256": "efff7525e0e518a8df83064813c1a4c2c6fcaa2dad61691c7f5cf26515f40bb6"
+          "specSha256": "9663f44784be3c86743049c2c8703434a850e7e7224308fa771279d542ed619c"
         },
         {
           "id": "fall-get-up",
@@ -379,9 +379,9 @@
         {
           "id": "thumbs-up",
           "kind": "authored-key-pose",
-          "frames": 54,
+          "frames": 60,
           "mechanicalCheck": "passed",
-          "specSha256": "4f32ddce3962e82469f8bc34be8274683d60cba02ac7faa0115e12e1e2a8b493"
+          "specSha256": "f3f8174ba372bd77f087376092d83ec66a1a06e5fa4d4daea8ce5fab270e3445"
         },
         {
           "id": "punch",
@@ -406,13 +406,13 @@
         {
           "id": "film-performance",
           "kind": "continuous-composite",
-          "frames": 1797,
+          "frames": 1795,
           "maxJointStep": 13.66,
           "camera": "locked"
         }
       ],
-      "seconds": 59.9,
-      "frames": 1797,
+      "seconds": 59.83,
+      "frames": 1795,
       "fps": 30,
       "scenes": [
         {
@@ -492,12 +492,12 @@
             {
               "frame": 140,
               "text": "He crosses with his army. Civil war follows.",
-              "endFrame": 368
+              "endFrame": 362
             }
           ],
           "caption": "49 BCE: Caesar reaches the Rubicon. He crosses with his army. Civil war follows.",
           "startFrame": 792,
-          "frames": 368
+          "frames": 362
         },
         {
           "id": "power",
@@ -517,7 +517,7 @@
             }
           ],
           "caption": "He reforms Rome's calendar. 44 BCE: dictator for life. Not an emperor.",
-          "startFrame": 1160,
+          "startFrame": 1154,
           "frames": 188
         },
         {
@@ -534,12 +534,12 @@
             {
               "frame": 80,
               "text": "They kill him. His death does not end the crisis.",
-              "endFrame": 181
+              "endFrame": 185
             }
           ],
           "caption": "15 March, 44 BCE. Senators surround Caesar. They kill him. His death does not end the crisis.",
-          "startFrame": 1348,
-          "frames": 181
+          "startFrame": 1342,
+          "frames": 185
         },
         {
           "id": "legacy",
@@ -559,7 +559,7 @@
             }
           ],
           "caption": "More civil wars follow. 27 BCE: his heir Octavian becomes Augustus.",
-          "startFrame": 1529,
+          "startFrame": 1527,
           "frames": 268
         }
       ],
