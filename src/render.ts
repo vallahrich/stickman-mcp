@@ -120,10 +120,14 @@ export function frameGeometry(frame: SampledFrame) {
     const cy = midY - dx / length * limitedDistance * 2;
     return `M${format(rx)} ${format(ry)}Q${format(cx)} ${format(cy)} ${format(ex)} ${format(ey)}`;
   };
-  const limb = (id: string, upper: typeof leftUpperArm, lower: typeof leftForearm, kind: "arm" | "leg", near: boolean) => ({
-    id, kind, near,
-    d: limbPath(upper.x1, upper.y1, upper.x2, upper.y2, lower.x2, lower.y2, Boolean(frame.articulated))
-  });
+  const limb = (id: string, upper: typeof leftUpperArm, lower: typeof leftForearm, kind: "arm" | "leg", near: boolean) => {
+    let d = limbPath(upper.x1, upper.y1, upper.x2, upper.y2, lower.x2, lower.y2, Boolean(frame.articulated));
+    // Front-facing poses set the shoulders beside the neck; bridge that gap so arms stay attached.
+    if (kind === "arm" && Math.hypot(upper.x1 - torso.x2, upper.y1 - torso.y2) > 2 * scale) {
+      d = `M${format(torso.x2)} ${format(torso.y2)}L${d.slice(1)}`;
+    }
+    return { id, kind, near, d };
+  };
   const torsoDx = torso.x2 - torso.x1;
   const torsoDy = torso.y2 - torso.y1;
   const torsoLen = Math.hypot(torsoDx, torsoDy);

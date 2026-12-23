@@ -1191,7 +1191,7 @@ export const COMPACT_CLIENT_RENDERER_JS = [
   `OC=s("cheer,fist-pump,idea,present,present-card,reveal,surprised,basketball-shot,throw-ball,jump,hop"),`,
   `PG=s("point,idea,tap-element,tablet-tap"),OG=s("wave,stop-hand,cheer,surprised,beckon,shrug,present,reveal"),O2=s("cheer,surprised,shrug,reveal"),`,
   `GG=s("hold-sign,phone-call,write-board,write-notes,open-door,pick-up,lift-carry,pull,plug-cable,rack-server,inspect-magnifier,hand-over,catch"),G2=s("hold-sign,pick-up,lift-carry,pull,rack-server,hand-over,catch");`,
-  `const rn=(v,k)=>{const r=M.round(v*k)/k;return(A(r)<1e-6?0:r).toString()},f=v=>rn(v,10),f2=v=>rn(v,100),f4=v=>rn(v,1e4),`,
+  `const rn=(v,k)=>""+M.round(v*k)/k,f=v=>rn(v,10),f2=v=>rn(v,100),f4=v=>rn(v,1e4),`,
   `cl=(v,a,b)=>MX(a,MN(b,v)),lp=(a,b,u)=>a+(b-a)*u,xe=v=>String(v).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"),`,
   `P0='<path d="',P1='"/>',SR=' stroke-linecap="round"',SJ=' stroke-linejoin="round"',SN=' stroke="none"',FN=' fill="none"',SW=' stroke-width="',SK=' stroke="',FL=' fill="',`,
   `sa=(e,k,v)=>e.setAttribute(k,String(v)),on=(e,k,fn)=>{if(e)e.addEventListener(k,fn)},`,
@@ -1218,7 +1218,8 @@ export const COMPACT_CLIENT_RENDERER_JS = [
   `tlf=tdx*ds/tL,hl=(hdx-nx)*ds/MX(1,hr),cr=cl(1-((laY+raY)/2-hy)/(48*sc),0,1);`,
   `let sb=FC.has(act)?-MN(.085,MX(.03,.035+MX(0,tlf)*.075+cr*.04)):OC.has(act)?MN(.07,MX(.02,.025+MX(0,-tlf)*.065)):tlf>=0?-MN(.035,MX(.006,tlf*.06)):MN(.035,MX(.006,-tlf*.06));if(fv)sb*=.55;`,
   `const td="M"+f(hx)+" "+f(hy)+"Q"+f((hx+nx)/2-tdy/tL*ds*tL*sb)+" "+f((hy+ny)/2+tdx/tL*ds*tL*sb)+" "+f(nx)+" "+f(ny),`,
-  `L={la:P0+lm(lsX,lsY,leX,leY,lwX,lwY,sc,ar)+P1,ra:P0+lm(rsX,rsY,reX,reY,rwX,rwY,sc,ar)+P1,ll:P0+lm(lhX,lhY,lkX,lkY,laX,laY,sc,ar)+P1+P0+ft(lkX,lkY,laX,laY,ac.gy,sc)+P1,rl:P0+lm(rhX,rhY,rkX,rkY,raX,raY,sc,ar)+P1+P0+ft(rkX,rkY,raX,raY,ac.gy,sc)+P1},`,
+  // The pL prefix joins neck to shoulder so front-view arms stay attached.
+  `L={la:P0+pL(nx,ny,lsX,lsY)+lm(lsX,lsY,leX,leY,lwX,lwY,sc,ar)+P1,ra:P0+pL(nx,ny,rsX,rsY)+lm(rsX,rsY,reX,reY,rwX,rwY,sc,ar)+P1,ll:P0+lm(lhX,lhY,lkX,lkY,laX,laY,sc,ar)+P1+P0+ft(lkX,lkY,laX,laY,ac.gy,sc)+P1,rl:P0+lm(rhX,rhY,rkX,rkY,raX,raY,sc,ar)+P1+P0+ft(rkX,rkY,raX,raY,ac.gy,sc)+P1},`,
   `col=xe(ac.c),accC=xe(ac.ac),af=A(fac),fds=fac<0?-1:1,gvx=gx!==null?gx:fds,gvy=gyG!==null?gyG:0,er=MX(.85,hr*.105),mo=MX(.5,hr*.56),`,
   `ci=(x,y)=>{const d=H(x,y);return d<=mo?[hdx+x,hdy+y]:[hdx+x*mo/d,hdy+y*mo/d]},dyb=cl(-hr*.1+gvy*hr*.34,-hr*.46,hr*.36),dot=p=>cc(p[0],p[1],er);`,
   `const gz='<g data-part="gaze"'+FL+col+'"'+SN+'>'+(af>=.72?dot(ci(cl(fds*hr*.32+gvx*hr*.14,-hr*.5,hr*.5),dyb)):(()=>{const sx=cl(fac*hr*.22+gvx*hr*.14,-hr*.3,hr*.3),q=hr*(.24-af*.08);return dot(ci(sx-q,dyb))+dot(ci(sx+q,dyb))})())+"</g>";`,

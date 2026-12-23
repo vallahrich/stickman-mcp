@@ -544,7 +544,14 @@ export function renderLottieJson(
           limbTracks[i]!.push(makeQuadraticSpineBezier(pt(t.x1, t.y1), pt(ctrl[0], ctrl[1]), pt(t.x2, t.y2), precision));
         } else if (spec.kind === "chain") {
           const u = segs[spec.upper], l = segs[spec.lower];
-          limbTracks[i]!.push(makePolylineBezier([pt(u.x1, u.y1), pt(u.x2, u.y2), pt(l.x2, l.y2)]));
+          const points = [pt(u.x1, u.y1), pt(u.x2, u.y2), pt(l.x2, l.y2)];
+          if (spec.upper.endsWith("-arm")) {
+            // Lottie morphing needs a fixed vertex count: side views collapse this onto the shoulder.
+            const torso = segs["torso"];
+            const bridged = Math.hypot(u.x1 - torso.x2, u.y1 - torso.y2) > 2 * geom.scale;
+            points.unshift(bridged ? pt(torso.x2, torso.y2) : points[0]!);
+          }
+          limbTracks[i]!.push(makePolylineBezier(points));
         } else {
           const shin = segs[spec.shin];
           const [f0, f1] = parseFootEndpoints(pathById[spec.pathId], [

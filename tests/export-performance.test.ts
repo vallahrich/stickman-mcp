@@ -13,9 +13,11 @@ import {
   exportAnimation,
   renderAnimatedSvg,
   renderHtml,
+  renderLottieJson,
   renderMovieAnimatedSvg,
   renderMovieHtml,
   renderSvgFrame,
+  sampleAnimation,
   type CompiledAnimation,
   type CompiledMovie
 } from "../src/index.js";
@@ -328,6 +330,38 @@ describe("v03-r5: compact vector player runtime, SVG coalescing & parallel worke
     expect(combined).toContain("data-addon=");
     expect(combined).toContain('data-accessory="tie"');
     expect(combined).toContain('data-accessory="glasses"');
+  });
+
+  it("attaches front-view arms to the neck in the SVG, compact and Lottie renderers", () => {
+    const res = choreographAnimation({
+      version: CONTRACT_VERSION_V2,
+      canvas: { width: 800, height: 450, fps: 30 },
+      durationMs: 2000,
+      actors: [{ id: "a", x: "center", actions: [{ action: "celebrate-jump", startMs: 0, durationMs: 2000 }] }]
+    });
+    expect(res.valid, JSON.stringify(res.diagnostics)).toBe(true);
+    const program = res.program!;
+    const segments = sampleAnimation(program, 1000).actors![0]!.segments;
+    const torso = segments.find((s) => s.id === "torso")!;
+    const upperArm = segments.find((s) => s.id === "left-upper-arm")!;
+    expect(Math.abs(upperArm.x1 - torso.x2)).toBeGreaterThan(5);
+
+    const expectStartsAtNeck = (d: string) => {
+      const [, x, y] = /^M(-?[\d.]+) (-?[\d.]+)L/.exec(d)!;
+      expect(Number(x)).toBeCloseTo(torso.x2, 0);
+      expect(Number(y)).toBeCloseTo(torso.y2, 0);
+    };
+
+    expectStartsAtNeck(/data-segment="left-arm" d="([^"]+)"/.exec(renderSvgFrame(program, 1000))![1]!);
+
+    const { snapshots } = runCompactScriptInVm(renderHtml(program), "stickman-player", [1000]);
+    const startsAtNeck = [...snapshots.at(-1)!.matchAll(/<path d="M(-?[\d.]+) (-?[\d.]+)L/g)]
+      .filter(([, x, y]) => Math.abs(Number(x) - torso.x2) <= 1 && Math.abs(Number(y) - torso.y2) <= 1);
+    expect(startsAtNeck).toHaveLength(2);
+
+    const lottie = JSON.stringify(renderLottieJson(program, { fps: 30 }));
+    const neck = `[${Math.round(torso.x2 * 100) / 100},${Math.round(torso.y2 * 100) / 100}]`;
+    expect(lottie).toContain(`"v":[${neck},`);
   });
 
   it("keeps 20s 6-actor IT War-Room (1280x720, 36 beats) HTML < 220 KB and coalesces idle-heavy animated SVG", () => {
