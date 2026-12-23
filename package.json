@@ -84,6 +84,7 @@
     "motions:improve-all": "npm run -s build && node scripts/motions/improve-all.mjs --apply",
     "motions:assemble": "node scripts/motions/assemble.mjs",
     "motions:shots": "node scripts/motions/shots.mjs",
+    "motions:review": "npm run -s build && node scripts/motions/review-corpus.mjs",
     "motions:demo": "node scripts/motions/presentation-demo.mjs",
     "site:build": "npm run -s build && node scripts/site/build.mjs",
     "site:dev": "npm run -s build && node scripts/site/build.mjs --dev",

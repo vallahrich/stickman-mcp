@@ -42,3 +42,7 @@ New drafts remain unavailable to film recipes: composition still accepts only ex
 ```
 
 Inspect the strip, iterate on the key timing/overrides, and rerun the authoring tool. The result is still a draft; use the established motion review and explicit approval process before using it in a film.
+
+## Reviewing the core motions
+
+`npm run motions:review` builds `dist/review/index.html` from the fixed sequences in `motions/review-corpus.json`: walk, run, stop, jump, stand, wave, point, present and four chains, as `stickman.animation/v2` scenes in the exported browser player at normal and small size. A person scores each from 1 to 10 (8 or higher passes) and copies the result; the corpus hash and git build in that text identify what was scored. `dist/review/metrics.json` records foot slide, bone-length change, frame-to-frame jumps and repeatability for both directions, slow and fast timing, and short routes. Measurements do not replace the human score.

@@ -1,0 +1,95 @@
+{
+  "canvas": { "width": 800, "height": 450, "fps": 30 },
+  "items": [
+    {
+      "id": "walk",
+      "title": "Walk",
+      "watch": "Weight moves from foot to foot, and a planted foot stays where it is.",
+      "x": "left",
+      "actions": [{ "action": "walk", "to": "right" }],
+      "short": [{ "action": "walk", "to": "center-left" }]
+    },
+    {
+      "id": "run",
+      "title": "Run",
+      "watch": "Both feet leave the ground and the arms swing against the legs.",
+      "x": "left",
+      "actions": [{ "action": "run", "to": "right" }],
+      "short": [{ "action": "run", "to": "center-left" }]
+    },
+    {
+      "id": "stop",
+      "title": "Stop",
+      "watch": "The figure brakes and settles instead of snapping still.",
+      "x": "center",
+      "actions": [{ "action": "stop" }]
+    },
+    {
+      "id": "jump",
+      "title": "Jump",
+      "watch": "Crouch, take-off, and a landing that absorbs the weight.",
+      "x": "center",
+      "actions": [{ "action": "jump" }]
+    },
+    {
+      "id": "idle",
+      "title": "Stand",
+      "watch": "Calm and alive, without jitter.",
+      "x": "center",
+      "actions": [{ "action": "idle", "durationMs": 3000 }]
+    },
+    {
+      "id": "wave",
+      "title": "Wave",
+      "watch": "It reads at once as a friendly wave.",
+      "x": "center",
+      "actions": [{ "action": "wave" }]
+    },
+    {
+      "id": "point",
+      "title": "Point",
+      "watch": "The arm aims at the red dot and holds.",
+      "x": "center-left",
+      "highlight": { "x": 600, "y": 190 },
+      "actions": [{ "action": "point", "to": { "x": 600, "y": 190 } }]
+    },
+    {
+      "id": "present",
+      "title": "Present",
+      "watch": "An open, clear \"look at this\" gesture.",
+      "x": "center",
+      "actions": [{ "action": "present" }]
+    },
+    {
+      "id": "walk-stop",
+      "title": "Walk, then stop",
+      "watch": "It arrives without sliding or a visible cut.",
+      "x": "left",
+      "actions": [{ "action": "walk", "to": "center-right" }, { "action": "stop" }],
+      "short": [{ "action": "walk", "to": "center-left" }, { "action": "stop" }]
+    },
+    {
+      "id": "walk-run-stop",
+      "title": "Walk, run, stop",
+      "watch": "Changes of speed feel continuous.",
+      "x": "left",
+      "actions": [{ "action": "walk", "to": "center-left" }, { "action": "run", "to": "center-right" }, { "action": "stop" }]
+    },
+    {
+      "id": "run-jump-point",
+      "title": "Run, jump, point",
+      "watch": "Each move flows into the next, and the point lands on the red dot.",
+      "x": "left",
+      "highlight": { "x": 620, "y": 190 },
+      "actions": [{ "action": "run", "to": "center" }, { "action": "jump" }, { "action": "point", "to": { "x": 620, "y": 190 } }]
+    },
+    {
+      "id": "wave-point-present",
+      "title": "Wave, point, present with a turn",
+      "watch": "The turn and the joins between gestures look natural.",
+      "x": "center",
+      "highlight": { "x": 150, "y": 190 },
+      "actions": [{ "action": "wave" }, { "action": "point", "to": { "x": 150, "y": 190 } }, { "action": "present" }]
+    }
+  ]
+}
