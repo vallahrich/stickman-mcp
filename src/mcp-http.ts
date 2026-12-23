@@ -3,6 +3,7 @@ import { createServer, type IncomingMessage, type Server as HttpServer, type Ser
 import type { AddressInfo } from "node:net";
 import type { Server as McpServer } from "@modelcontextprotocol/sdk/server/index.js";
 import { StreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/streamableHttp.js";
+import type { Transport } from "@modelcontextprotocol/sdk/shared/transport.js";
 import { isInitializeRequest } from "@modelcontextprotocol/sdk/types.js";
 import { MCP_SERVER_VERSION, createMcpServer } from "./mcp.js";
 
@@ -435,7 +436,9 @@ export async function startMcpHttpServer(options: McpHttpServerOptions): Promise
         };
         res.once("close", cleanupStateless);
         try {
-          await mcpServer.connect(transport);
+          // The SDK's onclose accessor is typed with `| undefined`, which
+          // exactOptionalPropertyTypes rejects against its own Transport.
+          await mcpServer.connect(transport as Transport);
           await transport.handleRequest(req, res, parsedBody);
         } catch (err) {
           cleanupStateless();
@@ -489,7 +492,7 @@ export async function startMcpHttpServer(options: McpHttpServerOptions): Promise
       };
 
       try {
-        await mcpServer.connect(transport);
+        await mcpServer.connect(transport as Transport);
         await transport.handleRequest(req, res, parsedBody);
         if (!registeredSessionId) {
           await closeCurrentSession();

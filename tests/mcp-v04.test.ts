@@ -266,7 +266,7 @@ describe("MCP v0.4 tools, portable exports, resources, prompts, and CLI args", (
     const secondaryRoot = await makeScratchDir("mcp-v04-doctor-allowed");
     const outsideDir = await makeScratchDir("mcp-v04-doctor-outside");
     const { client, outputRoot } = await connectInMemory([secondaryRoot]);
-    await symlink(outsideDir, resolve(outputRoot, "escape-doctor-link"));
+    await symlink(outsideDir, resolve(outputRoot, "escape-doctor-link"), "junction");
 
     // Default (omitted rootDir) and outputRoot/allowedRoot succeed
     const defaultRes = await client.callTool({ name: "stickman_doctor", arguments: {} });

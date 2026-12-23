@@ -350,7 +350,7 @@ describe("Streamable HTTP MCP server", () => {
     const primaryRoot = await makeScratchDir("mcp-http-primary");
     const secondaryRoot = await makeScratchDir("mcp-http-secondary");
     const outsideDir = await makeScratchDir("mcp-http-outside");
-    await symlink(outsideDir, resolve(secondaryRoot, "escape-link"));
+    await symlink(outsideDir, resolve(secondaryRoot, "escape-link"), "junction");
 
     const started = await startMcpHttpServer({
       outputRoot: primaryRoot,
