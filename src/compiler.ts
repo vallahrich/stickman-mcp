@@ -905,7 +905,7 @@ export function sampleAnimation(
       const direction = Math.sign(endX - routeX) || routeFacing;
       const distance = Math.abs(endX - routeX);
       const baseSteps = Math.max(item.action === "run" && distance > 120 * scale ? 4 : 2,
-        Math.ceil(distance / ((item.action === "run" ? 90 : 40) * scale)));
+        item.action === "run" ? Math.ceil(distance / (90 * scale)) : Math.ceil(distance / (60 * scale)) + 1);
       routes.push({ index, startX: routeX, endX, direction, facing: routeFacing,
         steps: item.action === "run" ? baseSteps + baseSteps % 2 : baseSteps });
       routeX = endX;
@@ -1043,6 +1043,8 @@ export function sampleAnimation(
   let pointTarget: Point | undefined;
   let grip = 0;
   let gravityCompensation = 0;
+  // How far a walking foot in the air may stop limiting hip height (it peels off).
+  let swingRelief = 0;
   // Shared pose authoring as well as shared FK/IK: controller code need not
   // copy reciprocal arm profiles when it supplies a continuous gait phase.
   const locomotionArms = (phase: number, weight: number, run: number, direction: number, preparation = 0) => {
@@ -1072,8 +1074,10 @@ export function sampleAnimation(
     const direction = Math.sign(endX - startX) || facing;
     // Original gait profiles: walking places a longer, relaxed step; running
     // covers distance with a true long stride, not faster short-step shuffling.
-    const stride = (kind === "run" ? 90 : kind === "push" ? 28 : 40) * scale;
-    const baseSteps = Math.max(kind === "run" && distance > 120 * scale ? 4 : 2, Math.ceil(distance / stride));
+    const stride = (kind === "run" ? 90 : kind === "push" ? 28 : 60) * scale;
+    // A walk spends one extra step closing the feet, so its final landing stays in reach.
+    const baseSteps = Math.max(kind === "run" && distance > 120 * scale ? 4 : 2,
+      Math.ceil(distance / stride) + (kind === "walk" ? 1 : 0));
     // Complete alternating run pairs keep terminal feet reachable on short
     // routes; an odd final half-pair could throw one foot past full leg reach.
     const count = route?.count ?? (kind === "run" ? baseSteps + baseSteps % 2 : baseSteps);
@@ -1093,12 +1097,12 @@ export function sampleAnimation(
         const steppingLeft = step % 2 === 0 ? direction > 0 : direction < 0;
         if (isLeft !== steppingLeft) continue;
         const run = route?.runAt(step + 0.5) ?? (kind === "run" ? 1 : 0);
-        const lift = Math.max(0, (step + mix(0.12, -0.30, run)) / count);
+        const lift = Math.max(0, (step + mix(-0.08, -0.30, run)) / count);
         // The penultimate stopping foot lands only after the pelvis catches
         // up. A long stride must not demand an unreachable final stance.
         const stoppingPlace = step === count - 2 ? 1.35 : 1;
         const place = (step + mix(0.90, stoppingPlace, run)) / count;
-        const lead = (kind === "push" ? 12 : mix(26, 36, run)) * scale;
+        const lead = (kind === "push" ? 12 : mix(30, 36, run)) * scale;
         let next = step >= count - 2 ? finalAnchor : at(place) + direction * lead;
         next = direction > 0 ? Math.min(finalAnchor, Math.max(anchor, next)) : Math.max(finalAnchor, Math.min(anchor, next));
         if (q <= lift) return { x: anchor, y: groundY };
@@ -1160,7 +1164,10 @@ export function sampleAnimation(
       const nominal = speed(i, phase);
       const entry = i === 0 ? 0 : Math.min(nominal, speed(i - 1, phase));
       const exit = i === spans.length - 1 ? 0 : Math.min(nominal, speed(i + 1, phase));
-      return travel(q, nominal > 0 ? entry / nominal : 0, nominal > 0 ? exit / nominal : 0);
+      // A stopping walk brings the pelvis in early, so the last step just closes the feet.
+      const stopping = !phase && i === spans.length - 1 && spec.actions[spans[i]!.route.index]!.action === "walk";
+      const u = stopping ? Math.min(1, q / (1 - 0.6 / spans[i]!.route.steps)) : q;
+      return travel(u, nominal > 0 ? entry / nominal : 0, nominal > 0 ? exit / nominal : 0);
     };
     const phaseTime = (phase: number): { i: number; q: number; time: number } => {
       const target = Math.max(0, Math.min(total, phase));
@@ -1510,12 +1517,13 @@ export function sampleAnimation(
         // leg at passing and lowers at double support. A run compresses on
         // contact, extends through toe-off, then follows a compact flight arc.
         const walkBob = phase < 0.5
-          ? mix(-6, -2, smooth(phase / 0.5))
-          : phase < 0.9 ? mix(-2, -6, smooth((phase - 0.5) / 0.4)) : -6;
+          ? mix(-5, 1.5, smooth(phase / 0.5))
+          : phase < 0.9 ? mix(1.5, -5, smooth((phase - 0.5) / 0.4)) : -5;
         const runBob = phase < 0.7
           ? mix(-7, 1, smooth(phase / 0.7))
           : 1 - 8 * smooth((phase - 0.7) / 0.3) + 6 * Math.sin(Math.PI * (phase - 0.7) / 0.3) ** 2;
         const bob = mix(walkBob, runBob, run);
+        swingRelief = 8 * (1 - run);
         hipHeight = restHeight + bob * scale * pose.envelope - (mix(2, 5, run) + (reverseIn ? 8 : 0)) * scale * preparationCarry;
         hipOffset = direction * 1.5 * scale * Math.sin(2 * Math.PI * pose.phase) * pose.envelope + (reverseIn ? direction * 5 * scale * preparationCarry : 0);
         lean = direction * mix(0.085, 0.27, run) * (pose.envelope + 0.5 * preparationCarry);
@@ -1688,7 +1696,8 @@ export function sampleAnimation(
     : 2 * legLength * Math.cos(0.18);
   for (const foot of [leftFoot, rightFoot]) {
     const dx = foot.x - hip.x;
-    const cap = groundY - foot.y + Math.sqrt(Math.max(0, maxReach * maxReach - dx * dx));
+    // An airborne swing foot is pulled in by leg IK instead of dragging the pelvis down.
+    const cap = (groundY - foot.y) * (1 + swingRelief) + Math.sqrt(Math.max(0, maxReach * maxReach - dx * dx));
     hipHeight = Math.min(hipHeight, cap);
   }
   hip.y = groundY - hipHeight;
