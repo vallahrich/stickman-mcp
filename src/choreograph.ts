@@ -1,4 +1,5 @@
 import {
+  CONTRACT_VERSION,
   CONTRACT_VERSION_V2,
   type ActionName,
   type ActorAccessory,
@@ -52,6 +53,8 @@ import {
 } from "./contract-schema.js";
 import { sampleCamera } from "./camera.js";
 import { MIN_CALLOUT_DURATION_MS, hasSceneCallouts, sampleCallouts } from "./callouts.js";
+// Circular with compiler.js; only used inside functions, never at module load.
+import { sampleAnimation } from "./compiler.js";
 import { markerEvents } from "./events.js";
 import {
   sampleClipMotion,
@@ -2915,6 +2918,76 @@ interface RawActorPose {
 
 const wrapAngle = (angle: number): number => Math.atan2(Math.sin(angle), Math.cos(angle));
 
+const followsDirectly = (previous: ActorActionTrajectory, next: ActorActionTrajectory): boolean =>
+  previous.item.startMs + previous.item.durationMs === next.item.startMs;
+
+// Walk and run use the v1 planted-foot gait: the stock motion clips slide their support
+// feet. Back-to-back walk/run actions share one group so the steps carry across them.
+function groupGaitTrajectories(
+  trajectories: readonly ActorActionTrajectory[],
+  library: MotionClipLibrary
+): (ActorActionTrajectory[] | undefined)[] {
+  const groups: (ActorActionTrajectory[] | undefined)[] = [];
+  trajectories.forEach((traj, i) => {
+    const action = traj.item.action;
+    if ((action !== "walk" && action !== "run") || library.clips[action] !== RUNTIME_MOTION_LIBRARY.clips[action]) {
+      groups.push(undefined);
+      return;
+    }
+    const previous = trajectories[i - 1];
+    const joined = groups[i - 1];
+    if (previous && joined && followsDirectly(previous, traj) && previous.clipGroundY === traj.clipGroundY
+      && !previous.descendsToGround && !traj.descendsToGround) {
+      joined.push(traj);
+      groups.push(joined);
+    } else {
+      groups.push([traj]);
+    }
+  });
+  return groups;
+}
+
+// Samples the gait in a right-facing, unit-scale frame and maps it onto the actor. The
+// uniform scale and mirror keep planted feet planted.
+function sampleGaitPose(
+  group: readonly ActorActionTrajectory[],
+  traj: ActorActionTrajectory,
+  progress: number,
+  priorFacing: -1 | 1,
+  groundY: number,
+  scale: number
+): Pick<RawActorPose, "x" | "head" | "segments" | "facing" | "articulated"> {
+  const first = group[0]!;
+  const originX = 500;
+  const originY = 400;
+  const frame = sampleAnimation({
+    contractVersion: CONTRACT_VERSION,
+    spec: {
+      version: CONTRACT_VERSION,
+      // Above 1000px the v1 sampler switches to motion clips.
+      canvas: { width: 1000, height: 450, fps: 30 },
+      durationMs: group.reduce((end, t) => Math.max(end, t.item.startMs + t.item.durationMs), 0) - first.item.startMs,
+      actor: { x: originX, groundY: originY },
+      targets: Object.fromEntries(group.map((t, i) => [`t${i}`, { x: originX + priorFacing * (t.endX - first.startX) / scale, y: originY }])),
+      actions: group.map((t, i) => ({
+        action: t.item.action,
+        startMs: t.item.startMs - first.item.startMs,
+        durationMs: t.item.durationMs,
+        target: `t${i}`
+      }))
+    }
+  }, traj.item.startMs - first.item.startMs + progress * traj.item.durationMs);
+  const x = (value: number): number => first.startX + priorFacing * (value - originX) * scale;
+  const y = (value: number): number => groundY + (value - originY) * scale;
+  return {
+    x: x(frame.x),
+    head: { x: x(frame.head.x), y: y(frame.head.y) },
+    segments: frame.segments.map((s) => ({ id: s.id, x1: x(s.x1), y1: y(s.y1), x2: x(s.x2), y2: y(s.y2) })),
+    facing: traj.direction,
+    articulated: true
+  };
+}
+
 function extractPoseKinematics(pose: RawActorPose, effectiveScale: number) {
   const byId = new Map(pose.segments.map((s) => [s.id, s]));
   const torso = byId.get("torso")!;
@@ -3593,6 +3666,7 @@ export function sampleAnimationV2(
     const trajectories = buildActorTrajectories(actor, sceneAddonsMode, effectiveLibrary, effectiveScale, spec.canvas.width);
     const themeAccentColor = actor.accentColor ?? spec.theme?.accentColor;
     const elevationSpans = resolveActorElevationSpans(trajectories, sceneStage.types, sceneStage.ids, effectiveScale);
+    const gaitGroups = groupGaitTrajectories(trajectories, effectiveLibrary);
 
     const sampleIdleClip = (rootX: number, facing: -1 | 1, progress: number, elevationY: number): RawActorPose => {
       const effGroundY = actor.groundY - Math.max(0, elevationY);
@@ -3620,6 +3694,16 @@ export function sampleAnimationV2(
       };
     };
 
+    // The walk or run whose final stance the actor still holds after action `index`.
+    const settledGait = (index: number): ActorActionTrajectory | undefined => {
+      const traj = trajectories[index];
+      if (gaitGroups[index]) return traj;
+      const previous = trajectories[index - 1];
+      return traj?.item.action === "stop" && previous && gaitGroups[index - 1] && followsDirectly(previous, traj)
+        ? previous
+        : undefined;
+    };
+
     const sampleTrajectoryClip = (traj: ActorActionTrajectory, progress: number): RawActorPose => {
       const p = clamp01(progress);
       let effGroundY = traj.clipGroundY;
@@ -3627,6 +3711,27 @@ export function sampleAnimationV2(
         const dropT = clamp01((p - 0.25) / 0.4);
         effGroundY = actor.groundY - traj.startElevationY * (1 - dropT * dropT);
       }
+      const indices = {
+        activeIndex: traj.index,
+        prevCompletedIndex: traj.index - 1,
+        nextPendingIndex: traj.index + 1 < trajectories.length ? traj.index + 1 : -1
+      };
+      const group = gaitGroups[traj.index];
+      if (group) {
+        const first = group[0]!;
+        // An actor who opens the scene by moving already faces that way; otherwise the gait turns first.
+        const priorFacing = trajectories[first.index - 1]?.afterFacing
+          ?? (first.item.startMs === 0 ? first.direction : actor.facing);
+        return {
+          action: traj.item.action,
+          groundY: actor.groundY,
+          ...sampleGaitPose(group, traj, p, priorFacing, effGroundY, effectiveScale),
+          ...indices
+        };
+      }
+      // The gait has already braked, so a following "stop" stands instead of replaying a running pose.
+      const settled = traj.item.action === "stop" ? settledGait(traj.index) : undefined;
+      if (settled) return { ...sampleTrajectoryClip(settled, 1), action: traj.item.action, ...indices };
       // `catch` is authored facing left (`poseKeys[0].pose.facing = -1`); normalize request.facing so
       // `actor.facing: "left"` (-1) faces left toward the sender rather than double-negating to +1.
       const clipDef = getClipFromLibrary(effectiveLibrary, traj.item.action);
@@ -3665,9 +3770,7 @@ export function sampleAnimationV2(
         segments: segs,
         facing: clip.facing ?? traj.direction,
         articulated: Boolean(clip.articulated),
-        activeIndex: traj.index,
-        prevCompletedIndex: traj.index - 1,
-        nextPendingIndex: traj.index + 1 < trajectories.length ? traj.index + 1 : -1
+        ...indices
       };
     };
 
@@ -3710,7 +3813,11 @@ export function sampleAnimationV2(
         prevCompletedIndex = i;
       }
 
-      const pose = sampleIdleClip(idleX, idleFacing, ((t / 1000) % 2) / 2, idleElevationY);
+      // Keeping the gait's stance avoids sliding the feet into the idle clip's stance.
+      const settled = settledGait(prevCompletedIndex);
+      const pose: RawActorPose = settled
+        ? { ...sampleTrajectoryClip(settled, 1), action: "idle", activeIndex: -1 }
+        : sampleIdleClip(idleX, idleFacing, ((t / 1000) % 2) / 2, idleElevationY);
       pose.prevCompletedIndex = prevCompletedIndex;
       pose.nextPendingIndex = nextPendingIndex;
       return pose;
@@ -3739,6 +3846,9 @@ export function sampleAnimationV2(
       let effectiveTransitionMode: TransitionMode | undefined;
       if (raw.activeIndex >= 0) {
         const activeTraj = trajectories[raw.activeIndex]!;
+        // The gait is already continuous across joined walk/run actions.
+        const group = gaitGroups[raw.activeIndex];
+        if (group && group[0] !== activeTraj) return raw;
         boundaryMs = activeTraj.item.startMs;
         effectiveTransitionMode = activeTraj.item.transitionMode ?? actor.transitionMode ?? spec.transitionMode;
         if (boundaryMs > 0 || raw.activeIndex > 0) {
