@@ -1,0 +1,62 @@
+name: CI
+
+on:
+  push:
+    branches: [vallahrich-stickman-mcp-engine]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Tests (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      # Windows runners already have Edge, which the browser tests use there.
+      - if: runner.os == 'Linux'
+        run: npx playwright install --with-deps chromium
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run motions:check
+      - run: npm run release:check
+
+  node20:
+    name: Server starts on Node 20
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - name: List MCP tools over stdio
+        run: |
+          node --input-type=module <<'EOF'
+          import { Client } from "@modelcontextprotocol/sdk/client/index.js";
+          import { StdioClientTransport } from "@modelcontextprotocol/sdk/client/stdio.js";
+          const client = new Client({ name: "ci", version: "1" });
+          await client.connect(new StdioClientTransport({ command: "node", args: ["dist/mcp.js", "--root", "stickman-output"] }));
+          const { tools } = await client.listTools();
+          console.log(`${tools.length} tools`);
+          if (!tools.length) process.exit(1);
+          await client.close();
+          EOF
