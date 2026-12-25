@@ -5,6 +5,9 @@ import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 export const PACKAGE_NAME = "@vallahrich/stickman-mcp";
+export const PACKAGE_VERSION = "0.5.2";
+// Not on npm yet, so generated configs run the GitHub release tarball.
+export const RELEASE_TARBALL_URL = `https://github.com/vallahrich/stickman-mcp/releases/download/v${PACKAGE_VERSION}/vallahrich-stickman-mcp-${PACKAGE_VERSION}.tgz`;
 export const BROWSER_PACKAGE_ENTRY = "@vallahrich/stickman-mcp/browser";
 export const MCP_BIN_NAME = "stickman-mcp";
 export const DEFAULT_HTTP_PORT = 3847;
@@ -136,7 +139,7 @@ function resolveAuthTokenEnv(value: string | undefined): string | undefined {
 
 function resolveStdioLaunch(commandOption: string | undefined, rootDir: string): { command: string; args: string[] } {
   const cmd = commandOption?.trim();
-  if (!cmd || cmd === "npx") return { command: "npx", args: ["-y", PACKAGE_NAME, "--root", rootDir] };
+  if (!cmd || cmd === "npx") return { command: "npx", args: ["-y", `--package=${RELEASE_TARBALL_URL}`, MCP_BIN_NAME, "--root", rootDir] };
   if (cmd === "node") return { command: "node", args: ["./dist/mcp.js", "--root", rootDir] };
   return { command: cmd, args: ["--root", rootDir] };
 }

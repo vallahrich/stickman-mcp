@@ -17,18 +17,61 @@
 
 ## Quick Start
 
-### Option A — Install from the `v0.5.2` GitHub Release (no build required)
+You need [Node.js 20+](https://nodejs.org). There is nothing to clone, build or download: `npx` runs the server straight from the [v0.5.2 release](https://github.com/vallahrich/stickman-mcp/releases/tag/v0.5.2). The first start takes about 20 seconds.
 
-Download `vallahrich-stickman-mcp-0.5.2.tgz` from the [v0.5.2 release](https://github.com/vallahrich/stickman-mcp/releases/tag/v0.5.2):
+[![Install in VS Code](https://img.shields.io/badge/Install_in-VS_Code-0078d4?style=for-the-badge)](https://vscode.dev/redirect?url=vscode%3Amcp%2Finstall%3F%257B%2522name%2522%253A%2522stickman%2522%252C%2522command%2522%253A%2522npx%2522%252C%2522args%2522%253A%255B%2522-y%2522%252C%2522--package%253Dhttps%253A%252F%252Fgithub.com%252Fvallahrich%252Fstickman-mcp%252Freleases%252Fdownload%252Fv0.5.2%252Fvallahrich-stickman-mcp-0.5.2.tgz%2522%252C%2522stickman-mcp%2522%252C%2522--root%2522%252C%2522.%252Fstickman-output%2522%255D%257D)
+
+**GitHub Copilot CLI**
 
 ```sh
-npm install ./vallahrich-stickman-mcp-0.5.2.tgz
-npx stickman doctor
-npx stickman connect vscode --root ./stickman-output
-npx stickman-mcp --root ./stickman-output
+copilot mcp add stickman -- npx -y --package=https://github.com/vallahrich/stickman-mcp/releases/download/v0.5.2/vallahrich-stickman-mcp-0.5.2.tgz stickman-mcp --root ./stickman-output
 ```
 
-### Option B — Clone & Run from Source (Node.js 20+)
+**Claude Code**
+
+```sh
+claude mcp add --transport stdio stickman -- npx -y --package=https://github.com/vallahrich/stickman-mcp/releases/download/v0.5.2/vallahrich-stickman-mcp-0.5.2.tgz stickman-mcp --root ./stickman-output
+```
+
+**OpenAI Codex CLI**
+
+```sh
+codex mcp add stickman -- npx -y --package=https://github.com/vallahrich/stickman-mcp/releases/download/v0.5.2/vallahrich-stickman-mcp-0.5.2.tgz stickman-mcp --root ./stickman-output
+```
+
+**VS Code (`.mcp.json`), Claude Desktop, Cursor and other clients**
+
+```json
+{
+  "mcpServers": {
+    "stickman": {
+      "type": "stdio",
+      "command": "npx",
+      "args": [
+        "-y",
+        "--package=https://github.com/vallahrich/stickman-mcp/releases/download/v0.5.2/vallahrich-stickman-mcp-0.5.2.tgz",
+        "stickman-mcp",
+        "--root",
+        "./stickman-output"
+      ]
+    }
+  }
+}
+```
+
+Then ask your agent:
+
+> Make a stick figure that runs to a highlight, jumps, points at it, and export it as HTML.
+
+Files are written to `./stickman-output`. To check your setup, run:
+
+```sh
+npx -y --package=https://github.com/vallahrich/stickman-mcp/releases/download/v0.5.2/vallahrich-stickman-mcp-0.5.2.tgz stickman doctor
+```
+
+See [docs/mcp-setup.md](docs/mcp-setup.md) for Streamable HTTP, multi-root confinement and verification.
+
+## Run from source
 
 ```sh
 git clone https://github.com/vallahrich/stickman-mcp.git
@@ -58,49 +101,9 @@ node dist/cli.js mcp --root ./output
 node dist/cli.js mcp --http --port 3847 --root ./output --allow-root ./shared-assets
 ```
 
+To point an MCP client at your checkout, use `node /path/to/stickman-mcp/dist/mcp.js` instead of `npx -y --package=… stickman-mcp` in the configs above.
+
 Exports write only to new relative paths inside `--root` (or approved `--allow-root` directories in MCP mode); overwrites, absolute paths, traversal, and symlink directories are refused. SVG, CAD blueprint, HTML, Lottie, SVG sprite-sheet, and Motion JSON exports need no native binaries; optional `@resvg/resvg-js` and FFmpeg (`ffmpeg-static` or `PATH`) enable GIF, MP4, transparent WebM, and PNG critique sheets.
-
----
-
-## Connect to an MCP Client
-
-Generate tailored configs for `claude-desktop`, `cursor`, `vscode`, `copilot-cli`, `windsurf`, `http-client`, or `docker` with `stickman connect <target>`, or copy a local stdio config below. See [docs/mcp-setup.md](docs/mcp-setup.md) for Streamable HTTP, multi-root confinement, and verification.
-
-### GitHub Copilot CLI
-
-```sh
-copilot mcp add stickman -- node "/path/to/stickman-mcp/dist/mcp.js" --root "/path/to/stickman-output"
-```
-
-### VS Code (`.mcp.json`)
-
-```json
-{
-  "mcpServers": {
-    "stickman": {
-      "type": "stdio",
-      "command": "node",
-      "args": [
-        "/path/to/stickman-mcp/dist/mcp.js",
-        "--root",
-        "/path/to/stickman-output"
-      ]
-    }
-  }
-}
-```
-
-### Claude Code
-
-```sh
-claude mcp add --transport stdio stickman -- node "/path/to/stickman-mcp/dist/mcp.js" --root "/path/to/stickman-output"
-```
-
-### OpenAI Codex CLI
-
-```sh
-codex mcp add stickman -- node "/path/to/stickman-mcp/dist/mcp.js" --root "/path/to/stickman-output"
-```
 
 ---
 

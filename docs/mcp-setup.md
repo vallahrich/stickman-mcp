@@ -12,6 +12,18 @@ does not copy those imports into its existing SDK. A future protocol/SDK migrati
 must first verify support in the intended clients; the tests here exercise the
 locked SDK's actual initialization, discovery, calls, and output validation.
 
+## Install without cloning
+
+With Node.js 20+, any MCP client can run the server straight from the GitHub
+release; nothing to download or build first:
+
+```powershell
+npx -y --package=https://github.com/vallahrich/stickman-mcp/releases/download/v0.5.2/vallahrich-stickman-mcp-0.5.2.tgz stickman-mcp --root ./stickman-output
+```
+
+Use that `npx` command and its arguments wherever the examples below use
+`node …\dist\mcp.js`. The README lists ready-made client configs.
+
 ## Quick setup with `stickman connect`
 
 Generate copy-paste MCP client configurations (for `claude-desktop`, `cursor`,

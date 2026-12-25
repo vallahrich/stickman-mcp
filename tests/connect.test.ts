@@ -8,6 +8,7 @@ import {
   MCP_BIN_NAME,
   MCP_CLIENT_TARGETS,
   PACKAGE_NAME,
+  RELEASE_TARBALL_URL,
   formatDoctorReport,
   generateFrameworkEmbed,
   generateMcpClientConfig,
@@ -70,7 +71,7 @@ describe("MCP Client Config Generator (generateMcpClientConfig)", () => {
         expect(parsed[containerKey]).toBeDefined();
         const entry = parsed[containerKey]!["stickman-demo"]!;
         expect(entry.command).toBe("npx");
-        expect(entry.args).toEqual(["-y", PACKAGE_NAME, "--root", "./my-animations"]);
+        expect(entry.args).toEqual(["-y", `--package=${RELEASE_TARBALL_URL}`, MCP_BIN_NAME, "--root", "./my-animations"]);
         if (target === "vscode") {
           expect(entry.type).toBe("stdio");
         } else if (target === "copilot-cli") {

@@ -3,6 +3,7 @@ import { randomUUID } from "node:crypto";
 import { mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
+import { RELEASE_TARBALL_URL } from "../src/connect.js";
 
 const scratchDirs: string[] = [];
 
@@ -51,7 +52,7 @@ describe("CLI v0.4 commands and portable exports", () => {
     expect(claude.status).toBe(0);
     expect(claude.stdout).toContain("Target: claude-desktop (stdio)");
     expect(claude.stdout).toContain('"mcpServers"');
-    expect(claude.stdout).toContain("@vallahrich/stickman-mcp");
+    expect(claude.stdout).toContain(RELEASE_TARBALL_URL);
 
     const initAlias = invokeCli(["init", "claude-desktop", "--json"]);
     expect(initAlias.status).toBe(0);

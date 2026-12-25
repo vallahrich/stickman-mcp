@@ -40,6 +40,7 @@ import {
   FRAMEWORK_TARGETS,
   MCP_CLIENT_TARGETS,
   MCP_TRANSPORT_MODES,
+  PACKAGE_VERSION,
   generateFrameworkEmbed,
   generateMcpClientConfig,
   isFrameworkTarget,
@@ -99,7 +100,7 @@ import { filmRecipeSchema } from "./film-schema.js";
 import { composeFilmRecipe, renderFilmRecipe, listFilmAssets, checkFilmJoin } from "./film.js";
 import { authorMotionDraft, previewMotionStrip } from "./motion-authoring.js";
 
-export const MCP_SERVER_VERSION = "0.5.2";
+export const MCP_SERVER_VERSION = PACKAGE_VERSION;
 
 export interface McpServerOptions {
   outputRoot: string;
