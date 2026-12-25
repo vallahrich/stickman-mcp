@@ -28,9 +28,11 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
-      # Windows runners already have Edge, which the browser tests use there.
+      # Windows runners already have Edge, which the browser tests use there; they only lack the video recorder.
       - if: runner.os == 'Linux'
         run: npx playwright install --with-deps chromium
+      - if: runner.os == 'Windows'
+        run: npx playwright install ffmpeg
       - run: npm run typecheck
       - run: npm test
       - run: npm run motions:check
