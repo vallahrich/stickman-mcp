@@ -68,10 +68,12 @@ and keep its separate `cues` in the presentation host (`composeStory` /
 
 - Stage actors inside slide content (pointing at named targets, explaining
   diagrams, demonstrating workflows) rather than in an isolated presenter box.
-- In `stickman.animation/v2` scenes, `walk` and `run` use planted-foot
-  locomotion, and steps carry across back-to-back `walk`/`run` actions. A `stop`
-  directly after either one stands still where the figure arrived. Custom
-  motions named `walk` or `run` replace this behaviour.
+- In `stickman.animation/v2` scenes, `walk`, `run`, `wave` and `point` use the
+  same engine as v1: planted feet, full-length limbs, and smooth joins between
+  back-to-back actions from this group. `point` raises the arm, holds it, and
+  lowers it unless it ends the scene; `wave` and `point` marker times follow that
+  motion. A `stop` directly after one of these stands still. Custom motions with
+  the same names replace this behaviour.
 - Only actions returned by `stickman_discover` on the running server are valid
   runtime verbs; catalogue approval alone does not promote a motion into MCP,
   and a matching ID does not guarantee an identical reviewed revision.

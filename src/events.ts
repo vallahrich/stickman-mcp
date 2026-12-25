@@ -1,5 +1,15 @@
 import { CONTRACT_VERSION_V2, type AnimationAction, type AnimationSpec, type AnimationSpecV2, type MarkerEvent, type ResolvedActorAction } from "./contract.js";
 import type { MotionClipLibrary } from "./motion-clips.js";
+import { RUNTIME_MOTION_LIBRARY } from "./motion-library.js";
+
+/** v2 scenes play these with the v1 engine unless a custom motion replaces them. */
+export const V1_ENGINE_ACTIONS: ReadonlySet<string> = new Set(["walk", "run", "wave", "point"]);
+
+// Where the v1 engine's phases fall, as fractions of the action.
+const V1_MARKER_TIMING: Readonly<Record<string, Readonly<Record<string, number>>>> = {
+  wave: { anticipation: 0.08, turnToAudience: 0.15, armUp: 0.22, wave1: 0.36, wave2: 0.5, wave3: 0.64, lower: 0.78, stand: 1 },
+  point: { anticipation: 0, hold: 0.28, release: 1 }
+};
 
 function collectActionMarkers(
   actions: readonly (AnimationAction | ResolvedActorAction)[],
@@ -12,10 +22,16 @@ function collectActionMarkers(
   sorted.forEach((item, actionIndex) => {
     const clip = library.clips[item.action];
     if (item.durationMs <= 0) return;
-    const speed = Math.max(0.5, Math.min(2, item.speed ?? 1));
     const end = item.startMs + item.durationMs;
     const n = clip?.frames.length ?? 0;
-    const markers = clip?.markers ?? clip?.meta?.markers;
+    // Only v2 actions carry an actorId.
+    const timing = actorId !== undefined && clip === RUNTIME_MOTION_LIBRARY.clips[item.action] && n >= 2
+      ? V1_MARKER_TIMING[item.action]
+      : undefined;
+    const speed = timing ? 1 : Math.max(0.5, Math.min(2, item.speed ?? 1));
+    const markers = timing
+      ? Object.fromEntries(Object.entries(timing).map(([name, at]) => [name, Math.round(at * (n - 1))]))
+      : clip?.markers ?? clip?.meta?.markers;
     const travels = clip ? (!clip.poseKeys?.length && (clip.meta?.travel === "travel" || item.action === "walk" || item.action === "run")) : false;
 
     const push = (marker: string, frame: number, progress: number): void => {
