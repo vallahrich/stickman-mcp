@@ -3,13 +3,16 @@ import type { MotionClipLibrary } from "./motion-clips.js";
 import { RUNTIME_MOTION_LIBRARY } from "./motion-library.js";
 
 /** v2 scenes play these with the v1 engine unless a custom motion replaces them. */
-export const V1_ENGINE_ACTIONS: ReadonlySet<string> = new Set(["walk", "run", "wave", "point"]);
+export const V1_ENGINE_ACTIONS: ReadonlySet<string> = new Set(["walk", "run", "jump", "wave", "point"]);
 
 // Where the v1 engine's phases fall, as fractions of the action.
 const V1_MARKER_TIMING: Readonly<Record<string, Readonly<Record<string, number>>>> = {
+  jump: { anticipation: 0.2, takeoff: 0.3, apex: 0.51, land: 0.72, recover: 0.86 },
   wave: { anticipation: 0.08, turnToAudience: 0.15, armUp: 0.22, wave1: 0.36, wave2: 0.5, wave3: 0.64, lower: 0.78, stand: 1 },
   point: { anticipation: 0, hold: 0.28, release: 1 }
 };
+// A jump straight out of a walk or run barely crouches.
+const V1_RUNNING_JUMP_TIMING: Readonly<Record<string, number>> = { anticipation: 0.05, takeoff: 0.18, apex: 0.39, land: 0.6, recover: 0.78 };
 
 function collectActionMarkers(
   actions: readonly (AnimationAction | ResolvedActorAction)[],
@@ -24,9 +27,12 @@ function collectActionMarkers(
     if (item.durationMs <= 0) return;
     const end = item.startMs + item.durationMs;
     const n = clip?.frames.length ?? 0;
+    const previous = sorted[actionIndex - 1];
+    const runningJump = item.action === "jump" && previous && (previous.action === "walk" || previous.action === "run")
+      && previous.startMs + previous.durationMs === item.startMs;
     // Only v2 actions carry an actorId.
     const timing = actorId !== undefined && clip === RUNTIME_MOTION_LIBRARY.clips[item.action] && n >= 2
-      ? V1_MARKER_TIMING[item.action]
+      ? runningJump ? V1_RUNNING_JUMP_TIMING : V1_MARKER_TIMING[item.action]
       : undefined;
     const speed = timing ? 1 : Math.max(0.5, Math.min(2, item.speed ?? 1));
     const markers = timing

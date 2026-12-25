@@ -1410,10 +1410,11 @@ export function sampleAnimation(
     } else hipHeight = mix(absorb, restHeight, smooth((p - absorbEnd) / (1 - absorbEnd)));
     lean = mix(facing * 0.12 * clamp01((restHeight - hipHeight + lift) / (20 * scale)), facing * 0.15, load);
     if (preserveSeed) lean = mix(seedLean, lean, smooth(p / launchEnd));
-    leftUpper = angleMix(leftUpper, -1.90, armRaise);
-    rightUpper = angleMix(rightUpper, 1.90, armRaise);
-    leftBend = mix(leftBend, -airborneFlex, Math.max(0, armRaise));
-    rightBend = mix(rightBend, airborneFlex, Math.max(0, armRaise));
+    // Side-on, both arms swing forward and up together, and back during the crouch.
+    leftUpper = angleMix(leftUpper, facing * 1.85, armRaise);
+    rightUpper = angleMix(rightUpper, facing * 2.15, armRaise);
+    leftBend = mix(leftBend, facing * airborneFlex, Math.max(0, armRaise));
+    rightBend = mix(rightBend, facing * airborneFlex, Math.max(0, armRaise));
     if (nextPoint && p >= absorbEnd) {
       const intention = smooth((p - absorbEnd) / (1 - absorbEnd));
       pointTarget = nextPoint;
