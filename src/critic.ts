@@ -30,6 +30,7 @@ import {
   resolveHandGlyphKind
 } from "./render.js";
 import { resolveLivingMotionConfig } from "./secondary-motion.js";
+import { exchangeLegs } from "./rig-kinematics.js";
 import {
   analyzeStoryboard,
   rasterizeStoryboardPng,
@@ -434,14 +435,17 @@ function maxActorDisplacement(
     const headD = Math.hypot(b.head.x - a.head.x, b.head.y - a.head.y);
     if (headD > maxDist) maxDist = headD;
     const len = Math.min(a.segments.length, b.segments.length);
-    for (let i = 0; i < len; i++) {
-      const sa = a.segments[i]!;
-      const sb = b.segments[i]!;
-      const d1 = Math.hypot(sb.x1 - sa.x1, sb.y1 - sa.y1);
-      const d2 = Math.hypot(sb.x2 - sa.x2, sb.y2 - sa.y2);
-      if (d1 > maxDist) maxDist = d1;
-      if (d2 > maxDist) maxDist = d2;
-    }
+    const segmentStep = (segments: SampledActorFrame["segments"]): number => {
+      let step = 0;
+      for (let i = 0; i < len; i++) {
+        const sa = a.segments[i]!;
+        const sb = segments[i]!;
+        step = Math.max(step, Math.hypot(sb.x1 - sa.x1, sb.y1 - sa.y1), Math.hypot(sb.x2 - sa.x2, sb.y2 - sa.y2));
+      }
+      return step;
+    };
+    // Legs that only traded left/right labels have not moved.
+    maxDist = Math.max(maxDist, Math.min(segmentStep(b.segments), segmentStep(exchangeLegs(b.segments))));
   }
   return maxDist;
 }
@@ -1001,18 +1005,20 @@ export function evaluateAnimationQuality(
             const rootDx = Math.abs(actorB.x - actorA.x);
             if (rootDx < 3 * rigScale) {
               const floorTol = 3.2 * rigScale;
-              let maxSlip = 0;
-              for (const shinId of ["left-shin", "right-shin"] as const) {
-                const sA = actorA.segments.find((s) => s.id === shinId);
-                const sB = actorB.segments.find((s) => s.id === shinId);
-                if (!sA || !sB) continue;
-                const plantedA = actorA.groundY - sA.y2 <= floorTol;
-                const plantedB = actorB.groundY - sB.y2 <= floorTol;
-                if (plantedA && plantedB) {
-                  const slip = Math.abs(sB.x2 - sA.x2);
-                  if (slip > maxSlip) maxSlip = slip;
+              // Either labelling of the legs may explain the pose; take the calmer one.
+              const slipWith = (segments: SampledActorFrame["segments"]): number => {
+                let slip = 0;
+                for (const shinId of ["left-shin", "right-shin"] as const) {
+                  const sA = actorA.segments.find((s) => s.id === shinId);
+                  const sB = segments.find((s) => s.id === shinId);
+                  if (!sA || !sB) continue;
+                  const plantedA = actorA.groundY - sA.y2 <= floorTol;
+                  const plantedB = actorB.groundY - sB.y2 <= floorTol;
+                  if (plantedA && plantedB) slip = Math.max(slip, Math.abs(sB.x2 - sA.x2));
                 }
-              }
+                return slip;
+              };
+              const maxSlip = Math.min(slipWith(actorB.segments), slipWith(exchangeLegs(actorB.segments)));
               if (maxSlip > 9 * rigScale) {
                 reportedFootSlipActors.add(actorB.id);
                 const isSevere = maxSlip > 14 * rigScale;

@@ -5,6 +5,7 @@ import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { compileAnimation, renderHtml, sampleAnimation } from "../../dist/index.js";
+import { exchangeLegs } from "../../dist/rig-kinematics.js";
 
 const repo = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..");
 const out = path.join(repo, "dist", "review");
@@ -46,10 +47,17 @@ function measure(program) {
   const lengths = new Map();
   const anchors = {};
   let footSlidePx = 0, maxJointStepPx = 0, floorPenetrationPx = 0, flightFrames = 0;
-  frames.forEach((frame, index) => {
-    const previous = index ? new Map(frames[index - 1].segments.map(s => [s.id, s])) : null;
+  // Side-on legs look identical: relabel them when that explains almost all of a jump.
+  const legDistance = (segments, previous) => segments.reduce((sum, segment) => {
+    const before = /-(thigh|shin)$/.test(segment.id) && previous.get(segment.id);
+    return before ? sum + Math.hypot(segment.x2 - before.x2, segment.y2 - before.y2) : sum;
+  }, 0);
+  let previous = null;
+  for (const frame of frames) {
+    const exchanged = previous && exchangeLegs(frame.segments);
+    const segments = exchanged && legDistance(exchanged, previous) < 0.25 * legDistance(frame.segments, previous) ? exchanged : frame.segments;
     let planted = 0;
-    for (const segment of frame.segments) {
+    for (const segment of segments) {
       const length = Math.hypot(segment.x2 - segment.x1, segment.y2 - segment.y1);
       const range = lengths.get(segment.id) ?? [length, length];
       lengths.set(segment.id, [Math.min(range[0], length), Math.max(range[1], length)]);
@@ -64,7 +72,8 @@ function measure(program) {
       footSlidePx = Math.max(footSlidePx, Math.abs(segment.x2 - anchors[segment.id]));
     }
     if (!planted) flightFrames++;
-  });
+    previous = new Map(segments.map(s => [s.id, s]));
+  }
 
   const round = value => Math.round(value * 100) / 100;
   return {

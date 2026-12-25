@@ -93,6 +93,16 @@ export function indexSegments(segments: readonly Segment[]): Record<string, Segm
   return byId;
 }
 
+/** Side-on legs look identical: returns the same pose with its leg labels exchanged. */
+export function exchangeLegs(segments: readonly Segment[]): Segment[] {
+  const byId = indexSegments(segments);
+  return segments.map((segment) => {
+    const leg = /^(left|right)-(thigh|shin)$/.exec(segment.id);
+    const mate = leg && byId[`${leg[1] === "left" ? "right" : "left"}-${leg[2]}`];
+    return mate ? { ...mate, id: segment.id } : segment;
+  });
+}
+
 export function indexFrameActors(frame: SampledFrame): Map<string, SampledActorFrame> {
   const byId = new Map<string, SampledActorFrame>();
   const actors = frame.actors;

@@ -72,8 +72,9 @@ and keep its separate `cues` in the presentation host (`composeStory` /
   same engine as v1: planted feet, full-length limbs, and smooth joins between
   back-to-back actions from this group. `point` raises the arm, holds it, and
   lowers it unless it ends the scene; `wave` and `point` marker times follow that
-  motion. A `stop` directly after one of these stands still. Custom motions with
-  the same names replace this behaviour.
+  motion. A `stop` directly after one of these stands still. `present` in v2 is
+  side-on with planted feet; films keep the library clip, which turns toward a
+  slide. Custom motions with the same names replace this behaviour.
 - Only actions returned by `stickman_discover` on the running server are valid
   runtime verbs; catalogue approval alone does not promote a motion into MCP,
   and a matching ID does not guarantee an identical reviewed revision.

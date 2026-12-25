@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { compileAnimation, sampleAnimation, validateAnimation } from "../src/compiler.js";
+import { evaluateAnimationQuality } from "../src/critic.js";
 import type { AnimationSpec, CompiledAnimation, SampledFrame, Segment } from "../src/contract.js";
 const base: AnimationSpec={version:"stickman.animation/v1",canvas:{width:640,height:360,fps:30},durationMs:3200,actor:{x:320,groundY:290},actions:[]};
 function compile(spec:AnimationSpec):CompiledAnimation{const r=compileAnimation(spec);expect(r.diagnostics).toEqual([]);return r.program!;} const seg=(f:SampledFrame,id:string):Segment=>f.segments.find(s=>s.id===id)!; const len=(s:Segment)=>Math.hypot(s.x2-s.x1,s.y2-s.y1);
@@ -15,10 +16,14 @@ describe("v2 locomotion contacts",()=>{
  it.each([80,200,420])("never drops into a crouch on a %i px walk",(distance)=>{const p=scene({x:50},[{action:"walk",to:{x:50+distance}}]); for(let t=0;t<=p.spec.durationMs;t+=1000/60){const f=sampleAnimation(p,t).actors![0]!; expect(f.groundY-f.segments.find(s=>s.id==="torso")!.y1).toBeGreaterThan(58);}});
  it("still plays a custom motion that replaces walk",()=>{const pose={anchor:"both",lean:2,neck:-1,bob:0,rLeg:{hip:5,knee:13},lLeg:{hip:-8,knee:14},rArm:{shoulder:165,elbow:5},lArm:{shoulder:165,elbow:5}}; const walk={id:"walk",label:"Hands-up walk",status:"draft",kind:"loop",travel:"travel",view:"side",frames:30,fps:30,loop:true,poseKeys:[{frame:0,pose},{frame:29,pose}]}; const p=scene({x:"left"},[{action:"walk",to:"right"}],{customMotions:{walk}}); const s=sampleAnimation(p,p.spec.durationMs/2); const arm=s.segments.find(x=>x.id==="right-forearm")!; expect(arm.y2).toBeLessThan(s.head.y);});
 });
-describe("v2 wave and point",()=>{
+describe("v2 gestures",()=>{
  const at=(p:CompiledAnimation,t:number)=>sampleAnimation(p,t).actors![0]!;
  const arm=(p:CompiledAnimation,t:number)=>{const f=at(p,t); const chest=seg(f as unknown as SampledFrame,"torso"); const hand=seg(f as unknown as SampledFrame,"right-forearm"); return {x:hand.x2-chest.x2,y:hand.y2-chest.y2,chest};};
- it.each(["wave","point"])("%s keeps full-length limbs and planted feet",(action)=>{const p=scene({x:"center",facing:"left"},[{action}]); expect(plantedSlide(p)).toBeLessThan(0.25); for(let t=0;t<=p.spec.durationMs;t+=1000/30){const f=at(p,t); for(const s of f.segments)expect(len(s)/f.scale!).toBeCloseTo(s.id==="torso"?45:s.id.includes("arm")?28:36,1);}});
+ it.each(["wave","point","present"])("%s keeps full-length limbs and planted feet",(action)=>{const p=scene({x:"center",facing:"left"},[{action}]); expect(plantedSlide(p)).toBeLessThan(0.25); for(let t=0;t<=p.spec.durationMs;t+=1000/30){const f=at(p,t); for(const s of f.segments)expect(len(s)/f.scale!).toBeCloseTo(s.id==="torso"?45:s.id.includes("arm")?28:36,1);}});
+ it("does not make the feet trade places after turning, and the critic agrees",()=>{const p=scene({x:"center"},[{action:"wave"},{action:"point",to:{x:150,y:190}},{action:"present"}]);
+  // Side-on legs look the same, so follow planted feet by position, not by label.
+  let feet:{x:number;from:number}[]=[];let drift=0; for(let t=0;t<=p.spec.durationMs;t+=1000/60){const f=at(p,t); feet=f.segments.filter(s=>s.id.endsWith("-shin")&&f.groundY-s.y2<=0.02).map(s=>{const from=feet.find(o=>Math.abs(o.x-s.x2)<4)?.from??s.x2; drift=Math.max(drift,Math.abs(s.x2-from)); return {x:s.x2,from};});}
+  expect(drift).toBeLessThan(0.25); const codes=evaluateAnimationQuality(p).issues.map(i=>i.code); expect(codes).not.toContain("foot_slip_detected"); expect(codes).not.toContain("inter_clip_seam_jump");});
  it("raises the arm from rest, aims at the target and lowers it when the scene carries on",()=>{const target={x:600,y:190}; const p=scene({x:"center-left"},[{action:"point",to:target,durationMs:2000}],{durationMs:3000}); expect(arm(p,0).y).toBeGreaterThan(20); const held=arm(p,1000); const aim=Math.atan2(target.y-held.chest.y2,target.x-held.chest.x2); expect(Math.abs(Math.atan2(held.y,held.x)-aim)).toBeLessThan(0.3); expect(arm(p,1999).y).toBeGreaterThan(20); expect(arm(p,2600).y).toBeGreaterThan(20);});
  it("holds a point that ends the scene",()=>{const p=scene({x:"center-left"},[{action:"point",to:{x:600,y:190}}]); expect(arm(p,p.spec.durationMs).y).toBeLessThan(5);});
  it.each([[{action:"wave"},"armUp"],[{action:"point",to:{x:650,y:150}},"hold"]] as const)("$action reports $marker once the arm is up",(act,marker)=>{const p=scene({x:"center"},[act]); const event=p.events!.find(e=>e.marker===marker)!; expect(arm(p,event.timeMs).y).toBeLessThan(5); expect(arm(p,0).y).toBeGreaterThan(20);});

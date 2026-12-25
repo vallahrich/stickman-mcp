@@ -17,6 +17,7 @@ import { sampleAnimation } from "./compiler.js";
 import { getMotionMeta } from "./motion-library.js";
 import { escapeXml, renderBlueprintPatternsSvg } from "./props.js";
 import { actorToSampledFrame, frameGeometry, renderSceneInnerSvg } from "./render.js";
+import { exchangeLegs } from "./rig-kinematics.js";
 
 export type StoryboardTheme = "default" | "blueprint";
 
@@ -690,22 +691,26 @@ function maxJointStepBetween(
   a: SampledActorFrame | SampledFrame,
   b: SampledActorFrame | SampledFrame
 ): number {
-  const pointsOf = (f: SampledActorFrame | SampledFrame) => [
-    f.head,
-    ...f.segments.flatMap((seg) => [
+  const pointsOf = (head: SampledFrame["head"], segments: SampledFrame["segments"]) => [
+    head,
+    ...segments.flatMap((seg) => [
       { x: seg.x1, y: seg.y1 },
       { x: seg.x2, y: seg.y2 }
     ])
   ];
-  const ptsA = pointsOf(a);
-  const ptsB = pointsOf(b);
-  if (ptsA.length !== ptsB.length || ptsA.length === 0) return 0;
-  let maxDist = 0;
-  for (let i = 0; i < ptsA.length; i++) {
-    const d = Math.hypot(ptsA[i]!.x - ptsB[i]!.x, ptsA[i]!.y - ptsB[i]!.y);
-    if (d > maxDist) maxDist = d;
-  }
-  return maxDist;
+  const ptsA = pointsOf(a.head, a.segments);
+  const stepTo = (segments: SampledFrame["segments"]): number => {
+    const ptsB = pointsOf(b.head, segments);
+    if (ptsA.length !== ptsB.length || ptsA.length === 0) return 0;
+    let maxDist = 0;
+    for (let i = 0; i < ptsA.length; i++) {
+      const d = Math.hypot(ptsA[i]!.x - ptsB[i]!.x, ptsA[i]!.y - ptsB[i]!.y);
+      if (d > maxDist) maxDist = d;
+    }
+    return maxDist;
+  };
+  // Legs that only traded left/right labels have not moved.
+  return Math.min(stepTo(b.segments), stepTo(exchangeLegs(b.segments)));
 }
 
 function describeStageZone(x: number, width: number): string {

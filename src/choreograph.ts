@@ -67,12 +67,14 @@ import {
   type PoseKeyFrame
 } from "./motion-clips.js";
 import { RUNTIME_ACTION_NAMES, RUNTIME_MOTION_LIBRARY, getMotionClip, getMotionMeta } from "./motion-library.js";
+import { CHAT_MOTION_LIBRARY } from "./chat-motions.js";
 import {
   applyProceduralLookAt,
   blendActorFramesMasked,
   blendTransitionFrames,
   computeLayerWeight
 } from "./motion-layers.js";
+import { exchangeLegs } from "./rig-kinematics.js";
 import {
   applyLivingMotionByActor,
   resolveLivingMotionConfig
@@ -503,7 +505,7 @@ function buildEffectiveMotionLibrary(
   customMotions: Record<string, CustomMotionClipSpec> | undefined
 ): MotionClipLibrary {
   if (!customMotions || Object.keys(customMotions).length === 0) {
-    return RUNTIME_MOTION_LIBRARY;
+    return CHAT_MOTION_LIBRARY;
   }
   const noop: Diagnostic[] = [];
   const customClips: Record<string, MotionClip> = {};
@@ -511,11 +513,11 @@ function buildEffectiveMotionLibrary(
     const compiled = compileCustomMotionClip(key, raw, `$.customMotions.${key}`, noop);
     if (compiled) customClips[key] = compiled;
   }
-  if (Object.keys(customClips).length === 0) return RUNTIME_MOTION_LIBRARY;
+  if (Object.keys(customClips).length === 0) return CHAT_MOTION_LIBRARY;
   return {
-    ...RUNTIME_MOTION_LIBRARY,
+    ...CHAT_MOTION_LIBRARY,
     clips: {
-      ...RUNTIME_MOTION_LIBRARY.clips,
+      ...CHAT_MOTION_LIBRARY.clips,
       ...customClips
     }
   };
@@ -1528,8 +1530,8 @@ export function choreographAnimation(input: unknown): ChoreographResult {
   }
   const effectiveLibrary: MotionClipLibrary =
     Object.keys(customClips).length > 0
-      ? { ...RUNTIME_MOTION_LIBRARY, clips: { ...RUNTIME_MOTION_LIBRARY.clips, ...customClips } }
-      : RUNTIME_MOTION_LIBRARY;
+      ? { ...CHAT_MOTION_LIBRARY, clips: { ...CHAT_MOTION_LIBRARY.clips, ...customClips } }
+      : CHAT_MOTION_LIBRARY;
 
   // Parse & validate optional scene-level stageProps
   let resolvedStageProps: StagePropSpec[] | undefined;
@@ -2999,6 +3001,15 @@ function sampleV1Pose(
   };
 }
 
+// A turn inside v1 leaves its legs labelled the other way round from the clips. Pair them by
+// position so the blend doesn't walk the feet past each other.
+function pairLegsByPosition(prior: RawActorPose, next: RawActorPose): RawActorPose {
+  const footGap = (segments: readonly Segment[]): number => ["left-shin", "right-shin"].reduce((sum, id) =>
+    sum + Math.abs((segments.find((s) => s.id === id)?.x2 ?? 0) - (next.segments.find((s) => s.id === id)?.x2 ?? 0)), 0);
+  const exchanged = exchangeLegs(prior.segments);
+  return footGap(exchanged) < footGap(prior.segments) - 0.5 ? { ...prior, segments: exchanged } : prior;
+}
+
 function extractPoseKinematics(pose: RawActorPose, effectiveScale: number) {
   const byId = new Map(pose.segments.map((s) => [s.id, s]));
   const torso = byId.get("torso")!;
@@ -3875,11 +3886,17 @@ export function sampleAnimationV2(
         effectiveBlendMs = Math.min(140, idleSpan);
       }
 
+      const fromV1 = settledV1(raw.activeIndex >= 0 ? raw.activeIndex - 1 : raw.prevCompletedIndex) !== undefined;
+      const priorPoseAt = (startPose: RawActorPose): RawActorPose => {
+        const prior = sampleBlendedAt(Math.max(0, boundaryMs - 1e-4), depth + 1);
+        return fromV1 ? pairLegsByPosition(prior, startPose) : prior;
+      };
+
       if (effectiveBlendMs > 0 && evalTime >= boundaryMs && evalTime < boundaryMs + effectiveBlendMs) {
         const u = clamp01((evalTime - boundaryMs) / effectiveBlendMs);
         if (effectiveTransitionMode && effectiveTransitionMode !== "linear" && boundaryMs > 0) {
-          const priorPose = sampleBlendedAt(Math.max(0, boundaryMs - 1e-4), depth + 1);
           const startPose = evalTime === boundaryMs ? raw : sampleRawAt(boundaryMs);
+          const priorPose = priorPoseAt(startPose);
           if (Math.abs(priorPose.x - startPose.x) <= 80 * effectiveScale) {
             const dtPrev = Math.min(20, boundaryMs);
             let prevVel: { vx: number; vy: number } | undefined;
@@ -3917,8 +3934,8 @@ export function sampleAnimationV2(
         }
         const w = 1 - (3 * u * u - 2 * u * u * u);
         if (w > 1e-9 && boundaryMs > 0) {
-          const priorPose = sampleBlendedAt(Math.max(0, boundaryMs - 1e-4), depth + 1);
           const startPose = evalTime === boundaryMs ? raw : sampleRawAt(boundaryMs);
+          const priorPose = priorPoseAt(startPose);
           if (Math.abs(priorPose.x - startPose.x) <= 80 * effectiveScale) {
             return inertializeActorPose(priorPose, startPose, raw, w, effectiveScale);
           }

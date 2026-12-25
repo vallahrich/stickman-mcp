@@ -4,7 +4,7 @@ export const sourceFiles = Object.freeze([
   "src/contract-schema.ts", "src/deck-snippets.ts", "src/events.ts", "src/export.ts", "src/export-portable.ts",
   "src/mcp-app.ts", "src/mcp-http.ts", "src/motion-clips.ts", "src/motion-layers.ts", "src/motion-library.ts", "src/generated/motion-library.ts",
   "src/movie.ts", "src/playback.ts", "src/player-runtime.ts", "src/props.ts", "src/raster-worker.ts", "src/render.ts", "src/rig-kinematics.ts", "src/secondary-motion.ts", "src/stories.ts", "src/storyboard.ts", "src/cli.ts",
-  "src/browser.ts", "src/room.ts", "src/keyboard.ts", "src/world-motion.ts",
+  "src/browser.ts", "src/room.ts", "src/keyboard.ts", "src/world-motion.ts", "src/chat-motions.ts",
   "src/mcp.ts", "src/film.ts", "src/film-schema.ts", "src/motion-authoring.ts"
 ]);
 export const runtimeScripts = Object.freeze([
