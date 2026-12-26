@@ -281,12 +281,13 @@ const SEATED_ACTIONS = new Set<string>([
   "sit-down",
   "seated-idle",
   "type-at-desk",
+  "rage-type",
   "open-laptop",
   "video-call",
   "frustrated-pc",
   "stand-up"
 ]);
-const STRICT_SEATED_ACTIONS = new Set<string>(["seated-idle", "type-at-desk", "video-call", "frustrated-pc"]);
+const STRICT_SEATED_ACTIONS = new Set<string>(["seated-idle", "type-at-desk", "rage-type", "video-call", "frustrated-pc"]);
 const HAND_HELD_CONTACT_PROPS = new Set<AddonType>([
   "pen",
   "pointer",
@@ -305,6 +306,7 @@ const HAND_HELD_CONTACT_PROPS = new Set<AddonType>([
 ]);
 const INTERACTION_GAZE_ACTIONS = new Set<string>([
   "type-at-desk",
+  "rage-type",
   "open-laptop",
   "write-board",
   "write-notes",

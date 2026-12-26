@@ -51,12 +51,21 @@ const stop: PoseKeyFrame[] = STOP_KEYS.map(([frame, lean, neck, dx, knee, front,
   ...(ease ? { ease } : {})
 }));
 
+// The library's timing, with head movements large enough to read at slide size.
+const exaggerate = (id: string, change: (pose: PoseKeyFrame["pose"]) => Partial<PoseKeyFrame["pose"]>) => {
+  const clip = RUNTIME_MOTION_LIBRARY.clips[id]!;
+  return { ...clip, poseKeys: clip.poseKeys!.map((key) => ({ ...key, pose: { ...key.pose, ...change(key.pose) } })) };
+};
+
 // Chat scenes (v2) sample from this. Films and v1 keep the library clips.
 export const CHAT_MOTION_LIBRARY: MotionClipLibrary = {
   ...RUNTIME_MOTION_LIBRARY,
   clips: {
     ...RUNTIME_MOTION_LIBRARY.clips,
     present: { ...RUNTIME_MOTION_LIBRARY.clips.present!, poseKeys: present },
-    stop: { ...RUNTIME_MOTION_LIBRARY.clips.stop!, poseKeys: stop }
+    stop: { ...RUNTIME_MOTION_LIBRARY.clips.stop!, poseKeys: stop },
+    // Side-on, so the head travels down and forward where you can see it.
+    nod: exaggerate("nod", (pose) => ({ facing: 1, neck: pose.neck * 1.5, lean: pose.lean * 1.2, bob: Math.min(0, pose.bob) * 3 })),
+    "head-shake": exaggerate("head-shake", (pose) => ({ headShift: (pose.headShift ?? 0) * 2, neck: pose.neck * 1.5 }))
   }
 };

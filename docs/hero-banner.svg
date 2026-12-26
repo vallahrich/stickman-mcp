@@ -16,7 +16,7 @@
 
   <g font-family="Consolas, 'Courier New', monospace" font-size="13" font-weight="700" fill="#f4f4f6">
     <rect x="44" y="232" width="218" height="36" rx="4" fill="#14141a" stroke="#262630" stroke-width="1.2"/>
-    <text x="58" y="255">200 motions · 55 props</text>
+    <text x="58" y="255">203 motions · 55 props</text>
 
     <rect x="274" y="232" width="228" height="36" rx="4" fill="#14141a" stroke="#262630" stroke-width="1.2"/>
     <text x="288" y="255">21 tools · 15 resources</text>

@@ -2385,7 +2385,7 @@ function cloneAddonConfig(config: AddonConfig): AddonConfig {
 }
 
 export function defaultAddonsForAction(actionName: ActionName): AddonConfig[] {
-  const exact = ACTION_DEFAULT_ADDONS[actionName];
+  const exact = ACTION_DEFAULT_ADDONS[actionName === "rage-type" ? "type-at-desk" : actionName];
   if (exact) return exact.map(cloneAddonConfig);
   if (actionName.startsWith("pull-banner")) {
     return ACTION_DEFAULT_ADDONS["pull-banner"]!.map(cloneAddonConfig);

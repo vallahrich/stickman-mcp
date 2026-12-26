@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Stickman MCP: deterministic Living Motion Engine, multi-scene stick-figure movies, virtual camera &amp; 2.5D depth staging, 6-axis perceptual critique, 200 runtime actions, 55 geometric props, zero-binary Lottie/spritesheet-svg/motion-json and transparent WebM exports, and a 21-tool stdio &amp; Streamable HTTP MCP server.">
+<meta name="description" content="Stickman MCP: deterministic Living Motion Engine, multi-scene stick-figure movies, virtual camera &amp; 2.5D depth staging, 6-axis perceptual critique, 203 runtime actions, 55 geometric props, zero-binary Lottie/spritesheet-svg/motion-json and transparent WebM exports, and a 21-tool stdio &amp; Streamable HTTP MCP server.">
 <meta name="robots" content="noindex,nofollow">
 <title>Stickman MCP · Motion with a purpose</title>
 <!-- DISCOVERY_HEAD -->
@@ -16,15 +16,15 @@
 <link rel="stylesheet" href="styles.css"><script src="catalogue.js" defer></script><script src="app.js" defer></script>
 </head><body>
 <div class="announce-bar" role="region" aria-label="Release announcement"><div class="announce-inner"><span class="announce-pill">NEW · v0.5.2</span><p><strong>200 Human-Naturalized Actions</strong>, sub-pixel 30fps camera &amp; player stability, dark-native Roman &amp; OSS films, and Streamable HTTP MCP (<code>/mcp</code>).</p><a class="announce-link" href="#studio">Launch Studio &rarr;</a></div></div>
-<header class="nav"><a class="brand" href="#">Stickman<span>MCP</span></a><nav aria-label="Main navigation"><a href="#studio">Studio</a><a href="#showcase">Films</a><a href="#engine">Engine</a><a href="#blueprint">Blueprints</a><a href="#catalogue">200 Motions</a><a href="#connect">Connect</a></nav><div class="nav-utils"><a class="nav-github" href="https://github.com/vallahrich/stickman-mcp" rel="noopener noreferrer">GitHub</a><button id="themeToggle" class="theme-toggle" type="button" aria-pressed="true" aria-label="Switch to light theme">Light</button><span class="badge">v0.5 · Deterministic MCP</span></div></header>
+<header class="nav"><a class="brand" href="#">Stickman<span>MCP</span></a><nav aria-label="Main navigation"><a href="#studio">Studio</a><a href="#showcase">Films</a><a href="#engine">Engine</a><a href="#blueprint">Blueprints</a><a href="#catalogue">203 Motions</a><a href="#connect">Connect</a></nav><div class="nav-utils"><a class="nav-github" href="https://github.com/vallahrich/stickman-mcp" rel="noopener noreferrer">GitHub</a><button id="themeToggle" class="theme-toggle" type="button" aria-pressed="true" aria-label="Switch to light theme">Light</button><span class="badge">v0.5 · Deterministic MCP</span></div></header>
 <main>
 <section class="hero-band">
 <div class="hero">
   <div class="hero-copy">
-    <p class="eyebrow">v0.5.2 · 200 Actions · Local &amp; HTTP MCP</p>
+    <p class="eyebrow">v0.5.2 · 203 Actions · Local &amp; HTTP MCP</p>
     <h1>Deterministic motion<br>for AI agents.</h1>
-    <p class="lede">200 human-naturalized stick-figure actions, multi-scene vector movies, and zero-binary exports—running locally at 30 fps.</p>
-    <div class="actions"><a class="primary" href="#studio">Launch Studio</a><a class="secondary" href="#showcase">Watch Films</a><a class="secondary" href="#catalogue">200 Motions</a></div>
+    <p class="lede">203 human-naturalized stick-figure actions, multi-scene vector movies, and zero-binary exports—running locally at 30 fps.</p>
+    <div class="actions"><a class="primary" href="#studio">Launch Studio</a><a class="secondary" href="#showcase">Watch Films</a><a class="secondary" href="#catalogue">203 Motions</a></div>
     <p class="quiet hero-telemetry" id="heroStatus" hidden></p>
   </div>
   <div class="hero-art">
@@ -58,7 +58,7 @@ __SHOWCASE_SECTION__
     <div class="pillar-panel" data-pillar-panel="living">
       <div class="pillar-copy">
         <h3>Natural physics, layers &amp; gaze.</h3>
-        <p class="quiet">Secondary physics (<code>livingMotion</code>), additive arm <code>layers</code>, dynamic <code>lookAt</code>, and contact-matched transitions across 200 actions.</p>
+        <p class="quiet">Secondary physics (<code>livingMotion</code>), additive arm <code>layers</code>, dynamic <code>lookAt</code>, and contact-matched transitions across 203 actions.</p>
       </div>
       <div class="pillar-code">
         <div class="code-chrome"><span class="stage-dot"></span><span>examples/v4-living-motion-showcase.json</span></div>
@@ -119,7 +119,7 @@ stickman connect claude --transport http --port 3847</pre>
   </div>
 </section>
 __BLUEPRINT_SECTION__
-<section class="section" id="catalogue"><div class="section-heading"><div><p class="eyebrow">200 Runtime Actions</p><h2>Browse the motion library.</h2></div><p id="resultCount" class="quiet" aria-live="polite"></p></div><div class="filters"><label>Search<input id="search" type="search" placeholder="Try walk, deploy, scroll, handshake..." autocomplete="off"></label><label>Category<select id="category"><option value="">Every category</option></select></label><label class="check"><input id="runtimeOnly" type="checkbox"> Runtime ID available</label></div><div class="motion-options"><label>Preview motion<select id="motionMode" aria-describedby="motionModeHelp"><option value="auto">Auto (follow device)</option><option value="normal">Normal</option><option value="reduced">Reduced</option><option value="static">Static</option></select></label><p id="motionModeHelp" class="quiet" aria-live="polite">Hover or focus any card to play at 1x. Select for full controls.</p></div><div id="motionGrid" class="motion-grid"></div><p id="empty" class="empty" hidden>No matching motions.</p><aside class="scope"><strong>Preview and runtime availability are separate.</strong> 200 runtime actions · 55 geometric props · <a href="catalogue.json">catalogue.json</a> · <a href="stories.json">stories.json</a> · <a href="llms.txt">llms.txt</a></aside></section>
+<section class="section" id="catalogue"><div class="section-heading"><div><p class="eyebrow">203 Runtime Actions</p><h2>Browse the motion library.</h2></div><p id="resultCount" class="quiet" aria-live="polite"></p></div><div class="filters"><label>Search<input id="search" type="search" placeholder="Try walk, deploy, scroll, handshake..." autocomplete="off"></label><label>Category<select id="category"><option value="">Every category</option></select></label><label class="check"><input id="runtimeOnly" type="checkbox"> Runtime ID available</label></div><div class="motion-options"><label>Preview motion<select id="motionMode" aria-describedby="motionModeHelp"><option value="auto">Auto (follow device)</option><option value="normal">Normal</option><option value="reduced">Reduced</option><option value="static">Static</option></select></label><p id="motionModeHelp" class="quiet" aria-live="polite">Hover or focus any card to play at 1x. Select for full controls.</p></div><div id="motionGrid" class="motion-grid"></div><p id="empty" class="empty" hidden>No matching motions.</p><aside class="scope"><strong>Preview and runtime availability are separate.</strong> 203 runtime actions · 55 geometric props · <a href="catalogue.json">catalogue.json</a> · <a href="stories.json">stories.json</a> · <a href="llms.txt">llms.txt</a></aside></section>
 <section class="section" id="connect"><p class="eyebrow">21 MCP Tools · 15 Resources · 4 Prompts</p><h2>Connect locally.</h2><p class="lede small">Build the local checkout first. Review the setup command before adding the server to your agent. No credentials or client settings are changed by this website.</p><div class="connect-grid"><article><h3>1. Build</h3><pre>npm ci
 npm run build</pre><p class="connect-foot">Node.js 20+ · Local stdio &amp; Streamable HTTP · Deterministic 30 fps SVG / HTML / Lottie / MP4 / WebM.</p></article><article><h3>2. Connect</h3><div class="connect-tabs" role="group" aria-label="Connection client or transport"><button type="button" class="connect-tab" data-connect-tab="copilot" aria-pressed="true">Copilot</button><button type="button" class="connect-tab" data-connect-tab="claude" aria-pressed="false">Claude</button><button type="button" class="connect-tab" data-connect-tab="codex" aria-pressed="false">Codex</button><button type="button" class="connect-tab" data-connect-tab="http" aria-pressed="false">HTTP MCP</button></div><label>Agent<select id="agent"><option value="copilot">GitHub Copilot CLI</option><option value="claude">Claude Code</option><option value="codex">OpenAI Codex CLI</option><option value="http">HTTP MCP (Streamable HTTP)</option></select></label><label>Checkout path<input id="checkout" value="C:\Projects\stickman-mcp"></label><label>Output root<input id="outputRoot" value="C:\Projects\MyPresentation\stickman-output"></label><pre id="connectCommand"></pre><div class="connect-actions"><button id="copyCommand" type="button">Copy command</button><p id="copyStatus" aria-live="polite"></p></div></article><article><h3>3. Direct</h3><pre>compose with stickman_choreograph or stickman_movie,
 enhance with stickman_enhance,

@@ -93,7 +93,7 @@ export async function keyPoseGates(clip, spec) {
       for (const side of ["left", "right"]) {
         const sh = seg(s, `${side}-shin`), ps = seg(prev, `${side}-shin`);
         const planted = sh.y2 >= s.groundY - 0.5 && ps.y2 >= prev.groundY - 0.5;
-        if (planted && Math.abs(sh.x2 - ps.x2) / unit > 1.2) add("footSlide", f, Math.abs(sh.x2 - ps.x2) / unit, "<= 1.2 units while planted on ground");
+        if (planted && !allow.has("footSlide") && Math.abs(sh.x2 - ps.x2) / unit > 1.2) add("footSlide", f, Math.abs(sh.x2 - ps.x2) / unit, "<= 1.2 units while planted on ground");
         if (!allow.has("angularVelocity")) {
           for (const [joint, uId, lId] of [["knee", `${side}-thigh`, `${side}-shin`], ["elbow", `${side}-upper-arm`, `${side}-forearm`]]) {
             const uPrev = seg(prev, uId), lPrev = seg(prev, lId), uCurr = seg(s, uId), lCurr = seg(s, lId);

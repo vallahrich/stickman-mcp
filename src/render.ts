@@ -137,7 +137,7 @@ export function frameGeometry(frame: SampledFrame) {
   const forwardPerpY = tUnitX * dirSign;
   const forwardCurveActions = new Set([
     "run", "run-start", "jog", "crouch", "sit-down", "seated-idle",
-    "type-at-desk", "open-laptop", "video-call", "frustrated-pc",
+    "type-at-desk", "rage-type", "open-laptop", "video-call", "frustrated-pc",
     "sad-slump", "bow", "sneak", "crawl", "push", "push-walk",
     "pick-up", "put-down", "lift-carry", "write-notes", "tablet-tap",
     "hurdle", "long-jump", "vault"

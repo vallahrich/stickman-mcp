@@ -6,12 +6,12 @@
 [![License: MIT + NOTICE](https://img.shields.io/badge/license-MIT%20%2B%20NOTICE-242424)](LICENSE)
 [![Node.js 20+](https://img.shields.io/badge/node-20%2B-16a34a)](package.json)
 [![Live Gallery](https://img.shields.io/badge/live_gallery-GitHub_Pages-0078d4)](https://vallahrich.github.io/stickman-mcp/)
-[![200 Motions · 55 Props](https://img.shields.io/badge/runtime-200_motions_%C2%B7_55_props-5c5c5c)](https://vallahrich.github.io/stickman-mcp/#catalogue)
+[![203 Motions · 55 Props](https://img.shields.io/badge/runtime-203_motions_%C2%B7_55_props-5c5c5c)](https://vallahrich.github.io/stickman-mcp/#catalogue)
 
 **Stickman MCP** is a deterministic local 2D stick-figure animation and multi-scene movie engine with a 21-tool stdio and Streamable HTTP MCP server on Node.js 20+.
 
 > Every frame is a pure 30 fps function of validated JSON (`stickman.animation/v1`, `stickman.animation/v2`, or `stickman.movie/v1`)—no video AI API calls, remote renderers, or hidden network requests.
-> Browse the [live studio & 191-motion gallery](https://vallahrich.github.io/stickman-mcp/), or inspect [llms.txt](llms.txt) and [server.json](server.json).
+> Browse the [live studio & motion gallery](https://vallahrich.github.io/stickman-mcp/), or inspect [llms.txt](llms.txt) and [server.json](server.json).
 
 ---
 
@@ -112,7 +112,7 @@ Exports write only to new relative paths inside `--root` (or approved `--allow-r
 | Area | Summary | Details |
 |---|---|---|
 | **Living Motion Engine** | Secondary-motion physics (`livingMotion`), additive body-region `layers`, procedural `lookAt` tracking, contact-matched `transitionMode`, and velocity-driven `motionAccents`. | [Agent Integration](docs/agent-integration.md) |
-| **Multi-Actor Scenes & Movies** | Cue-synced `stickman.animation/v2` scenes (106 actions, 55 props, shared `handoffTo`) and 1–16 scene `stickman.movie/v1` explainers with backdrops, transitions, virtual camera, 2.5D depth, and callouts. | [MCP Setup](docs/mcp-setup.md) |
+| **Multi-Actor Scenes & Movies** | Cue-synced `stickman.animation/v2` scenes (203 actions, 55 props, shared `handoffTo`) and 1–16 scene `stickman.movie/v1` explainers with backdrops, transitions, virtual camera, 2.5D depth, and callouts. | [MCP Setup](docs/mcp-setup.md) |
 | **Portable Exports & Embeds** | Zero-binary `lottie`, `spritesheet-svg`, `motion-json`, `svg`, `html`, and CAD `--blueprint` outputs; optional `gif`/`mp4`/transparent `webm`; `<stickman-player>` and framework snippets via `stickman connect`. | [Browser Integration](docs/browser-integration.md) |
 | **Critique & Auto-Enhance Loop** | 6-axis scoring and annotated contact sheets (`stickman_critique`), automated Living Motion and critic fixes with score deltas (`stickman_enhance`), environment checks (`stickman_doctor`), and `ui://stickman/player`. | [Agent Integration](docs/agent-integration.md) |
 | **Dual-Transport MCP** | Local `stdio` and Streamable HTTP (`--http`, `/mcp`, `/health`, `--cors`, `--auth-token`, `--stateless`) with repeatable `--allow-root` directory confinement. | [MCP Setup](docs/mcp-setup.md) |

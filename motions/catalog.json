@@ -423,6 +423,20 @@
       "spec": "motions/specs/crouch.json"
     },
     {
+      "id": "dab",
+      "label": "Dab",
+      "status": "user-approved",
+      "category": "gestures",
+      "group": "Gestures & emotions",
+      "wave": "V05-W7",
+      "kind": "oneshot",
+      "travel": "in-place",
+      "prop": null,
+      "baseline": false,
+      "runtimeAssembled": true,
+      "spec": "motions/specs/dab.json"
+    },
+    {
       "id": "dance",
       "label": "Dance",
       "status": "candidate",
@@ -1291,6 +1305,20 @@
       "spec": "motions/specs/monitor-wall.json"
     },
     {
+      "id": "moonwalk",
+      "label": "Moonwalk",
+      "status": "user-approved",
+      "category": "gestures",
+      "group": "Gestures & emotions",
+      "wave": "V05-W7",
+      "kind": "loop",
+      "travel": "travel",
+      "prop": null,
+      "baseline": false,
+      "runtimeAssembled": true,
+      "spec": "motions/specs/moonwalk.json"
+    },
+    {
       "id": "nervous-fidget",
       "label": "Nervous Fidget",
       "status": "user-approved",
@@ -1821,6 +1849,20 @@
       "baseline": false,
       "runtimeAssembled": true,
       "spec": "motions/specs/rack-server.json"
+    },
+    {
+      "id": "rage-type",
+      "label": "Rage type",
+      "status": "user-approved",
+      "category": "it",
+      "group": "IT",
+      "wave": "V05-W7",
+      "kind": "oneshot",
+      "travel": "in-place",
+      "prop": "desk",
+      "baseline": false,
+      "runtimeAssembled": true,
+      "spec": "motions/specs/rage-type.json"
     },
     {
       "id": "raise-flag",

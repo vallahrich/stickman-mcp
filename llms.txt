@@ -2,7 +2,7 @@
 
 > Deterministic local 2D stick-figure animation and multi-scene movie engine with a 21-tool stdio & Streamable HTTP MCP server on Node.js 20+.
 
-Stickman MCP v0.5.2 compiles strict JSON (`stickman.animation/v1`, `stickman.animation/v2`, `stickman.movie/v1`) into 30 fps vector animations and silent explainer movies with 200 runtime actions, 55 geometric props, human-video-informed natural biomechanics, zero-binary exports (`svg`, `html`, `lottie`, `spritesheet-svg`, `motion-json`), and optional `gif`/`mp4`/transparent `webm` output.
+Stickman MCP v0.5.2 compiles strict JSON (`stickman.animation/v1`, `stickman.animation/v2`, `stickman.movie/v1`) into 30 fps vector animations and silent explainer movies with 203 runtime actions, 55 geometric props, human-video-informed natural biomechanics, zero-binary exports (`svg`, `html`, `lottie`, `spritesheet-svg`, `motion-json`), and optional `gif`/`mp4`/transparent `webm` output.
 
 ## v0.5.2 Summary
 
@@ -12,7 +12,7 @@ Stickman MCP v0.5.2 compiles strict JSON (`stickman.animation/v1`, `stickman.ani
 
 ## Live Site & Machine-Readable Endpoints
 
-- [Live Gallery & Studio](https://vallahrich.github.io/stickman-mcp/): Arcade-inspired dark UI, 24 fps interactive vector Studio, re-rendered Roman & Open Source short films, 6-axis critique view, CAD blueprints, and 191-motion gallery.
+- [Live Gallery & Studio](https://vallahrich.github.io/stickman-mcp/): Arcade-inspired dark UI, 24 fps interactive vector Studio, re-rendered Roman & Open Source short films, 6-axis critique view, CAD blueprints, and motion gallery.
 - [Full Reference (llms-full.txt)](https://vallahrich.github.io/stickman-mcp/llms-full.txt): Installation, MCP client configs, all 21 tools, 15 resources, 4 prompts, and JSON examples.
 - [Release Feed (Atom XML)](https://vallahrich.github.io/stickman-mcp/feed.xml): Release history from v0.1.0 through v0.5.2.
 - [Capabilities Manifest (JSON)](https://vallahrich.github.io/stickman-mcp/capabilities.json): Transports, contracts, runtime action IDs, tools, resources, and prompts.

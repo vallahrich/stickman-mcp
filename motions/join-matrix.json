@@ -33,6 +33,7 @@
     "count-123",
     "crawl",
     "crouch",
+    "dab",
     "debate-point",
     "debug-trace",
     "deploy-switch",
@@ -89,6 +90,7 @@
     "mic-drop",
     "mind-blown",
     "monitor-wall",
+    "moonwalk",
     "nervous-fidget",
     "nod",
     "note-take-standing",
@@ -125,6 +127,7 @@
     "push-walk",
     "put-down",
     "rack-server",
+    "rage-type",
     "raise-flag",
     "read-book",
     "reveal",
@@ -348,6 +351,11 @@
     },
     {
       "from": "accept-award",
+      "to": "dab",
+      "cost": 2.14
+    },
+    {
+      "from": "accept-award",
       "to": "debate-point",
       "cost": 0
     },
@@ -628,6 +636,11 @@
     },
     {
       "from": "accept-award",
+      "to": "moonwalk",
+      "cost": 40.62
+    },
+    {
+      "from": "accept-award",
       "to": "nervous-fidget",
       "cost": 0
     },
@@ -805,6 +818,11 @@
       "from": "accept-award",
       "to": "rack-server",
       "cost": 42
+    },
+    {
+      "from": "accept-award",
+      "to": "rage-type",
+      "cost": 70.67
     },
     {
       "from": "accept-award",
@@ -1303,6 +1321,11 @@
     },
     {
       "from": "agree-shrug",
+      "to": "dab",
+      "cost": 2.14
+    },
+    {
+      "from": "agree-shrug",
       "to": "debate-point",
       "cost": 0
     },
@@ -1583,6 +1606,11 @@
     },
     {
       "from": "agree-shrug",
+      "to": "moonwalk",
+      "cost": 40.62
+    },
+    {
+      "from": "agree-shrug",
       "to": "nervous-fidget",
       "cost": 0
     },
@@ -1760,6 +1788,11 @@
       "from": "agree-shrug",
       "to": "rack-server",
       "cost": 42
+    },
+    {
+      "from": "agree-shrug",
+      "to": "rage-type",
+      "cost": 70.67
     },
     {
       "from": "agree-shrug",
@@ -2258,6 +2291,11 @@
     },
     {
       "from": "alert-siren",
+      "to": "dab",
+      "cost": 2.14
+    },
+    {
+      "from": "alert-siren",
       "to": "debate-point",
       "cost": 0
     },
@@ -2538,6 +2576,11 @@
     },
     {
       "from": "alert-siren",
+      "to": "moonwalk",
+      "cost": 40.62
+    },
+    {
+      "from": "alert-siren",
       "to": "nervous-fidget",
       "cost": 0
     },
@@ -2715,6 +2758,11 @@
       "from": "alert-siren",
       "to": "rack-server",
       "cost": 42
+    },
+    {
+      "from": "alert-siren",
+      "to": "rage-type",
+      "cost": 70.67
     },
     {
       "from": "alert-siren",
@@ -3213,6 +3261,11 @@
     },
     {
       "from": "applaud-seated",
+      "to": "dab",
+      "cost": 40.82
+    },
+    {
+      "from": "applaud-seated",
       "to": "debate-point",
       "cost": 41.89
     },
@@ -3493,6 +3546,11 @@
     },
     {
       "from": "applaud-seated",
+      "to": "moonwalk",
+      "cost": 18
+    },
+    {
+      "from": "applaud-seated",
       "to": "nervous-fidget",
       "cost": 41.89
     },
@@ -3670,6 +3728,11 @@
       "from": "applaud-seated",
       "to": "rack-server",
       "cost": 7.45
+    },
+    {
+      "from": "applaud-seated",
+      "to": "rage-type",
+      "cost": 31.57
     },
     {
       "from": "applaud-seated",
@@ -4168,6 +4231,11 @@
     },
     {
       "from": "arms-crossed",
+      "to": "dab",
+      "cost": 44.25
+    },
+    {
+      "from": "arms-crossed",
       "to": "debate-point",
       "cost": 45.36
     },
@@ -4448,6 +4516,11 @@
     },
     {
       "from": "arms-crossed",
+      "to": "moonwalk",
+      "cost": 37.62
+    },
+    {
+      "from": "arms-crossed",
       "to": "nervous-fidget",
       "cost": 45.36
     },
@@ -4625,6 +4698,11 @@
       "from": "arms-crossed",
       "to": "rack-server",
       "cost": 38.66
+    },
+    {
+      "from": "arms-crossed",
+      "to": "rage-type",
+      "cost": 51.03
     },
     {
       "from": "arms-crossed",
@@ -5123,6 +5201,11 @@
     },
     {
       "from": "balance",
+      "to": "dab",
+      "cost": 31.11
+    },
+    {
+      "from": "balance",
       "to": "debate-point",
       "cost": 32.56
     },
@@ -5403,6 +5486,11 @@
     },
     {
       "from": "balance",
+      "to": "moonwalk",
+      "cost": 21.28
+    },
+    {
+      "from": "balance",
       "to": "nervous-fidget",
       "cost": 32.56
     },
@@ -5580,6 +5668,11 @@
       "from": "balance",
       "to": "rack-server",
       "cost": 11.34
+    },
+    {
+      "from": "balance",
+      "to": "rage-type",
+      "cost": 41.69
     },
     {
       "from": "balance",
@@ -6078,6 +6171,11 @@
     },
     {
       "from": "basketball-shot",
+      "to": "dab",
+      "cost": 47.76
+    },
+    {
+      "from": "basketball-shot",
       "to": "debate-point",
       "cost": 48.99
     },
@@ -6358,6 +6456,11 @@
     },
     {
       "from": "basketball-shot",
+      "to": "moonwalk",
+      "cost": 27.77
+    },
+    {
+      "from": "basketball-shot",
       "to": "nervous-fidget",
       "cost": 48.99
     },
@@ -6535,6 +6638,11 @@
       "from": "basketball-shot",
       "to": "rack-server",
       "cost": 9.79
+    },
+    {
+      "from": "basketball-shot",
+      "to": "rage-type",
+      "cost": 37.65
     },
     {
       "from": "basketball-shot",
@@ -7033,6 +7141,11 @@
     },
     {
       "from": "beckon",
+      "to": "dab",
+      "cost": 49.13
+    },
+    {
+      "from": "beckon",
       "to": "debate-point",
       "cost": 50.41
     },
@@ -7313,6 +7426,11 @@
     },
     {
       "from": "beckon",
+      "to": "moonwalk",
+      "cost": 17
+    },
+    {
+      "from": "beckon",
       "to": "nervous-fidget",
       "cost": 50.41
     },
@@ -7490,6 +7608,11 @@
       "from": "beckon",
       "to": "rack-server",
       "cost": 8.83
+    },
+    {
+      "from": "beckon",
+      "to": "rage-type",
+      "cost": 30.98
     },
     {
       "from": "beckon",
@@ -7988,6 +8111,11 @@
     },
     {
       "from": "bow",
+      "to": "dab",
+      "cost": 49.13
+    },
+    {
+      "from": "bow",
       "to": "debate-point",
       "cost": 50.41
     },
@@ -8268,6 +8396,11 @@
     },
     {
       "from": "bow",
+      "to": "moonwalk",
+      "cost": 17
+    },
+    {
+      "from": "bow",
       "to": "nervous-fidget",
       "cost": 50.41
     },
@@ -8445,6 +8578,11 @@
       "from": "bow",
       "to": "rack-server",
       "cost": 8.83
+    },
+    {
+      "from": "bow",
+      "to": "rage-type",
+      "cost": 30.98
     },
     {
       "from": "bow",
@@ -8943,6 +9081,11 @@
     },
     {
       "from": "calm-breathe",
+      "to": "dab",
+      "cost": 2.14
+    },
+    {
+      "from": "calm-breathe",
       "to": "debate-point",
       "cost": 0
     },
@@ -9223,6 +9366,11 @@
     },
     {
       "from": "calm-breathe",
+      "to": "moonwalk",
+      "cost": 40.62
+    },
+    {
+      "from": "calm-breathe",
       "to": "nervous-fidget",
       "cost": 0
     },
@@ -9400,6 +9548,11 @@
       "from": "calm-breathe",
       "to": "rack-server",
       "cost": 42
+    },
+    {
+      "from": "calm-breathe",
+      "to": "rage-type",
+      "cost": 70.67
     },
     {
       "from": "calm-breathe",
@@ -9898,6 +10051,11 @@
     },
     {
       "from": "carry-heavy",
+      "to": "dab",
+      "cost": 36.72
+    },
+    {
+      "from": "carry-heavy",
       "to": "debate-point",
       "cost": 37.72
     },
@@ -10178,6 +10336,11 @@
     },
     {
       "from": "carry-heavy",
+      "to": "moonwalk",
+      "cost": 17
+    },
+    {
+      "from": "carry-heavy",
       "to": "nervous-fidget",
       "cost": 37.72
     },
@@ -10355,6 +10518,11 @@
       "from": "carry-heavy",
       "to": "rack-server",
       "cost": 11.92
+    },
+    {
+      "from": "carry-heavy",
+      "to": "rage-type",
+      "cost": 35.55
     },
     {
       "from": "carry-heavy",
@@ -10853,6 +11021,11 @@
     },
     {
       "from": "catch",
+      "to": "dab",
+      "cost": 35.44
+    },
+    {
+      "from": "catch",
       "to": "debate-point",
       "cost": 36.47
     },
@@ -11133,6 +11306,11 @@
     },
     {
       "from": "catch",
+      "to": "moonwalk",
+      "cost": 47.92
+    },
+    {
+      "from": "catch",
       "to": "nervous-fidget",
       "cost": 36.47
     },
@@ -11310,6 +11488,11 @@
       "from": "catch",
       "to": "rack-server",
       "cost": 48.06
+    },
+    {
+      "from": "catch",
+      "to": "rage-type",
+      "cost": 78.04
     },
     {
       "from": "catch",
@@ -11808,6 +11991,11 @@
     },
     {
       "from": "celebrate-jump",
+      "to": "dab",
+      "cost": 2.14
+    },
+    {
+      "from": "celebrate-jump",
       "to": "debate-point",
       "cost": 0
     },
@@ -12088,6 +12276,11 @@
     },
     {
       "from": "celebrate-jump",
+      "to": "moonwalk",
+      "cost": 40.62
+    },
+    {
+      "from": "celebrate-jump",
       "to": "nervous-fidget",
       "cost": 0
     },
@@ -12265,6 +12458,11 @@
       "from": "celebrate-jump",
       "to": "rack-server",
       "cost": 42
+    },
+    {
+      "from": "celebrate-jump",
+      "to": "rage-type",
+      "cost": 70.67
     },
     {
       "from": "celebrate-jump",
@@ -12763,6 +12961,11 @@
     },
     {
       "from": "check-list",
+      "to": "dab",
+      "cost": 40.82
+    },
+    {
+      "from": "check-list",
       "to": "debate-point",
       "cost": 41.89
     },
@@ -13043,6 +13246,11 @@
     },
     {
       "from": "check-list",
+      "to": "moonwalk",
+      "cost": 18
+    },
+    {
+      "from": "check-list",
       "to": "nervous-fidget",
       "cost": 41.89
     },
@@ -13220,6 +13428,11 @@
       "from": "check-list",
       "to": "rack-server",
       "cost": 7.45
+    },
+    {
+      "from": "check-list",
+      "to": "rage-type",
+      "cost": 31.57
     },
     {
       "from": "check-list",
@@ -13718,6 +13931,11 @@
     },
     {
       "from": "check-phone",
+      "to": "dab",
+      "cost": 36.72
+    },
+    {
+      "from": "check-phone",
       "to": "debate-point",
       "cost": 37.72
     },
@@ -13998,6 +14216,11 @@
     },
     {
       "from": "check-phone",
+      "to": "moonwalk",
+      "cost": 17
+    },
+    {
+      "from": "check-phone",
       "to": "nervous-fidget",
       "cost": 37.72
     },
@@ -14175,6 +14398,11 @@
       "from": "check-phone",
       "to": "rack-server",
       "cost": 11.92
+    },
+    {
+      "from": "check-phone",
+      "to": "rage-type",
+      "cost": 35.55
     },
     {
       "from": "check-phone",
@@ -14673,6 +14901,11 @@
     },
     {
       "from": "check-watch",
+      "to": "dab",
+      "cost": 49.13
+    },
+    {
+      "from": "check-watch",
       "to": "debate-point",
       "cost": 50.41
     },
@@ -14953,6 +15186,11 @@
     },
     {
       "from": "check-watch",
+      "to": "moonwalk",
+      "cost": 17
+    },
+    {
+      "from": "check-watch",
       "to": "nervous-fidget",
       "cost": 50.41
     },
@@ -15130,6 +15368,11 @@
       "from": "check-watch",
       "to": "rack-server",
       "cost": 8.83
+    },
+    {
+      "from": "check-watch",
+      "to": "rage-type",
+      "cost": 30.98
     },
     {
       "from": "check-watch",
@@ -15628,6 +15871,11 @@
     },
     {
       "from": "cheer",
+      "to": "dab",
+      "cost": 14.13
+    },
+    {
+      "from": "cheer",
       "to": "debate-point",
       "cost": 16.04
     },
@@ -15908,6 +16156,11 @@
     },
     {
       "from": "cheer",
+      "to": "moonwalk",
+      "cost": 40.24
+    },
+    {
+      "from": "cheer",
       "to": "nervous-fidget",
       "cost": 16.04
     },
@@ -16085,6 +16338,11 @@
       "from": "cheer",
       "to": "rack-server",
       "cost": 40.31
+    },
+    {
+      "from": "cheer",
+      "to": "rage-type",
+      "cost": 70.33
     },
     {
       "from": "cheer",
@@ -16583,6 +16841,11 @@
     },
     {
       "from": "clap",
+      "to": "dab",
+      "cost": 14.13
+    },
+    {
+      "from": "clap",
       "to": "debate-point",
       "cost": 16.04
     },
@@ -16863,6 +17126,11 @@
     },
     {
       "from": "clap",
+      "to": "moonwalk",
+      "cost": 40.24
+    },
+    {
+      "from": "clap",
       "to": "nervous-fidget",
       "cost": 16.04
     },
@@ -17040,6 +17308,11 @@
       "from": "clap",
       "to": "rack-server",
       "cost": 40.31
+    },
+    {
+      "from": "clap",
+      "to": "rage-type",
+      "cost": 70.33
     },
     {
       "from": "clap",
@@ -17538,6 +17811,11 @@
     },
     {
       "from": "climb-down",
+      "to": "dab",
+      "cost": 19.88
+    },
+    {
+      "from": "climb-down",
       "to": "debate-point",
       "cost": 20.63
     },
@@ -17818,6 +18096,11 @@
     },
     {
       "from": "climb-down",
+      "to": "moonwalk",
+      "cost": 20.09
+    },
+    {
+      "from": "climb-down",
       "to": "nervous-fidget",
       "cost": 20.63
     },
@@ -17995,6 +18278,11 @@
       "from": "climb-down",
       "to": "rack-server",
       "cost": 22.14
+    },
+    {
+      "from": "climb-down",
+      "to": "rage-type",
+      "cost": 50.04
     },
     {
       "from": "climb-down",
@@ -18493,6 +18781,11 @@
     },
     {
       "from": "climb-ladder",
+      "to": "dab",
+      "cost": 43.8
+    },
+    {
+      "from": "climb-ladder",
       "to": "debate-point",
       "cost": 43.56
     },
@@ -18773,6 +19066,11 @@
     },
     {
       "from": "climb-ladder",
+      "to": "moonwalk",
+      "cost": 46.27
+    },
+    {
+      "from": "climb-ladder",
       "to": "nervous-fidget",
       "cost": 43.56
     },
@@ -18950,6 +19248,11 @@
       "from": "climb-ladder",
       "to": "rack-server",
       "cost": 40
+    },
+    {
+      "from": "climb-ladder",
+      "to": "rage-type",
+      "cost": 47.8
     },
     {
       "from": "climb-ladder",
@@ -19448,6 +19751,11 @@
     },
     {
       "from": "climb-ledge",
+      "to": "dab",
+      "cost": 53.14
+    },
+    {
+      "from": "climb-ledge",
       "to": "debate-point",
       "cost": 54.14
     },
@@ -19728,6 +20036,11 @@
     },
     {
       "from": "climb-ledge",
+      "to": "moonwalk",
+      "cost": 54.97
+    },
+    {
+      "from": "climb-ledge",
       "to": "nervous-fidget",
       "cost": 54.14
     },
@@ -19905,6 +20218,11 @@
       "from": "climb-ledge",
       "to": "rack-server",
       "cost": 52.51
+    },
+    {
+      "from": "climb-ledge",
+      "to": "rage-type",
+      "cost": 82.11
     },
     {
       "from": "climb-ledge",
@@ -20403,6 +20721,11 @@
     },
     {
       "from": "close-presentation",
+      "to": "dab",
+      "cost": 2.14
+    },
+    {
+      "from": "close-presentation",
       "to": "debate-point",
       "cost": 0
     },
@@ -20683,6 +21006,11 @@
     },
     {
       "from": "close-presentation",
+      "to": "moonwalk",
+      "cost": 40.62
+    },
+    {
+      "from": "close-presentation",
       "to": "nervous-fidget",
       "cost": 0
     },
@@ -20860,6 +21188,11 @@
       "from": "close-presentation",
       "to": "rack-server",
       "cost": 42
+    },
+    {
+      "from": "close-presentation",
+      "to": "rage-type",
+      "cost": 70.67
     },
     {
       "from": "close-presentation",
@@ -21358,6 +21691,11 @@
     },
     {
       "from": "code-review",
+      "to": "dab",
+      "cost": 40.82
+    },
+    {
+      "from": "code-review",
       "to": "debate-point",
       "cost": 41.89
     },
@@ -21638,6 +21976,11 @@
     },
     {
       "from": "code-review",
+      "to": "moonwalk",
+      "cost": 18
+    },
+    {
+      "from": "code-review",
       "to": "nervous-fidget",
       "cost": 41.89
     },
@@ -21815,6 +22158,11 @@
       "from": "code-review",
       "to": "rack-server",
       "cost": 7.45
+    },
+    {
+      "from": "code-review",
+      "to": "rage-type",
+      "cost": 31.57
     },
     {
       "from": "code-review",
@@ -22313,6 +22661,11 @@
     },
     {
       "from": "coffee-sip",
+      "to": "dab",
+      "cost": 40.82
+    },
+    {
+      "from": "coffee-sip",
       "to": "debate-point",
       "cost": 41.89
     },
@@ -22593,6 +22946,11 @@
     },
     {
       "from": "coffee-sip",
+      "to": "moonwalk",
+      "cost": 18
+    },
+    {
+      "from": "coffee-sip",
       "to": "nervous-fidget",
       "cost": 41.89
     },
@@ -22770,6 +23128,11 @@
       "from": "coffee-sip",
       "to": "rack-server",
       "cost": 7.45
+    },
+    {
+      "from": "coffee-sip",
+      "to": "rage-type",
+      "cost": 31.57
     },
     {
       "from": "coffee-sip",
@@ -23268,6 +23631,11 @@
     },
     {
       "from": "compare-balance",
+      "to": "dab",
+      "cost": 2.14
+    },
+    {
+      "from": "compare-balance",
       "to": "debate-point",
       "cost": 0
     },
@@ -23548,6 +23916,11 @@
     },
     {
       "from": "compare-balance",
+      "to": "moonwalk",
+      "cost": 40.62
+    },
+    {
+      "from": "compare-balance",
       "to": "nervous-fidget",
       "cost": 0
     },
@@ -23725,6 +24098,11 @@
       "from": "compare-balance",
       "to": "rack-server",
       "cost": 42
+    },
+    {
+      "from": "compare-balance",
+      "to": "rage-type",
+      "cost": 70.67
     },
     {
       "from": "compare-balance",
@@ -24223,6 +24601,11 @@
     },
     {
       "from": "confused-tilt",
+      "to": "dab",
+      "cost": 2.14
+    },
+    {
+      "from": "confused-tilt",
       "to": "debate-point",
       "cost": 0
     },
@@ -24503,6 +24886,11 @@
     },
     {
       "from": "confused-tilt",
+      "to": "moonwalk",
+      "cost": 40.62
+    },
+    {
+      "from": "confused-tilt",
       "to": "nervous-fidget",
       "cost": 0
     },
@@ -24680,6 +25068,11 @@
       "from": "confused-tilt",
       "to": "rack-server",
       "cost": 42
+    },
+    {
+      "from": "confused-tilt",
+      "to": "rage-type",
+      "cost": 70.67
     },
     {
       "from": "confused-tilt",
@@ -25178,6 +25571,11 @@
     },
     {
       "from": "connect-nodes",
+      "to": "dab",
+      "cost": 40.82
+    },
+    {
+      "from": "connect-nodes",
       "to": "debate-point",
       "cost": 41.89
     },
@@ -25458,6 +25856,11 @@
     },
     {
       "from": "connect-nodes",
+      "to": "moonwalk",
+      "cost": 18
+    },
+    {
+      "from": "connect-nodes",
       "to": "nervous-fidget",
       "cost": 41.89
     },
@@ -25635,6 +26038,11 @@
       "from": "connect-nodes",
       "to": "rack-server",
       "cost": 7.45
+    },
+    {
+      "from": "connect-nodes",
+      "to": "rage-type",
+      "cost": 31.57
     },
     {
       "from": "connect-nodes",
@@ -26133,6 +26541,11 @@
     },
     {
       "from": "count-123",
+      "to": "dab",
+      "cost": 2.14
+    },
+    {
+      "from": "count-123",
       "to": "debate-point",
       "cost": 0
     },
@@ -26413,6 +26826,11 @@
     },
     {
       "from": "count-123",
+      "to": "moonwalk",
+      "cost": 40.62
+    },
+    {
+      "from": "count-123",
       "to": "nervous-fidget",
       "cost": 0
     },
@@ -26590,6 +27008,11 @@
       "from": "count-123",
       "to": "rack-server",
       "cost": 42
+    },
+    {
+      "from": "count-123",
+      "to": "rage-type",
+      "cost": 70.67
     },
     {
       "from": "count-123",
@@ -27088,6 +27511,11 @@
     },
     {
       "from": "crawl",
+      "to": "dab",
+      "cost": 49.13
+    },
+    {
+      "from": "crawl",
       "to": "debate-point",
       "cost": 50.41
     },
@@ -27368,6 +27796,11 @@
     },
     {
       "from": "crawl",
+      "to": "moonwalk",
+      "cost": 17
+    },
+    {
+      "from": "crawl",
       "to": "nervous-fidget",
       "cost": 50.41
     },
@@ -27545,6 +27978,11 @@
       "from": "crawl",
       "to": "rack-server",
       "cost": 8.83
+    },
+    {
+      "from": "crawl",
+      "to": "rage-type",
+      "cost": 30.98
     },
     {
       "from": "crawl",
@@ -28043,6 +28481,11 @@
     },
     {
       "from": "crouch",
+      "to": "dab",
+      "cost": 49.13
+    },
+    {
+      "from": "crouch",
       "to": "debate-point",
       "cost": 50.41
     },
@@ -28323,6 +28766,11 @@
     },
     {
       "from": "crouch",
+      "to": "moonwalk",
+      "cost": 17
+    },
+    {
+      "from": "crouch",
       "to": "nervous-fidget",
       "cost": 50.41
     },
@@ -28500,6 +28948,11 @@
       "from": "crouch",
       "to": "rack-server",
       "cost": 8.83
+    },
+    {
+      "from": "crouch",
+      "to": "rage-type",
+      "cost": 30.98
     },
     {
       "from": "crouch",
@@ -28847,6 +29300,976 @@
       "cost": 50.41
     },
     {
+      "from": "dab",
+      "to": "accept-award",
+      "cost": 2.14
+    },
+    {
+      "from": "dab",
+      "to": "agree-shrug",
+      "cost": 2.14
+    },
+    {
+      "from": "dab",
+      "to": "alert-siren",
+      "cost": 2.14
+    },
+    {
+      "from": "dab",
+      "to": "applaud-seated",
+      "cost": 40.82
+    },
+    {
+      "from": "dab",
+      "to": "arms-crossed",
+      "cost": 14.13
+    },
+    {
+      "from": "dab",
+      "to": "balance",
+      "cost": 31.11
+    },
+    {
+      "from": "dab",
+      "to": "basketball-shot",
+      "cost": 47.76
+    },
+    {
+      "from": "dab",
+      "to": "beckon",
+      "cost": 49.13
+    },
+    {
+      "from": "dab",
+      "to": "bow",
+      "cost": 49.13
+    },
+    {
+      "from": "dab",
+      "to": "calm-breathe",
+      "cost": 2.14
+    },
+    {
+      "from": "dab",
+      "to": "carry-heavy",
+      "cost": 36.72
+    },
+    {
+      "from": "dab",
+      "to": "catch",
+      "cost": 35.44
+    },
+    {
+      "from": "dab",
+      "to": "celebrate-jump",
+      "cost": 2.14
+    },
+    {
+      "from": "dab",
+      "to": "check-list",
+      "cost": 40.82
+    },
+    {
+      "from": "dab",
+      "to": "check-phone",
+      "cost": 36.72
+    },
+    {
+      "from": "dab",
+      "to": "check-watch",
+      "cost": 49.13
+    },
+    {
+      "from": "dab",
+      "to": "cheer",
+      "cost": 14.13
+    },
+    {
+      "from": "dab",
+      "to": "clap",
+      "cost": 14.13
+    },
+    {
+      "from": "dab",
+      "to": "climb-down",
+      "cost": 118.99
+    },
+    {
+      "from": "dab",
+      "to": "climb-ladder",
+      "cost": 43.8
+    },
+    {
+      "from": "dab",
+      "to": "climb-ledge",
+      "cost": 19.5
+    },
+    {
+      "from": "dab",
+      "to": "close-presentation",
+      "cost": 2.14
+    },
+    {
+      "from": "dab",
+      "to": "code-review",
+      "cost": 40.82
+    },
+    {
+      "from": "dab",
+      "to": "coffee-sip",
+      "cost": 40.82
+    },
+    {
+      "from": "dab",
+      "to": "compare-balance",
+      "cost": 2.14
+    },
+    {
+      "from": "dab",
+      "to": "confused-tilt",
+      "cost": 2.14
+    },
+    {
+      "from": "dab",
+      "to": "connect-nodes",
+      "cost": 40.82
+    },
+    {
+      "from": "dab",
+      "to": "count-123",
+      "cost": 2.14
+    },
+    {
+      "from": "dab",
+      "to": "crawl",
+      "cost": 49.13
+    },
+    {
+      "from": "dab",
+      "to": "crouch",
+      "cost": 49.13
+    },
+    {
+      "from": "dab",
+      "to": "dab",
+      "cost": 0
+    },
+    {
+      "from": "dab",
+      "to": "debate-point",
+      "cost": 2.14
+    },
+    {
+      "from": "dab",
+      "to": "debug-trace",
+      "cost": 40.82
+    },
+    {
+      "from": "dab",
+      "to": "deploy-switch",
+      "cost": 36.72
+    },
+    {
+      "from": "dab",
+      "to": "dodge",
+      "cost": 49.13
+    },
+    {
+      "from": "dab",
+      "to": "drag-object",
+      "cost": 34.77
+    },
+    {
+      "from": "dab",
+      "to": "drag-window",
+      "cost": 16.77
+    },
+    {
+      "from": "dab",
+      "to": "drink-cup",
+      "cost": 40.82
+    },
+    {
+      "from": "dab",
+      "to": "drive-wheel",
+      "cost": 40.82
+    },
+    {
+      "from": "dab",
+      "to": "enter-door",
+      "cost": 56.01
+    },
+    {
+      "from": "dab",
+      "to": "exhausted-lean",
+      "cost": 40.82
+    },
+    {
+      "from": "dab",
+      "to": "exit-door",
+      "cost": 43.43
+    },
+    {
+      "from": "dab",
+      "to": "eyeroll-shrug",
+      "cost": 2.14
+    },
+    {
+      "from": "dab",
+      "to": "facepalm",
+      "cost": 49.46
+    },
+    {
+      "from": "dab",
+      "to": "fall-get-up",
+      "cost": 48.47
+    },
+    {
+      "from": "dab",
+      "to": "firefight-extinguish",
+      "cost": 40.82
+    },
+    {
+      "from": "dab",
+      "to": "fist-bump",
+      "cost": 40.82
+    },
+    {
+      "from": "dab",
+      "to": "fist-pump",
+      "cost": 2.14
+    },
+    {
+      "from": "dab",
+      "to": "flip-chart",
+      "cost": 40.82
+    },
+    {
+      "from": "dab",
+      "to": "frame-callout",
+      "cost": 2.14
+    },
+    {
+      "from": "dab",
+      "to": "frustrated-pc",
+      "cost": 70.67
+    },
+    {
+      "from": "dab",
+      "to": "get-up",
+      "cost": 75.49
+    },
+    {
+      "from": "dab",
+      "to": "greet-bow",
+      "cost": 40.82
+    },
+    {
+      "from": "dab",
+      "to": "hammer-build",
+      "cost": 40.82
+    },
+    {
+      "from": "dab",
+      "to": "hand-over",
+      "cost": 49.13
+    },
+    {
+      "from": "dab",
+      "to": "hands-on-hips",
+      "cost": 2.14
+    },
+    {
+      "from": "dab",
+      "to": "handshake",
+      "cost": 39.14
+    },
+    {
+      "from": "dab",
+      "to": "hang-swing",
+      "cost": 126.76
+    },
+    {
+      "from": "dab",
+      "to": "head-shake",
+      "cost": 10.57
+    },
+    {
+      "from": "dab",
+      "to": "high-five",
+      "cost": 40.82
+    },
+    {
+      "from": "dab",
+      "to": "hold-sign",
+      "cost": 49.13
+    },
+    {
+      "from": "dab",
+      "to": "hop",
+      "cost": 49.13
+    },
+    {
+      "from": "dab",
+      "to": "hurdle",
+      "cost": 82
+    },
+    {
+      "from": "dab",
+      "to": "idea",
+      "cost": 49.26
+    },
+    {
+      "from": "dab",
+      "to": "inspect-magnifier",
+      "cost": 38.96
+    },
+    {
+      "from": "dab",
+      "to": "interview-sit",
+      "cost": 40.82
+    },
+    {
+      "from": "dab",
+      "to": "introduce-partner",
+      "cost": 40.82
+    },
+    {
+      "from": "dab",
+      "to": "jog",
+      "cost": 76.43
+    },
+    {
+      "from": "dab",
+      "to": "kick",
+      "cost": 48.03
+    },
+    {
+      "from": "dab",
+      "to": "kneel-down",
+      "cost": 49.13
+    },
+    {
+      "from": "dab",
+      "to": "kneel-up",
+      "cost": 60.45
+    },
+    {
+      "from": "dab",
+      "to": "knock-door",
+      "cost": 40.82
+    },
+    {
+      "from": "dab",
+      "to": "laser-pointer",
+      "cost": 40.82
+    },
+    {
+      "from": "dab",
+      "to": "laugh-hard",
+      "cost": 2.14
+    },
+    {
+      "from": "dab",
+      "to": "lie-down",
+      "cost": 49.13
+    },
+    {
+      "from": "dab",
+      "to": "lift-carry",
+      "cost": 43.2
+    },
+    {
+      "from": "dab",
+      "to": "lightbulb-snap",
+      "cost": 2.14
+    },
+    {
+      "from": "dab",
+      "to": "listen-nod",
+      "cost": 2.14
+    },
+    {
+      "from": "dab",
+      "to": "lock-shield",
+      "cost": 40.82
+    },
+    {
+      "from": "dab",
+      "to": "log-tail",
+      "cost": 40.82
+    },
+    {
+      "from": "dab",
+      "to": "long-jump",
+      "cost": 82
+    },
+    {
+      "from": "dab",
+      "to": "look-around",
+      "cost": 49.96
+    },
+    {
+      "from": "dab",
+      "to": "march-shield",
+      "cost": 40.82
+    },
+    {
+      "from": "dab",
+      "to": "merge-branch",
+      "cost": 2.14
+    },
+    {
+      "from": "dab",
+      "to": "mic-drop",
+      "cost": 2.14
+    },
+    {
+      "from": "dab",
+      "to": "mind-blown",
+      "cost": 2.14
+    },
+    {
+      "from": "dab",
+      "to": "monitor-wall",
+      "cost": 40.82
+    },
+    {
+      "from": "dab",
+      "to": "moonwalk",
+      "cost": 39.69
+    },
+    {
+      "from": "dab",
+      "to": "nervous-fidget",
+      "cost": 2.14
+    },
+    {
+      "from": "dab",
+      "to": "nod",
+      "cost": 24.83
+    },
+    {
+      "from": "dab",
+      "to": "note-take-standing",
+      "cost": 40.82
+    },
+    {
+      "from": "dab",
+      "to": "open-arms-welcome",
+      "cost": 2.14
+    },
+    {
+      "from": "dab",
+      "to": "open-book",
+      "cost": 40.82
+    },
+    {
+      "from": "dab",
+      "to": "open-door",
+      "cost": 49.13
+    },
+    {
+      "from": "dab",
+      "to": "open-laptop",
+      "cost": 14.79
+    },
+    {
+      "from": "dab",
+      "to": "open-umbrella",
+      "cost": 40.82
+    },
+    {
+      "from": "dab",
+      "to": "panic-run",
+      "cost": 40.82
+    },
+    {
+      "from": "dab",
+      "to": "pass-baton",
+      "cost": 40.82
+    },
+    {
+      "from": "dab",
+      "to": "pass-clipboard",
+      "cost": 36.72
+    },
+    {
+      "from": "dab",
+      "to": "phone-call",
+      "cost": 2.14
+    },
+    {
+      "from": "dab",
+      "to": "pick-up",
+      "cost": 43.2
+    },
+    {
+      "from": "dab",
+      "to": "pipeline-flow",
+      "cost": 40.82
+    },
+    {
+      "from": "dab",
+      "to": "plant-flag",
+      "cost": 40.82
+    },
+    {
+      "from": "dab",
+      "to": "plug-cable",
+      "cost": 28.64
+    },
+    {
+      "from": "dab",
+      "to": "podium-speak",
+      "cost": 2.14
+    },
+    {
+      "from": "dab",
+      "to": "point-partner",
+      "cost": 40.82
+    },
+    {
+      "from": "dab",
+      "to": "point-up-left",
+      "cost": 2.14
+    },
+    {
+      "from": "dab",
+      "to": "point-up-right",
+      "cost": 2.14
+    },
+    {
+      "from": "dab",
+      "to": "present",
+      "cost": 24.78
+    },
+    {
+      "from": "dab",
+      "to": "present-card",
+      "cost": 49.13
+    },
+    {
+      "from": "dab",
+      "to": "press-button",
+      "cost": 40.82
+    },
+    {
+      "from": "dab",
+      "to": "proclaim-scroll",
+      "cost": 2.14
+    },
+    {
+      "from": "dab",
+      "to": "proud-chest",
+      "cost": 2.14
+    },
+    {
+      "from": "dab",
+      "to": "pull",
+      "cost": 43.2
+    },
+    {
+      "from": "dab",
+      "to": "pull-banner",
+      "cost": 46.33
+    },
+    {
+      "from": "dab",
+      "to": "pull-banner-bottom",
+      "cost": 46.33
+    },
+    {
+      "from": "dab",
+      "to": "pull-banner-left",
+      "cost": 39.51
+    },
+    {
+      "from": "dab",
+      "to": "pull-banner-right",
+      "cost": 43.2
+    },
+    {
+      "from": "dab",
+      "to": "pull-lever",
+      "cost": 40.82
+    },
+    {
+      "from": "dab",
+      "to": "punch",
+      "cost": 49.13
+    },
+    {
+      "from": "dab",
+      "to": "push",
+      "cost": 34.77
+    },
+    {
+      "from": "dab",
+      "to": "push-walk",
+      "cost": 34.78
+    },
+    {
+      "from": "dab",
+      "to": "put-down",
+      "cost": 51.78
+    },
+    {
+      "from": "dab",
+      "to": "rack-server",
+      "cost": 40.83
+    },
+    {
+      "from": "dab",
+      "to": "rage-type",
+      "cost": 69.83
+    },
+    {
+      "from": "dab",
+      "to": "raise-flag",
+      "cost": 40.82
+    },
+    {
+      "from": "dab",
+      "to": "read-book",
+      "cost": 36.72
+    },
+    {
+      "from": "dab",
+      "to": "reveal",
+      "cost": 49.13
+    },
+    {
+      "from": "dab",
+      "to": "reveal-curtain",
+      "cost": 2.14
+    },
+    {
+      "from": "dab",
+      "to": "ring-bell",
+      "cost": 40.82
+    },
+    {
+      "from": "dab",
+      "to": "row-boat",
+      "cost": 36.72
+    },
+    {
+      "from": "dab",
+      "to": "run",
+      "cost": 80.31
+    },
+    {
+      "from": "dab",
+      "to": "run-start",
+      "cost": 49.13
+    },
+    {
+      "from": "dab",
+      "to": "sad-slump",
+      "cost": 49.13
+    },
+    {
+      "from": "dab",
+      "to": "salute",
+      "cost": 40.82
+    },
+    {
+      "from": "dab",
+      "to": "scan-qr",
+      "cost": 36.72
+    },
+    {
+      "from": "dab",
+      "to": "scratch-head",
+      "cost": 49.13
+    },
+    {
+      "from": "dab",
+      "to": "seated-idle",
+      "cost": 47.79
+    },
+    {
+      "from": "dab",
+      "to": "server-restart",
+      "cost": 40.82
+    },
+    {
+      "from": "dab",
+      "to": "shocked-step-back",
+      "cost": 36.72
+    },
+    {
+      "from": "dab",
+      "to": "shoulder-tap",
+      "cost": 40.82
+    },
+    {
+      "from": "dab",
+      "to": "show-chart",
+      "cost": 40.82
+    },
+    {
+      "from": "dab",
+      "to": "shrug",
+      "cost": 14.13
+    },
+    {
+      "from": "dab",
+      "to": "sidestep",
+      "cost": 41.66
+    },
+    {
+      "from": "dab",
+      "to": "sigh-relief",
+      "cost": 2.14
+    },
+    {
+      "from": "dab",
+      "to": "sit-down",
+      "cost": 49.05
+    },
+    {
+      "from": "dab",
+      "to": "sit-floor",
+      "cost": 49.13
+    },
+    {
+      "from": "dab",
+      "to": "skip",
+      "cost": 49.13
+    },
+    {
+      "from": "dab",
+      "to": "stairs-down",
+      "cost": 76.53
+    },
+    {
+      "from": "dab",
+      "to": "stairs-up",
+      "cost": 49.13
+    },
+    {
+      "from": "dab",
+      "to": "stand-up",
+      "cost": 66.49
+    },
+    {
+      "from": "dab",
+      "to": "step-forward-cue",
+      "cost": 40.82
+    },
+    {
+      "from": "dab",
+      "to": "step-up",
+      "cost": 49.13
+    },
+    {
+      "from": "dab",
+      "to": "sticky-note",
+      "cost": 40.82
+    },
+    {
+      "from": "dab",
+      "to": "stop-hand",
+      "cost": 2.14
+    },
+    {
+      "from": "dab",
+      "to": "stretch-yawn",
+      "cost": 2.14
+    },
+    {
+      "from": "dab",
+      "to": "surprised",
+      "cost": 2.14
+    },
+    {
+      "from": "dab",
+      "to": "swap-drive",
+      "cost": 40.82
+    },
+    {
+      "from": "dab",
+      "to": "sweat-wipe",
+      "cost": 2.14
+    },
+    {
+      "from": "dab",
+      "to": "sweep-broom",
+      "cost": 40.82
+    },
+    {
+      "from": "dab",
+      "to": "swipe-next",
+      "cost": 49.13
+    },
+    {
+      "from": "dab",
+      "to": "tablet-tap",
+      "cost": 34.99
+    },
+    {
+      "from": "dab",
+      "to": "tap-element",
+      "cost": 49.13
+    },
+    {
+      "from": "dab",
+      "to": "team-huddle",
+      "cost": 2.14
+    },
+    {
+      "from": "dab",
+      "to": "think",
+      "cost": 49.46
+    },
+    {
+      "from": "dab",
+      "to": "throw",
+      "cost": 49.13
+    },
+    {
+      "from": "dab",
+      "to": "thumbs-up",
+      "cost": 2.14
+    },
+    {
+      "from": "dab",
+      "to": "timeline-sweep",
+      "cost": 40.82
+    },
+    {
+      "from": "dab",
+      "to": "tiptoe",
+      "cost": 40.82
+    },
+    {
+      "from": "dab",
+      "to": "toast",
+      "cost": 40.82
+    },
+    {
+      "from": "dab",
+      "to": "trip",
+      "cost": 56.01
+    },
+    {
+      "from": "dab",
+      "to": "triumph-pose",
+      "cost": 2.14
+    },
+    {
+      "from": "dab",
+      "to": "turn-90",
+      "cost": 49.13
+    },
+    {
+      "from": "dab",
+      "to": "turn-around",
+      "cost": 49.13
+    },
+    {
+      "from": "dab",
+      "to": "type-at-desk",
+      "cost": 71.17
+    },
+    {
+      "from": "dab",
+      "to": "underline-board",
+      "cost": 40.82
+    },
+    {
+      "from": "dab",
+      "to": "unlock-vault",
+      "cost": 40.82
+    },
+    {
+      "from": "dab",
+      "to": "vault",
+      "cost": 82
+    },
+    {
+      "from": "dab",
+      "to": "video-call",
+      "cost": 68.67
+    },
+    {
+      "from": "dab",
+      "to": "walk",
+      "cost": 43.43
+    },
+    {
+      "from": "dab",
+      "to": "walk-backwards",
+      "cost": 36.48
+    },
+    {
+      "from": "dab",
+      "to": "walk-off",
+      "cost": 43.43
+    },
+    {
+      "from": "dab",
+      "to": "walk-on",
+      "cost": 56.01
+    },
+    {
+      "from": "dab",
+      "to": "walk-start",
+      "cost": 49.13
+    },
+    {
+      "from": "dab",
+      "to": "walk-stop",
+      "cost": 68.27
+    },
+    {
+      "from": "dab",
+      "to": "walk-turn",
+      "cost": 54.7
+    },
+    {
+      "from": "dab",
+      "to": "wave",
+      "cost": 49.13
+    },
+    {
+      "from": "dab",
+      "to": "wave-both",
+      "cost": 2.14
+    },
+    {
+      "from": "dab",
+      "to": "whisper",
+      "cost": 40.82
+    },
+    {
+      "from": "dab",
+      "to": "whiteboard-erase",
+      "cost": 40.82
+    },
+    {
+      "from": "dab",
+      "to": "write-board",
+      "cost": 36.63
+    },
+    {
+      "from": "dab",
+      "to": "write-notes",
+      "cost": 41.23
+    },
+    {
+      "from": "dab",
+      "to": "write-scroll",
+      "cost": 39.14
+    },
+    {
+      "from": "dab",
+      "to": "zoom-chart",
+      "cost": 2.14
+    },
+    {
       "from": "debate-point",
       "to": "accept-award",
       "cost": 0
@@ -28995,6 +30418,11 @@
       "from": "debate-point",
       "to": "crouch",
       "cost": 50.41
+    },
+    {
+      "from": "debate-point",
+      "to": "dab",
+      "cost": 2.14
     },
     {
       "from": "debate-point",
@@ -29278,6 +30706,11 @@
     },
     {
       "from": "debate-point",
+      "to": "moonwalk",
+      "cost": 40.62
+    },
+    {
+      "from": "debate-point",
       "to": "nervous-fidget",
       "cost": 0
     },
@@ -29455,6 +30888,11 @@
       "from": "debate-point",
       "to": "rack-server",
       "cost": 42
+    },
+    {
+      "from": "debate-point",
+      "to": "rage-type",
+      "cost": 70.67
     },
     {
       "from": "debate-point",
@@ -29953,6 +31391,11 @@
     },
     {
       "from": "debug-trace",
+      "to": "dab",
+      "cost": 40.82
+    },
+    {
+      "from": "debug-trace",
       "to": "debate-point",
       "cost": 41.89
     },
@@ -30233,6 +31676,11 @@
     },
     {
       "from": "debug-trace",
+      "to": "moonwalk",
+      "cost": 18
+    },
+    {
+      "from": "debug-trace",
       "to": "nervous-fidget",
       "cost": 41.89
     },
@@ -30410,6 +31858,11 @@
       "from": "debug-trace",
       "to": "rack-server",
       "cost": 7.45
+    },
+    {
+      "from": "debug-trace",
+      "to": "rage-type",
+      "cost": 31.57
     },
     {
       "from": "debug-trace",
@@ -30908,6 +32361,11 @@
     },
     {
       "from": "deploy-switch",
+      "to": "dab",
+      "cost": 36.72
+    },
+    {
+      "from": "deploy-switch",
       "to": "debate-point",
       "cost": 37.72
     },
@@ -31188,6 +32646,11 @@
     },
     {
       "from": "deploy-switch",
+      "to": "moonwalk",
+      "cost": 17
+    },
+    {
+      "from": "deploy-switch",
       "to": "nervous-fidget",
       "cost": 37.72
     },
@@ -31365,6 +32828,11 @@
       "from": "deploy-switch",
       "to": "rack-server",
       "cost": 11.92
+    },
+    {
+      "from": "deploy-switch",
+      "to": "rage-type",
+      "cost": 35.55
     },
     {
       "from": "deploy-switch",
@@ -31863,6 +33331,11 @@
     },
     {
       "from": "dodge",
+      "to": "dab",
+      "cost": 49.13
+    },
+    {
+      "from": "dodge",
       "to": "debate-point",
       "cost": 50.41
     },
@@ -32143,6 +33616,11 @@
     },
     {
       "from": "dodge",
+      "to": "moonwalk",
+      "cost": 17
+    },
+    {
+      "from": "dodge",
       "to": "nervous-fidget",
       "cost": 50.41
     },
@@ -32320,6 +33798,11 @@
       "from": "dodge",
       "to": "rack-server",
       "cost": 8.83
+    },
+    {
+      "from": "dodge",
+      "to": "rage-type",
+      "cost": 30.98
     },
     {
       "from": "dodge",
@@ -32818,6 +34301,11 @@
     },
     {
       "from": "drag-object",
+      "to": "dab",
+      "cost": 34.77
+    },
+    {
+      "from": "drag-object",
       "to": "debate-point",
       "cost": 35.61
     },
@@ -33098,6 +34586,11 @@
     },
     {
       "from": "drag-object",
+      "to": "moonwalk",
+      "cost": 6.73
+    },
+    {
+      "from": "drag-object",
       "to": "nervous-fidget",
       "cost": 35.61
     },
@@ -33275,6 +34768,11 @@
       "from": "drag-object",
       "to": "rack-server",
       "cost": 22
+    },
+    {
+      "from": "drag-object",
+      "to": "rage-type",
+      "cost": 44
     },
     {
       "from": "drag-object",
@@ -33773,6 +35271,11 @@
     },
     {
       "from": "drag-window",
+      "to": "dab",
+      "cost": 16.77
+    },
+    {
+      "from": "drag-window",
       "to": "debate-point",
       "cost": 16.95
     },
@@ -34053,6 +35556,11 @@
     },
     {
       "from": "drag-window",
+      "to": "moonwalk",
+      "cost": 31.02
+    },
+    {
+      "from": "drag-window",
       "to": "nervous-fidget",
       "cost": 16.95
     },
@@ -34230,6 +35738,11 @@
       "from": "drag-window",
       "to": "rack-server",
       "cost": 32.39
+    },
+    {
+      "from": "drag-window",
+      "to": "rage-type",
+      "cost": 61.13
     },
     {
       "from": "drag-window",
@@ -34728,6 +36241,11 @@
     },
     {
       "from": "drink-cup",
+      "to": "dab",
+      "cost": 40.82
+    },
+    {
+      "from": "drink-cup",
       "to": "debate-point",
       "cost": 41.89
     },
@@ -35008,6 +36526,11 @@
     },
     {
       "from": "drink-cup",
+      "to": "moonwalk",
+      "cost": 18
+    },
+    {
+      "from": "drink-cup",
       "to": "nervous-fidget",
       "cost": 41.89
     },
@@ -35185,6 +36708,11 @@
       "from": "drink-cup",
       "to": "rack-server",
       "cost": 7.45
+    },
+    {
+      "from": "drink-cup",
+      "to": "rage-type",
+      "cost": 31.57
     },
     {
       "from": "drink-cup",
@@ -35683,6 +37211,11 @@
     },
     {
       "from": "drive-wheel",
+      "to": "dab",
+      "cost": 40.82
+    },
+    {
+      "from": "drive-wheel",
       "to": "debate-point",
       "cost": 41.89
     },
@@ -35963,6 +37496,11 @@
     },
     {
       "from": "drive-wheel",
+      "to": "moonwalk",
+      "cost": 18
+    },
+    {
+      "from": "drive-wheel",
       "to": "nervous-fidget",
       "cost": 41.89
     },
@@ -36140,6 +37678,11 @@
       "from": "drive-wheel",
       "to": "rack-server",
       "cost": 7.45
+    },
+    {
+      "from": "drive-wheel",
+      "to": "rage-type",
+      "cost": 31.57
     },
     {
       "from": "drive-wheel",
@@ -36638,6 +38181,11 @@
     },
     {
       "from": "enter-door",
+      "to": "dab",
+      "cost": 43.43
+    },
+    {
+      "from": "enter-door",
       "to": "debate-point",
       "cost": 44.54
     },
@@ -36918,6 +38466,11 @@
     },
     {
       "from": "enter-door",
+      "to": "moonwalk",
+      "cost": 6.62
+    },
+    {
+      "from": "enter-door",
       "to": "nervous-fidget",
       "cost": 44.54
     },
@@ -37095,6 +38648,11 @@
       "from": "enter-door",
       "to": "rack-server",
       "cost": 17
+    },
+    {
+      "from": "enter-door",
+      "to": "rage-type",
+      "cost": 41
     },
     {
       "from": "enter-door",
@@ -37593,6 +39151,11 @@
     },
     {
       "from": "exhausted-lean",
+      "to": "dab",
+      "cost": 40.82
+    },
+    {
+      "from": "exhausted-lean",
       "to": "debate-point",
       "cost": 41.89
     },
@@ -37873,6 +39436,11 @@
     },
     {
       "from": "exhausted-lean",
+      "to": "moonwalk",
+      "cost": 18
+    },
+    {
+      "from": "exhausted-lean",
       "to": "nervous-fidget",
       "cost": 41.89
     },
@@ -38050,6 +39618,11 @@
       "from": "exhausted-lean",
       "to": "rack-server",
       "cost": 7.45
+    },
+    {
+      "from": "exhausted-lean",
+      "to": "rage-type",
+      "cost": 31.57
     },
     {
       "from": "exhausted-lean",
@@ -38548,6 +40121,11 @@
     },
     {
       "from": "exit-door",
+      "to": "dab",
+      "cost": 43.41
+    },
+    {
+      "from": "exit-door",
       "to": "debate-point",
       "cost": 44.5
     },
@@ -38828,6 +40406,11 @@
     },
     {
       "from": "exit-door",
+      "to": "moonwalk",
+      "cost": 22.56
+    },
+    {
+      "from": "exit-door",
       "to": "nervous-fidget",
       "cost": 44.5
     },
@@ -39005,6 +40588,11 @@
       "from": "exit-door",
       "to": "rack-server",
       "cost": 8.62
+    },
+    {
+      "from": "exit-door",
+      "to": "rage-type",
+      "cost": 32.32
     },
     {
       "from": "exit-door",
@@ -39503,6 +41091,11 @@
     },
     {
       "from": "eyeroll-shrug",
+      "to": "dab",
+      "cost": 2.14
+    },
+    {
+      "from": "eyeroll-shrug",
       "to": "debate-point",
       "cost": 0
     },
@@ -39783,6 +41376,11 @@
     },
     {
       "from": "eyeroll-shrug",
+      "to": "moonwalk",
+      "cost": 40.62
+    },
+    {
+      "from": "eyeroll-shrug",
       "to": "nervous-fidget",
       "cost": 0
     },
@@ -39960,6 +41558,11 @@
       "from": "eyeroll-shrug",
       "to": "rack-server",
       "cost": 42
+    },
+    {
+      "from": "eyeroll-shrug",
+      "to": "rage-type",
+      "cost": 70.67
     },
     {
       "from": "eyeroll-shrug",
@@ -40458,6 +42061,11 @@
     },
     {
       "from": "facepalm",
+      "to": "dab",
+      "cost": 49.46
+    },
+    {
+      "from": "facepalm",
       "to": "debate-point",
       "cost": 50.77
     },
@@ -40738,6 +42346,11 @@
     },
     {
       "from": "facepalm",
+      "to": "moonwalk",
+      "cost": 17
+    },
+    {
+      "from": "facepalm",
       "to": "nervous-fidget",
       "cost": 50.77
     },
@@ -40915,6 +42528,11 @@
       "from": "facepalm",
       "to": "rack-server",
       "cost": 9.43
+    },
+    {
+      "from": "facepalm",
+      "to": "rage-type",
+      "cost": 30.98
     },
     {
       "from": "facepalm",
@@ -41413,6 +43031,11 @@
     },
     {
       "from": "fall-get-up",
+      "to": "dab",
+      "cost": 49.78
+    },
+    {
+      "from": "fall-get-up",
       "to": "debate-point",
       "cost": 51.11
     },
@@ -41693,6 +43316,11 @@
     },
     {
       "from": "fall-get-up",
+      "to": "moonwalk",
+      "cost": 22
+    },
+    {
+      "from": "fall-get-up",
       "to": "nervous-fidget",
       "cost": 51.11
     },
@@ -41870,6 +43498,11 @@
       "from": "fall-get-up",
       "to": "rack-server",
       "cost": 9.89
+    },
+    {
+      "from": "fall-get-up",
+      "to": "rage-type",
+      "cost": 34
     },
     {
       "from": "fall-get-up",
@@ -42368,6 +44001,11 @@
     },
     {
       "from": "firefight-extinguish",
+      "to": "dab",
+      "cost": 40.82
+    },
+    {
+      "from": "firefight-extinguish",
       "to": "debate-point",
       "cost": 41.89
     },
@@ -42648,6 +44286,11 @@
     },
     {
       "from": "firefight-extinguish",
+      "to": "moonwalk",
+      "cost": 18
+    },
+    {
+      "from": "firefight-extinguish",
       "to": "nervous-fidget",
       "cost": 41.89
     },
@@ -42825,6 +44468,11 @@
       "from": "firefight-extinguish",
       "to": "rack-server",
       "cost": 7.45
+    },
+    {
+      "from": "firefight-extinguish",
+      "to": "rage-type",
+      "cost": 31.57
     },
     {
       "from": "firefight-extinguish",
@@ -43323,6 +44971,11 @@
     },
     {
       "from": "fist-bump",
+      "to": "dab",
+      "cost": 40.82
+    },
+    {
+      "from": "fist-bump",
       "to": "debate-point",
       "cost": 41.89
     },
@@ -43603,6 +45256,11 @@
     },
     {
       "from": "fist-bump",
+      "to": "moonwalk",
+      "cost": 18
+    },
+    {
+      "from": "fist-bump",
       "to": "nervous-fidget",
       "cost": 41.89
     },
@@ -43780,6 +45438,11 @@
       "from": "fist-bump",
       "to": "rack-server",
       "cost": 7.45
+    },
+    {
+      "from": "fist-bump",
+      "to": "rage-type",
+      "cost": 31.57
     },
     {
       "from": "fist-bump",
@@ -44278,6 +45941,11 @@
     },
     {
       "from": "fist-pump",
+      "to": "dab",
+      "cost": 2.14
+    },
+    {
+      "from": "fist-pump",
       "to": "debate-point",
       "cost": 0
     },
@@ -44558,6 +46226,11 @@
     },
     {
       "from": "fist-pump",
+      "to": "moonwalk",
+      "cost": 40.62
+    },
+    {
+      "from": "fist-pump",
       "to": "nervous-fidget",
       "cost": 0
     },
@@ -44735,6 +46408,11 @@
       "from": "fist-pump",
       "to": "rack-server",
       "cost": 42
+    },
+    {
+      "from": "fist-pump",
+      "to": "rage-type",
+      "cost": 70.67
     },
     {
       "from": "fist-pump",
@@ -45233,6 +46911,11 @@
     },
     {
       "from": "flip-chart",
+      "to": "dab",
+      "cost": 40.82
+    },
+    {
+      "from": "flip-chart",
       "to": "debate-point",
       "cost": 41.89
     },
@@ -45513,6 +47196,11 @@
     },
     {
       "from": "flip-chart",
+      "to": "moonwalk",
+      "cost": 18
+    },
+    {
+      "from": "flip-chart",
       "to": "nervous-fidget",
       "cost": 41.89
     },
@@ -45690,6 +47378,11 @@
       "from": "flip-chart",
       "to": "rack-server",
       "cost": 7.45
+    },
+    {
+      "from": "flip-chart",
+      "to": "rage-type",
+      "cost": 31.57
     },
     {
       "from": "flip-chart",
@@ -46188,6 +47881,11 @@
     },
     {
       "from": "frame-callout",
+      "to": "dab",
+      "cost": 2.14
+    },
+    {
+      "from": "frame-callout",
       "to": "debate-point",
       "cost": 0
     },
@@ -46468,6 +48166,11 @@
     },
     {
       "from": "frame-callout",
+      "to": "moonwalk",
+      "cost": 40.62
+    },
+    {
+      "from": "frame-callout",
       "to": "nervous-fidget",
       "cost": 0
     },
@@ -46645,6 +48348,11 @@
       "from": "frame-callout",
       "to": "rack-server",
       "cost": 42
+    },
+    {
+      "from": "frame-callout",
+      "to": "rage-type",
+      "cost": 70.67
     },
     {
       "from": "frame-callout",
@@ -47143,6 +48851,11 @@
     },
     {
       "from": "frustrated-pc",
+      "to": "dab",
+      "cost": 44.33
+    },
+    {
+      "from": "frustrated-pc",
       "to": "debate-point",
       "cost": 44.49
     },
@@ -47423,6 +49136,11 @@
     },
     {
       "from": "frustrated-pc",
+      "to": "moonwalk",
+      "cost": 44.28
+    },
+    {
+      "from": "frustrated-pc",
       "to": "nervous-fidget",
       "cost": 44.49
     },
@@ -47600,6 +49318,11 @@
       "from": "frustrated-pc",
       "to": "rack-server",
       "cost": 33.99
+    },
+    {
+      "from": "frustrated-pc",
+      "to": "rage-type",
+      "cost": 40.8
     },
     {
       "from": "frustrated-pc",
@@ -48098,6 +49821,11 @@
     },
     {
       "from": "get-up",
+      "to": "dab",
+      "cost": 49.13
+    },
+    {
+      "from": "get-up",
       "to": "debate-point",
       "cost": 50.41
     },
@@ -48378,6 +50106,11 @@
     },
     {
       "from": "get-up",
+      "to": "moonwalk",
+      "cost": 17
+    },
+    {
+      "from": "get-up",
       "to": "nervous-fidget",
       "cost": 50.41
     },
@@ -48555,6 +50288,11 @@
       "from": "get-up",
       "to": "rack-server",
       "cost": 8.83
+    },
+    {
+      "from": "get-up",
+      "to": "rage-type",
+      "cost": 30.98
     },
     {
       "from": "get-up",
@@ -49053,6 +50791,11 @@
     },
     {
       "from": "greet-bow",
+      "to": "dab",
+      "cost": 40.82
+    },
+    {
+      "from": "greet-bow",
       "to": "debate-point",
       "cost": 41.89
     },
@@ -49333,6 +51076,11 @@
     },
     {
       "from": "greet-bow",
+      "to": "moonwalk",
+      "cost": 18
+    },
+    {
+      "from": "greet-bow",
       "to": "nervous-fidget",
       "cost": 41.89
     },
@@ -49510,6 +51258,11 @@
       "from": "greet-bow",
       "to": "rack-server",
       "cost": 7.45
+    },
+    {
+      "from": "greet-bow",
+      "to": "rage-type",
+      "cost": 31.57
     },
     {
       "from": "greet-bow",
@@ -50008,6 +51761,11 @@
     },
     {
       "from": "hammer-build",
+      "to": "dab",
+      "cost": 40.82
+    },
+    {
+      "from": "hammer-build",
       "to": "debate-point",
       "cost": 41.89
     },
@@ -50288,6 +52046,11 @@
     },
     {
       "from": "hammer-build",
+      "to": "moonwalk",
+      "cost": 18
+    },
+    {
+      "from": "hammer-build",
       "to": "nervous-fidget",
       "cost": 41.89
     },
@@ -50465,6 +52228,11 @@
       "from": "hammer-build",
       "to": "rack-server",
       "cost": 7.45
+    },
+    {
+      "from": "hammer-build",
+      "to": "rage-type",
+      "cost": 31.57
     },
     {
       "from": "hammer-build",
@@ -50963,6 +52731,11 @@
     },
     {
       "from": "hand-over",
+      "to": "dab",
+      "cost": 49.13
+    },
+    {
+      "from": "hand-over",
       "to": "debate-point",
       "cost": 50.41
     },
@@ -51243,6 +53016,11 @@
     },
     {
       "from": "hand-over",
+      "to": "moonwalk",
+      "cost": 17
+    },
+    {
+      "from": "hand-over",
       "to": "nervous-fidget",
       "cost": 50.41
     },
@@ -51420,6 +53198,11 @@
       "from": "hand-over",
       "to": "rack-server",
       "cost": 8.83
+    },
+    {
+      "from": "hand-over",
+      "to": "rage-type",
+      "cost": 30.98
     },
     {
       "from": "hand-over",
@@ -51918,6 +53701,11 @@
     },
     {
       "from": "hands-on-hips",
+      "to": "dab",
+      "cost": 2.14
+    },
+    {
+      "from": "hands-on-hips",
       "to": "debate-point",
       "cost": 0
     },
@@ -52198,6 +53986,11 @@
     },
     {
       "from": "hands-on-hips",
+      "to": "moonwalk",
+      "cost": 40.62
+    },
+    {
+      "from": "hands-on-hips",
       "to": "nervous-fidget",
       "cost": 0
     },
@@ -52375,6 +54168,11 @@
       "from": "hands-on-hips",
       "to": "rack-server",
       "cost": 42
+    },
+    {
+      "from": "hands-on-hips",
+      "to": "rage-type",
+      "cost": 70.67
     },
     {
       "from": "hands-on-hips",
@@ -52873,6 +54671,11 @@
     },
     {
       "from": "handshake",
+      "to": "dab",
+      "cost": 39.14
+    },
+    {
+      "from": "handshake",
       "to": "debate-point",
       "cost": 40.16
     },
@@ -53153,6 +54956,11 @@
     },
     {
       "from": "handshake",
+      "to": "moonwalk",
+      "cost": 18
+    },
+    {
+      "from": "handshake",
       "to": "nervous-fidget",
       "cost": 40.16
     },
@@ -53330,6 +55138,11 @@
       "from": "handshake",
       "to": "rack-server",
       "cost": 9.4
+    },
+    {
+      "from": "handshake",
+      "to": "rage-type",
+      "cost": 33.07
     },
     {
       "from": "handshake",
@@ -53828,6 +55641,11 @@
     },
     {
       "from": "hang-swing",
+      "to": "dab",
+      "cost": 46.41
+    },
+    {
+      "from": "hang-swing",
       "to": "debate-point",
       "cost": 47.64
     },
@@ -54108,6 +55926,11 @@
     },
     {
       "from": "hang-swing",
+      "to": "moonwalk",
+      "cost": 9.92
+    },
+    {
+      "from": "hang-swing",
       "to": "nervous-fidget",
       "cost": 47.64
     },
@@ -54285,6 +56108,11 @@
       "from": "hang-swing",
       "to": "rack-server",
       "cost": 18
+    },
+    {
+      "from": "hang-swing",
+      "to": "rage-type",
+      "cost": 40
     },
     {
       "from": "hang-swing",
@@ -54783,6 +56611,11 @@
     },
     {
       "from": "head-shake",
+      "to": "dab",
+      "cost": 10.57
+    },
+    {
+      "from": "head-shake",
       "to": "debate-point",
       "cost": 12.65
     },
@@ -55063,6 +56896,11 @@
     },
     {
       "from": "head-shake",
+      "to": "moonwalk",
+      "cost": 34.26
+    },
+    {
+      "from": "head-shake",
       "to": "nervous-fidget",
       "cost": 12.65
     },
@@ -55240,6 +57078,11 @@
       "from": "head-shake",
       "to": "rack-server",
       "cost": 34.14
+    },
+    {
+      "from": "head-shake",
+      "to": "rage-type",
+      "cost": 64.25
     },
     {
       "from": "head-shake",
@@ -55738,6 +57581,11 @@
     },
     {
       "from": "high-five",
+      "to": "dab",
+      "cost": 40.82
+    },
+    {
+      "from": "high-five",
       "to": "debate-point",
       "cost": 41.89
     },
@@ -56018,6 +57866,11 @@
     },
     {
       "from": "high-five",
+      "to": "moonwalk",
+      "cost": 18
+    },
+    {
+      "from": "high-five",
       "to": "nervous-fidget",
       "cost": 41.89
     },
@@ -56195,6 +58048,11 @@
       "from": "high-five",
       "to": "rack-server",
       "cost": 7.45
+    },
+    {
+      "from": "high-five",
+      "to": "rage-type",
+      "cost": 31.57
     },
     {
       "from": "high-five",
@@ -56693,6 +58551,11 @@
     },
     {
       "from": "hold-sign",
+      "to": "dab",
+      "cost": 49.13
+    },
+    {
+      "from": "hold-sign",
       "to": "debate-point",
       "cost": 50.41
     },
@@ -56973,6 +58836,11 @@
     },
     {
       "from": "hold-sign",
+      "to": "moonwalk",
+      "cost": 17
+    },
+    {
+      "from": "hold-sign",
       "to": "nervous-fidget",
       "cost": 50.41
     },
@@ -57150,6 +59018,11 @@
       "from": "hold-sign",
       "to": "rack-server",
       "cost": 8.82
+    },
+    {
+      "from": "hold-sign",
+      "to": "rage-type",
+      "cost": 30.94
     },
     {
       "from": "hold-sign",
@@ -57648,6 +59521,11 @@
     },
     {
       "from": "hop",
+      "to": "dab",
+      "cost": 49.13
+    },
+    {
+      "from": "hop",
       "to": "debate-point",
       "cost": 50.41
     },
@@ -57928,6 +59806,11 @@
     },
     {
       "from": "hop",
+      "to": "moonwalk",
+      "cost": 17
+    },
+    {
+      "from": "hop",
       "to": "nervous-fidget",
       "cost": 50.41
     },
@@ -58105,6 +59988,11 @@
       "from": "hop",
       "to": "rack-server",
       "cost": 8.83
+    },
+    {
+      "from": "hop",
+      "to": "rage-type",
+      "cost": 30.98
     },
     {
       "from": "hop",
@@ -58603,6 +60491,11 @@
     },
     {
       "from": "hurdle",
+      "to": "dab",
+      "cost": 49.14
+    },
+    {
+      "from": "hurdle",
       "to": "debate-point",
       "cost": 50.42
     },
@@ -58883,6 +60776,11 @@
     },
     {
       "from": "hurdle",
+      "to": "moonwalk",
+      "cost": 16.76
+    },
+    {
+      "from": "hurdle",
       "to": "nervous-fidget",
       "cost": 50.42
     },
@@ -59060,6 +60958,11 @@
       "from": "hurdle",
       "to": "rack-server",
       "cost": 10
+    },
+    {
+      "from": "hurdle",
+      "to": "rage-type",
+      "cost": 30.36
     },
     {
       "from": "hurdle",
@@ -59558,6 +61461,11 @@
     },
     {
       "from": "idea",
+      "to": "dab",
+      "cost": 49.26
+    },
+    {
+      "from": "idea",
       "to": "debate-point",
       "cost": 50.57
     },
@@ -59838,6 +61746,11 @@
     },
     {
       "from": "idea",
+      "to": "moonwalk",
+      "cost": 17
+    },
+    {
+      "from": "idea",
       "to": "nervous-fidget",
       "cost": 50.57
     },
@@ -60015,6 +61928,11 @@
       "from": "idea",
       "to": "rack-server",
       "cost": 9.26
+    },
+    {
+      "from": "idea",
+      "to": "rage-type",
+      "cost": 30.98
     },
     {
       "from": "idea",
@@ -60513,6 +62431,11 @@
     },
     {
       "from": "inspect-magnifier",
+      "to": "dab",
+      "cost": 38.96
+    },
+    {
+      "from": "inspect-magnifier",
       "to": "debate-point",
       "cost": 40.18
     },
@@ -60793,6 +62716,11 @@
     },
     {
       "from": "inspect-magnifier",
+      "to": "moonwalk",
+      "cost": 17
+    },
+    {
+      "from": "inspect-magnifier",
       "to": "nervous-fidget",
       "cost": 40.18
     },
@@ -60970,6 +62898,11 @@
       "from": "inspect-magnifier",
       "to": "rack-server",
       "cost": 5
+    },
+    {
+      "from": "inspect-magnifier",
+      "to": "rage-type",
+      "cost": 33.53
     },
     {
       "from": "inspect-magnifier",
@@ -61468,6 +63401,11 @@
     },
     {
       "from": "interview-sit",
+      "to": "dab",
+      "cost": 40.82
+    },
+    {
+      "from": "interview-sit",
       "to": "debate-point",
       "cost": 41.89
     },
@@ -61748,6 +63686,11 @@
     },
     {
       "from": "interview-sit",
+      "to": "moonwalk",
+      "cost": 18
+    },
+    {
+      "from": "interview-sit",
       "to": "nervous-fidget",
       "cost": 41.89
     },
@@ -61925,6 +63868,11 @@
       "from": "interview-sit",
       "to": "rack-server",
       "cost": 7.45
+    },
+    {
+      "from": "interview-sit",
+      "to": "rage-type",
+      "cost": 31.57
     },
     {
       "from": "interview-sit",
@@ -62423,6 +64371,11 @@
     },
     {
       "from": "introduce-partner",
+      "to": "dab",
+      "cost": 40.82
+    },
+    {
+      "from": "introduce-partner",
       "to": "debate-point",
       "cost": 41.89
     },
@@ -62703,6 +64656,11 @@
     },
     {
       "from": "introduce-partner",
+      "to": "moonwalk",
+      "cost": 18
+    },
+    {
+      "from": "introduce-partner",
       "to": "nervous-fidget",
       "cost": 41.89
     },
@@ -62880,6 +64838,11 @@
       "from": "introduce-partner",
       "to": "rack-server",
       "cost": 7.45
+    },
+    {
+      "from": "introduce-partner",
+      "to": "rage-type",
+      "cost": 31.57
     },
     {
       "from": "introduce-partner",
@@ -63378,6 +65341,11 @@
     },
     {
       "from": "jog",
+      "to": "dab",
+      "cost": 76.43
+    },
+    {
+      "from": "jog",
       "to": "debate-point",
       "cost": 78.26
     },
@@ -63658,6 +65626,11 @@
     },
     {
       "from": "jog",
+      "to": "moonwalk",
+      "cost": 48.84
+    },
+    {
+      "from": "jog",
       "to": "nervous-fidget",
       "cost": 78.26
     },
@@ -63835,6 +65808,11 @@
       "from": "jog",
       "to": "rack-server",
       "cost": 43.79
+    },
+    {
+      "from": "jog",
+      "to": "rage-type",
+      "cost": 47.51
     },
     {
       "from": "jog",
@@ -64333,6 +66311,11 @@
     },
     {
       "from": "kick",
+      "to": "dab",
+      "cost": 47.98
+    },
+    {
+      "from": "kick",
       "to": "debate-point",
       "cost": 49.26
     },
@@ -64613,6 +66596,11 @@
     },
     {
       "from": "kick",
+      "to": "moonwalk",
+      "cost": 19.61
+    },
+    {
+      "from": "kick",
       "to": "nervous-fidget",
       "cost": 49.26
     },
@@ -64790,6 +66778,11 @@
       "from": "kick",
       "to": "rack-server",
       "cost": 7.71
+    },
+    {
+      "from": "kick",
+      "to": "rage-type",
+      "cost": 32.8
     },
     {
       "from": "kick",
@@ -65288,6 +67281,11 @@
     },
     {
       "from": "kneel-down",
+      "to": "dab",
+      "cost": 60.45
+    },
+    {
+      "from": "kneel-down",
       "to": "debate-point",
       "cost": 61.14
     },
@@ -65568,6 +67566,11 @@
     },
     {
       "from": "kneel-down",
+      "to": "moonwalk",
+      "cost": 60
+    },
+    {
+      "from": "kneel-down",
       "to": "nervous-fidget",
       "cost": 61.14
     },
@@ -65745,6 +67748,11 @@
       "from": "kneel-down",
       "to": "rack-server",
       "cost": 38
+    },
+    {
+      "from": "kneel-down",
+      "to": "rage-type",
+      "cost": 67
     },
     {
       "from": "kneel-down",
@@ -66243,6 +68251,11 @@
     },
     {
       "from": "kneel-up",
+      "to": "dab",
+      "cost": 49.13
+    },
+    {
+      "from": "kneel-up",
       "to": "debate-point",
       "cost": 50.41
     },
@@ -66523,6 +68536,11 @@
     },
     {
       "from": "kneel-up",
+      "to": "moonwalk",
+      "cost": 17
+    },
+    {
+      "from": "kneel-up",
       "to": "nervous-fidget",
       "cost": 50.41
     },
@@ -66700,6 +68718,11 @@
       "from": "kneel-up",
       "to": "rack-server",
       "cost": 8.83
+    },
+    {
+      "from": "kneel-up",
+      "to": "rage-type",
+      "cost": 30.98
     },
     {
       "from": "kneel-up",
@@ -67198,6 +69221,11 @@
     },
     {
       "from": "knock-door",
+      "to": "dab",
+      "cost": 40.82
+    },
+    {
+      "from": "knock-door",
       "to": "debate-point",
       "cost": 41.89
     },
@@ -67478,6 +69506,11 @@
     },
     {
       "from": "knock-door",
+      "to": "moonwalk",
+      "cost": 18
+    },
+    {
+      "from": "knock-door",
       "to": "nervous-fidget",
       "cost": 41.89
     },
@@ -67655,6 +69688,11 @@
       "from": "knock-door",
       "to": "rack-server",
       "cost": 7.45
+    },
+    {
+      "from": "knock-door",
+      "to": "rage-type",
+      "cost": 31.57
     },
     {
       "from": "knock-door",
@@ -68153,6 +70191,11 @@
     },
     {
       "from": "laser-pointer",
+      "to": "dab",
+      "cost": 40.82
+    },
+    {
+      "from": "laser-pointer",
       "to": "debate-point",
       "cost": 41.89
     },
@@ -68433,6 +70476,11 @@
     },
     {
       "from": "laser-pointer",
+      "to": "moonwalk",
+      "cost": 18
+    },
+    {
+      "from": "laser-pointer",
       "to": "nervous-fidget",
       "cost": 41.89
     },
@@ -68610,6 +70658,11 @@
       "from": "laser-pointer",
       "to": "rack-server",
       "cost": 7.45
+    },
+    {
+      "from": "laser-pointer",
+      "to": "rage-type",
+      "cost": 31.57
     },
     {
       "from": "laser-pointer",
@@ -69108,6 +71161,11 @@
     },
     {
       "from": "laugh-hard",
+      "to": "dab",
+      "cost": 2.14
+    },
+    {
+      "from": "laugh-hard",
       "to": "debate-point",
       "cost": 0
     },
@@ -69388,6 +71446,11 @@
     },
     {
       "from": "laugh-hard",
+      "to": "moonwalk",
+      "cost": 40.62
+    },
+    {
+      "from": "laugh-hard",
       "to": "nervous-fidget",
       "cost": 0
     },
@@ -69565,6 +71628,11 @@
       "from": "laugh-hard",
       "to": "rack-server",
       "cost": 42
+    },
+    {
+      "from": "laugh-hard",
+      "to": "rage-type",
+      "cost": 70.67
     },
     {
       "from": "laugh-hard",
@@ -70063,6 +72131,11 @@
     },
     {
       "from": "lie-down",
+      "to": "dab",
+      "cost": 127.56
+    },
+    {
+      "from": "lie-down",
       "to": "debate-point",
       "cost": 127.83
     },
@@ -70343,6 +72416,11 @@
     },
     {
       "from": "lie-down",
+      "to": "moonwalk",
+      "cost": 130.59
+    },
+    {
+      "from": "lie-down",
       "to": "nervous-fidget",
       "cost": 127.83
     },
@@ -70520,6 +72598,11 @@
       "from": "lie-down",
       "to": "rack-server",
       "cost": 128.12
+    },
+    {
+      "from": "lie-down",
+      "to": "rage-type",
+      "cost": 112
     },
     {
       "from": "lie-down",
@@ -71018,6 +73101,11 @@
     },
     {
       "from": "lift-carry",
+      "to": "dab",
+      "cost": 41.61
+    },
+    {
+      "from": "lift-carry",
       "to": "debate-point",
       "cost": 42.99
     },
@@ -71298,6 +73386,11 @@
     },
     {
       "from": "lift-carry",
+      "to": "moonwalk",
+      "cost": 16.01
+    },
+    {
+      "from": "lift-carry",
       "to": "nervous-fidget",
       "cost": 42.99
     },
@@ -71475,6 +73568,11 @@
       "from": "lift-carry",
       "to": "rack-server",
       "cost": 19
+    },
+    {
+      "from": "lift-carry",
+      "to": "rage-type",
+      "cost": 43
     },
     {
       "from": "lift-carry",
@@ -71973,6 +74071,11 @@
     },
     {
       "from": "lightbulb-snap",
+      "to": "dab",
+      "cost": 2.14
+    },
+    {
+      "from": "lightbulb-snap",
       "to": "debate-point",
       "cost": 0
     },
@@ -72253,6 +74356,11 @@
     },
     {
       "from": "lightbulb-snap",
+      "to": "moonwalk",
+      "cost": 40.62
+    },
+    {
+      "from": "lightbulb-snap",
       "to": "nervous-fidget",
       "cost": 0
     },
@@ -72430,6 +74538,11 @@
       "from": "lightbulb-snap",
       "to": "rack-server",
       "cost": 42
+    },
+    {
+      "from": "lightbulb-snap",
+      "to": "rage-type",
+      "cost": 70.67
     },
     {
       "from": "lightbulb-snap",
@@ -72928,6 +75041,11 @@
     },
     {
       "from": "listen-nod",
+      "to": "dab",
+      "cost": 2.14
+    },
+    {
+      "from": "listen-nod",
       "to": "debate-point",
       "cost": 0
     },
@@ -73208,6 +75326,11 @@
     },
     {
       "from": "listen-nod",
+      "to": "moonwalk",
+      "cost": 40.62
+    },
+    {
+      "from": "listen-nod",
       "to": "nervous-fidget",
       "cost": 0
     },
@@ -73385,6 +75508,11 @@
       "from": "listen-nod",
       "to": "rack-server",
       "cost": 42
+    },
+    {
+      "from": "listen-nod",
+      "to": "rage-type",
+      "cost": 70.67
     },
     {
       "from": "listen-nod",
@@ -73883,6 +76011,11 @@
     },
     {
       "from": "lock-shield",
+      "to": "dab",
+      "cost": 40.82
+    },
+    {
+      "from": "lock-shield",
       "to": "debate-point",
       "cost": 41.89
     },
@@ -74163,6 +76296,11 @@
     },
     {
       "from": "lock-shield",
+      "to": "moonwalk",
+      "cost": 18
+    },
+    {
+      "from": "lock-shield",
       "to": "nervous-fidget",
       "cost": 41.89
     },
@@ -74340,6 +76478,11 @@
       "from": "lock-shield",
       "to": "rack-server",
       "cost": 7.45
+    },
+    {
+      "from": "lock-shield",
+      "to": "rage-type",
+      "cost": 31.57
     },
     {
       "from": "lock-shield",
@@ -74838,6 +76981,11 @@
     },
     {
       "from": "log-tail",
+      "to": "dab",
+      "cost": 40.82
+    },
+    {
+      "from": "log-tail",
       "to": "debate-point",
       "cost": 41.89
     },
@@ -75118,6 +77266,11 @@
     },
     {
       "from": "log-tail",
+      "to": "moonwalk",
+      "cost": 18
+    },
+    {
+      "from": "log-tail",
       "to": "nervous-fidget",
       "cost": 41.89
     },
@@ -75295,6 +77448,11 @@
       "from": "log-tail",
       "to": "rack-server",
       "cost": 7.45
+    },
+    {
+      "from": "log-tail",
+      "to": "rage-type",
+      "cost": 31.57
     },
     {
       "from": "log-tail",
@@ -75793,6 +77951,11 @@
     },
     {
       "from": "long-jump",
+      "to": "dab",
+      "cost": 49.84
+    },
+    {
+      "from": "long-jump",
       "to": "debate-point",
       "cost": 51.11
     },
@@ -76073,6 +78236,11 @@
     },
     {
       "from": "long-jump",
+      "to": "moonwalk",
+      "cost": 26.48
+    },
+    {
+      "from": "long-jump",
       "to": "nervous-fidget",
       "cost": 51.11
     },
@@ -76250,6 +78418,11 @@
       "from": "long-jump",
       "to": "rack-server",
       "cost": 14
+    },
+    {
+      "from": "long-jump",
+      "to": "rage-type",
+      "cost": 30.36
     },
     {
       "from": "long-jump",
@@ -76748,6 +78921,11 @@
     },
     {
       "from": "look-around",
+      "to": "dab",
+      "cost": 49.96
+    },
+    {
+      "from": "look-around",
       "to": "debate-point",
       "cost": 52.07
     },
@@ -77028,6 +79206,11 @@
     },
     {
       "from": "look-around",
+      "to": "moonwalk",
+      "cost": 49.53
+    },
+    {
+      "from": "look-around",
       "to": "nervous-fidget",
       "cost": 52.07
     },
@@ -77205,6 +79388,11 @@
       "from": "look-around",
       "to": "rack-server",
       "cost": 41.44
+    },
+    {
+      "from": "look-around",
+      "to": "rage-type",
+      "cost": 61.62
     },
     {
       "from": "look-around",
@@ -77703,6 +79891,11 @@
     },
     {
       "from": "march-shield",
+      "to": "dab",
+      "cost": 40.82
+    },
+    {
+      "from": "march-shield",
       "to": "debate-point",
       "cost": 41.89
     },
@@ -77983,6 +80176,11 @@
     },
     {
       "from": "march-shield",
+      "to": "moonwalk",
+      "cost": 18
+    },
+    {
+      "from": "march-shield",
       "to": "nervous-fidget",
       "cost": 41.89
     },
@@ -78160,6 +80358,11 @@
       "from": "march-shield",
       "to": "rack-server",
       "cost": 7.45
+    },
+    {
+      "from": "march-shield",
+      "to": "rage-type",
+      "cost": 31.57
     },
     {
       "from": "march-shield",
@@ -78658,6 +80861,11 @@
     },
     {
       "from": "merge-branch",
+      "to": "dab",
+      "cost": 2.14
+    },
+    {
+      "from": "merge-branch",
       "to": "debate-point",
       "cost": 0
     },
@@ -78938,6 +81146,11 @@
     },
     {
       "from": "merge-branch",
+      "to": "moonwalk",
+      "cost": 40.62
+    },
+    {
+      "from": "merge-branch",
       "to": "nervous-fidget",
       "cost": 0
     },
@@ -79115,6 +81328,11 @@
       "from": "merge-branch",
       "to": "rack-server",
       "cost": 42
+    },
+    {
+      "from": "merge-branch",
+      "to": "rage-type",
+      "cost": 70.67
     },
     {
       "from": "merge-branch",
@@ -79613,6 +81831,11 @@
     },
     {
       "from": "mic-drop",
+      "to": "dab",
+      "cost": 2.14
+    },
+    {
+      "from": "mic-drop",
       "to": "debate-point",
       "cost": 0
     },
@@ -79893,6 +82116,11 @@
     },
     {
       "from": "mic-drop",
+      "to": "moonwalk",
+      "cost": 40.62
+    },
+    {
+      "from": "mic-drop",
       "to": "nervous-fidget",
       "cost": 0
     },
@@ -80070,6 +82298,11 @@
       "from": "mic-drop",
       "to": "rack-server",
       "cost": 42
+    },
+    {
+      "from": "mic-drop",
+      "to": "rage-type",
+      "cost": 70.67
     },
     {
       "from": "mic-drop",
@@ -80568,6 +82801,11 @@
     },
     {
       "from": "mind-blown",
+      "to": "dab",
+      "cost": 2.14
+    },
+    {
+      "from": "mind-blown",
       "to": "debate-point",
       "cost": 0
     },
@@ -80848,6 +83086,11 @@
     },
     {
       "from": "mind-blown",
+      "to": "moonwalk",
+      "cost": 40.62
+    },
+    {
+      "from": "mind-blown",
       "to": "nervous-fidget",
       "cost": 0
     },
@@ -81025,6 +83268,11 @@
       "from": "mind-blown",
       "to": "rack-server",
       "cost": 42
+    },
+    {
+      "from": "mind-blown",
+      "to": "rage-type",
+      "cost": 70.67
     },
     {
       "from": "mind-blown",
@@ -81523,6 +83771,11 @@
     },
     {
       "from": "monitor-wall",
+      "to": "dab",
+      "cost": 40.82
+    },
+    {
+      "from": "monitor-wall",
       "to": "debate-point",
       "cost": 41.89
     },
@@ -81803,6 +84056,11 @@
     },
     {
       "from": "monitor-wall",
+      "to": "moonwalk",
+      "cost": 18
+    },
+    {
+      "from": "monitor-wall",
       "to": "nervous-fidget",
       "cost": 41.89
     },
@@ -81980,6 +84238,11 @@
       "from": "monitor-wall",
       "to": "rack-server",
       "cost": 7.45
+    },
+    {
+      "from": "monitor-wall",
+      "to": "rage-type",
+      "cost": 31.57
     },
     {
       "from": "monitor-wall",
@@ -82327,6 +84590,976 @@
       "cost": 41.89
     },
     {
+      "from": "moonwalk",
+      "to": "accept-award",
+      "cost": 40.62
+    },
+    {
+      "from": "moonwalk",
+      "to": "agree-shrug",
+      "cost": 40.62
+    },
+    {
+      "from": "moonwalk",
+      "to": "alert-siren",
+      "cost": 40.62
+    },
+    {
+      "from": "moonwalk",
+      "to": "applaud-seated",
+      "cost": 18
+    },
+    {
+      "from": "moonwalk",
+      "to": "arms-crossed",
+      "cost": 29.57
+    },
+    {
+      "from": "moonwalk",
+      "to": "balance",
+      "cost": 21.28
+    },
+    {
+      "from": "moonwalk",
+      "to": "basketball-shot",
+      "cost": 27.77
+    },
+    {
+      "from": "moonwalk",
+      "to": "beckon",
+      "cost": 17
+    },
+    {
+      "from": "moonwalk",
+      "to": "bow",
+      "cost": 17
+    },
+    {
+      "from": "moonwalk",
+      "to": "calm-breathe",
+      "cost": 40.62
+    },
+    {
+      "from": "moonwalk",
+      "to": "carry-heavy",
+      "cost": 17
+    },
+    {
+      "from": "moonwalk",
+      "to": "catch",
+      "cost": 47.92
+    },
+    {
+      "from": "moonwalk",
+      "to": "celebrate-jump",
+      "cost": 40.62
+    },
+    {
+      "from": "moonwalk",
+      "to": "check-list",
+      "cost": 18
+    },
+    {
+      "from": "moonwalk",
+      "to": "check-phone",
+      "cost": 17
+    },
+    {
+      "from": "moonwalk",
+      "to": "check-watch",
+      "cost": 17
+    },
+    {
+      "from": "moonwalk",
+      "to": "cheer",
+      "cost": 29.57
+    },
+    {
+      "from": "moonwalk",
+      "to": "clap",
+      "cost": 29.57
+    },
+    {
+      "from": "moonwalk",
+      "to": "climb-down",
+      "cost": 123.04
+    },
+    {
+      "from": "moonwalk",
+      "to": "climb-ladder",
+      "cost": 46.27
+    },
+    {
+      "from": "moonwalk",
+      "to": "climb-ledge",
+      "cost": 21.03
+    },
+    {
+      "from": "moonwalk",
+      "to": "close-presentation",
+      "cost": 40.62
+    },
+    {
+      "from": "moonwalk",
+      "to": "code-review",
+      "cost": 18
+    },
+    {
+      "from": "moonwalk",
+      "to": "coffee-sip",
+      "cost": 18
+    },
+    {
+      "from": "moonwalk",
+      "to": "compare-balance",
+      "cost": 40.62
+    },
+    {
+      "from": "moonwalk",
+      "to": "confused-tilt",
+      "cost": 40.62
+    },
+    {
+      "from": "moonwalk",
+      "to": "connect-nodes",
+      "cost": 18
+    },
+    {
+      "from": "moonwalk",
+      "to": "count-123",
+      "cost": 40.62
+    },
+    {
+      "from": "moonwalk",
+      "to": "crawl",
+      "cost": 17
+    },
+    {
+      "from": "moonwalk",
+      "to": "crouch",
+      "cost": 17
+    },
+    {
+      "from": "moonwalk",
+      "to": "dab",
+      "cost": 39.69
+    },
+    {
+      "from": "moonwalk",
+      "to": "debate-point",
+      "cost": 40.62
+    },
+    {
+      "from": "moonwalk",
+      "to": "debug-trace",
+      "cost": 18
+    },
+    {
+      "from": "moonwalk",
+      "to": "deploy-switch",
+      "cost": 17
+    },
+    {
+      "from": "moonwalk",
+      "to": "dodge",
+      "cost": 17
+    },
+    {
+      "from": "moonwalk",
+      "to": "drag-object",
+      "cost": 20.62
+    },
+    {
+      "from": "moonwalk",
+      "to": "drag-window",
+      "cost": 31.02
+    },
+    {
+      "from": "moonwalk",
+      "to": "drink-cup",
+      "cost": 18
+    },
+    {
+      "from": "moonwalk",
+      "to": "drive-wheel",
+      "cost": 18
+    },
+    {
+      "from": "moonwalk",
+      "to": "enter-door",
+      "cost": 30.41
+    },
+    {
+      "from": "moonwalk",
+      "to": "exhausted-lean",
+      "cost": 18
+    },
+    {
+      "from": "moonwalk",
+      "to": "exit-door",
+      "cost": 17
+    },
+    {
+      "from": "moonwalk",
+      "to": "eyeroll-shrug",
+      "cost": 40.62
+    },
+    {
+      "from": "moonwalk",
+      "to": "facepalm",
+      "cost": 17
+    },
+    {
+      "from": "moonwalk",
+      "to": "fall-get-up",
+      "cost": 45.28
+    },
+    {
+      "from": "moonwalk",
+      "to": "firefight-extinguish",
+      "cost": 18
+    },
+    {
+      "from": "moonwalk",
+      "to": "fist-bump",
+      "cost": 18
+    },
+    {
+      "from": "moonwalk",
+      "to": "fist-pump",
+      "cost": 40.62
+    },
+    {
+      "from": "moonwalk",
+      "to": "flip-chart",
+      "cost": 18
+    },
+    {
+      "from": "moonwalk",
+      "to": "frame-callout",
+      "cost": 40.62
+    },
+    {
+      "from": "moonwalk",
+      "to": "frustrated-pc",
+      "cost": 44.28
+    },
+    {
+      "from": "moonwalk",
+      "to": "get-up",
+      "cost": 71.04
+    },
+    {
+      "from": "moonwalk",
+      "to": "greet-bow",
+      "cost": 18
+    },
+    {
+      "from": "moonwalk",
+      "to": "hammer-build",
+      "cost": 18
+    },
+    {
+      "from": "moonwalk",
+      "to": "hand-over",
+      "cost": 17
+    },
+    {
+      "from": "moonwalk",
+      "to": "hands-on-hips",
+      "cost": 40.62
+    },
+    {
+      "from": "moonwalk",
+      "to": "handshake",
+      "cost": 18
+    },
+    {
+      "from": "moonwalk",
+      "to": "hang-swing",
+      "cost": 126
+    },
+    {
+      "from": "moonwalk",
+      "to": "head-shake",
+      "cost": 34.26
+    },
+    {
+      "from": "moonwalk",
+      "to": "high-five",
+      "cost": 18
+    },
+    {
+      "from": "moonwalk",
+      "to": "hold-sign",
+      "cost": 17
+    },
+    {
+      "from": "moonwalk",
+      "to": "hop",
+      "cost": 17
+    },
+    {
+      "from": "moonwalk",
+      "to": "hurdle",
+      "cost": 80.95
+    },
+    {
+      "from": "moonwalk",
+      "to": "idea",
+      "cost": 17
+    },
+    {
+      "from": "moonwalk",
+      "to": "inspect-magnifier",
+      "cost": 17
+    },
+    {
+      "from": "moonwalk",
+      "to": "interview-sit",
+      "cost": 18
+    },
+    {
+      "from": "moonwalk",
+      "to": "introduce-partner",
+      "cost": 18
+    },
+    {
+      "from": "moonwalk",
+      "to": "jog",
+      "cost": 48.84
+    },
+    {
+      "from": "moonwalk",
+      "to": "kick",
+      "cost": 16.73
+    },
+    {
+      "from": "moonwalk",
+      "to": "kneel-down",
+      "cost": 17
+    },
+    {
+      "from": "moonwalk",
+      "to": "kneel-up",
+      "cost": 60
+    },
+    {
+      "from": "moonwalk",
+      "to": "knock-door",
+      "cost": 18
+    },
+    {
+      "from": "moonwalk",
+      "to": "laser-pointer",
+      "cost": 18
+    },
+    {
+      "from": "moonwalk",
+      "to": "laugh-hard",
+      "cost": 40.62
+    },
+    {
+      "from": "moonwalk",
+      "to": "lie-down",
+      "cost": 17
+    },
+    {
+      "from": "moonwalk",
+      "to": "lift-carry",
+      "cost": 18
+    },
+    {
+      "from": "moonwalk",
+      "to": "lightbulb-snap",
+      "cost": 40.62
+    },
+    {
+      "from": "moonwalk",
+      "to": "listen-nod",
+      "cost": 40.62
+    },
+    {
+      "from": "moonwalk",
+      "to": "lock-shield",
+      "cost": 18
+    },
+    {
+      "from": "moonwalk",
+      "to": "log-tail",
+      "cost": 18
+    },
+    {
+      "from": "moonwalk",
+      "to": "long-jump",
+      "cost": 80.95
+    },
+    {
+      "from": "moonwalk",
+      "to": "look-around",
+      "cost": 49.53
+    },
+    {
+      "from": "moonwalk",
+      "to": "march-shield",
+      "cost": 18
+    },
+    {
+      "from": "moonwalk",
+      "to": "merge-branch",
+      "cost": 40.62
+    },
+    {
+      "from": "moonwalk",
+      "to": "mic-drop",
+      "cost": 40.62
+    },
+    {
+      "from": "moonwalk",
+      "to": "mind-blown",
+      "cost": 40.62
+    },
+    {
+      "from": "moonwalk",
+      "to": "monitor-wall",
+      "cost": 18
+    },
+    {
+      "from": "moonwalk",
+      "to": "moonwalk",
+      "cost": 0
+    },
+    {
+      "from": "moonwalk",
+      "to": "nervous-fidget",
+      "cost": 40.62
+    },
+    {
+      "from": "moonwalk",
+      "to": "nod",
+      "cost": 26.4
+    },
+    {
+      "from": "moonwalk",
+      "to": "note-take-standing",
+      "cost": 18
+    },
+    {
+      "from": "moonwalk",
+      "to": "open-arms-welcome",
+      "cost": 40.62
+    },
+    {
+      "from": "moonwalk",
+      "to": "open-book",
+      "cost": 18
+    },
+    {
+      "from": "moonwalk",
+      "to": "open-door",
+      "cost": 17
+    },
+    {
+      "from": "moonwalk",
+      "to": "open-laptop",
+      "cost": 25
+    },
+    {
+      "from": "moonwalk",
+      "to": "open-umbrella",
+      "cost": 18
+    },
+    {
+      "from": "moonwalk",
+      "to": "panic-run",
+      "cost": 18
+    },
+    {
+      "from": "moonwalk",
+      "to": "pass-baton",
+      "cost": 18
+    },
+    {
+      "from": "moonwalk",
+      "to": "pass-clipboard",
+      "cost": 17
+    },
+    {
+      "from": "moonwalk",
+      "to": "phone-call",
+      "cost": 40.62
+    },
+    {
+      "from": "moonwalk",
+      "to": "pick-up",
+      "cost": 17
+    },
+    {
+      "from": "moonwalk",
+      "to": "pipeline-flow",
+      "cost": 18
+    },
+    {
+      "from": "moonwalk",
+      "to": "plant-flag",
+      "cost": 18
+    },
+    {
+      "from": "moonwalk",
+      "to": "plug-cable",
+      "cost": 17
+    },
+    {
+      "from": "moonwalk",
+      "to": "podium-speak",
+      "cost": 40.62
+    },
+    {
+      "from": "moonwalk",
+      "to": "point-partner",
+      "cost": 18
+    },
+    {
+      "from": "moonwalk",
+      "to": "point-up-left",
+      "cost": 40.62
+    },
+    {
+      "from": "moonwalk",
+      "to": "point-up-right",
+      "cost": 40.62
+    },
+    {
+      "from": "moonwalk",
+      "to": "present",
+      "cost": 27.08
+    },
+    {
+      "from": "moonwalk",
+      "to": "present-card",
+      "cost": 17
+    },
+    {
+      "from": "moonwalk",
+      "to": "press-button",
+      "cost": 18
+    },
+    {
+      "from": "moonwalk",
+      "to": "proclaim-scroll",
+      "cost": 40.62
+    },
+    {
+      "from": "moonwalk",
+      "to": "proud-chest",
+      "cost": 40.62
+    },
+    {
+      "from": "moonwalk",
+      "to": "pull",
+      "cost": 17
+    },
+    {
+      "from": "moonwalk",
+      "to": "pull-banner",
+      "cost": 17
+    },
+    {
+      "from": "moonwalk",
+      "to": "pull-banner-bottom",
+      "cost": 17
+    },
+    {
+      "from": "moonwalk",
+      "to": "pull-banner-left",
+      "cost": 41.86
+    },
+    {
+      "from": "moonwalk",
+      "to": "pull-banner-right",
+      "cost": 17
+    },
+    {
+      "from": "moonwalk",
+      "to": "pull-lever",
+      "cost": 18
+    },
+    {
+      "from": "moonwalk",
+      "to": "punch",
+      "cost": 17
+    },
+    {
+      "from": "moonwalk",
+      "to": "push",
+      "cost": 32
+    },
+    {
+      "from": "moonwalk",
+      "to": "push-walk",
+      "cost": 32
+    },
+    {
+      "from": "moonwalk",
+      "to": "put-down",
+      "cost": 17.69
+    },
+    {
+      "from": "moonwalk",
+      "to": "rack-server",
+      "cost": 22
+    },
+    {
+      "from": "moonwalk",
+      "to": "rage-type",
+      "cost": 44.28
+    },
+    {
+      "from": "moonwalk",
+      "to": "raise-flag",
+      "cost": 18
+    },
+    {
+      "from": "moonwalk",
+      "to": "read-book",
+      "cost": 17
+    },
+    {
+      "from": "moonwalk",
+      "to": "reveal",
+      "cost": 17
+    },
+    {
+      "from": "moonwalk",
+      "to": "reveal-curtain",
+      "cost": 40.62
+    },
+    {
+      "from": "moonwalk",
+      "to": "ring-bell",
+      "cost": 18
+    },
+    {
+      "from": "moonwalk",
+      "to": "row-boat",
+      "cost": 17
+    },
+    {
+      "from": "moonwalk",
+      "to": "run",
+      "cost": 53.88
+    },
+    {
+      "from": "moonwalk",
+      "to": "run-start",
+      "cost": 17
+    },
+    {
+      "from": "moonwalk",
+      "to": "sad-slump",
+      "cost": 17
+    },
+    {
+      "from": "moonwalk",
+      "to": "salute",
+      "cost": 18
+    },
+    {
+      "from": "moonwalk",
+      "to": "scan-qr",
+      "cost": 17
+    },
+    {
+      "from": "moonwalk",
+      "to": "scratch-head",
+      "cost": 17
+    },
+    {
+      "from": "moonwalk",
+      "to": "seated-idle",
+      "cost": 44.28
+    },
+    {
+      "from": "moonwalk",
+      "to": "server-restart",
+      "cost": 18
+    },
+    {
+      "from": "moonwalk",
+      "to": "shocked-step-back",
+      "cost": 17
+    },
+    {
+      "from": "moonwalk",
+      "to": "shoulder-tap",
+      "cost": 18
+    },
+    {
+      "from": "moonwalk",
+      "to": "show-chart",
+      "cost": 18
+    },
+    {
+      "from": "moonwalk",
+      "to": "shrug",
+      "cost": 40.24
+    },
+    {
+      "from": "moonwalk",
+      "to": "sidestep",
+      "cost": 16.5
+    },
+    {
+      "from": "moonwalk",
+      "to": "sigh-relief",
+      "cost": 40.62
+    },
+    {
+      "from": "moonwalk",
+      "to": "sit-down",
+      "cost": 22.56
+    },
+    {
+      "from": "moonwalk",
+      "to": "sit-floor",
+      "cost": 17
+    },
+    {
+      "from": "moonwalk",
+      "to": "skip",
+      "cost": 17
+    },
+    {
+      "from": "moonwalk",
+      "to": "stairs-down",
+      "cost": 61.81
+    },
+    {
+      "from": "moonwalk",
+      "to": "stairs-up",
+      "cost": 17
+    },
+    {
+      "from": "moonwalk",
+      "to": "stand-up",
+      "cost": 44.28
+    },
+    {
+      "from": "moonwalk",
+      "to": "step-forward-cue",
+      "cost": 18
+    },
+    {
+      "from": "moonwalk",
+      "to": "step-up",
+      "cost": 17
+    },
+    {
+      "from": "moonwalk",
+      "to": "sticky-note",
+      "cost": 18
+    },
+    {
+      "from": "moonwalk",
+      "to": "stop-hand",
+      "cost": 40.62
+    },
+    {
+      "from": "moonwalk",
+      "to": "stretch-yawn",
+      "cost": 40.62
+    },
+    {
+      "from": "moonwalk",
+      "to": "surprised",
+      "cost": 40.62
+    },
+    {
+      "from": "moonwalk",
+      "to": "swap-drive",
+      "cost": 18
+    },
+    {
+      "from": "moonwalk",
+      "to": "sweat-wipe",
+      "cost": 40.62
+    },
+    {
+      "from": "moonwalk",
+      "to": "sweep-broom",
+      "cost": 18
+    },
+    {
+      "from": "moonwalk",
+      "to": "swipe-next",
+      "cost": 17
+    },
+    {
+      "from": "moonwalk",
+      "to": "tablet-tap",
+      "cost": 17
+    },
+    {
+      "from": "moonwalk",
+      "to": "tap-element",
+      "cost": 17
+    },
+    {
+      "from": "moonwalk",
+      "to": "team-huddle",
+      "cost": 40.62
+    },
+    {
+      "from": "moonwalk",
+      "to": "think",
+      "cost": 17
+    },
+    {
+      "from": "moonwalk",
+      "to": "throw",
+      "cost": 17
+    },
+    {
+      "from": "moonwalk",
+      "to": "thumbs-up",
+      "cost": 40.62
+    },
+    {
+      "from": "moonwalk",
+      "to": "timeline-sweep",
+      "cost": 18
+    },
+    {
+      "from": "moonwalk",
+      "to": "tiptoe",
+      "cost": 18
+    },
+    {
+      "from": "moonwalk",
+      "to": "toast",
+      "cost": 18
+    },
+    {
+      "from": "moonwalk",
+      "to": "trip",
+      "cost": 30.41
+    },
+    {
+      "from": "moonwalk",
+      "to": "triumph-pose",
+      "cost": 40.62
+    },
+    {
+      "from": "moonwalk",
+      "to": "turn-90",
+      "cost": 17
+    },
+    {
+      "from": "moonwalk",
+      "to": "turn-around",
+      "cost": 17
+    },
+    {
+      "from": "moonwalk",
+      "to": "type-at-desk",
+      "cost": 44.28
+    },
+    {
+      "from": "moonwalk",
+      "to": "underline-board",
+      "cost": 18
+    },
+    {
+      "from": "moonwalk",
+      "to": "unlock-vault",
+      "cost": 18
+    },
+    {
+      "from": "moonwalk",
+      "to": "vault",
+      "cost": 80.95
+    },
+    {
+      "from": "moonwalk",
+      "to": "video-call",
+      "cost": 44.28
+    },
+    {
+      "from": "moonwalk",
+      "to": "walk",
+      "cost": 17
+    },
+    {
+      "from": "moonwalk",
+      "to": "walk-backwards",
+      "cost": 22.39
+    },
+    {
+      "from": "moonwalk",
+      "to": "walk-off",
+      "cost": 17
+    },
+    {
+      "from": "moonwalk",
+      "to": "walk-on",
+      "cost": 30.41
+    },
+    {
+      "from": "moonwalk",
+      "to": "walk-start",
+      "cost": 17
+    },
+    {
+      "from": "moonwalk",
+      "to": "walk-stop",
+      "cost": 52.61
+    },
+    {
+      "from": "moonwalk",
+      "to": "walk-turn",
+      "cost": 16.19
+    },
+    {
+      "from": "moonwalk",
+      "to": "wave",
+      "cost": 17
+    },
+    {
+      "from": "moonwalk",
+      "to": "wave-both",
+      "cost": 40.62
+    },
+    {
+      "from": "moonwalk",
+      "to": "whisper",
+      "cost": 18
+    },
+    {
+      "from": "moonwalk",
+      "to": "whiteboard-erase",
+      "cost": 18
+    },
+    {
+      "from": "moonwalk",
+      "to": "write-board",
+      "cost": 20.24
+    },
+    {
+      "from": "moonwalk",
+      "to": "write-notes",
+      "cost": 20.21
+    },
+    {
+      "from": "moonwalk",
+      "to": "write-scroll",
+      "cost": 18
+    },
+    {
+      "from": "moonwalk",
+      "to": "zoom-chart",
+      "cost": 40.62
+    },
+    {
       "from": "nervous-fidget",
       "to": "accept-award",
       "cost": 0
@@ -82475,6 +85708,11 @@
       "from": "nervous-fidget",
       "to": "crouch",
       "cost": 50.41
+    },
+    {
+      "from": "nervous-fidget",
+      "to": "dab",
+      "cost": 2.14
     },
     {
       "from": "nervous-fidget",
@@ -82758,6 +85996,11 @@
     },
     {
       "from": "nervous-fidget",
+      "to": "moonwalk",
+      "cost": 40.62
+    },
+    {
+      "from": "nervous-fidget",
       "to": "nervous-fidget",
       "cost": 0
     },
@@ -82935,6 +86178,11 @@
       "from": "nervous-fidget",
       "to": "rack-server",
       "cost": 42
+    },
+    {
+      "from": "nervous-fidget",
+      "to": "rage-type",
+      "cost": 70.67
     },
     {
       "from": "nervous-fidget",
@@ -83433,6 +86681,11 @@
     },
     {
       "from": "nod",
+      "to": "dab",
+      "cost": 25.07
+    },
+    {
+      "from": "nod",
       "to": "debate-point",
       "cost": 26.62
     },
@@ -83713,6 +86966,11 @@
     },
     {
       "from": "nod",
+      "to": "moonwalk",
+      "cost": 26.12
+    },
+    {
+      "from": "nod",
       "to": "nervous-fidget",
       "cost": 26.62
     },
@@ -83890,6 +87148,11 @@
       "from": "nod",
       "to": "rack-server",
       "cost": 25.67
+    },
+    {
+      "from": "nod",
+      "to": "rage-type",
+      "cost": 55.9
     },
     {
       "from": "nod",
@@ -84388,6 +87651,11 @@
     },
     {
       "from": "note-take-standing",
+      "to": "dab",
+      "cost": 40.82
+    },
+    {
+      "from": "note-take-standing",
       "to": "debate-point",
       "cost": 41.89
     },
@@ -84668,6 +87936,11 @@
     },
     {
       "from": "note-take-standing",
+      "to": "moonwalk",
+      "cost": 18
+    },
+    {
+      "from": "note-take-standing",
       "to": "nervous-fidget",
       "cost": 41.89
     },
@@ -84845,6 +88118,11 @@
       "from": "note-take-standing",
       "to": "rack-server",
       "cost": 7.45
+    },
+    {
+      "from": "note-take-standing",
+      "to": "rage-type",
+      "cost": 31.57
     },
     {
       "from": "note-take-standing",
@@ -85343,6 +88621,11 @@
     },
     {
       "from": "open-arms-welcome",
+      "to": "dab",
+      "cost": 2.14
+    },
+    {
+      "from": "open-arms-welcome",
       "to": "debate-point",
       "cost": 0
     },
@@ -85623,6 +88906,11 @@
     },
     {
       "from": "open-arms-welcome",
+      "to": "moonwalk",
+      "cost": 40.62
+    },
+    {
+      "from": "open-arms-welcome",
       "to": "nervous-fidget",
       "cost": 0
     },
@@ -85800,6 +89088,11 @@
       "from": "open-arms-welcome",
       "to": "rack-server",
       "cost": 42
+    },
+    {
+      "from": "open-arms-welcome",
+      "to": "rage-type",
+      "cost": 70.67
     },
     {
       "from": "open-arms-welcome",
@@ -86298,6 +89591,11 @@
     },
     {
       "from": "open-book",
+      "to": "dab",
+      "cost": 40.82
+    },
+    {
+      "from": "open-book",
       "to": "debate-point",
       "cost": 41.89
     },
@@ -86578,6 +89876,11 @@
     },
     {
       "from": "open-book",
+      "to": "moonwalk",
+      "cost": 18
+    },
+    {
+      "from": "open-book",
       "to": "nervous-fidget",
       "cost": 41.89
     },
@@ -86755,6 +90058,11 @@
       "from": "open-book",
       "to": "rack-server",
       "cost": 7.45
+    },
+    {
+      "from": "open-book",
+      "to": "rage-type",
+      "cost": 31.57
     },
     {
       "from": "open-book",
@@ -87253,6 +90561,11 @@
     },
     {
       "from": "open-door",
+      "to": "dab",
+      "cost": 57.33
+    },
+    {
+      "from": "open-door",
       "to": "debate-point",
       "cost": 58.44
     },
@@ -87533,6 +90846,11 @@
     },
     {
       "from": "open-door",
+      "to": "moonwalk",
+      "cost": 46.26
+    },
+    {
+      "from": "open-door",
       "to": "nervous-fidget",
       "cost": 58.44
     },
@@ -87710,6 +91028,11 @@
       "from": "open-door",
       "to": "rack-server",
       "cost": 51.87
+    },
+    {
+      "from": "open-door",
+      "to": "rage-type",
+      "cost": 70.26
     },
     {
       "from": "open-door",
@@ -88208,6 +91531,11 @@
     },
     {
       "from": "open-laptop",
+      "to": "dab",
+      "cost": 14.79
+    },
+    {
+      "from": "open-laptop",
       "to": "debate-point",
       "cost": 15.62
     },
@@ -88488,6 +91816,11 @@
     },
     {
       "from": "open-laptop",
+      "to": "moonwalk",
+      "cost": 25
+    },
+    {
+      "from": "open-laptop",
       "to": "nervous-fidget",
       "cost": 15.62
     },
@@ -88665,6 +91998,11 @@
       "from": "open-laptop",
       "to": "rack-server",
       "cost": 26.61
+    },
+    {
+      "from": "open-laptop",
+      "to": "rage-type",
+      "cost": 55.07
     },
     {
       "from": "open-laptop",
@@ -89163,6 +92501,11 @@
     },
     {
       "from": "open-umbrella",
+      "to": "dab",
+      "cost": 40.82
+    },
+    {
+      "from": "open-umbrella",
       "to": "debate-point",
       "cost": 41.89
     },
@@ -89443,6 +92786,11 @@
     },
     {
       "from": "open-umbrella",
+      "to": "moonwalk",
+      "cost": 18
+    },
+    {
+      "from": "open-umbrella",
       "to": "nervous-fidget",
       "cost": 41.89
     },
@@ -89620,6 +92968,11 @@
       "from": "open-umbrella",
       "to": "rack-server",
       "cost": 7.45
+    },
+    {
+      "from": "open-umbrella",
+      "to": "rage-type",
+      "cost": 31.57
     },
     {
       "from": "open-umbrella",
@@ -90118,6 +93471,11 @@
     },
     {
       "from": "panic-run",
+      "to": "dab",
+      "cost": 40.82
+    },
+    {
+      "from": "panic-run",
       "to": "debate-point",
       "cost": 41.89
     },
@@ -90398,6 +93756,11 @@
     },
     {
       "from": "panic-run",
+      "to": "moonwalk",
+      "cost": 18
+    },
+    {
+      "from": "panic-run",
       "to": "nervous-fidget",
       "cost": 41.89
     },
@@ -90575,6 +93938,11 @@
       "from": "panic-run",
       "to": "rack-server",
       "cost": 7.45
+    },
+    {
+      "from": "panic-run",
+      "to": "rage-type",
+      "cost": 31.57
     },
     {
       "from": "panic-run",
@@ -91073,6 +94441,11 @@
     },
     {
       "from": "pass-baton",
+      "to": "dab",
+      "cost": 40.82
+    },
+    {
+      "from": "pass-baton",
       "to": "debate-point",
       "cost": 41.89
     },
@@ -91353,6 +94726,11 @@
     },
     {
       "from": "pass-baton",
+      "to": "moonwalk",
+      "cost": 18
+    },
+    {
+      "from": "pass-baton",
       "to": "nervous-fidget",
       "cost": 41.89
     },
@@ -91530,6 +94908,11 @@
       "from": "pass-baton",
       "to": "rack-server",
       "cost": 7.45
+    },
+    {
+      "from": "pass-baton",
+      "to": "rage-type",
+      "cost": 31.57
     },
     {
       "from": "pass-baton",
@@ -92028,6 +95411,11 @@
     },
     {
       "from": "pass-clipboard",
+      "to": "dab",
+      "cost": 36.72
+    },
+    {
+      "from": "pass-clipboard",
       "to": "debate-point",
       "cost": 37.72
     },
@@ -92308,6 +95696,11 @@
     },
     {
       "from": "pass-clipboard",
+      "to": "moonwalk",
+      "cost": 17
+    },
+    {
+      "from": "pass-clipboard",
       "to": "nervous-fidget",
       "cost": 37.72
     },
@@ -92485,6 +95878,11 @@
       "from": "pass-clipboard",
       "to": "rack-server",
       "cost": 11.92
+    },
+    {
+      "from": "pass-clipboard",
+      "to": "rage-type",
+      "cost": 35.55
     },
     {
       "from": "pass-clipboard",
@@ -92983,6 +96381,11 @@
     },
     {
       "from": "phone-call",
+      "to": "dab",
+      "cost": 2.14
+    },
+    {
+      "from": "phone-call",
       "to": "debate-point",
       "cost": 0
     },
@@ -93263,6 +96666,11 @@
     },
     {
       "from": "phone-call",
+      "to": "moonwalk",
+      "cost": 40.62
+    },
+    {
+      "from": "phone-call",
       "to": "nervous-fidget",
       "cost": 0
     },
@@ -93440,6 +96848,11 @@
       "from": "phone-call",
       "to": "rack-server",
       "cost": 42
+    },
+    {
+      "from": "phone-call",
+      "to": "rage-type",
+      "cost": 70.67
     },
     {
       "from": "phone-call",
@@ -93938,6 +97351,11 @@
     },
     {
       "from": "pick-up",
+      "to": "dab",
+      "cost": 42.93
+    },
+    {
+      "from": "pick-up",
       "to": "debate-point",
       "cost": 44.13
     },
@@ -94218,6 +97636,11 @@
     },
     {
       "from": "pick-up",
+      "to": "moonwalk",
+      "cost": 18
+    },
+    {
+      "from": "pick-up",
       "to": "nervous-fidget",
       "cost": 44.13
     },
@@ -94395,6 +97818,11 @@
       "from": "pick-up",
       "to": "rack-server",
       "cost": 5
+    },
+    {
+      "from": "pick-up",
+      "to": "rage-type",
+      "cost": 31.49
     },
     {
       "from": "pick-up",
@@ -94893,6 +98321,11 @@
     },
     {
       "from": "pipeline-flow",
+      "to": "dab",
+      "cost": 40.82
+    },
+    {
+      "from": "pipeline-flow",
       "to": "debate-point",
       "cost": 41.89
     },
@@ -95173,6 +98606,11 @@
     },
     {
       "from": "pipeline-flow",
+      "to": "moonwalk",
+      "cost": 18
+    },
+    {
+      "from": "pipeline-flow",
       "to": "nervous-fidget",
       "cost": 41.89
     },
@@ -95350,6 +98788,11 @@
       "from": "pipeline-flow",
       "to": "rack-server",
       "cost": 7.45
+    },
+    {
+      "from": "pipeline-flow",
+      "to": "rage-type",
+      "cost": 31.57
     },
     {
       "from": "pipeline-flow",
@@ -95848,6 +99291,11 @@
     },
     {
       "from": "plant-flag",
+      "to": "dab",
+      "cost": 40.82
+    },
+    {
+      "from": "plant-flag",
       "to": "debate-point",
       "cost": 41.89
     },
@@ -96128,6 +99576,11 @@
     },
     {
       "from": "plant-flag",
+      "to": "moonwalk",
+      "cost": 18
+    },
+    {
+      "from": "plant-flag",
       "to": "nervous-fidget",
       "cost": 41.89
     },
@@ -96305,6 +99758,11 @@
       "from": "plant-flag",
       "to": "rack-server",
       "cost": 7.45
+    },
+    {
+      "from": "plant-flag",
+      "to": "rage-type",
+      "cost": 31.57
     },
     {
       "from": "plant-flag",
@@ -96803,6 +100261,11 @@
     },
     {
       "from": "plug-cable",
+      "to": "dab",
+      "cost": 28.64
+    },
+    {
+      "from": "plug-cable",
       "to": "debate-point",
       "cost": 29.65
     },
@@ -97083,6 +100546,11 @@
     },
     {
       "from": "plug-cable",
+      "to": "moonwalk",
+      "cost": 17
+    },
+    {
+      "from": "plug-cable",
       "to": "nervous-fidget",
       "cost": 29.65
     },
@@ -97260,6 +100728,11 @@
       "from": "plug-cable",
       "to": "rack-server",
       "cost": 12.65
+    },
+    {
+      "from": "plug-cable",
+      "to": "rage-type",
+      "cost": 41.3
     },
     {
       "from": "plug-cable",
@@ -97758,6 +101231,11 @@
     },
     {
       "from": "podium-speak",
+      "to": "dab",
+      "cost": 2.14
+    },
+    {
+      "from": "podium-speak",
       "to": "debate-point",
       "cost": 0
     },
@@ -98038,6 +101516,11 @@
     },
     {
       "from": "podium-speak",
+      "to": "moonwalk",
+      "cost": 40.62
+    },
+    {
+      "from": "podium-speak",
       "to": "nervous-fidget",
       "cost": 0
     },
@@ -98215,6 +101698,11 @@
       "from": "podium-speak",
       "to": "rack-server",
       "cost": 42
+    },
+    {
+      "from": "podium-speak",
+      "to": "rage-type",
+      "cost": 70.67
     },
     {
       "from": "podium-speak",
@@ -98713,6 +102201,11 @@
     },
     {
       "from": "point-partner",
+      "to": "dab",
+      "cost": 40.82
+    },
+    {
+      "from": "point-partner",
       "to": "debate-point",
       "cost": 41.89
     },
@@ -98993,6 +102486,11 @@
     },
     {
       "from": "point-partner",
+      "to": "moonwalk",
+      "cost": 18
+    },
+    {
+      "from": "point-partner",
       "to": "nervous-fidget",
       "cost": 41.89
     },
@@ -99170,6 +102668,11 @@
       "from": "point-partner",
       "to": "rack-server",
       "cost": 7.45
+    },
+    {
+      "from": "point-partner",
+      "to": "rage-type",
+      "cost": 31.57
     },
     {
       "from": "point-partner",
@@ -99668,6 +103171,11 @@
     },
     {
       "from": "point-up-left",
+      "to": "dab",
+      "cost": 2.14
+    },
+    {
+      "from": "point-up-left",
       "to": "debate-point",
       "cost": 0
     },
@@ -99948,6 +103456,11 @@
     },
     {
       "from": "point-up-left",
+      "to": "moonwalk",
+      "cost": 40.62
+    },
+    {
+      "from": "point-up-left",
       "to": "nervous-fidget",
       "cost": 0
     },
@@ -100125,6 +103638,11 @@
       "from": "point-up-left",
       "to": "rack-server",
       "cost": 42
+    },
+    {
+      "from": "point-up-left",
+      "to": "rage-type",
+      "cost": 70.67
     },
     {
       "from": "point-up-left",
@@ -100623,6 +104141,11 @@
     },
     {
       "from": "point-up-right",
+      "to": "dab",
+      "cost": 2.14
+    },
+    {
+      "from": "point-up-right",
       "to": "debate-point",
       "cost": 0
     },
@@ -100903,6 +104426,11 @@
     },
     {
       "from": "point-up-right",
+      "to": "moonwalk",
+      "cost": 40.62
+    },
+    {
+      "from": "point-up-right",
       "to": "nervous-fidget",
       "cost": 0
     },
@@ -101080,6 +104608,11 @@
       "from": "point-up-right",
       "to": "rack-server",
       "cost": 42
+    },
+    {
+      "from": "point-up-right",
+      "to": "rage-type",
+      "cost": 70.67
     },
     {
       "from": "point-up-right",
@@ -101578,6 +105111,11 @@
     },
     {
       "from": "present",
+      "to": "dab",
+      "cost": 24.78
+    },
+    {
+      "from": "present",
       "to": "debate-point",
       "cost": 26.37
     },
@@ -101858,6 +105396,11 @@
     },
     {
       "from": "present",
+      "to": "moonwalk",
+      "cost": 27.08
+    },
+    {
+      "from": "present",
       "to": "nervous-fidget",
       "cost": 26.37
     },
@@ -102035,6 +105578,11 @@
       "from": "present",
       "to": "rack-server",
       "cost": 26.55
+    },
+    {
+      "from": "present",
+      "to": "rage-type",
+      "cost": 56.8
     },
     {
       "from": "present",
@@ -102533,6 +106081,11 @@
     },
     {
       "from": "present-card",
+      "to": "dab",
+      "cost": 49.13
+    },
+    {
+      "from": "present-card",
       "to": "debate-point",
       "cost": 50.41
     },
@@ -102813,6 +106366,11 @@
     },
     {
       "from": "present-card",
+      "to": "moonwalk",
+      "cost": 17
+    },
+    {
+      "from": "present-card",
       "to": "nervous-fidget",
       "cost": 50.41
     },
@@ -102990,6 +106548,11 @@
       "from": "present-card",
       "to": "rack-server",
       "cost": 8.83
+    },
+    {
+      "from": "present-card",
+      "to": "rage-type",
+      "cost": 30.98
     },
     {
       "from": "present-card",
@@ -103488,6 +107051,11 @@
     },
     {
       "from": "press-button",
+      "to": "dab",
+      "cost": 40.82
+    },
+    {
+      "from": "press-button",
       "to": "debate-point",
       "cost": 41.89
     },
@@ -103768,6 +107336,11 @@
     },
     {
       "from": "press-button",
+      "to": "moonwalk",
+      "cost": 18
+    },
+    {
+      "from": "press-button",
       "to": "nervous-fidget",
       "cost": 41.89
     },
@@ -103945,6 +107518,11 @@
       "from": "press-button",
       "to": "rack-server",
       "cost": 7.45
+    },
+    {
+      "from": "press-button",
+      "to": "rage-type",
+      "cost": 31.57
     },
     {
       "from": "press-button",
@@ -104443,6 +108021,11 @@
     },
     {
       "from": "proclaim-scroll",
+      "to": "dab",
+      "cost": 2.14
+    },
+    {
+      "from": "proclaim-scroll",
       "to": "debate-point",
       "cost": 0
     },
@@ -104723,6 +108306,11 @@
     },
     {
       "from": "proclaim-scroll",
+      "to": "moonwalk",
+      "cost": 40.62
+    },
+    {
+      "from": "proclaim-scroll",
       "to": "nervous-fidget",
       "cost": 0
     },
@@ -104900,6 +108488,11 @@
       "from": "proclaim-scroll",
       "to": "rack-server",
       "cost": 42
+    },
+    {
+      "from": "proclaim-scroll",
+      "to": "rage-type",
+      "cost": 70.67
     },
     {
       "from": "proclaim-scroll",
@@ -105398,6 +108991,11 @@
     },
     {
       "from": "proud-chest",
+      "to": "dab",
+      "cost": 2.14
+    },
+    {
+      "from": "proud-chest",
       "to": "debate-point",
       "cost": 0
     },
@@ -105678,6 +109276,11 @@
     },
     {
       "from": "proud-chest",
+      "to": "moonwalk",
+      "cost": 40.62
+    },
+    {
+      "from": "proud-chest",
       "to": "nervous-fidget",
       "cost": 0
     },
@@ -105855,6 +109458,11 @@
       "from": "proud-chest",
       "to": "rack-server",
       "cost": 42
+    },
+    {
+      "from": "proud-chest",
+      "to": "rage-type",
+      "cost": 70.67
     },
     {
       "from": "proud-chest",
@@ -106353,6 +109961,11 @@
     },
     {
       "from": "pull",
+      "to": "dab",
+      "cost": 49.13
+    },
+    {
+      "from": "pull",
       "to": "debate-point",
       "cost": 50.41
     },
@@ -106633,6 +110246,11 @@
     },
     {
       "from": "pull",
+      "to": "moonwalk",
+      "cost": 17
+    },
+    {
+      "from": "pull",
       "to": "nervous-fidget",
       "cost": 50.41
     },
@@ -106810,6 +110428,11 @@
       "from": "pull",
       "to": "rack-server",
       "cost": 8.83
+    },
+    {
+      "from": "pull",
+      "to": "rage-type",
+      "cost": 30.98
     },
     {
       "from": "pull",
@@ -107308,6 +110931,11 @@
     },
     {
       "from": "pull-banner",
+      "to": "dab",
+      "cost": 32.35
+    },
+    {
+      "from": "pull-banner",
       "to": "debate-point",
       "cost": 33.04
     },
@@ -107588,6 +111216,11 @@
     },
     {
       "from": "pull-banner",
+      "to": "moonwalk",
+      "cost": 35.72
+    },
+    {
+      "from": "pull-banner",
       "to": "nervous-fidget",
       "cost": 33.04
     },
@@ -107765,6 +111398,11 @@
       "from": "pull-banner",
       "to": "rack-server",
       "cost": 29.07
+    },
+    {
+      "from": "pull-banner",
+      "to": "rage-type",
+      "cost": 55.54
     },
     {
       "from": "pull-banner",
@@ -108263,6 +111901,11 @@
     },
     {
       "from": "pull-banner-bottom",
+      "to": "dab",
+      "cost": 32.35
+    },
+    {
+      "from": "pull-banner-bottom",
       "to": "debate-point",
       "cost": 33.04
     },
@@ -108543,6 +112186,11 @@
     },
     {
       "from": "pull-banner-bottom",
+      "to": "moonwalk",
+      "cost": 35.72
+    },
+    {
+      "from": "pull-banner-bottom",
       "to": "nervous-fidget",
       "cost": 33.04
     },
@@ -108720,6 +112368,11 @@
       "from": "pull-banner-bottom",
       "to": "rack-server",
       "cost": 29.07
+    },
+    {
+      "from": "pull-banner-bottom",
+      "to": "rage-type",
+      "cost": 55.54
     },
     {
       "from": "pull-banner-bottom",
@@ -109218,6 +112871,11 @@
     },
     {
       "from": "pull-banner-left",
+      "to": "dab",
+      "cost": 32.25
+    },
+    {
+      "from": "pull-banner-left",
       "to": "debate-point",
       "cost": 33.27
     },
@@ -109498,6 +113156,11 @@
     },
     {
       "from": "pull-banner-left",
+      "to": "moonwalk",
+      "cost": 44.72
+    },
+    {
+      "from": "pull-banner-left",
       "to": "nervous-fidget",
       "cost": 33.27
     },
@@ -109675,6 +113338,11 @@
       "from": "pull-banner-left",
       "to": "rack-server",
       "cost": 44.87
+    },
+    {
+      "from": "pull-banner-left",
+      "to": "rage-type",
+      "cost": 74.84
     },
     {
       "from": "pull-banner-left",
@@ -110173,6 +113841,11 @@
     },
     {
       "from": "pull-banner-right",
+      "to": "dab",
+      "cost": 49.13
+    },
+    {
+      "from": "pull-banner-right",
       "to": "debate-point",
       "cost": 50.41
     },
@@ -110453,6 +114126,11 @@
     },
     {
       "from": "pull-banner-right",
+      "to": "moonwalk",
+      "cost": 17
+    },
+    {
+      "from": "pull-banner-right",
       "to": "nervous-fidget",
       "cost": 50.41
     },
@@ -110630,6 +114308,11 @@
       "from": "pull-banner-right",
       "to": "rack-server",
       "cost": 8.83
+    },
+    {
+      "from": "pull-banner-right",
+      "to": "rage-type",
+      "cost": 30.98
     },
     {
       "from": "pull-banner-right",
@@ -111128,6 +114811,11 @@
     },
     {
       "from": "pull-lever",
+      "to": "dab",
+      "cost": 40.82
+    },
+    {
+      "from": "pull-lever",
       "to": "debate-point",
       "cost": 41.89
     },
@@ -111408,6 +115096,11 @@
     },
     {
       "from": "pull-lever",
+      "to": "moonwalk",
+      "cost": 18
+    },
+    {
+      "from": "pull-lever",
       "to": "nervous-fidget",
       "cost": 41.89
     },
@@ -111585,6 +115278,11 @@
       "from": "pull-lever",
       "to": "rack-server",
       "cost": 7.45
+    },
+    {
+      "from": "pull-lever",
+      "to": "rage-type",
+      "cost": 31.57
     },
     {
       "from": "pull-lever",
@@ -112083,6 +115781,11 @@
     },
     {
       "from": "punch",
+      "to": "dab",
+      "cost": 49.13
+    },
+    {
+      "from": "punch",
       "to": "debate-point",
       "cost": 50.41
     },
@@ -112363,6 +116066,11 @@
     },
     {
       "from": "punch",
+      "to": "moonwalk",
+      "cost": 17
+    },
+    {
+      "from": "punch",
       "to": "nervous-fidget",
       "cost": 50.41
     },
@@ -112540,6 +116248,11 @@
       "from": "punch",
       "to": "rack-server",
       "cost": 8.83
+    },
+    {
+      "from": "punch",
+      "to": "rage-type",
+      "cost": 30.98
     },
     {
       "from": "punch",
@@ -113038,6 +116751,11 @@
     },
     {
       "from": "push",
+      "to": "dab",
+      "cost": 34.68
+    },
+    {
+      "from": "push",
       "to": "debate-point",
       "cost": 35.53
     },
@@ -113318,6 +117036,11 @@
     },
     {
       "from": "push",
+      "to": "moonwalk",
+      "cost": 28.44
+    },
+    {
+      "from": "push",
       "to": "nervous-fidget",
       "cost": 35.53
     },
@@ -113495,6 +117218,11 @@
       "from": "push",
       "to": "rack-server",
       "cost": 16
+    },
+    {
+      "from": "push",
+      "to": "rage-type",
+      "cost": 35.15
     },
     {
       "from": "push",
@@ -113993,6 +117721,11 @@
     },
     {
       "from": "push-walk",
+      "to": "dab",
+      "cost": 34.77
+    },
+    {
+      "from": "push-walk",
       "to": "debate-point",
       "cost": 35.6
     },
@@ -114273,6 +118006,11 @@
     },
     {
       "from": "push-walk",
+      "to": "moonwalk",
+      "cost": 22.56
+    },
+    {
+      "from": "push-walk",
       "to": "nervous-fidget",
       "cost": 35.6
     },
@@ -114450,6 +118188,11 @@
       "from": "push-walk",
       "to": "rack-server",
       "cost": 10.43
+    },
+    {
+      "from": "push-walk",
+      "to": "rage-type",
+      "cost": 35.07
     },
     {
       "from": "push-walk",
@@ -114948,6 +118691,11 @@
     },
     {
       "from": "put-down",
+      "to": "dab",
+      "cost": 48.01
+    },
+    {
+      "from": "put-down",
       "to": "debate-point",
       "cost": 49.3
     },
@@ -115228,6 +118976,11 @@
     },
     {
       "from": "put-down",
+      "to": "moonwalk",
+      "cost": 17.69
+    },
+    {
+      "from": "put-down",
       "to": "nervous-fidget",
       "cost": 49.3
     },
@@ -115405,6 +119158,11 @@
       "from": "put-down",
       "to": "rack-server",
       "cost": 7.81
+    },
+    {
+      "from": "put-down",
+      "to": "rage-type",
+      "cost": 31.65
     },
     {
       "from": "put-down",
@@ -115903,6 +119661,11 @@
     },
     {
       "from": "rack-server",
+      "to": "dab",
+      "cost": 40.83
+    },
+    {
+      "from": "rack-server",
       "to": "debate-point",
       "cost": 42
     },
@@ -116183,6 +119946,11 @@
     },
     {
       "from": "rack-server",
+      "to": "moonwalk",
+      "cost": 22
+    },
+    {
+      "from": "rack-server",
       "to": "nervous-fidget",
       "cost": 42
     },
@@ -116360,6 +120128,11 @@
       "from": "rack-server",
       "to": "rack-server",
       "cost": 0
+    },
+    {
+      "from": "rack-server",
+      "to": "rage-type",
+      "cost": 33.99
     },
     {
       "from": "rack-server",
@@ -116707,6 +120480,976 @@
       "cost": 42
     },
     {
+      "from": "rage-type",
+      "to": "accept-award",
+      "cost": 73.6
+    },
+    {
+      "from": "rage-type",
+      "to": "agree-shrug",
+      "cost": 73.6
+    },
+    {
+      "from": "rage-type",
+      "to": "alert-siren",
+      "cost": 73.6
+    },
+    {
+      "from": "rage-type",
+      "to": "applaud-seated",
+      "cost": 43.84
+    },
+    {
+      "from": "rage-type",
+      "to": "arms-crossed",
+      "cost": 62
+    },
+    {
+      "from": "rage-type",
+      "to": "balance",
+      "cost": 44.52
+    },
+    {
+      "from": "rage-type",
+      "to": "basketball-shot",
+      "cost": 42.6
+    },
+    {
+      "from": "rage-type",
+      "to": "beckon",
+      "cost": 43.89
+    },
+    {
+      "from": "rage-type",
+      "to": "bow",
+      "cost": 43.89
+    },
+    {
+      "from": "rage-type",
+      "to": "calm-breathe",
+      "cost": 73.6
+    },
+    {
+      "from": "rage-type",
+      "to": "carry-heavy",
+      "cost": 45.2
+    },
+    {
+      "from": "rage-type",
+      "to": "catch",
+      "cost": 80.68
+    },
+    {
+      "from": "rage-type",
+      "to": "celebrate-jump",
+      "cost": 73.6
+    },
+    {
+      "from": "rage-type",
+      "to": "check-list",
+      "cost": 43.84
+    },
+    {
+      "from": "rage-type",
+      "to": "check-phone",
+      "cost": 45.2
+    },
+    {
+      "from": "rage-type",
+      "to": "check-watch",
+      "cost": 43.89
+    },
+    {
+      "from": "rage-type",
+      "to": "cheer",
+      "cost": 62
+    },
+    {
+      "from": "rage-type",
+      "to": "clap",
+      "cost": 62
+    },
+    {
+      "from": "rage-type",
+      "to": "climb-down",
+      "cost": 120.15
+    },
+    {
+      "from": "rage-type",
+      "to": "climb-ladder",
+      "cost": 51.03
+    },
+    {
+      "from": "rage-type",
+      "to": "climb-ledge",
+      "cost": 54.01
+    },
+    {
+      "from": "rage-type",
+      "to": "close-presentation",
+      "cost": 73.6
+    },
+    {
+      "from": "rage-type",
+      "to": "code-review",
+      "cost": 43.84
+    },
+    {
+      "from": "rage-type",
+      "to": "coffee-sip",
+      "cost": 43.84
+    },
+    {
+      "from": "rage-type",
+      "to": "compare-balance",
+      "cost": 73.6
+    },
+    {
+      "from": "rage-type",
+      "to": "confused-tilt",
+      "cost": 73.6
+    },
+    {
+      "from": "rage-type",
+      "to": "connect-nodes",
+      "cost": 43.84
+    },
+    {
+      "from": "rage-type",
+      "to": "count-123",
+      "cost": 73.6
+    },
+    {
+      "from": "rage-type",
+      "to": "crawl",
+      "cost": 43.89
+    },
+    {
+      "from": "rage-type",
+      "to": "crouch",
+      "cost": 43.89
+    },
+    {
+      "from": "rage-type",
+      "to": "dab",
+      "cost": 72.71
+    },
+    {
+      "from": "rage-type",
+      "to": "debate-point",
+      "cost": 73.6
+    },
+    {
+      "from": "rage-type",
+      "to": "debug-trace",
+      "cost": 43.84
+    },
+    {
+      "from": "rage-type",
+      "to": "deploy-switch",
+      "cost": 45.2
+    },
+    {
+      "from": "rage-type",
+      "to": "dodge",
+      "cost": 43.89
+    },
+    {
+      "from": "rage-type",
+      "to": "drag-object",
+      "cost": 41.87
+    },
+    {
+      "from": "rage-type",
+      "to": "drag-window",
+      "cost": 64.03
+    },
+    {
+      "from": "rage-type",
+      "to": "drink-cup",
+      "cost": 43.84
+    },
+    {
+      "from": "rage-type",
+      "to": "drive-wheel",
+      "cost": 43.84
+    },
+    {
+      "from": "rage-type",
+      "to": "enter-door",
+      "cost": 44.24
+    },
+    {
+      "from": "rage-type",
+      "to": "exhausted-lean",
+      "cost": 43.84
+    },
+    {
+      "from": "rage-type",
+      "to": "exit-door",
+      "cost": 43.84
+    },
+    {
+      "from": "rage-type",
+      "to": "eyeroll-shrug",
+      "cost": 73.6
+    },
+    {
+      "from": "rage-type",
+      "to": "facepalm",
+      "cost": 43.89
+    },
+    {
+      "from": "rage-type",
+      "to": "fall-get-up",
+      "cost": 37.83
+    },
+    {
+      "from": "rage-type",
+      "to": "firefight-extinguish",
+      "cost": 43.84
+    },
+    {
+      "from": "rage-type",
+      "to": "fist-bump",
+      "cost": 43.84
+    },
+    {
+      "from": "rage-type",
+      "to": "fist-pump",
+      "cost": 73.6
+    },
+    {
+      "from": "rage-type",
+      "to": "flip-chart",
+      "cost": 43.84
+    },
+    {
+      "from": "rage-type",
+      "to": "frame-callout",
+      "cost": 73.6
+    },
+    {
+      "from": "rage-type",
+      "to": "frustrated-pc",
+      "cost": 24.48
+    },
+    {
+      "from": "rage-type",
+      "to": "get-up",
+      "cost": 50.68
+    },
+    {
+      "from": "rage-type",
+      "to": "greet-bow",
+      "cost": 43.84
+    },
+    {
+      "from": "rage-type",
+      "to": "hammer-build",
+      "cost": 43.84
+    },
+    {
+      "from": "rage-type",
+      "to": "hand-over",
+      "cost": 43.89
+    },
+    {
+      "from": "rage-type",
+      "to": "hands-on-hips",
+      "cost": 73.6
+    },
+    {
+      "from": "rage-type",
+      "to": "handshake",
+      "cost": 43.85
+    },
+    {
+      "from": "rage-type",
+      "to": "hang-swing",
+      "cost": 130.65
+    },
+    {
+      "from": "rage-type",
+      "to": "head-shake",
+      "cost": 66.82
+    },
+    {
+      "from": "rage-type",
+      "to": "high-five",
+      "cost": 43.84
+    },
+    {
+      "from": "rage-type",
+      "to": "hold-sign",
+      "cost": 43.88
+    },
+    {
+      "from": "rage-type",
+      "to": "hop",
+      "cost": 43.89
+    },
+    {
+      "from": "rage-type",
+      "to": "hurdle",
+      "cost": 86.81
+    },
+    {
+      "from": "rage-type",
+      "to": "idea",
+      "cost": 43.89
+    },
+    {
+      "from": "rage-type",
+      "to": "inspect-magnifier",
+      "cost": 44.42
+    },
+    {
+      "from": "rage-type",
+      "to": "interview-sit",
+      "cost": 43.84
+    },
+    {
+      "from": "rage-type",
+      "to": "introduce-partner",
+      "cost": 43.84
+    },
+    {
+      "from": "rage-type",
+      "to": "jog",
+      "cost": 47.51
+    },
+    {
+      "from": "rage-type",
+      "to": "kick",
+      "cost": 43.94
+    },
+    {
+      "from": "rage-type",
+      "to": "kneel-down",
+      "cost": 43.89
+    },
+    {
+      "from": "rage-type",
+      "to": "kneel-up",
+      "cost": 67
+    },
+    {
+      "from": "rage-type",
+      "to": "knock-door",
+      "cost": 43.84
+    },
+    {
+      "from": "rage-type",
+      "to": "laser-pointer",
+      "cost": 43.84
+    },
+    {
+      "from": "rage-type",
+      "to": "laugh-hard",
+      "cost": 73.6
+    },
+    {
+      "from": "rage-type",
+      "to": "lie-down",
+      "cost": 43.89
+    },
+    {
+      "from": "rage-type",
+      "to": "lift-carry",
+      "cost": 41.87
+    },
+    {
+      "from": "rage-type",
+      "to": "lightbulb-snap",
+      "cost": 73.6
+    },
+    {
+      "from": "rage-type",
+      "to": "listen-nod",
+      "cost": 73.6
+    },
+    {
+      "from": "rage-type",
+      "to": "lock-shield",
+      "cost": 43.84
+    },
+    {
+      "from": "rage-type",
+      "to": "log-tail",
+      "cost": 43.84
+    },
+    {
+      "from": "rage-type",
+      "to": "long-jump",
+      "cost": 86.81
+    },
+    {
+      "from": "rage-type",
+      "to": "look-around",
+      "cost": 62.23
+    },
+    {
+      "from": "rage-type",
+      "to": "march-shield",
+      "cost": 43.84
+    },
+    {
+      "from": "rage-type",
+      "to": "merge-branch",
+      "cost": 73.6
+    },
+    {
+      "from": "rage-type",
+      "to": "mic-drop",
+      "cost": 73.6
+    },
+    {
+      "from": "rage-type",
+      "to": "mind-blown",
+      "cost": 73.6
+    },
+    {
+      "from": "rage-type",
+      "to": "monitor-wall",
+      "cost": 43.84
+    },
+    {
+      "from": "rage-type",
+      "to": "moonwalk",
+      "cost": 44.28
+    },
+    {
+      "from": "rage-type",
+      "to": "nervous-fidget",
+      "cost": 73.6
+    },
+    {
+      "from": "rage-type",
+      "to": "nod",
+      "cost": 58.69
+    },
+    {
+      "from": "rage-type",
+      "to": "note-take-standing",
+      "cost": 43.84
+    },
+    {
+      "from": "rage-type",
+      "to": "open-arms-welcome",
+      "cost": 73.6
+    },
+    {
+      "from": "rage-type",
+      "to": "open-book",
+      "cost": 43.84
+    },
+    {
+      "from": "rage-type",
+      "to": "open-door",
+      "cost": 43.89
+    },
+    {
+      "from": "rage-type",
+      "to": "open-laptop",
+      "cost": 57.99
+    },
+    {
+      "from": "rage-type",
+      "to": "open-umbrella",
+      "cost": 43.84
+    },
+    {
+      "from": "rage-type",
+      "to": "panic-run",
+      "cost": 43.84
+    },
+    {
+      "from": "rage-type",
+      "to": "pass-baton",
+      "cost": 43.84
+    },
+    {
+      "from": "rage-type",
+      "to": "pass-clipboard",
+      "cost": 45.2
+    },
+    {
+      "from": "rage-type",
+      "to": "phone-call",
+      "cost": 73.6
+    },
+    {
+      "from": "rage-type",
+      "to": "pick-up",
+      "cost": 43.89
+    },
+    {
+      "from": "rage-type",
+      "to": "pipeline-flow",
+      "cost": 43.84
+    },
+    {
+      "from": "rage-type",
+      "to": "plant-flag",
+      "cost": 43.84
+    },
+    {
+      "from": "rage-type",
+      "to": "plug-cable",
+      "cost": 45.18
+    },
+    {
+      "from": "rage-type",
+      "to": "podium-speak",
+      "cost": 73.6
+    },
+    {
+      "from": "rage-type",
+      "to": "point-partner",
+      "cost": 43.84
+    },
+    {
+      "from": "rage-type",
+      "to": "point-up-left",
+      "cost": 73.6
+    },
+    {
+      "from": "rage-type",
+      "to": "point-up-right",
+      "cost": 73.6
+    },
+    {
+      "from": "rage-type",
+      "to": "present",
+      "cost": 59.29
+    },
+    {
+      "from": "rage-type",
+      "to": "present-card",
+      "cost": 43.89
+    },
+    {
+      "from": "rage-type",
+      "to": "press-button",
+      "cost": 43.84
+    },
+    {
+      "from": "rage-type",
+      "to": "proclaim-scroll",
+      "cost": 73.6
+    },
+    {
+      "from": "rage-type",
+      "to": "proud-chest",
+      "cost": 73.6
+    },
+    {
+      "from": "rage-type",
+      "to": "pull",
+      "cost": 43.89
+    },
+    {
+      "from": "rage-type",
+      "to": "pull-banner",
+      "cost": 43.89
+    },
+    {
+      "from": "rage-type",
+      "to": "pull-banner-bottom",
+      "cost": 43.89
+    },
+    {
+      "from": "rage-type",
+      "to": "pull-banner-left",
+      "cost": 74.67
+    },
+    {
+      "from": "rage-type",
+      "to": "pull-banner-right",
+      "cost": 43.89
+    },
+    {
+      "from": "rage-type",
+      "to": "pull-lever",
+      "cost": 43.84
+    },
+    {
+      "from": "rage-type",
+      "to": "punch",
+      "cost": 43.89
+    },
+    {
+      "from": "rage-type",
+      "to": "push",
+      "cost": 41.8
+    },
+    {
+      "from": "rage-type",
+      "to": "push-walk",
+      "cost": 41.45
+    },
+    {
+      "from": "rage-type",
+      "to": "put-down",
+      "cost": 43.89
+    },
+    {
+      "from": "rage-type",
+      "to": "rack-server",
+      "cost": 43.5
+    },
+    {
+      "from": "rage-type",
+      "to": "rage-type",
+      "cost": 18.01
+    },
+    {
+      "from": "rage-type",
+      "to": "raise-flag",
+      "cost": 43.84
+    },
+    {
+      "from": "rage-type",
+      "to": "read-book",
+      "cost": 45.2
+    },
+    {
+      "from": "rage-type",
+      "to": "reveal",
+      "cost": 43.89
+    },
+    {
+      "from": "rage-type",
+      "to": "reveal-curtain",
+      "cost": 73.6
+    },
+    {
+      "from": "rage-type",
+      "to": "ring-bell",
+      "cost": 43.84
+    },
+    {
+      "from": "rage-type",
+      "to": "row-boat",
+      "cost": 45.2
+    },
+    {
+      "from": "rage-type",
+      "to": "run",
+      "cost": 52.01
+    },
+    {
+      "from": "rage-type",
+      "to": "run-start",
+      "cost": 43.89
+    },
+    {
+      "from": "rage-type",
+      "to": "sad-slump",
+      "cost": 43.89
+    },
+    {
+      "from": "rage-type",
+      "to": "salute",
+      "cost": 43.84
+    },
+    {
+      "from": "rage-type",
+      "to": "scan-qr",
+      "cost": 45.2
+    },
+    {
+      "from": "rage-type",
+      "to": "scratch-head",
+      "cost": 43.89
+    },
+    {
+      "from": "rage-type",
+      "to": "seated-idle",
+      "cost": 31.3
+    },
+    {
+      "from": "rage-type",
+      "to": "server-restart",
+      "cost": 43.84
+    },
+    {
+      "from": "rage-type",
+      "to": "shocked-step-back",
+      "cost": 45.2
+    },
+    {
+      "from": "rage-type",
+      "to": "shoulder-tap",
+      "cost": 43.84
+    },
+    {
+      "from": "rage-type",
+      "to": "show-chart",
+      "cost": 43.84
+    },
+    {
+      "from": "rage-type",
+      "to": "shrug",
+      "cost": 62
+    },
+    {
+      "from": "rage-type",
+      "to": "sidestep",
+      "cost": 45.18
+    },
+    {
+      "from": "rage-type",
+      "to": "sigh-relief",
+      "cost": 73.6
+    },
+    {
+      "from": "rage-type",
+      "to": "sit-down",
+      "cost": 43.5
+    },
+    {
+      "from": "rage-type",
+      "to": "sit-floor",
+      "cost": 43.89
+    },
+    {
+      "from": "rage-type",
+      "to": "skip",
+      "cost": 43.89
+    },
+    {
+      "from": "rage-type",
+      "to": "stairs-down",
+      "cost": 90.26
+    },
+    {
+      "from": "rage-type",
+      "to": "stairs-up",
+      "cost": 43.89
+    },
+    {
+      "from": "rage-type",
+      "to": "stand-up",
+      "cost": 24.48
+    },
+    {
+      "from": "rage-type",
+      "to": "step-forward-cue",
+      "cost": 43.84
+    },
+    {
+      "from": "rage-type",
+      "to": "step-up",
+      "cost": 43.89
+    },
+    {
+      "from": "rage-type",
+      "to": "sticky-note",
+      "cost": 43.84
+    },
+    {
+      "from": "rage-type",
+      "to": "stop-hand",
+      "cost": 73.6
+    },
+    {
+      "from": "rage-type",
+      "to": "stretch-yawn",
+      "cost": 73.6
+    },
+    {
+      "from": "rage-type",
+      "to": "surprised",
+      "cost": 73.6
+    },
+    {
+      "from": "rage-type",
+      "to": "swap-drive",
+      "cost": 43.84
+    },
+    {
+      "from": "rage-type",
+      "to": "sweat-wipe",
+      "cost": 73.6
+    },
+    {
+      "from": "rage-type",
+      "to": "sweep-broom",
+      "cost": 43.84
+    },
+    {
+      "from": "rage-type",
+      "to": "swipe-next",
+      "cost": 43.89
+    },
+    {
+      "from": "rage-type",
+      "to": "tablet-tap",
+      "cost": 44.42
+    },
+    {
+      "from": "rage-type",
+      "to": "tap-element",
+      "cost": 43.89
+    },
+    {
+      "from": "rage-type",
+      "to": "team-huddle",
+      "cost": 73.6
+    },
+    {
+      "from": "rage-type",
+      "to": "think",
+      "cost": 43.89
+    },
+    {
+      "from": "rage-type",
+      "to": "throw",
+      "cost": 43.89
+    },
+    {
+      "from": "rage-type",
+      "to": "thumbs-up",
+      "cost": 73.6
+    },
+    {
+      "from": "rage-type",
+      "to": "timeline-sweep",
+      "cost": 43.84
+    },
+    {
+      "from": "rage-type",
+      "to": "tiptoe",
+      "cost": 43.84
+    },
+    {
+      "from": "rage-type",
+      "to": "toast",
+      "cost": 43.84
+    },
+    {
+      "from": "rage-type",
+      "to": "trip",
+      "cost": 44.24
+    },
+    {
+      "from": "rage-type",
+      "to": "triumph-pose",
+      "cost": 73.6
+    },
+    {
+      "from": "rage-type",
+      "to": "turn-90",
+      "cost": 43.89
+    },
+    {
+      "from": "rage-type",
+      "to": "turn-around",
+      "cost": 43.89
+    },
+    {
+      "from": "rage-type",
+      "to": "type-at-desk",
+      "cost": 24.48
+    },
+    {
+      "from": "rage-type",
+      "to": "underline-board",
+      "cost": 43.84
+    },
+    {
+      "from": "rage-type",
+      "to": "unlock-vault",
+      "cost": 43.84
+    },
+    {
+      "from": "rage-type",
+      "to": "vault",
+      "cost": 86.81
+    },
+    {
+      "from": "rage-type",
+      "to": "video-call",
+      "cost": 21.43
+    },
+    {
+      "from": "rage-type",
+      "to": "walk",
+      "cost": 43.84
+    },
+    {
+      "from": "rage-type",
+      "to": "walk-backwards",
+      "cost": 49
+    },
+    {
+      "from": "rage-type",
+      "to": "walk-off",
+      "cost": 43.84
+    },
+    {
+      "from": "rage-type",
+      "to": "walk-on",
+      "cost": 44.24
+    },
+    {
+      "from": "rage-type",
+      "to": "walk-start",
+      "cost": 43.89
+    },
+    {
+      "from": "rage-type",
+      "to": "walk-stop",
+      "cost": 59.54
+    },
+    {
+      "from": "rage-type",
+      "to": "walk-turn",
+      "cost": 49
+    },
+    {
+      "from": "rage-type",
+      "to": "wave",
+      "cost": 43.88
+    },
+    {
+      "from": "rage-type",
+      "to": "wave-both",
+      "cost": 73.6
+    },
+    {
+      "from": "rage-type",
+      "to": "whisper",
+      "cost": 43.84
+    },
+    {
+      "from": "rage-type",
+      "to": "whiteboard-erase",
+      "cost": 43.84
+    },
+    {
+      "from": "rage-type",
+      "to": "write-board",
+      "cost": 45.12
+    },
+    {
+      "from": "rage-type",
+      "to": "write-notes",
+      "cost": 44.42
+    },
+    {
+      "from": "rage-type",
+      "to": "write-scroll",
+      "cost": 43.85
+    },
+    {
+      "from": "rage-type",
+      "to": "zoom-chart",
+      "cost": 73.6
+    },
+    {
       "from": "raise-flag",
       "to": "accept-award",
       "cost": 41.89
@@ -116855,6 +121598,11 @@
       "from": "raise-flag",
       "to": "crouch",
       "cost": 10.09
+    },
+    {
+      "from": "raise-flag",
+      "to": "dab",
+      "cost": 40.82
     },
     {
       "from": "raise-flag",
@@ -117138,6 +121886,11 @@
     },
     {
       "from": "raise-flag",
+      "to": "moonwalk",
+      "cost": 18
+    },
+    {
+      "from": "raise-flag",
       "to": "nervous-fidget",
       "cost": 41.89
     },
@@ -117315,6 +122068,11 @@
       "from": "raise-flag",
       "to": "rack-server",
       "cost": 7.45
+    },
+    {
+      "from": "raise-flag",
+      "to": "rage-type",
+      "cost": 31.57
     },
     {
       "from": "raise-flag",
@@ -117813,6 +122571,11 @@
     },
     {
       "from": "read-book",
+      "to": "dab",
+      "cost": 36.72
+    },
+    {
+      "from": "read-book",
       "to": "debate-point",
       "cost": 37.72
     },
@@ -118093,6 +122856,11 @@
     },
     {
       "from": "read-book",
+      "to": "moonwalk",
+      "cost": 17
+    },
+    {
+      "from": "read-book",
       "to": "nervous-fidget",
       "cost": 37.72
     },
@@ -118270,6 +123038,11 @@
       "from": "read-book",
       "to": "rack-server",
       "cost": 11.92
+    },
+    {
+      "from": "read-book",
+      "to": "rage-type",
+      "cost": 35.55
     },
     {
       "from": "read-book",
@@ -118768,6 +123541,11 @@
     },
     {
       "from": "reveal",
+      "to": "dab",
+      "cost": 49.13
+    },
+    {
+      "from": "reveal",
       "to": "debate-point",
       "cost": 50.41
     },
@@ -119048,6 +123826,11 @@
     },
     {
       "from": "reveal",
+      "to": "moonwalk",
+      "cost": 17
+    },
+    {
+      "from": "reveal",
       "to": "nervous-fidget",
       "cost": 50.41
     },
@@ -119225,6 +124008,11 @@
       "from": "reveal",
       "to": "rack-server",
       "cost": 8.83
+    },
+    {
+      "from": "reveal",
+      "to": "rage-type",
+      "cost": 30.98
     },
     {
       "from": "reveal",
@@ -119723,6 +124511,11 @@
     },
     {
       "from": "reveal-curtain",
+      "to": "dab",
+      "cost": 2.14
+    },
+    {
+      "from": "reveal-curtain",
       "to": "debate-point",
       "cost": 0
     },
@@ -120003,6 +124796,11 @@
     },
     {
       "from": "reveal-curtain",
+      "to": "moonwalk",
+      "cost": 40.62
+    },
+    {
+      "from": "reveal-curtain",
       "to": "nervous-fidget",
       "cost": 0
     },
@@ -120180,6 +124978,11 @@
       "from": "reveal-curtain",
       "to": "rack-server",
       "cost": 42
+    },
+    {
+      "from": "reveal-curtain",
+      "to": "rage-type",
+      "cost": 70.67
     },
     {
       "from": "reveal-curtain",
@@ -120678,6 +125481,11 @@
     },
     {
       "from": "ring-bell",
+      "to": "dab",
+      "cost": 40.82
+    },
+    {
+      "from": "ring-bell",
       "to": "debate-point",
       "cost": 41.89
     },
@@ -120958,6 +125766,11 @@
     },
     {
       "from": "ring-bell",
+      "to": "moonwalk",
+      "cost": 18
+    },
+    {
+      "from": "ring-bell",
       "to": "nervous-fidget",
       "cost": 41.89
     },
@@ -121135,6 +125948,11 @@
       "from": "ring-bell",
       "to": "rack-server",
       "cost": 7.45
+    },
+    {
+      "from": "ring-bell",
+      "to": "rage-type",
+      "cost": 31.57
     },
     {
       "from": "ring-bell",
@@ -121633,6 +126451,11 @@
     },
     {
       "from": "row-boat",
+      "to": "dab",
+      "cost": 36.72
+    },
+    {
+      "from": "row-boat",
       "to": "debate-point",
       "cost": 37.72
     },
@@ -121913,6 +126736,11 @@
     },
     {
       "from": "row-boat",
+      "to": "moonwalk",
+      "cost": 17
+    },
+    {
+      "from": "row-boat",
       "to": "nervous-fidget",
       "cost": 37.72
     },
@@ -122090,6 +126918,11 @@
       "from": "row-boat",
       "to": "rack-server",
       "cost": 11.92
+    },
+    {
+      "from": "row-boat",
+      "to": "rage-type",
+      "cost": 35.55
     },
     {
       "from": "row-boat",
@@ -122588,6 +127421,11 @@
     },
     {
       "from": "run",
+      "to": "dab",
+      "cost": 80.31
+    },
+    {
+      "from": "run",
       "to": "debate-point",
       "cost": 82.18
     },
@@ -122868,6 +127706,11 @@
     },
     {
       "from": "run",
+      "to": "moonwalk",
+      "cost": 53.88
+    },
+    {
+      "from": "run",
       "to": "nervous-fidget",
       "cost": 82.18
     },
@@ -123045,6 +127888,11 @@
       "from": "run",
       "to": "rack-server",
       "cost": 48.76
+    },
+    {
+      "from": "run",
+      "to": "rage-type",
+      "cost": 52.01
     },
     {
       "from": "run",
@@ -123543,6 +128391,11 @@
     },
     {
       "from": "run-start",
+      "to": "dab",
+      "cost": 84.97
+    },
+    {
+      "from": "run-start",
       "to": "debate-point",
       "cost": 86.82
     },
@@ -123823,6 +128676,11 @@
     },
     {
       "from": "run-start",
+      "to": "moonwalk",
+      "cost": 87.23
+    },
+    {
+      "from": "run-start",
       "to": "nervous-fidget",
       "cost": 86.82
     },
@@ -124000,6 +128858,11 @@
       "from": "run-start",
       "to": "rack-server",
       "cost": 71.35
+    },
+    {
+      "from": "run-start",
+      "to": "rage-type",
+      "cost": 92.81
     },
     {
       "from": "run-start",
@@ -124498,6 +129361,11 @@
     },
     {
       "from": "sad-slump",
+      "to": "dab",
+      "cost": 64.24
+    },
+    {
+      "from": "sad-slump",
       "to": "debate-point",
       "cost": 65.07
     },
@@ -124778,6 +129646,11 @@
     },
     {
       "from": "sad-slump",
+      "to": "moonwalk",
+      "cost": 32.37
+    },
+    {
+      "from": "sad-slump",
       "to": "nervous-fidget",
       "cost": 65.07
     },
@@ -124955,6 +129828,11 @@
       "from": "sad-slump",
       "to": "rack-server",
       "cost": 38.15
+    },
+    {
+      "from": "sad-slump",
+      "to": "rage-type",
+      "cost": 24.19
     },
     {
       "from": "sad-slump",
@@ -125453,6 +130331,11 @@
     },
     {
       "from": "salute",
+      "to": "dab",
+      "cost": 40.82
+    },
+    {
+      "from": "salute",
       "to": "debate-point",
       "cost": 41.89
     },
@@ -125733,6 +130616,11 @@
     },
     {
       "from": "salute",
+      "to": "moonwalk",
+      "cost": 18
+    },
+    {
+      "from": "salute",
       "to": "nervous-fidget",
       "cost": 41.89
     },
@@ -125910,6 +130798,11 @@
       "from": "salute",
       "to": "rack-server",
       "cost": 7.45
+    },
+    {
+      "from": "salute",
+      "to": "rage-type",
+      "cost": 31.57
     },
     {
       "from": "salute",
@@ -126408,6 +131301,11 @@
     },
     {
       "from": "scan-qr",
+      "to": "dab",
+      "cost": 36.72
+    },
+    {
+      "from": "scan-qr",
       "to": "debate-point",
       "cost": 37.72
     },
@@ -126688,6 +131586,11 @@
     },
     {
       "from": "scan-qr",
+      "to": "moonwalk",
+      "cost": 17
+    },
+    {
+      "from": "scan-qr",
       "to": "nervous-fidget",
       "cost": 37.72
     },
@@ -126865,6 +131768,11 @@
       "from": "scan-qr",
       "to": "rack-server",
       "cost": 11.92
+    },
+    {
+      "from": "scan-qr",
+      "to": "rage-type",
+      "cost": 35.55
     },
     {
       "from": "scan-qr",
@@ -127363,6 +132271,11 @@
     },
     {
       "from": "scratch-head",
+      "to": "dab",
+      "cost": 49.12
+    },
+    {
+      "from": "scratch-head",
       "to": "debate-point",
       "cost": 50.4
     },
@@ -127643,6 +132556,11 @@
     },
     {
       "from": "scratch-head",
+      "to": "moonwalk",
+      "cost": 17
+    },
+    {
+      "from": "scratch-head",
       "to": "nervous-fidget",
       "cost": 50.4
     },
@@ -127820,6 +132738,11 @@
       "from": "scratch-head",
       "to": "rack-server",
       "cost": 8.81
+    },
+    {
+      "from": "scratch-head",
+      "to": "rage-type",
+      "cost": 30.83
     },
     {
       "from": "scratch-head",
@@ -128318,6 +133241,11 @@
     },
     {
       "from": "seated-idle",
+      "to": "dab",
+      "cost": 47.79
+    },
+    {
+      "from": "seated-idle",
       "to": "debate-point",
       "cost": 48.05
     },
@@ -128598,6 +133526,11 @@
     },
     {
       "from": "seated-idle",
+      "to": "moonwalk",
+      "cost": 44.28
+    },
+    {
+      "from": "seated-idle",
       "to": "nervous-fidget",
       "cost": 48.05
     },
@@ -128775,6 +133708,11 @@
       "from": "seated-idle",
       "to": "rack-server",
       "cost": 33.99
+    },
+    {
+      "from": "seated-idle",
+      "to": "rage-type",
+      "cost": 32.56
     },
     {
       "from": "seated-idle",
@@ -129273,6 +134211,11 @@
     },
     {
       "from": "server-restart",
+      "to": "dab",
+      "cost": 40.82
+    },
+    {
+      "from": "server-restart",
       "to": "debate-point",
       "cost": 41.89
     },
@@ -129553,6 +134496,11 @@
     },
     {
       "from": "server-restart",
+      "to": "moonwalk",
+      "cost": 18
+    },
+    {
+      "from": "server-restart",
       "to": "nervous-fidget",
       "cost": 41.89
     },
@@ -129730,6 +134678,11 @@
       "from": "server-restart",
       "to": "rack-server",
       "cost": 7.45
+    },
+    {
+      "from": "server-restart",
+      "to": "rage-type",
+      "cost": 31.57
     },
     {
       "from": "server-restart",
@@ -130228,6 +135181,11 @@
     },
     {
       "from": "shocked-step-back",
+      "to": "dab",
+      "cost": 36.72
+    },
+    {
+      "from": "shocked-step-back",
       "to": "debate-point",
       "cost": 37.72
     },
@@ -130508,6 +135466,11 @@
     },
     {
       "from": "shocked-step-back",
+      "to": "moonwalk",
+      "cost": 17
+    },
+    {
+      "from": "shocked-step-back",
       "to": "nervous-fidget",
       "cost": 37.72
     },
@@ -130685,6 +135648,11 @@
       "from": "shocked-step-back",
       "to": "rack-server",
       "cost": 11.92
+    },
+    {
+      "from": "shocked-step-back",
+      "to": "rage-type",
+      "cost": 35.55
     },
     {
       "from": "shocked-step-back",
@@ -131183,6 +136151,11 @@
     },
     {
       "from": "shoulder-tap",
+      "to": "dab",
+      "cost": 40.82
+    },
+    {
+      "from": "shoulder-tap",
       "to": "debate-point",
       "cost": 41.89
     },
@@ -131463,6 +136436,11 @@
     },
     {
       "from": "shoulder-tap",
+      "to": "moonwalk",
+      "cost": 18
+    },
+    {
+      "from": "shoulder-tap",
       "to": "nervous-fidget",
       "cost": 41.89
     },
@@ -131640,6 +136618,11 @@
       "from": "shoulder-tap",
       "to": "rack-server",
       "cost": 7.45
+    },
+    {
+      "from": "shoulder-tap",
+      "to": "rage-type",
+      "cost": 31.57
     },
     {
       "from": "shoulder-tap",
@@ -132138,6 +137121,11 @@
     },
     {
       "from": "show-chart",
+      "to": "dab",
+      "cost": 40.82
+    },
+    {
+      "from": "show-chart",
       "to": "debate-point",
       "cost": 41.89
     },
@@ -132418,6 +137406,11 @@
     },
     {
       "from": "show-chart",
+      "to": "moonwalk",
+      "cost": 18
+    },
+    {
+      "from": "show-chart",
       "to": "nervous-fidget",
       "cost": 41.89
     },
@@ -132595,6 +137588,11 @@
       "from": "show-chart",
       "to": "rack-server",
       "cost": 7.45
+    },
+    {
+      "from": "show-chart",
+      "to": "rage-type",
+      "cost": 31.57
     },
     {
       "from": "show-chart",
@@ -133093,6 +138091,11 @@
     },
     {
       "from": "shrug",
+      "to": "dab",
+      "cost": 14.13
+    },
+    {
+      "from": "shrug",
       "to": "debate-point",
       "cost": 16.04
     },
@@ -133373,6 +138376,11 @@
     },
     {
       "from": "shrug",
+      "to": "moonwalk",
+      "cost": 40.24
+    },
+    {
+      "from": "shrug",
       "to": "nervous-fidget",
       "cost": 16.04
     },
@@ -133550,6 +138558,11 @@
       "from": "shrug",
       "to": "rack-server",
       "cost": 40.31
+    },
+    {
+      "from": "shrug",
+      "to": "rage-type",
+      "cost": 70.33
     },
     {
       "from": "shrug",
@@ -134048,6 +139061,11 @@
     },
     {
       "from": "sidestep",
+      "to": "dab",
+      "cost": 41.73
+    },
+    {
+      "from": "sidestep",
       "to": "debate-point",
       "cost": 43.13
     },
@@ -134328,6 +139346,11 @@
     },
     {
       "from": "sidestep",
+      "to": "moonwalk",
+      "cost": 15.42
+    },
+    {
+      "from": "sidestep",
       "to": "nervous-fidget",
       "cost": 43.13
     },
@@ -134505,6 +139528,11 @@
       "from": "sidestep",
       "to": "rack-server",
       "cost": 5
+    },
+    {
+      "from": "sidestep",
+      "to": "rage-type",
+      "cost": 31.08
     },
     {
       "from": "sidestep",
@@ -135003,6 +140031,11 @@
     },
     {
       "from": "sigh-relief",
+      "to": "dab",
+      "cost": 2.14
+    },
+    {
+      "from": "sigh-relief",
       "to": "debate-point",
       "cost": 0
     },
@@ -135283,6 +140316,11 @@
     },
     {
       "from": "sigh-relief",
+      "to": "moonwalk",
+      "cost": 40.62
+    },
+    {
+      "from": "sigh-relief",
       "to": "nervous-fidget",
       "cost": 0
     },
@@ -135460,6 +140498,11 @@
       "from": "sigh-relief",
       "to": "rack-server",
       "cost": 42
+    },
+    {
+      "from": "sigh-relief",
+      "to": "rage-type",
+      "cost": 70.67
     },
     {
       "from": "sigh-relief",
@@ -135958,6 +141001,11 @@
     },
     {
       "from": "sit-down",
+      "to": "dab",
+      "cost": 71.17
+    },
+    {
+      "from": "sit-down",
       "to": "debate-point",
       "cost": 72.1
     },
@@ -136238,6 +141286,11 @@
     },
     {
       "from": "sit-down",
+      "to": "moonwalk",
+      "cost": 44.28
+    },
+    {
+      "from": "sit-down",
       "to": "nervous-fidget",
       "cost": 72.1
     },
@@ -136415,6 +141468,11 @@
       "from": "sit-down",
       "to": "rack-server",
       "cost": 33.99
+    },
+    {
+      "from": "sit-down",
+      "to": "rage-type",
+      "cost": 16.07
     },
     {
       "from": "sit-down",
@@ -136913,6 +141971,11 @@
     },
     {
       "from": "sit-floor",
+      "to": "dab",
+      "cost": 75.49
+    },
+    {
+      "from": "sit-floor",
       "to": "debate-point",
       "cost": 75.28
     },
@@ -137193,6 +142256,11 @@
     },
     {
       "from": "sit-floor",
+      "to": "moonwalk",
+      "cost": 71.04
+    },
+    {
+      "from": "sit-floor",
       "to": "nervous-fidget",
       "cost": 75.28
     },
@@ -137370,6 +142438,11 @@
       "from": "sit-floor",
       "to": "rack-server",
       "cost": 70.59
+    },
+    {
+      "from": "sit-floor",
+      "to": "rage-type",
+      "cost": 52.1
     },
     {
       "from": "sit-floor",
@@ -137868,6 +142941,11 @@
     },
     {
       "from": "skip",
+      "to": "dab",
+      "cost": 49.13
+    },
+    {
+      "from": "skip",
       "to": "debate-point",
       "cost": 50.41
     },
@@ -138148,6 +143226,11 @@
     },
     {
       "from": "skip",
+      "to": "moonwalk",
+      "cost": 17
+    },
+    {
+      "from": "skip",
       "to": "nervous-fidget",
       "cost": 50.41
     },
@@ -138325,6 +143408,11 @@
       "from": "skip",
       "to": "rack-server",
       "cost": 8.83
+    },
+    {
+      "from": "skip",
+      "to": "rage-type",
+      "cost": 30.98
     },
     {
       "from": "skip",
@@ -138823,6 +143911,11 @@
     },
     {
       "from": "stairs-down",
+      "to": "dab",
+      "cost": 49.13
+    },
+    {
+      "from": "stairs-down",
       "to": "debate-point",
       "cost": 50.41
     },
@@ -139103,6 +144196,11 @@
     },
     {
       "from": "stairs-down",
+      "to": "moonwalk",
+      "cost": 17
+    },
+    {
+      "from": "stairs-down",
       "to": "nervous-fidget",
       "cost": 50.41
     },
@@ -139280,6 +144378,11 @@
       "from": "stairs-down",
       "to": "rack-server",
       "cost": 8.83
+    },
+    {
+      "from": "stairs-down",
+      "to": "rage-type",
+      "cost": 30.98
     },
     {
       "from": "stairs-down",
@@ -139778,6 +144881,11 @@
     },
     {
       "from": "stairs-up",
+      "to": "dab",
+      "cost": 78.71
+    },
+    {
+      "from": "stairs-up",
       "to": "debate-point",
       "cost": 80.8
     },
@@ -140058,6 +145166,11 @@
     },
     {
       "from": "stairs-up",
+      "to": "moonwalk",
+      "cost": 64.05
+    },
+    {
+      "from": "stairs-up",
       "to": "nervous-fidget",
       "cost": 80.8
     },
@@ -140235,6 +145348,11 @@
       "from": "stairs-up",
       "to": "rack-server",
       "cost": 58.61
+    },
+    {
+      "from": "stairs-up",
+      "to": "rage-type",
+      "cost": 81.63
     },
     {
       "from": "stairs-up",
@@ -140733,6 +145851,11 @@
     },
     {
       "from": "stand-up",
+      "to": "dab",
+      "cost": 49.13
+    },
+    {
+      "from": "stand-up",
       "to": "debate-point",
       "cost": 50.41
     },
@@ -141013,6 +146136,11 @@
     },
     {
       "from": "stand-up",
+      "to": "moonwalk",
+      "cost": 17
+    },
+    {
+      "from": "stand-up",
       "to": "nervous-fidget",
       "cost": 50.41
     },
@@ -141190,6 +146318,11 @@
       "from": "stand-up",
       "to": "rack-server",
       "cost": 8.83
+    },
+    {
+      "from": "stand-up",
+      "to": "rage-type",
+      "cost": 30.98
     },
     {
       "from": "stand-up",
@@ -141688,6 +146821,11 @@
     },
     {
       "from": "step-forward-cue",
+      "to": "dab",
+      "cost": 40.82
+    },
+    {
+      "from": "step-forward-cue",
       "to": "debate-point",
       "cost": 41.89
     },
@@ -141968,6 +147106,11 @@
     },
     {
       "from": "step-forward-cue",
+      "to": "moonwalk",
+      "cost": 18
+    },
+    {
+      "from": "step-forward-cue",
       "to": "nervous-fidget",
       "cost": 41.89
     },
@@ -142145,6 +147288,11 @@
       "from": "step-forward-cue",
       "to": "rack-server",
       "cost": 7.45
+    },
+    {
+      "from": "step-forward-cue",
+      "to": "rage-type",
+      "cost": 31.57
     },
     {
       "from": "step-forward-cue",
@@ -142643,6 +147791,11 @@
     },
     {
       "from": "step-up",
+      "to": "dab",
+      "cost": 55.99
+    },
+    {
+      "from": "step-up",
       "to": "debate-point",
       "cost": 57.78
     },
@@ -142923,6 +148076,11 @@
     },
     {
       "from": "step-up",
+      "to": "moonwalk",
+      "cost": 30.73
+    },
+    {
+      "from": "step-up",
       "to": "nervous-fidget",
       "cost": 57.78
     },
@@ -143100,6 +148258,11 @@
       "from": "step-up",
       "to": "rack-server",
       "cost": 25.32
+    },
+    {
+      "from": "step-up",
+      "to": "rage-type",
+      "cost": 48.64
     },
     {
       "from": "step-up",
@@ -143598,6 +148761,11 @@
     },
     {
       "from": "sticky-note",
+      "to": "dab",
+      "cost": 40.82
+    },
+    {
+      "from": "sticky-note",
       "to": "debate-point",
       "cost": 41.89
     },
@@ -143878,6 +149046,11 @@
     },
     {
       "from": "sticky-note",
+      "to": "moonwalk",
+      "cost": 18
+    },
+    {
+      "from": "sticky-note",
       "to": "nervous-fidget",
       "cost": 41.89
     },
@@ -144055,6 +149228,11 @@
       "from": "sticky-note",
       "to": "rack-server",
       "cost": 7.45
+    },
+    {
+      "from": "sticky-note",
+      "to": "rage-type",
+      "cost": 31.57
     },
     {
       "from": "sticky-note",
@@ -144553,6 +149731,11 @@
     },
     {
       "from": "stop-hand",
+      "to": "dab",
+      "cost": 2.14
+    },
+    {
+      "from": "stop-hand",
       "to": "debate-point",
       "cost": 0
     },
@@ -144833,6 +150016,11 @@
     },
     {
       "from": "stop-hand",
+      "to": "moonwalk",
+      "cost": 40.62
+    },
+    {
+      "from": "stop-hand",
       "to": "nervous-fidget",
       "cost": 0
     },
@@ -145010,6 +150198,11 @@
       "from": "stop-hand",
       "to": "rack-server",
       "cost": 42
+    },
+    {
+      "from": "stop-hand",
+      "to": "rage-type",
+      "cost": 70.67
     },
     {
       "from": "stop-hand",
@@ -145508,6 +150701,11 @@
     },
     {
       "from": "stretch-yawn",
+      "to": "dab",
+      "cost": 2.14
+    },
+    {
+      "from": "stretch-yawn",
       "to": "debate-point",
       "cost": 0
     },
@@ -145788,6 +150986,11 @@
     },
     {
       "from": "stretch-yawn",
+      "to": "moonwalk",
+      "cost": 40.62
+    },
+    {
+      "from": "stretch-yawn",
       "to": "nervous-fidget",
       "cost": 0
     },
@@ -145965,6 +151168,11 @@
       "from": "stretch-yawn",
       "to": "rack-server",
       "cost": 42
+    },
+    {
+      "from": "stretch-yawn",
+      "to": "rage-type",
+      "cost": 70.67
     },
     {
       "from": "stretch-yawn",
@@ -146463,6 +151671,11 @@
     },
     {
       "from": "surprised",
+      "to": "dab",
+      "cost": 2.14
+    },
+    {
+      "from": "surprised",
       "to": "debate-point",
       "cost": 0
     },
@@ -146743,6 +151956,11 @@
     },
     {
       "from": "surprised",
+      "to": "moonwalk",
+      "cost": 40.62
+    },
+    {
+      "from": "surprised",
       "to": "nervous-fidget",
       "cost": 0
     },
@@ -146920,6 +152138,11 @@
       "from": "surprised",
       "to": "rack-server",
       "cost": 42
+    },
+    {
+      "from": "surprised",
+      "to": "rage-type",
+      "cost": 70.67
     },
     {
       "from": "surprised",
@@ -147418,6 +152641,11 @@
     },
     {
       "from": "swap-drive",
+      "to": "dab",
+      "cost": 40.82
+    },
+    {
+      "from": "swap-drive",
       "to": "debate-point",
       "cost": 41.89
     },
@@ -147698,6 +152926,11 @@
     },
     {
       "from": "swap-drive",
+      "to": "moonwalk",
+      "cost": 18
+    },
+    {
+      "from": "swap-drive",
       "to": "nervous-fidget",
       "cost": 41.89
     },
@@ -147875,6 +153108,11 @@
       "from": "swap-drive",
       "to": "rack-server",
       "cost": 7.45
+    },
+    {
+      "from": "swap-drive",
+      "to": "rage-type",
+      "cost": 31.57
     },
     {
       "from": "swap-drive",
@@ -148373,6 +153611,11 @@
     },
     {
       "from": "sweat-wipe",
+      "to": "dab",
+      "cost": 2.14
+    },
+    {
+      "from": "sweat-wipe",
       "to": "debate-point",
       "cost": 0
     },
@@ -148653,6 +153896,11 @@
     },
     {
       "from": "sweat-wipe",
+      "to": "moonwalk",
+      "cost": 40.62
+    },
+    {
+      "from": "sweat-wipe",
       "to": "nervous-fidget",
       "cost": 0
     },
@@ -148830,6 +154078,11 @@
       "from": "sweat-wipe",
       "to": "rack-server",
       "cost": 42
+    },
+    {
+      "from": "sweat-wipe",
+      "to": "rage-type",
+      "cost": 70.67
     },
     {
       "from": "sweat-wipe",
@@ -149328,6 +154581,11 @@
     },
     {
       "from": "sweep-broom",
+      "to": "dab",
+      "cost": 40.82
+    },
+    {
+      "from": "sweep-broom",
       "to": "debate-point",
       "cost": 41.89
     },
@@ -149608,6 +154866,11 @@
     },
     {
       "from": "sweep-broom",
+      "to": "moonwalk",
+      "cost": 18
+    },
+    {
+      "from": "sweep-broom",
       "to": "nervous-fidget",
       "cost": 41.89
     },
@@ -149785,6 +155048,11 @@
       "from": "sweep-broom",
       "to": "rack-server",
       "cost": 7.45
+    },
+    {
+      "from": "sweep-broom",
+      "to": "rage-type",
+      "cost": 31.57
     },
     {
       "from": "sweep-broom",
@@ -150283,6 +155551,11 @@
     },
     {
       "from": "swipe-next",
+      "to": "dab",
+      "cost": 49.13
+    },
+    {
+      "from": "swipe-next",
       "to": "debate-point",
       "cost": 50.41
     },
@@ -150563,6 +155836,11 @@
     },
     {
       "from": "swipe-next",
+      "to": "moonwalk",
+      "cost": 17
+    },
+    {
+      "from": "swipe-next",
       "to": "nervous-fidget",
       "cost": 50.41
     },
@@ -150740,6 +156018,11 @@
       "from": "swipe-next",
       "to": "rack-server",
       "cost": 8.83
+    },
+    {
+      "from": "swipe-next",
+      "to": "rage-type",
+      "cost": 30.98
     },
     {
       "from": "swipe-next",
@@ -151238,6 +156521,11 @@
     },
     {
       "from": "tablet-tap",
+      "to": "dab",
+      "cost": 34.99
+    },
+    {
+      "from": "tablet-tap",
       "to": "debate-point",
       "cost": 36.25
     },
@@ -151518,6 +156806,11 @@
     },
     {
       "from": "tablet-tap",
+      "to": "moonwalk",
+      "cost": 17
+    },
+    {
+      "from": "tablet-tap",
       "to": "nervous-fidget",
       "cost": 36.25
     },
@@ -151695,6 +156988,11 @@
       "from": "tablet-tap",
       "to": "rack-server",
       "cost": 6.08
+    },
+    {
+      "from": "tablet-tap",
+      "to": "rage-type",
+      "cost": 36.4
     },
     {
       "from": "tablet-tap",
@@ -152193,6 +157491,11 @@
     },
     {
       "from": "tap-element",
+      "to": "dab",
+      "cost": 49.13
+    },
+    {
+      "from": "tap-element",
       "to": "debate-point",
       "cost": 50.41
     },
@@ -152473,6 +157776,11 @@
     },
     {
       "from": "tap-element",
+      "to": "moonwalk",
+      "cost": 17
+    },
+    {
+      "from": "tap-element",
       "to": "nervous-fidget",
       "cost": 50.41
     },
@@ -152650,6 +157958,11 @@
       "from": "tap-element",
       "to": "rack-server",
       "cost": 8.83
+    },
+    {
+      "from": "tap-element",
+      "to": "rage-type",
+      "cost": 30.98
     },
     {
       "from": "tap-element",
@@ -153148,6 +158461,11 @@
     },
     {
       "from": "team-huddle",
+      "to": "dab",
+      "cost": 2.14
+    },
+    {
+      "from": "team-huddle",
       "to": "debate-point",
       "cost": 0
     },
@@ -153428,6 +158746,11 @@
     },
     {
       "from": "team-huddle",
+      "to": "moonwalk",
+      "cost": 40.62
+    },
+    {
+      "from": "team-huddle",
       "to": "nervous-fidget",
       "cost": 0
     },
@@ -153605,6 +158928,11 @@
       "from": "team-huddle",
       "to": "rack-server",
       "cost": 42
+    },
+    {
+      "from": "team-huddle",
+      "to": "rage-type",
+      "cost": 70.67
     },
     {
       "from": "team-huddle",
@@ -154103,6 +159431,11 @@
     },
     {
       "from": "think",
+      "to": "dab",
+      "cost": 49.46
+    },
+    {
+      "from": "think",
       "to": "debate-point",
       "cost": 50.77
     },
@@ -154383,6 +159716,11 @@
     },
     {
       "from": "think",
+      "to": "moonwalk",
+      "cost": 17
+    },
+    {
+      "from": "think",
       "to": "nervous-fidget",
       "cost": 50.77
     },
@@ -154560,6 +159898,11 @@
       "from": "think",
       "to": "rack-server",
       "cost": 9.43
+    },
+    {
+      "from": "think",
+      "to": "rage-type",
+      "cost": 30.98
     },
     {
       "from": "think",
@@ -155058,6 +160401,11 @@
     },
     {
       "from": "throw",
+      "to": "dab",
+      "cost": 49.13
+    },
+    {
+      "from": "throw",
       "to": "debate-point",
       "cost": 50.41
     },
@@ -155338,6 +160686,11 @@
     },
     {
       "from": "throw",
+      "to": "moonwalk",
+      "cost": 17
+    },
+    {
+      "from": "throw",
       "to": "nervous-fidget",
       "cost": 50.41
     },
@@ -155515,6 +160868,11 @@
       "from": "throw",
       "to": "rack-server",
       "cost": 8.83
+    },
+    {
+      "from": "throw",
+      "to": "rage-type",
+      "cost": 30.98
     },
     {
       "from": "throw",
@@ -156013,6 +161371,11 @@
     },
     {
       "from": "thumbs-up",
+      "to": "dab",
+      "cost": 2.14
+    },
+    {
+      "from": "thumbs-up",
       "to": "debate-point",
       "cost": 0
     },
@@ -156293,6 +161656,11 @@
     },
     {
       "from": "thumbs-up",
+      "to": "moonwalk",
+      "cost": 40.62
+    },
+    {
+      "from": "thumbs-up",
       "to": "nervous-fidget",
       "cost": 0
     },
@@ -156470,6 +161838,11 @@
       "from": "thumbs-up",
       "to": "rack-server",
       "cost": 42
+    },
+    {
+      "from": "thumbs-up",
+      "to": "rage-type",
+      "cost": 70.67
     },
     {
       "from": "thumbs-up",
@@ -156968,6 +162341,11 @@
     },
     {
       "from": "timeline-sweep",
+      "to": "dab",
+      "cost": 40.82
+    },
+    {
+      "from": "timeline-sweep",
       "to": "debate-point",
       "cost": 41.89
     },
@@ -157248,6 +162626,11 @@
     },
     {
       "from": "timeline-sweep",
+      "to": "moonwalk",
+      "cost": 18
+    },
+    {
+      "from": "timeline-sweep",
       "to": "nervous-fidget",
       "cost": 41.89
     },
@@ -157425,6 +162808,11 @@
       "from": "timeline-sweep",
       "to": "rack-server",
       "cost": 7.45
+    },
+    {
+      "from": "timeline-sweep",
+      "to": "rage-type",
+      "cost": 31.57
     },
     {
       "from": "timeline-sweep",
@@ -157923,6 +163311,11 @@
     },
     {
       "from": "tiptoe",
+      "to": "dab",
+      "cost": 40.82
+    },
+    {
+      "from": "tiptoe",
       "to": "debate-point",
       "cost": 41.89
     },
@@ -158203,6 +163596,11 @@
     },
     {
       "from": "tiptoe",
+      "to": "moonwalk",
+      "cost": 18
+    },
+    {
+      "from": "tiptoe",
       "to": "nervous-fidget",
       "cost": 41.89
     },
@@ -158380,6 +163778,11 @@
       "from": "tiptoe",
       "to": "rack-server",
       "cost": 7.45
+    },
+    {
+      "from": "tiptoe",
+      "to": "rage-type",
+      "cost": 31.57
     },
     {
       "from": "tiptoe",
@@ -158878,6 +164281,11 @@
     },
     {
       "from": "toast",
+      "to": "dab",
+      "cost": 40.82
+    },
+    {
+      "from": "toast",
       "to": "debate-point",
       "cost": 41.89
     },
@@ -159158,6 +164566,11 @@
     },
     {
       "from": "toast",
+      "to": "moonwalk",
+      "cost": 18
+    },
+    {
+      "from": "toast",
       "to": "nervous-fidget",
       "cost": 41.89
     },
@@ -159335,6 +164748,11 @@
       "from": "toast",
       "to": "rack-server",
       "cost": 7.45
+    },
+    {
+      "from": "toast",
+      "to": "rage-type",
+      "cost": 31.57
     },
     {
       "from": "toast",
@@ -159833,6 +165251,11 @@
     },
     {
       "from": "trip",
+      "to": "dab",
+      "cost": 43.44
+    },
+    {
+      "from": "trip",
       "to": "debate-point",
       "cost": 44.55
     },
@@ -160113,6 +165536,11 @@
     },
     {
       "from": "trip",
+      "to": "moonwalk",
+      "cost": 6.4
+    },
+    {
+      "from": "trip",
       "to": "nervous-fidget",
       "cost": 44.55
     },
@@ -160290,6 +165718,11 @@
       "from": "trip",
       "to": "rack-server",
       "cost": 18
+    },
+    {
+      "from": "trip",
+      "to": "rage-type",
+      "cost": 40
     },
     {
       "from": "trip",
@@ -160788,6 +166221,11 @@
     },
     {
       "from": "triumph-pose",
+      "to": "dab",
+      "cost": 2.14
+    },
+    {
+      "from": "triumph-pose",
       "to": "debate-point",
       "cost": 0
     },
@@ -161068,6 +166506,11 @@
     },
     {
       "from": "triumph-pose",
+      "to": "moonwalk",
+      "cost": 40.62
+    },
+    {
+      "from": "triumph-pose",
       "to": "nervous-fidget",
       "cost": 0
     },
@@ -161245,6 +166688,11 @@
       "from": "triumph-pose",
       "to": "rack-server",
       "cost": 42
+    },
+    {
+      "from": "triumph-pose",
+      "to": "rage-type",
+      "cost": 70.67
     },
     {
       "from": "triumph-pose",
@@ -161743,6 +167191,11 @@
     },
     {
       "from": "turn-90",
+      "to": "dab",
+      "cost": 14.13
+    },
+    {
+      "from": "turn-90",
       "to": "debate-point",
       "cost": 16.04
     },
@@ -162023,6 +167476,11 @@
     },
     {
       "from": "turn-90",
+      "to": "moonwalk",
+      "cost": 40.24
+    },
+    {
+      "from": "turn-90",
       "to": "nervous-fidget",
       "cost": 16.04
     },
@@ -162200,6 +167658,11 @@
       "from": "turn-90",
       "to": "rack-server",
       "cost": 40.31
+    },
+    {
+      "from": "turn-90",
+      "to": "rage-type",
+      "cost": 70.33
     },
     {
       "from": "turn-90",
@@ -162698,6 +168161,11 @@
     },
     {
       "from": "turn-around",
+      "to": "dab",
+      "cost": 35.37
+    },
+    {
+      "from": "turn-around",
       "to": "debate-point",
       "cost": 36.39
     },
@@ -162978,6 +168446,11 @@
     },
     {
       "from": "turn-around",
+      "to": "moonwalk",
+      "cost": 47.79
+    },
+    {
+      "from": "turn-around",
       "to": "nervous-fidget",
       "cost": 36.39
     },
@@ -163155,6 +168628,11 @@
       "from": "turn-around",
       "to": "rack-server",
       "cost": 48
+    },
+    {
+      "from": "turn-around",
+      "to": "rage-type",
+      "cost": 77.93
     },
     {
       "from": "turn-around",
@@ -163653,6 +169131,11 @@
     },
     {
       "from": "type-at-desk",
+      "to": "dab",
+      "cost": 71.17
+    },
+    {
+      "from": "type-at-desk",
       "to": "debate-point",
       "cost": 72.1
     },
@@ -163933,6 +169416,11 @@
     },
     {
       "from": "type-at-desk",
+      "to": "moonwalk",
+      "cost": 44.28
+    },
+    {
+      "from": "type-at-desk",
       "to": "nervous-fidget",
       "cost": 72.1
     },
@@ -164110,6 +169598,11 @@
       "from": "type-at-desk",
       "to": "rack-server",
       "cost": 33.99
+    },
+    {
+      "from": "type-at-desk",
+      "to": "rage-type",
+      "cost": 16.07
     },
     {
       "from": "type-at-desk",
@@ -164608,6 +170101,11 @@
     },
     {
       "from": "underline-board",
+      "to": "dab",
+      "cost": 40.82
+    },
+    {
+      "from": "underline-board",
       "to": "debate-point",
       "cost": 41.89
     },
@@ -164888,6 +170386,11 @@
     },
     {
       "from": "underline-board",
+      "to": "moonwalk",
+      "cost": 18
+    },
+    {
+      "from": "underline-board",
       "to": "nervous-fidget",
       "cost": 41.89
     },
@@ -165065,6 +170568,11 @@
       "from": "underline-board",
       "to": "rack-server",
       "cost": 7.45
+    },
+    {
+      "from": "underline-board",
+      "to": "rage-type",
+      "cost": 31.57
     },
     {
       "from": "underline-board",
@@ -165563,6 +171071,11 @@
     },
     {
       "from": "unlock-vault",
+      "to": "dab",
+      "cost": 40.82
+    },
+    {
+      "from": "unlock-vault",
       "to": "debate-point",
       "cost": 41.89
     },
@@ -165843,6 +171356,11 @@
     },
     {
       "from": "unlock-vault",
+      "to": "moonwalk",
+      "cost": 18
+    },
+    {
+      "from": "unlock-vault",
       "to": "nervous-fidget",
       "cost": 41.89
     },
@@ -166020,6 +171538,11 @@
       "from": "unlock-vault",
       "to": "rack-server",
       "cost": 7.45
+    },
+    {
+      "from": "unlock-vault",
+      "to": "rage-type",
+      "cost": 31.57
     },
     {
       "from": "unlock-vault",
@@ -166518,6 +172041,11 @@
     },
     {
       "from": "vault",
+      "to": "dab",
+      "cost": 49.12
+    },
+    {
+      "from": "vault",
       "to": "debate-point",
       "cost": 50.4
     },
@@ -166798,6 +172326,11 @@
     },
     {
       "from": "vault",
+      "to": "moonwalk",
+      "cost": 13
+    },
+    {
+      "from": "vault",
       "to": "nervous-fidget",
       "cost": 50.4
     },
@@ -166975,6 +172508,11 @@
       "from": "vault",
       "to": "rack-server",
       "cost": 20
+    },
+    {
+      "from": "vault",
+      "to": "rage-type",
+      "cost": 32
     },
     {
       "from": "vault",
@@ -167473,6 +173011,11 @@
     },
     {
       "from": "video-call",
+      "to": "dab",
+      "cost": 68.67
+    },
+    {
+      "from": "video-call",
       "to": "debate-point",
       "cost": 69.6
     },
@@ -167753,6 +173296,11 @@
     },
     {
       "from": "video-call",
+      "to": "moonwalk",
+      "cost": 44.28
+    },
+    {
+      "from": "video-call",
       "to": "nervous-fidget",
       "cost": 69.6
     },
@@ -167930,6 +173478,11 @@
       "from": "video-call",
       "to": "rack-server",
       "cost": 33.99
+    },
+    {
+      "from": "video-call",
+      "to": "rage-type",
+      "cost": 15.3
     },
     {
       "from": "video-call",
@@ -168428,6 +173981,11 @@
     },
     {
       "from": "walk",
+      "to": "dab",
+      "cost": 43.43
+    },
+    {
+      "from": "walk",
       "to": "debate-point",
       "cost": 44.54
     },
@@ -168708,6 +174266,11 @@
     },
     {
       "from": "walk",
+      "to": "moonwalk",
+      "cost": 17
+    },
+    {
+      "from": "walk",
       "to": "nervous-fidget",
       "cost": 44.54
     },
@@ -168885,6 +174448,11 @@
       "from": "walk",
       "to": "rack-server",
       "cost": 8.43
+    },
+    {
+      "from": "walk",
+      "to": "rage-type",
+      "cost": 32.1
     },
     {
       "from": "walk",
@@ -169383,6 +174951,11 @@
     },
     {
       "from": "walk-backwards",
+      "to": "dab",
+      "cost": 36.48
+    },
+    {
+      "from": "walk-backwards",
       "to": "debate-point",
       "cost": 37.61
     },
@@ -169663,6 +175236,11 @@
     },
     {
       "from": "walk-backwards",
+      "to": "moonwalk",
+      "cost": 22.39
+    },
+    {
+      "from": "walk-backwards",
       "to": "nervous-fidget",
       "cost": 37.61
     },
@@ -169840,6 +175418,11 @@
       "from": "walk-backwards",
       "to": "rack-server",
       "cost": 27
+    },
+    {
+      "from": "walk-backwards",
+      "to": "rage-type",
+      "cost": 49
     },
     {
       "from": "walk-backwards",
@@ -170338,6 +175921,11 @@
     },
     {
       "from": "walk-off",
+      "to": "dab",
+      "cost": 56.01
+    },
+    {
+      "from": "walk-off",
       "to": "debate-point",
       "cost": 57.23
     },
@@ -170618,6 +176206,11 @@
     },
     {
       "from": "walk-off",
+      "to": "moonwalk",
+      "cost": 30.41
+    },
+    {
+      "from": "walk-off",
       "to": "nervous-fidget",
       "cost": 57.23
     },
@@ -170795,6 +176388,11 @@
       "from": "walk-off",
       "to": "rack-server",
       "cost": 20.91
+    },
+    {
+      "from": "walk-off",
+      "to": "rage-type",
+      "cost": 44.32
     },
     {
       "from": "walk-off",
@@ -171293,6 +176891,11 @@
     },
     {
       "from": "walk-on",
+      "to": "dab",
+      "cost": 43.43
+    },
+    {
+      "from": "walk-on",
       "to": "debate-point",
       "cost": 44.54
     },
@@ -171573,6 +177176,11 @@
     },
     {
       "from": "walk-on",
+      "to": "moonwalk",
+      "cost": 6.62
+    },
+    {
+      "from": "walk-on",
       "to": "nervous-fidget",
       "cost": 44.54
     },
@@ -171750,6 +177358,11 @@
       "from": "walk-on",
       "to": "rack-server",
       "cost": 17
+    },
+    {
+      "from": "walk-on",
+      "to": "rage-type",
+      "cost": 41
     },
     {
       "from": "walk-on",
@@ -172248,6 +177861,11 @@
     },
     {
       "from": "walk-start",
+      "to": "dab",
+      "cost": 66.94
+    },
+    {
+      "from": "walk-start",
       "to": "debate-point",
       "cost": 68.35
     },
@@ -172528,6 +178146,11 @@
     },
     {
       "from": "walk-start",
+      "to": "moonwalk",
+      "cost": 55.15
+    },
+    {
+      "from": "walk-start",
       "to": "nervous-fidget",
       "cost": 68.35
     },
@@ -172705,6 +178328,11 @@
       "from": "walk-start",
       "to": "rack-server",
       "cost": 33.24
+    },
+    {
+      "from": "walk-start",
+      "to": "rage-type",
+      "cost": 62.13
     },
     {
       "from": "walk-start",
@@ -173203,6 +178831,11 @@
     },
     {
       "from": "walk-stop",
+      "to": "dab",
+      "cost": 49.13
+    },
+    {
+      "from": "walk-stop",
       "to": "debate-point",
       "cost": 50.41
     },
@@ -173483,6 +179116,11 @@
     },
     {
       "from": "walk-stop",
+      "to": "moonwalk",
+      "cost": 17
+    },
+    {
+      "from": "walk-stop",
       "to": "nervous-fidget",
       "cost": 50.41
     },
@@ -173660,6 +179298,11 @@
       "from": "walk-stop",
       "to": "rack-server",
       "cost": 8.83
+    },
+    {
+      "from": "walk-stop",
+      "to": "rage-type",
+      "cost": 30.98
     },
     {
       "from": "walk-stop",
@@ -174158,6 +179801,11 @@
     },
     {
       "from": "walk-turn",
+      "to": "dab",
+      "cost": 34.85
+    },
+    {
+      "from": "walk-turn",
       "to": "debate-point",
       "cost": 35.85
     },
@@ -174438,6 +180086,11 @@
     },
     {
       "from": "walk-turn",
+      "to": "moonwalk",
+      "cost": 47.21
+    },
+    {
+      "from": "walk-turn",
       "to": "nervous-fidget",
       "cost": 35.85
     },
@@ -174615,6 +180268,11 @@
       "from": "walk-turn",
       "to": "rack-server",
       "cost": 47.6
+    },
+    {
+      "from": "walk-turn",
+      "to": "rage-type",
+      "cost": 77.39
     },
     {
       "from": "walk-turn",
@@ -175113,6 +180771,11 @@
     },
     {
       "from": "wave",
+      "to": "dab",
+      "cost": 49.13
+    },
+    {
+      "from": "wave",
       "to": "debate-point",
       "cost": 50.41
     },
@@ -175393,6 +181056,11 @@
     },
     {
       "from": "wave",
+      "to": "moonwalk",
+      "cost": 17
+    },
+    {
+      "from": "wave",
       "to": "nervous-fidget",
       "cost": 50.41
     },
@@ -175570,6 +181238,11 @@
       "from": "wave",
       "to": "rack-server",
       "cost": 8.82
+    },
+    {
+      "from": "wave",
+      "to": "rage-type",
+      "cost": 30.94
     },
     {
       "from": "wave",
@@ -176068,6 +181741,11 @@
     },
     {
       "from": "wave-both",
+      "to": "dab",
+      "cost": 2.14
+    },
+    {
+      "from": "wave-both",
       "to": "debate-point",
       "cost": 0
     },
@@ -176348,6 +182026,11 @@
     },
     {
       "from": "wave-both",
+      "to": "moonwalk",
+      "cost": 40.62
+    },
+    {
+      "from": "wave-both",
       "to": "nervous-fidget",
       "cost": 0
     },
@@ -176525,6 +182208,11 @@
       "from": "wave-both",
       "to": "rack-server",
       "cost": 42
+    },
+    {
+      "from": "wave-both",
+      "to": "rage-type",
+      "cost": 70.67
     },
     {
       "from": "wave-both",
@@ -177023,6 +182711,11 @@
     },
     {
       "from": "whisper",
+      "to": "dab",
+      "cost": 40.82
+    },
+    {
+      "from": "whisper",
       "to": "debate-point",
       "cost": 41.89
     },
@@ -177303,6 +182996,11 @@
     },
     {
       "from": "whisper",
+      "to": "moonwalk",
+      "cost": 18
+    },
+    {
+      "from": "whisper",
       "to": "nervous-fidget",
       "cost": 41.89
     },
@@ -177480,6 +183178,11 @@
       "from": "whisper",
       "to": "rack-server",
       "cost": 7.45
+    },
+    {
+      "from": "whisper",
+      "to": "rage-type",
+      "cost": 31.57
     },
     {
       "from": "whisper",
@@ -177978,6 +183681,11 @@
     },
     {
       "from": "whiteboard-erase",
+      "to": "dab",
+      "cost": 40.82
+    },
+    {
+      "from": "whiteboard-erase",
       "to": "debate-point",
       "cost": 41.89
     },
@@ -178258,6 +183966,11 @@
     },
     {
       "from": "whiteboard-erase",
+      "to": "moonwalk",
+      "cost": 18
+    },
+    {
+      "from": "whiteboard-erase",
       "to": "nervous-fidget",
       "cost": 41.89
     },
@@ -178435,6 +184148,11 @@
       "from": "whiteboard-erase",
       "to": "rack-server",
       "cost": 7.45
+    },
+    {
+      "from": "whiteboard-erase",
+      "to": "rage-type",
+      "cost": 31.57
     },
     {
       "from": "whiteboard-erase",
@@ -178933,6 +184651,11 @@
     },
     {
       "from": "write-board",
+      "to": "dab",
+      "cost": 36.63
+    },
+    {
+      "from": "write-board",
       "to": "debate-point",
       "cost": 37.77
     },
@@ -179213,6 +184936,11 @@
     },
     {
       "from": "write-board",
+      "to": "moonwalk",
+      "cost": 18.33
+    },
+    {
+      "from": "write-board",
       "to": "nervous-fidget",
       "cost": 37.77
     },
@@ -179390,6 +185118,11 @@
       "from": "write-board",
       "to": "rack-server",
       "cost": 14.32
+    },
+    {
+      "from": "write-board",
+      "to": "rage-type",
+      "cost": 40.83
     },
     {
       "from": "write-board",
@@ -179888,6 +185621,11 @@
     },
     {
       "from": "write-notes",
+      "to": "dab",
+      "cost": 41.23
+    },
+    {
+      "from": "write-notes",
       "to": "debate-point",
       "cost": 42.53
     },
@@ -180168,6 +185906,11 @@
     },
     {
       "from": "write-notes",
+      "to": "moonwalk",
+      "cost": 20.21
+    },
+    {
+      "from": "write-notes",
       "to": "nervous-fidget",
       "cost": 42.53
     },
@@ -180345,6 +186088,11 @@
       "from": "write-notes",
       "to": "rack-server",
       "cost": 10.82
+    },
+    {
+      "from": "write-notes",
+      "to": "rage-type",
+      "cost": 33.39
     },
     {
       "from": "write-notes",
@@ -180843,6 +186591,11 @@
     },
     {
       "from": "write-scroll",
+      "to": "dab",
+      "cost": 39.14
+    },
+    {
+      "from": "write-scroll",
       "to": "debate-point",
       "cost": 40.16
     },
@@ -181123,6 +186876,11 @@
     },
     {
       "from": "write-scroll",
+      "to": "moonwalk",
+      "cost": 18
+    },
+    {
+      "from": "write-scroll",
       "to": "nervous-fidget",
       "cost": 40.16
     },
@@ -181300,6 +187058,11 @@
       "from": "write-scroll",
       "to": "rack-server",
       "cost": 9.4
+    },
+    {
+      "from": "write-scroll",
+      "to": "rage-type",
+      "cost": 33.07
     },
     {
       "from": "write-scroll",
@@ -181798,6 +187561,11 @@
     },
     {
       "from": "zoom-chart",
+      "to": "dab",
+      "cost": 2.14
+    },
+    {
+      "from": "zoom-chart",
       "to": "debate-point",
       "cost": 0
     },
@@ -182078,6 +187846,11 @@
     },
     {
       "from": "zoom-chart",
+      "to": "moonwalk",
+      "cost": 40.62
+    },
+    {
+      "from": "zoom-chart",
       "to": "nervous-fidget",
       "cost": 0
     },
@@ -182255,6 +188028,11 @@
       "from": "zoom-chart",
       "to": "rack-server",
       "cost": 42
+    },
+    {
+      "from": "zoom-chart",
+      "to": "rage-type",
+      "cost": 70.67
     },
     {
       "from": "zoom-chart",

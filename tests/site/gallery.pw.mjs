@@ -7,9 +7,9 @@ test("rating-free release assets, truthful runtime scope and private indexing", 
   expect(catalogue.development).toBe(false);
   expect(catalogue).not.toHaveProperty("approvedCount");
   expect(catalogue).not.toHaveProperty("pending");
-  expect(catalogue.motionCount).toBe(191);
-  expect(catalogue.motions).toHaveLength(191);
-  expect(catalogue.runtimeMotionIds).toHaveLength(200);
+  expect(catalogue.motionCount).toBe(194);
+  expect(catalogue.motions).toHaveLength(194);
+  expect(catalogue.runtimeMotionIds).toHaveLength(203);
   expect(catalogue.motions.some(m => ["dance", "roll", "sneak"].includes(m.id))).toBe(false);
   expect(catalogue.motions.find(m => m.id === "rack-server").runtimeIdAvailable).toBe(true);
   for (const motion of catalogue.motions.flatMap(m => [m, ...m.variants])) {
@@ -75,8 +75,8 @@ test("development retains ratings and mechanical requalification independently o
     const base = `http://127.0.0.1:${server.address().port}`;
     const catalogue = await (await request.get(base + "/catalogue.json")).json();
     expect(catalogue.development).toBe(true);
-    expect(catalogue.approvedCount).toBe(192);
-    expect(catalogue.motions).toHaveLength(192);
+    expect(catalogue.approvedCount).toBe(195);
+    expect(catalogue.motions).toHaveLength(195);
     expect(catalogue.pending.map(m => m.id).sort()).toEqual(["dance", "roll"]);
     expect(catalogue.motions.find(m => m.id === "sneak").mechanicalCheck).toBe("needs-requalification");
     const motion = catalogue.motions.find(m => m.id === "video-call");

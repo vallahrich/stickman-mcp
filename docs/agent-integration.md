@@ -75,7 +75,14 @@ and keep its separate `cues` in the presentation host (`composeStory` /
   follow that motion. A `stop` directly after one of these stands still; a `stop`
   on its own steps into a brake and settles. `present` in v2 is side-on with
   planted feet; films keep the library clips, where `present` turns toward a
-  slide. Custom motions with the same names replace this behaviour.
+  slide. `nod` and `head-shake` use larger head movements. Custom motions with
+  the same names replace this behaviour.
+- A travel action never stretches a move over a long way. `walk-start`,
+  `walk-stop`, `walk-on`, `walk-off`, `run-start` and `jog` become a real walk or
+  run; `walk-backwards`, `pull`, `push-walk` and `drag-object` walk under their
+  upper body; other moves, such as `vault` or `enter-door`, get a `walk` action
+  first that ends where the move's own distance reaches the destination. Feet
+  step, rather than slide, between stances.
 - Only actions returned by `stickman_discover` on the running server are valid
   runtime verbs; catalogue approval alone does not promote a motion into MCP,
   and a matching ID does not guarantee an identical reviewed revision.

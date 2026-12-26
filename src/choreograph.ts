@@ -128,11 +128,12 @@ const ACTION_NAME_SET = new Set<string>(RUNTIME_ACTION_NAMES);
 const ADDON_TYPE_SET = new Set<string>(ADDON_TYPES);
 const ACCESSORY_SET = new Set<string>(ACTOR_ACCESSORIES);
 const ENTRANCE_EXIT_SET = new Set<string>(ENTRANCE_EXIT_ACTIONS);
-const PURE_LOCOMOTION_SET = new Set<string>(["walk", "run", "jog", "sneak", "walk-backwards"]);
+const PURE_LOCOMOTION_SET = new Set<string>(["walk", "run", "jog", "sneak", "walk-backwards", "moonwalk"]);
 const ELEVATED_STAGE_ANCHORS = new Set<string>(["board", "hoop", "goal"]);
 const HOLD_OR_SEATED_FINAL_ACTIONS = new Set<string>([
   "sit-down",
   "type-at-desk",
+  "rage-type",
   "sit-floor",
   "kneel-down",
   "crouch",
@@ -145,6 +146,7 @@ const HOLD_OR_SEATED_FINAL_ACTIONS = new Set<string>([
 const GAZE_MODES = new Set<string>(["forward", "down", "up", "target"]);
 const DOWN_GAZE_ACTIONS = new Set<string>([
   "type-at-desk",
+  "rage-type",
   "open-laptop",
   "video-call",
   "frustrated-pc",
@@ -558,6 +560,63 @@ function isTravelActionName(actionName: string, library: MotionClipLibrary = RUN
   return actionName === "walk" || actionName === "run" || (meta?.travel === "travel" && actionName !== "push");
 }
 
+// Stretched over a longer way, these are just a walk or run (and "jog" is always a run).
+const GAIT_ALIASES: Readonly<Record<string, string>> = {
+  "walk-start": "walk", "walk-stop": "walk", "walk-on": "walk", "walk-off": "walk", "run-start": "run", jog: "run"
+};
+// Stretched, these keep their upper body and walk underneath it, so the load goes all the way.
+const CARRY_ACTIONS: ReadonlySet<string> = new Set(["drag-object", "pull", "push-walk"]);
+// Fixed choreographies: the actor walks up first, then plays them over their own distance.
+const APPROACH_ACTIONS: ReadonlySet<string> = new Set([
+  "climb-down", "climb-ladder", "climb-ledge", "crawl", "enter-door", "exit-door", "hop", "hurdle",
+  "lift-carry", "long-jump", "sidestep", "stairs-down", "stairs-up", "step-up", "trip", "vault", "walk-turn"
+]);
+// These move backwards, so the actor faces away from where they are going.
+const BACKWARD_ACTIONS: ReadonlySet<string> = new Set(["climb-down", "moonwalk", "pull", "walk-backwards"]);
+
+function travelDirection(actionName: string, startX: number, endX: number): -1 | 1 {
+  const heading = Math.sign(endX - startX) as -1 | 1;
+  return BACKWARD_ACTIONS.has(actionName) ? (-heading as -1 | 1) : heading;
+}
+
+// Whether a destination lies further than the clip travels on its own.
+function isStretched(clip: MotionClip | undefined, distance: number, scale: number): boolean {
+  const keys = clip?.poseKeys;
+  if (!keys?.length) return false;
+  const x = (pose: PoseKey): number => clamp(pose.facing ?? 1, -1, 1) * (pose.dx ?? 0);
+  return distance > Math.abs(x(keys[keys.length - 1]!.pose) - x(keys[0]!.pose)) * scale + 8;
+}
+
+function clipTravelDistance(clip: MotionClip, scale: number): number {
+  const keys = clip.poseKeys!;
+  const x = (pose: PoseKey): number => clamp(pose.facing ?? 1, -1, 1) * (pose.dx ?? 0);
+  return Math.abs(x(keys[keys.length - 1]!.pose) - x(keys[0]!.pose)) * scale;
+}
+
+// Fits a travelling pose loop to the distance: whole cycles, with the stride stretched to match
+// so planted feet hold. Returns the clip and the duration that plays exactly those cycles.
+function fitStride(clip: MotionClip, distance: number, scale: number): { clip: MotionClip; durationMs: number } {
+  const stride = Math.abs(clip.strideLength) * scale;
+  const cycles = Math.max(1, Math.round(distance / stride));
+  const k = distance / (cycles * stride);
+  const stretch = <T extends { x: number } | undefined>(point: T): T => (point ? { ...point, x: point.x * k } : point);
+  const poseKeys = clip.poseKeys!.map(({ pose, ...key }) => ({
+    ...key,
+    pose: {
+      ...pose,
+      dx: (pose.dx ?? 0) * k,
+      ...(pose.lFoot ? { lFoot: stretch(pose.lFoot) } : {}),
+      ...(pose.rFoot ? { rFoot: stretch(pose.rFoot) } : {}),
+      ...(pose.lHand ? { lHand: stretch(pose.lHand) } : {}),
+      ...(pose.rHand ? { rHand: stretch(pose.rHand) } : {})
+    }
+  }));
+  return {
+    clip: { ...clip, poseKeys, strideLength: clip.strideLength * k },
+    durationMs: (cycles * clip.frames.length * 1000) / clip.fps
+  };
+}
+
 function clipPoseDxSpan(actionName: string, library: MotionClipLibrary = RUNTIME_MOTION_LIBRARY): number {
   const clip = getClipFromLibrary(library, actionName);
   if (!clip?.poseKeys || clip.poseKeys.length < 2) return 0;
@@ -596,9 +655,11 @@ function computeNaturalDurationMs(
         ? 220
         : actionName === "jog"
           ? 165
-          : actionName === "sneak" || actionName === "walk-backwards"
-            ? 75
-            : 115;
+          : actionName === "moonwalk"
+            ? 60
+            : actionName === "sneak" || actionName === "walk-backwards"
+              ? 75
+              : 115;
     const effectiveSpeedPxPerSec = Math.max(20, basePxPerSec * Math.max(0.25, effectiveScale) * speed);
     const fromDistance = distance > 1 ? Math.round((distance / effectiveSpeedPxPerSec) * 1000) : rawClipDuration;
     return clamp(Math.max(400, rawClipDuration, fromDistance), 300, 120000);
@@ -2257,11 +2318,26 @@ export function choreographAnimation(input: unknown): ChoreographResult {
 
       const endX = isTravel && resolvedTo ? resolvedTo.x : startX;
       const distance = Math.abs(endX - startX);
-      const durationMs = explicitDurationMs ?? computeNaturalDurationMs(actionName, distance, effectiveScale, effectiveSpeed, effectiveLibrary);
+      const builtIn = !Object.hasOwn(customClips, actionName);
+      const clip = isTravel && builtIn ? getClipFromLibrary(effectiveLibrary, actionName) : undefined;
+      const stretched = isStretched(clip, distance, effectiveScale);
+      const approach = stretched && APPROACH_ACTIONS.has(actionName) ? distance - clipTravelDistance(clip!, effectiveScale) : 0;
+
+      const playedDistance = distance - approach;
+      // Stretched moves take as long as the gait underneath them would.
+      const pacedAs = stretched && CARRY_ACTIONS.has(actionName) ? "walk-backwards"
+        : stretched && actionName !== "jog" ? GAIT_ALIASES[actionName] ?? actionName : actionName;
+      let durationMs = explicitDurationMs ?? computeNaturalDurationMs(pacedAs, playedDistance, effectiveScale, effectiveSpeed, effectiveLibrary);
+      let approachMs = 0;
+      if (approach > 0) {
+        const walkMs = Math.max(500, Math.round(approach / (115 * Math.max(0.25, effectiveScale) * effectiveSpeed) * 1000));
+        approachMs = explicitDurationMs === undefined ? walkMs : Math.round(explicitDurationMs * walkMs / (walkMs + computeNaturalDurationMs(actionName, playedDistance, effectiveScale, effectiveSpeed, effectiveLibrary)));
+        if (explicitDurationMs !== undefined) durationMs = Math.max(100, explicitDurationMs - approachMs);
+      }
 
       let direction: -1 | 1 = curFacing;
       if (isTravel && distance > 1e-6) {
-        direction = Math.sign(endX - startX) as -1 | 1;
+        direction = travelDirection(actionName, startX, endX);
       } else if (!isTravel && resolvedTo && Math.abs(resolvedTo.x - startX) > 1e-6) {
         direction = Math.sign(resolvedTo.x - startX) as -1 | 1;
       }
@@ -2384,6 +2460,38 @@ export function choreographAnimation(input: unknown): ChoreographResult {
         startMs: 0,
         endMs: 0
       };
+
+      if (approach > 0) {
+        // The walk up takes over the original start timing; the move follows straight after it.
+        const walk: PendingActionNode = {
+          actorIdx: node.actorIdx,
+          actionIdx: node.actionIdx,
+          path: actionPath,
+          action: "walk",
+          ...(rawStartMs !== undefined ? { rawStartMs } : {}),
+          durationMs: approachMs,
+          delayMs,
+          ...(resolvedFrom ? { from: resolvedFrom } : {}),
+          to: { x: startX + Math.sign(endX - startX) * approach, y: actorGroundY },
+          ...(actionGaze !== undefined ? { gaze: actionGaze } : {}),
+          ...(speed !== undefined ? { speed } : {}),
+          ...(blendMs !== undefined ? { blendMs } : {}),
+          ...(actionTransitionMode !== undefined ? { transitionMode: actionTransitionMode } : {}),
+          ...(actionLookAt !== undefined ? { lookAt: actionLookAt } : {}),
+          ...(afterCue !== undefined ? { afterCue } : {}),
+          cueOffsetMs: approachMs,
+          startMs: 0,
+          endMs: 0
+        };
+        actorNodes.push(walk);
+        allNodes.push(walk);
+        node.actionIdx += 1;
+        node.delayMs = 0;
+        delete node.rawStartMs;
+        delete node.from;
+        delete node.afterCue;
+        delete node.blendMs;
+      }
 
       actorNodes.push(node);
       allNodes.push(node);
@@ -2928,12 +3036,15 @@ const followsDirectly = (previous: ActorActionTrajectory, next: ActorActionTraje
 // Back-to-back actions it plays share one group, so it also handles the joins between them.
 function groupV1Trajectories(
   trajectories: readonly ActorActionTrajectory[],
-  library: MotionClipLibrary
+  library: MotionClipLibrary,
+  scale: number
 ): (ActorActionTrajectory[] | undefined)[] {
   const groups: (ActorActionTrajectory[] | undefined)[] = [];
   trajectories.forEach((traj, i) => {
     const action = traj.item.action;
-    if (!V1_ENGINE_ACTIONS.has(action) || library.clips[action] !== RUNTIME_MOTION_LIBRARY.clips[action]) {
+    const plays = V1_ENGINE_ACTIONS.has(action) || action === "jog"
+      || (Object.hasOwn(GAIT_ALIASES, action) && traj.isTravel && isStretched(library.clips[action], Math.abs(traj.endX - traj.startX), scale));
+    if (!plays || library.clips[action] !== RUNTIME_MOTION_LIBRARY.clips[action]) {
       groups.push(undefined);
       return;
     }
@@ -2967,7 +3078,7 @@ function sampleV1Pose(
   const originY = 400;
   const targets: Record<string, Point2D> = {};
   const actions: AnimationAction[] = group.map((t, i) => {
-    const timed = { action: t.item.action, startMs: t.item.startMs - first.item.startMs, durationMs: t.item.durationMs };
+    const timed = { action: GAIT_ALIASES[t.item.action] ?? t.item.action, startMs: t.item.startMs - first.item.startMs, durationMs: t.item.durationMs };
     const to = t.isTravel ? { x: t.endX, y: groundY } : t.pointTarget;
     if (t.item.action === "wave" || !to) return timed;
     targets[`t${i}`] = { x: originX + priorFacing * (to.x - first.startX) / scale, y: originY + (to.y - groundY) / scale };
@@ -3097,6 +3208,108 @@ function solveTwoBoneFloorClamp(
   };
 }
 
+// Two-bone IK for a leg, bending the knee to the same side as `hint` (or forward).
+function solveLeg(hip: Point2D, ankle: Point2D, l1: number, l2: number, hint: Point2D, facing: number): { knee: Point2D; ankle: Point2D } {
+  const rawD = Math.hypot(ankle.x - hip.x, ankle.y - hip.y) || 1e-9;
+  const d = Math.max(Math.abs(l1 - l2) + 1e-6, Math.min(l1 + l2 - 1e-6, rawD));
+  const ux = (ankle.x - hip.x) / rawD;
+  const uy = (ankle.y - hip.y) / rawD;
+  const along = (l1 * l1 - l2 * l2 + d * d) / (2 * d);
+  const h = Math.sqrt(Math.max(0, l1 * l1 - along * along));
+  const side = (hint.x - hip.x) * uy - (hint.y - hip.y) * ux;
+  const branch = Math.abs(side) > 1e-6 ? Math.sign(side) : facing >= 0 ? 1 : -1;
+  return {
+    knee: { x: hip.x + ux * along + uy * h * branch, y: hip.y + uy * along - ux * h * branch },
+    ankle: { x: hip.x + ux * d, y: hip.y + uy * d }
+  };
+}
+
+// The clip's upper body over walking legs, at the clip's own hip height so its hands stay put.
+function walkUnder(clip: Pick<RawActorPose, "head" | "segments">, walk: Pick<RawActorPose, "x" | "head" | "segments" | "facing">): { head: Point2D; segments: Segment[] } {
+  const clipHip = clip.segments.find((s) => s.id === "torso")!;
+  const walkHip = walk.segments.find((s) => s.id === "torso")!;
+  const dx = walkHip.x1 - clipHip.x1;
+  const dy = clipHip.y1 - walkHip.y1;
+  const moved = new Map(clip.segments.filter((s) => !/-(thigh|shin)$/.test(s.id)).map((s) => [s.id, { ...s, x1: s.x1 + dx, x2: s.x2 + dx }]));
+  for (const side of ["left", "right"] as const) {
+    const thigh = walk.segments.find((s) => s.id === `${side}-thigh`)!;
+    const shin = walk.segments.find((s) => s.id === `${side}-shin`)!;
+    const hip = { x: thigh.x1, y: thigh.y1 + dy };
+    // Knees bend forward; taking the side from the walk flips it on deep crouches.
+    const leg = solveLeg(hip, { x: shin.x2, y: shin.y2 }, Math.hypot(thigh.x2 - thigh.x1, thigh.y2 - thigh.y1),
+      Math.hypot(shin.x2 - shin.x1, shin.y2 - shin.y1), { x: hip.x + walk.facing, y: hip.y }, walk.facing);
+    moved.set(thigh.id, { id: thigh.id, x1: hip.x, y1: hip.y, x2: leg.knee.x, y2: leg.knee.y });
+    moved.set(shin.id, { id: shin.id, x1: leg.knee.x, y1: leg.knee.y, x2: leg.ankle.x, y2: leg.ankle.y });
+  }
+  return { head: { x: clip.head.x + dx, y: clip.head.y }, segments: walk.segments.map((s) => moved.get(s.id) ?? s) };
+}
+
+const legOf = (pose: RawActorPose, side: "left" | "right", part: "thigh" | "shin"): Segment =>
+  pose.segments.find((s) => s.id === `${side}-${part}`)!;
+
+const isStanding = (pose: RawActorPose, scale: number): boolean => pose.groundY - legOf(pose, "left", "thigh").y1 > 40 * scale;
+
+// Feet that must move between two standing poses, biggest move first.
+function steppingFeet(prior: RawActorPose, next: RawActorPose, scale: number): ("left" | "right")[] {
+  const floorY = next.groundY;
+  if (!isStanding(prior, scale) || !isStanding(next, scale)) return [];
+  const gap = (side: "left" | "right"): number => Math.abs(legOf(prior, side, "shin").x2 - legOf(next, side, "shin").x2);
+  return (["left", "right"] as const)
+    .filter((side) => gap(side) > 4 * scale
+      && floorY - legOf(prior, side, "shin").y2 <= 1.5 * scale
+      && floorY - legOf(next, side, "shin").y2 <= 1.5 * scale)
+    .sort((a, b) => gap(b) - gap(a));
+}
+
+// Lifts and places those feet one after the other instead of letting a blend drag them.
+// Only the offset at the join is eased away, so the next move keeps its own footwork.
+function stepThroughSeam(
+  blended: RawActorPose,
+  prior: RawActorPose,
+  start: RawActorPose,
+  curr: RawActorPose,
+  feet: readonly ("left" | "right")[],
+  u: number,
+  scale: number
+): RawActorPose {
+  const floorY = curr.groundY;
+  const targets = (["left", "right"] as const).map((side) => {
+    const a = legOf(prior, side, "shin");
+    const b = legOf(start, side, "shin");
+    const c = legOf(curr, side, "shin");
+    const order = feet.indexOf(side);
+    if (order < 0 && (floorY - a.y2 > 1.5 * scale || floorY - b.y2 > 1.5 * scale)) return undefined;
+    const s = order < 0 ? u : clamp01(u * feet.length - order);
+    const rest = 1 - s * s * s * (s * (s * 6 - 15) + 10);
+    const lift = order < 0 ? 0 : Math.sin(Math.PI * s) * Math.min(9 * scale, Math.abs(b.x2 - a.x2) * 0.35);
+    return { x: c.x2 + (a.x2 - b.x2) * rest, y: Math.min(floorY, c.y2 + (a.y2 - b.y2) * rest - lift) };
+  });
+  const legs = (["left", "right"] as const).map((side, i) => {
+    const thigh = legOf(blended, side, "thigh");
+    const shin = legOf(blended, side, "shin");
+    const target = targets[i] ?? { x: shin.x2, y: shin.y2 };
+    return { side, thigh, shin, target, l1: Math.hypot(thigh.x2 - thigh.x1, thigh.y2 - thigh.y1), l2: Math.hypot(shin.x2 - shin.x1, shin.y2 - shin.y1) };
+  });
+  // Lower the body just enough for a wide step to stay in reach.
+  const drop = Math.max(0, ...legs.map(({ thigh, target, l1, l2 }) => {
+    const reach = (l1 + l2) * 0.999;
+    const dx = Math.min(reach, Math.abs(target.x - thigh.x1));
+    return target.y - Math.sqrt(reach * reach - dx * dx) - thigh.y1;
+  }));
+  const down = (s: Segment): Segment => ({ ...s, y1: s.y1 + drop, y2: s.y2 + drop });
+  const solved = new Map<string, Segment>();
+  for (const { side, thigh, target, l1, l2, shin } of legs) {
+    const hip = { x: thigh.x1, y: thigh.y1 + drop };
+    const leg = solveLeg(hip, target, l1, l2, { x: thigh.x2, y: thigh.y2 + drop }, blended.facing);
+    solved.set(thigh.id, { id: thigh.id, x1: hip.x, y1: hip.y, x2: leg.knee.x, y2: leg.knee.y });
+    solved.set(shin.id, { id: shin.id, x1: leg.knee.x, y1: leg.knee.y, x2: leg.ankle.x, y2: leg.ankle.y });
+  }
+  return {
+    ...blended,
+    head: { x: blended.head.x, y: blended.head.y + drop },
+    segments: blended.segments.map((s) => solved.get(s.id) ?? down(s))
+  };
+}
 function inertializeActorPose(
   prior: RawActorPose,
   start: RawActorPose,
@@ -3222,7 +3435,7 @@ function buildActorTrajectories(
     const distance = Math.abs(endX - startX);
     let direction: -1 | 1 = curFacing;
     if (isTravel && distance > 1e-6) {
-      direction = Math.sign(endX - startX) as -1 | 1;
+      direction = travelDirection(item.action, startX, endX);
     } else if (!isTravel && item.to && Math.abs(item.to.x - startX) > 1e-6) {
       direction = Math.sign(item.to.x - startX) as -1 | 1;
     }
@@ -3688,7 +3901,8 @@ export function sampleAnimationV2(
     const trajectories = buildActorTrajectories(actor, sceneAddonsMode, effectiveLibrary, effectiveScale, spec.canvas.width);
     const themeAccentColor = actor.accentColor ?? spec.theme?.accentColor;
     const elevationSpans = resolveActorElevationSpans(trajectories, sceneStage.types, sceneStage.ids, effectiveScale);
-    const v1Groups = groupV1Trajectories(trajectories, effectiveLibrary);
+    const v1Groups = groupV1Trajectories(trajectories, effectiveLibrary, effectiveScale);
+    const strideFits = new WeakMap<ActorActionTrajectory, ReturnType<typeof fitStride>>();
 
     const sampleIdleClip = (rootX: number, facing: -1 | 1, progress: number, elevationY: number): RawActorPose => {
       const effGroundY = actor.groundY - Math.max(0, elevationY);
@@ -3751,6 +3965,27 @@ export function sampleAnimationV2(
           ...indices
         };
       }
+      // Walking backwards, or taking a load further than its clip steps, uses the v1 walk.
+      const builtIn = effectiveLibrary.clips[traj.item.action] === RUNTIME_MOTION_LIBRARY.clips[traj.item.action];
+      const carried = builtIn && CARRY_ACTIONS.has(traj.item.action)
+        && isStretched(effectiveLibrary.clips[traj.item.action], Math.abs(traj.endX - traj.startX), effectiveScale);
+      if (builtIn && (traj.item.action === "walk-backwards" || carried)) {
+        const backwards = BACKWARD_ACTIONS.has(traj.item.action);
+        const gait = { ...traj, item: { ...traj.item, action: "walk", startMs: 0 }, ...(backwards ? { startX: traj.endX, endX: traj.startX } : {}) };
+        // Backwards is the forward walk from the far end, played in reverse.
+        const walk = sampleV1Pose([gait], gait, backwards ? 1 - p : p, traj.direction, effGroundY, effectiveScale, traj.item.durationMs);
+        const load = carried ? sampleClipMotion(effectiveLibrary, {
+          action: traj.item.action, clipId: traj.item.action, progress: p, durationMs: traj.item.durationMs,
+          startX: walk.x, endX: walk.x, groundY: effGroundY, facing: traj.direction, scale: effectiveScale
+        }) : undefined;
+        return {
+          action: traj.item.action,
+          groundY: actor.groundY,
+          ...walk,
+          ...(load ? walkUnder({ head: load.headPoint!, segments: load.segments! }, walk) : {}),
+          ...indices
+        };
+      }
       // v1 has already braked, so a following "stop" stands instead of replaying a running pose.
       const settled = traj.item.action === "stop" ? settledV1(traj.index) : undefined;
       if (settled) return { ...sampleTrajectoryClip(settled, 1), action: traj.item.action, ...indices };
@@ -3762,18 +3997,28 @@ export function sampleAnimationV2(
         traj.item.action === "catch" && clipStartFacing !== undefined && clipStartFacing < -0.5
           ? (-traj.direction as -1 | 1)
           : traj.direction;
-      const clip = sampleClipMotion(effectiveLibrary, {
+      let motionLibrary = effectiveLibrary;
+      let durationMs = traj.item.durationMs;
+      let speed = traj.item.speed;
+      if (builtIn && traj.isTravel && clipDef?.loop && clipDef.poseKeys?.length && clipDef.strideLength) {
+        const fitted = strideFits.get(traj) ?? fitStride(clipDef, Math.abs(traj.endX - traj.startX), effectiveScale);
+        strideFits.set(traj, fitted);
+        motionLibrary = { ...effectiveLibrary, clips: { ...effectiveLibrary.clips, [traj.item.action]: fitted.clip } };
+        durationMs = fitted.durationMs;
+        speed = undefined;
+      }
+      const clip = sampleClipMotion(motionLibrary, {
         action: traj.item.action,
         clipId: traj.item.action,
         progress: p,
-        durationMs: traj.item.durationMs,
+        durationMs,
         startX: traj.startX,
         endX: traj.endX,
         groundY: effGroundY,
         facing: clipRequestFacing,
         scale: effectiveScale,
         ...(traj.pointTarget ? { pointTarget: traj.pointTarget } : {}),
-        ...(traj.item.speed !== undefined ? { speed: traj.item.speed } : {})
+        ...(speed !== undefined ? { speed } : {})
       });
       let maxExcessY = 0;
       for (const seg of clip.segments!) {
@@ -3892,6 +4137,27 @@ export function sampleAnimationV2(
         return fromV1 ? pairLegsByPosition(prior, startPose) : prior;
       };
 
+      // Seams where feet must move get longer, so each foot has time to step.
+      const linearSeam = !effectiveTransitionMode || effectiveTransitionMode === "linear";
+      let steps: ("left" | "right")[] = [];
+      let replant = false;
+      if (linearSeam && effectiveBlendMs > 0 && boundaryMs > 0 && evalTime >= boundaryMs && evalTime < boundaryMs + 360) {
+        const activeTraj = raw.activeIndex >= 0 ? trajectories[raw.activeIndex] : undefined;
+        const startPose = sampleRawAt(boundaryMs);
+        const prior = priorPoseAt(startPose);
+        if (activeTraj?.item.blendMs === undefined && Math.abs(prior.x - startPose.x) <= 80 * effectiveScale) {
+          steps = steppingFeet(prior, startPose, effectiveScale);
+          const turning = prior.facing * startPose.facing < 0;
+          replant = steps.length > 0 || (turning && isStanding(prior, effectiveScale) && isStanding(startPose, effectiveScale));
+          const wanted = Math.max(180 * steps.length, turning ? 360 : 0);
+          if (wanted > 0) {
+            const room = activeTraj ? activeTraj.item.durationMs * 0.35
+              : (raw.nextPendingIndex >= 0 ? trajectories[raw.nextPendingIndex]!.item.startMs : spec.durationMs) - boundaryMs;
+            effectiveBlendMs = Math.max(effectiveBlendMs, Math.min(wanted, Math.floor(room)));
+          }
+        }
+      }
+
       if (effectiveBlendMs > 0 && evalTime >= boundaryMs && evalTime < boundaryMs + effectiveBlendMs) {
         const u = clamp01((evalTime - boundaryMs) / effectiveBlendMs);
         if (effectiveTransitionMode && effectiveTransitionMode !== "linear" && boundaryMs > 0) {
@@ -3937,7 +4203,8 @@ export function sampleAnimationV2(
           const startPose = evalTime === boundaryMs ? raw : sampleRawAt(boundaryMs);
           const priorPose = priorPoseAt(startPose);
           if (Math.abs(priorPose.x - startPose.x) <= 80 * effectiveScale) {
-            return inertializeActorPose(priorPose, startPose, raw, w, effectiveScale);
+            const blended = inertializeActorPose(priorPose, startPose, raw, w, effectiveScale);
+            return replant ? stepThroughSeam(blended, priorPose, startPose, raw, steps, u, effectiveScale) : blended;
           }
         }
       }

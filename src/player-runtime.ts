@@ -1187,7 +1187,7 @@ export function buildCompactPlayerPayload(
 export const COMPACT_CLIENT_RENDERER_JS = [
   `function mountStickmanCompactPlayer(P,O){O=O||{};`,
   `const M=Math,H=M.hypot,A=M.abs,C=M.cos,S=M.sin,MN=M.min,MX=M.max,s=k=>new Set(k.split(","));`,
-  `const FC=s("run,run-start,jog,crouch,sit-down,seated-idle,type-at-desk,open-laptop,video-call,frustrated-pc,sad-slump,bow,sneak,crawl,push,push-walk,pick-up,put-down,lift-carry,write-notes,tablet-tap,hurdle,long-jump,vault"),`,
+  `const FC=s("run,run-start,jog,crouch,sit-down,seated-idle,type-at-desk,rage-type,open-laptop,video-call,frustrated-pc,sad-slump,bow,sneak,crawl,push,push-walk,pick-up,put-down,lift-carry,write-notes,tablet-tap,hurdle,long-jump,vault"),`,
   `OC=s("cheer,fist-pump,idea,present,present-card,reveal,surprised,basketball-shot,throw-ball,jump,hop"),`,
   `PG=s("point,idea,tap-element,tablet-tap"),OG=s("wave,stop-hand,cheer,surprised,beckon,shrug,present,reveal"),O2=s("cheer,surprised,shrug,reveal"),`,
   `GG=s("hold-sign,phone-call,write-board,write-notes,open-door,pick-up,lift-carry,pull,plug-cable,rack-server,inspect-magnifier,hand-over,catch"),G2=s("hold-sign,pick-up,lift-carry,pull,rack-server,hand-over,catch");`,

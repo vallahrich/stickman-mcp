@@ -14,7 +14,7 @@ license: MIT
 abstract: >-
   A deterministic local 2D stick-figure Living Motion animation and multi-scene
   movie engine with a 21-tool stdio and Streamable HTTP Model Context Protocol
-  (MCP) server, 200 runtime actions, 55 geometric props, human-video
+  (MCP) server, 203 runtime actions, 55 geometric props, human-video
   biomechanics naturalization, adaptive 6-axis perceptual critique, and
   zero-binary SVG/HTML/Lottie/SVG sprite-sheet/Motion JSON plus optional
   GIF/MP4/transparent WebM export.

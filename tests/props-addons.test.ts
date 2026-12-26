@@ -123,6 +123,7 @@ describe("R3 runtime props & add-ons lifecycle engine", () => {
       ["write-board", ["board"]],
       ["open-door", ["door", "door"]],
       ["type-at-desk", ["chair", "desk"]],
+      ["rage-type", ["chair", "desk"]],
       ["sit-down", ["chair"]],
       ["stand-up", ["chair"]],
       ["basketball-shot", ["hoop", "basketball"]],
