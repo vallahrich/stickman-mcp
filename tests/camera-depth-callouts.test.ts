@@ -418,6 +418,24 @@ describe("v03-r3: editorial speech, thought, status & caption callouts", () => {
     expect(svg).toContain('data-callout-icon="alert"');
   });
 
+  it("magnifies bubbles on large canvases so they stay readable", () => {
+    const bubbleAt = (width: number, height: number) => {
+      const program = choreographAnimation({
+        version: CONTRACT_VERSION_V2,
+        canvas: { width, height, fps: 30 },
+        actors: [{ id: "a", x: "center", actions: [{ action: "nod", say: "Checkout is down!" }] }]
+      }).program!;
+      const [bubble] = sampleCallouts(program, 500, sampleAnimation(program, 500));
+      return bubble!;
+    };
+    const small = bubbleAt(800, 450);
+    const large = bubbleAt(1280, 720);
+    expect(small.scale).toBeUndefined();
+    expect(large.scale).toBe(1.6);
+    expect(large.height).toBeCloseTo(small.height * 1.6, 1);
+    expect(renderCalloutSvg(large)).toMatch(/^<g transform="scale\(1\.6\)">/);
+  });
+
   it("prevents overlapping bubbles, head collisions, and viewport overflow for nearby simultaneous speakers", () => {
     const res = choreographAnimation({
       version: CONTRACT_VERSION_V2,

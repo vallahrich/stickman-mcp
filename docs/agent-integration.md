@@ -102,6 +102,9 @@ the same templates as `filmCatalog` and `getFilm`.
   camera shows the whole stage and figures are small. The auto camera never cuts
   off an actor who has started moving in the scene, so close-ups happen while the
   others have not joined yet.
+- While standing and waiting, a figure lets its arms hang; raised or reaching
+  arms stay as they are. Speech bubbles and captions keep their size up to an
+  800×450 canvas and grow with larger ones (1.6× at 1280×720).
 - Only actions returned by `stickman_discover` on the running server are valid
   runtime verbs; catalogue approval alone does not promote a motion into MCP,
   and a matching ID does not guarantee an identical reviewed revision.

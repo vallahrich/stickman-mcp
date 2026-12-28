@@ -354,6 +354,8 @@ export interface SampledCallout {
   anchorX?: number;
   anchorY?: number;
   tailSide?: "bottom" | "top" | "left" | "right";
+  /** Magnification of text, padding and tail; x, y, width and height already include it. */
+  scale?: number;
 }
 
 export interface SampledActorFrame {

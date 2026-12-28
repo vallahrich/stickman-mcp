@@ -26,7 +26,7 @@ import {
 } from "./contract.js";
 import { BACKDROP_PRESETS, SCENE_TRANSITION_KINDS, movieSchema } from "./contract-schema.js";
 import { cameraFrustum, cameraSvgTransform } from "./camera.js";
-import { resolveCompiledCallouts } from "./callouts.js";
+import { calloutScale, resolveCompiledCallouts } from "./callouts.js";
 import { choreographAnimation, compileV2Animation, validateV2Animation } from "./choreograph.js";
 import { compileAnimation, sampleAnimation, validateAnimation } from "./compiler.js";
 import { escapeXml, renderBlueprintDefsSvg, renderBlueprintPatternsSvg } from "./props.js";
@@ -691,8 +691,9 @@ function buildSceneCaptionCallout(
   }
 
   const viewportW = Math.max(120, maxX - minX);
-  const estWidth = Math.ceil(Math.min(viewportW - 12, Math.max(140, rawText.length * 7.4 + 32)));
-  const estHeight = rawText.length > 72 ? 50 : 34;
+  const scale = calloutScale(canvasWidth, canvasHeight);
+  const estWidth = Math.ceil(Math.min(viewportW - 12, Math.max(140, rawText.length * 7.4 + 32) * scale));
+  const estHeight = (rawText.length > 72 ? 50 : 34) * scale;
   const x = round(clamp((minX + maxX) / 2 - estWidth / 2, minX, Math.max(minX, maxX - estWidth)), 2);
   let y = round(clamp(maxY - estHeight, minY, Math.max(minY, maxY - estHeight)), 2);
 
@@ -700,7 +701,7 @@ function buildSceneCaptionCallout(
   const otherCaptions = existing.filter((c) => c.kind === "caption");
   if (otherCaptions.length > 0) {
     const topMost = Math.min(...otherCaptions.map((c) => c.y));
-    y = round(Math.max(minY, topMost - estHeight - 6), 2);
+    y = round(Math.max(minY, topMost - estHeight - 6 * scale), 2);
   }
 
   return {
@@ -712,7 +713,8 @@ function buildSceneCaptionCallout(
     y,
     width: estWidth,
     height: estHeight,
-    opacity: 1
+    opacity: 1,
+    ...(scale > 1 ? { scale } : {})
   };
 }
 

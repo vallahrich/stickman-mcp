@@ -291,6 +291,11 @@ interface CalloutMetrics {
   accentBarWidth: number;
 }
 
+// Bubbles stay readable on large canvases: unchanged up to 800×450, then they grow with the picture.
+export function calloutScale(canvasWidth: number, canvasHeight: number): number {
+  return clamp(Math.min(canvasWidth / 800, canvasHeight / 450), 1, 2.4);
+}
+
 function measureCallout(
   kind: CalloutKind,
   text: string,
@@ -402,6 +407,7 @@ export function sampleCallouts(
   }
 
   const viewportW = Math.max(80, maxX - minX);
+  const scale = calloutScale(canvasW, canvasH);
 
   const actorMap = new Map<string, SampledActorFrame>();
   const headObstacles: Box2D[] = [];
@@ -437,7 +443,8 @@ export function sampleCallouts(
   }
 
   const prepared: CandidateCallout[] = active.map((item, idx) => {
-    const metrics = measureCallout(item.kind, item.text, item.tone, item.icon, viewportW);
+    const base = measureCallout(item.kind, item.text, item.tone, item.icon, viewportW / scale);
+    const metrics = { ...base, width: base.width * scale, height: base.height * scale };
     const actor = item.actorId ? actorMap.get(item.actorId) : undefined;
     const compiledActor = !actor && item.actorId ? spec.actors.find((a) => a.id === item.actorId) : undefined;
 
@@ -452,8 +459,8 @@ export function sampleCallouts(
     } else if (actor) {
       const hr = 11 * actor.scale;
       anchorX = actor.head.x;
-      anchorY = actor.head.y - hr - 4;
-      const tailGap = item.kind === "status" ? 10 : 14;
+      anchorY = actor.head.y - hr - 4 * scale;
+      const tailGap = (item.kind === "status" ? 10 : 14) * scale;
       prefX = clamp(anchorX - metrics.width / 2, minX, Math.max(minX, maxX - metrics.width));
       prefY = clamp(anchorY - metrics.height - tailGap, minY, Math.max(minY, maxY - metrics.height));
     } else if (compiledActor) {
@@ -461,7 +468,7 @@ export function sampleCallouts(
       anchorX = compiledActor.x;
       anchorY = compiledActor.groundY - 144 * compiledActor.scale - hr;
       prefX = clamp(anchorX - metrics.width / 2, minX, Math.max(minX, maxX - metrics.width));
-      prefY = clamp(anchorY - metrics.height - 14, minY, Math.max(minY, maxY - metrics.height));
+      prefY = clamp(anchorY - metrics.height - 14 * scale, minY, Math.max(minY, maxY - metrics.height));
     } else {
       // Unanchored status / speech
       prefX = clamp((minX + maxX) / 2 - metrics.width / 2, minX, Math.max(minX, maxX - metrics.width));
@@ -489,7 +496,7 @@ export function sampleCallouts(
   );
 
   // If two non-caption callouts have overlapping preferred boxes side-by-side, gently pre-nudge them apart horizontally
-  const gap = 8;
+  const gap = 8 * scale;
   for (let i = 0; i < prepared.length; i++) {
     for (let j = i + 1; j < prepared.length; j++) {
       const a = prepared[i]!;
@@ -631,7 +638,8 @@ export function sampleCallouts(
       opacity: 1,
       ...(cand.anchorX !== undefined ? { anchorX: round(cand.anchorX, 2) } : {}),
       ...(cand.anchorY !== undefined ? { anchorY: round(cand.anchorY, 2) } : {}),
-      ...(tailSide !== undefined ? { tailSide } : {})
+      ...(tailSide !== undefined ? { tailSide } : {}),
+      ...(scale > 1 ? { scale: round(scale, 4) } : {})
     };
   });
 }
@@ -691,6 +699,21 @@ export function renderCalloutSvg(
   callout: SampledCallout,
   options: CalloutRenderOptions = {}
 ): string {
+  const scale = callout.scale ?? 1;
+  if (scale !== 1) {
+    // Draw at normal size and magnify, so borders, tail and icon grow with the text.
+    const { scale: _, x, y, width, height, anchorX, anchorY, ...rest } = callout;
+    const inner = renderCalloutSvg({
+      ...rest,
+      x: x / scale,
+      y: y / scale,
+      width: width / scale,
+      height: height / scale,
+      ...(anchorX !== undefined ? { anchorX: anchorX / scale } : {}),
+      ...(anchorY !== undefined ? { anchorY: anchorY / scale } : {})
+    }, options);
+    return `<g transform="scale(${fmt(scale, 4)})">${inner}</g>`;
+  }
   const decimals = options.decimals ?? 2;
   const blueprint = options.blueprint === true;
   const n = (v: number): string => fmt(v, decimals);

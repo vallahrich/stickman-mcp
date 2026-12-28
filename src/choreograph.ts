@@ -3155,6 +3155,28 @@ interface RawActorPose {
   nextPendingIndex: number;
 }
 
+// Waiting figures let their arms hang rather than keeping the idle clip's held-out hands or a walk's
+// last swing. Raised or reaching arms stay as they are.
+function relaxArms(pose: RawActorPose, scale: number): RawActorPose {
+  const facing = Math.max(-1, Math.min(1, pose.facing));
+  const segments = pose.segments.map((segment) => ({ ...segment }));
+  for (const [side, outward, forward] of [["left", -1, -0.22], ["right", 1, 0.12]] as const) {
+    const upper = segments.find((segment) => segment.id === `${side}-upper-arm`);
+    const fore = segments.find((segment) => segment.id === `${side}-forearm`);
+    if (!upper || !fore || fore.y2 - upper.y1 < 34 * scale) continue;
+    const angle = facing * forward + (1 - Math.abs(facing)) * outward * 0.14;
+    const upperLength = Math.hypot(upper.x2 - upper.x1, upper.y2 - upper.y1);
+    const foreLength = Math.hypot(fore.x2 - fore.x1, fore.y2 - fore.y1);
+    upper.x2 = upper.x1 + Math.sin(angle) * upperLength;
+    upper.y2 = upper.y1 + Math.cos(angle) * upperLength;
+    fore.x1 = upper.x2;
+    fore.y1 = upper.y2;
+    fore.x2 = fore.x1 + Math.sin(angle + facing * 0.18) * foreLength;
+    fore.y2 = fore.y1 + Math.cos(angle + facing * 0.18) * foreLength;
+  }
+  return { ...pose, segments };
+}
+
 const wrapAngle = (angle: number): number => Math.atan2(Math.sin(angle), Math.cos(angle));
 
 const followsDirectly = (previous: ActorActionTrajectory, next: ActorActionTrajectory): boolean =>
@@ -4157,7 +4179,7 @@ export function sampleAnimationV2(
       const segs = maxExcessY > 0
         ? clip.segments!.map((seg) => ({ id: seg.id, x1: seg.x1, y1: seg.y1 - maxExcessY, x2: seg.x2, y2: seg.y2 - maxExcessY }))
         : clip.segments!;
-      return {
+      const pose: RawActorPose = {
         action: traj.item.action,
         x: clip.rootX,
         groundY: actor.groundY,
@@ -4167,6 +4189,7 @@ export function sampleAnimationV2(
         articulated: Boolean(clip.articulated),
         ...indices
       };
+      return builtIn && traj.item.action === "idle" ? relaxArms(pose, effectiveScale) : pose;
     };
 
     const poseAtTrajectoryProgress = (traj: ActorActionTrajectory) => (p: number): AddonPoseSnapshot => {
@@ -4213,9 +4236,11 @@ export function sampleAnimationV2(
       const previous = trajectories[prevCompletedIndex];
       const held = settledV1(prevCompletedIndex)
         ?? (previous && endPosture(previous.item.action) !== "stand" ? previous : undefined);
-      const pose: RawActorPose = held
+      let pose: RawActorPose = held
         ? { ...sampleTrajectoryClip(held, 1), action: "idle", activeIndex: -1 }
         : sampleIdleClip(idleX, idleFacing, ((t / 1000) % 2) / 2, idleElevationY);
+      const standing = !previous || endPosture(previous.item.action) === "stand";
+      if (standing && effectiveLibrary.clips.idle === RUNTIME_MOTION_LIBRARY.clips.idle) pose = relaxArms(pose, effectiveScale);
       pose.prevCompletedIndex = prevCompletedIndex;
       pose.nextPendingIndex = nextPendingIndex;
       return pose;
