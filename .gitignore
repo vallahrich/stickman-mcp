@@ -2,6 +2,7 @@ node_modules/
 dist/
 coverage/
 *.gif
+!docs/film-preview.gif
 *.mp4
 .env
 __pycache__/
