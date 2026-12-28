@@ -13,7 +13,7 @@ binaries ship.
 ## Install the reviewed local candidate
 
 ```sh
-npm install ./vallahrich-stickman-mcp-0.5.3.tgz
+npm install ./vallahrich-stickman-mcp-0.5.4.tgz
 npx stickman discover
 npx stickman schema
 npx stickman doctor

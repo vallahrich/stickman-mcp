@@ -1,6 +1,6 @@
 {
   "schema": "stickman.site-manifest/v1",
-  "version": "0.5.3",
+  "version": "0.5.4",
   "scope": "connected-mcp-library-cli-and-offline-demos",
   "publicationApproved": false,
   "nativePresentation": true,
@@ -28,32 +28,32 @@
     {
       "path": "connection-guide.md",
       "bytes": 6310,
-      "sha256": "176e8222d1a174d8e89aa7dfa6981530e13eb67fdc25d80d7093f3e7d5a915f3"
+      "sha256": "7222d6d798707f068db9efca96cdad58a67eaf05fdc9be638cb07dc9ad5e369f"
     },
     {
       "path": "feed.xml",
-      "bytes": 9386,
-      "sha256": "56a3d77bd75e4104ba560a11bcecae706f012ca6d4995bf72f4c02e22f98b67f"
+      "bytes": 9944,
+      "sha256": "f693fde8abddfe352d522fa4604f0b57f2d9c2ed4a8c842fc2d49aa5100c06d1"
     },
     {
       "path": "hero-stage.svg",
-      "bytes": 10006,
-      "sha256": "156605e089e31b552a1ec67ace8fbfd5d241d66f894f1fa83b2cb5c42190ee54"
+      "bytes": 10034,
+      "sha256": "add51bf73deff06781d2ee14e3a6814e25225afdbfc59ef75ae661db046532e4"
     },
     {
       "path": "index.html",
-      "bytes": 3892312,
-      "sha256": "bfe4ed2ae5be02a6d8858c0c275cded0ac7fad2db23ef269fe211afa007907f7"
+      "bytes": 3892200,
+      "sha256": "1f59a574601b36dd19663910b0fbd342ee750050c8ae73a4a6d79a1bb9b2e437"
     },
     {
       "path": "llms-full.txt",
       "bytes": 19822,
-      "sha256": "4fd8c862ba13c431b9a00a7ed51afba13abbeec6a265da6b68c6069a084d971f"
+      "sha256": "db1676118d33d5d1b800dd9e0b1f8c25bba3ff9c0b9f6c50ea21a3f5004f857d"
     },
     {
       "path": "llms.txt",
       "bytes": 5716,
-      "sha256": "8765a963b5395ad4505f3e058073fec1a4e6ec31e629fa3d999252cf3033c820"
+      "sha256": "7ec5dba1069b9c250165d2de1f804f314ec1253814749ff7edccd5a295722c12"
     },
     {
       "path": "motions/accept-award.html",
@@ -1047,8 +1047,8 @@
     },
     {
       "path": "og-card.png",
-      "bytes": 61058,
-      "sha256": "c4596618aef8c08e9ce90c0a898e3836ecaba0a307a79e073e58b7e681d55310"
+      "bytes": 61892,
+      "sha256": "bce0ac6455de40450e4d4c8aa1b236526632126549b0921bd7eb2dd6764a3da9"
     },
     {
       "path": "posters/accept-award.svg",
@@ -2052,13 +2052,13 @@
     },
     {
       "path": "showcase/incident-film.mp4",
-      "bytes": 2089826,
-      "sha256": "9db309ed5831cf4bfcb4631367e12926901764e7637599bbebeef29173573ab4"
+      "bytes": 2232727,
+      "sha256": "35162adc1b552c819578b1362fb4887cb71b16169f825e2830d8f76e0e909874"
     },
     {
       "path": "showcase/incident-film.svg",
-      "bytes": 7270,
-      "sha256": "861ae6d35a9a6427d21d1fde001f6869c5f47b0cdfb63fbb44210937a272cdeb"
+      "bytes": 7335,
+      "sha256": "e5d5be96090242e6146990ab9280b67449bcba5688d84a8b5b7ddf6c38acd4bb"
     },
     {
       "path": "showcase/julius-caesar.mp4",
@@ -2077,18 +2077,18 @@
     },
     {
       "path": "showcase/launch-film.mp4",
-      "bytes": 1695170,
-      "sha256": "b9f36fba0ea191083e3509cfc55d864b8399458ca03af901ebc30a472129636d"
+      "bytes": 1817506,
+      "sha256": "a91244bcaf272de998dfd3b165a9420483fb710f40766e65fb31865509dd76a3"
     },
     {
       "path": "showcase/launch-film.svg",
-      "bytes": 6401,
-      "sha256": "85a8221f054359f08085dff487d2f4707f137e7d0741ca54e03096ec85028c9e"
+      "bytes": 6494,
+      "sha256": "1e77daa48d72ee84876f4789c16fe21cb928e9e09fcef48468e65170ae660033"
     },
     {
       "path": "showcase/manifest.json",
       "bytes": 9661,
-      "sha256": "fe549e491681a48742f958967ed59ed4f87a8ec5fc1d207d575d53def1fda002"
+      "sha256": "e6fbf382b34b37105ce038a273a7860994c437aef9da94119eac385068e353de"
     },
     {
       "path": "showcase/on-prem-to-cloud.html",
@@ -2097,13 +2097,13 @@
     },
     {
       "path": "showcase/onboarding-film.mp4",
-      "bytes": 1574350,
-      "sha256": "6e5aea818ec002d8eabdb39ca69082dc2b2807cc251c81151834ce90cb046732"
+      "bytes": 1681997,
+      "sha256": "a375aaf8871f050a076d8e9b81a37ddb551bf2e8ea863331430b4ac586c4756a"
     },
     {
       "path": "showcase/onboarding-film.svg",
-      "bytes": 6725,
-      "sha256": "8d6460f8c5c2c8ecd842298d7ac73ecc66efd1738f2bc79a455b531dcdb9d26e"
+      "bytes": 6760,
+      "sha256": "0648e80d6a22e205fe1d5e7eacbaf138660a6b65f61ec778086298bf077a7ec8"
     },
     {
       "path": "showcase/open-source.mp4",
