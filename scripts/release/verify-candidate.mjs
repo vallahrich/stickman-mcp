@@ -89,6 +89,8 @@ try {
       if (video.readyState >= 1) { resolve({ duration: video.duration, source: video.currentSrc }); return; }
       video.addEventListener("loadedmetadata", () => resolve({ duration: video.duration, source: video.currentSrc }), { once: true });
       video.addEventListener("error", () => reject(new Error("Video metadata failed")), { once: true });
+      // Films load nothing until asked, to keep the page light.
+      if (video.preload === "none") { video.preload = "metadata"; video.load(); }
     })));
   });
   const expected = [...sources.films, ...sources.videos];
