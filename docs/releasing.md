@@ -468,5 +468,29 @@ Verified with `npm run build`, `npm run typecheck`, `npm run design:check` (`val
 install/MCP/CLI tests in `tests/release.test.ts` via
 `STICKMAN_CANDIDATE_TARBALL=.release-local/0.5.2/vallahrich-stickman-mcp-0.5.2.tgz`.
 
+## Verified release: 0.5.3 (2026-12-28)
+
+Prepared and verified in `.release-local/0.5.3/`:
+
+| Artifact | Bytes | SHA-256 |
+| --- | ---: | --- |
+| `vallahrich-stickman-mcp-0.5.3.tgz` | 995,535 | `6ee3900486c1fd240973ad82176363ba1fdf5742631b24bd1a2bfef5429dadac` |
+| `stickman-source-0.5.3.zip` | 9,428,462 | `fe4b95dd1dc43ba4a3f762fc4ebe8c32043834b4afd60290401a5ab1af848128` |
+| `stickman-site-0.5.3.zip` | 76,484,447 | `6cbda89882dac584a94d86565a378302e24c93f349905ae8a37f86985a3d12fc` |
+| `provenance.json` | 136,400 | `54bcdd7aabc21ad42192ecf9c1acdd4df9c77cce8cd579cbc7db8a6a93bc57ce` |
+| `showcase/open-source.mp4` (1,775 frames) | 1,671,493 | `9523d5ed1e7f173319aa3c2f7cdab2bf972296c7e6eb6ff2d3453e0935edbcb4` |
+| `showcase/julius-caesar.mp4` (1,795 frames) | 4,657,302 | `12af9d2dad4780399834600abf1c79c3fe043cb3c7c2e80765237d10dffbce0d` |
+
+Verified with `npm run build`, `npm run typecheck`, `npm run design:check` (`valid: true`),
+`npm run motions:check` (201 clips), `npm run release:check`, full Vitest suite
+(**56 files / 767 tests passed**),
+`node scripts/release/verify-candidate.mjs .release-local/0.5.3`
+(`archiveChecksums: "passed"`, `siteFiles: 633`, `motions: 194`, `runtimeIds: 203`,
+`noExternalRequests: true`, `errors: []`, `failed: []`), and all 6 outside-checkout
+install/MCP/CLI tests in `tests/release.test.ts` via
+`STICKMAN_CANDIDATE_TARBALL=.release-local/0.5.3/vallahrich-stickman-mcp-0.5.3.tgz`.
+Known issue: in the site browser suite, `open-laptop` hand contact measures
+0.515 px against a 0.5 px limit.
+
 
 
