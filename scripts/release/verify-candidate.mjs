@@ -91,7 +91,9 @@ try {
       video.addEventListener("error", () => reject(new Error("Video metadata failed")), { once: true });
     })));
   });
-  if (videos.length !== 2 || videos.some((video, i) => Math.abs(video.duration - sources.videos[i].seconds) > .1)) throw new Error("Film metadata differs from recipe.");
+  const expected = [...sources.films, ...sources.videos];
+  if (videos.length !== expected.length || videos.some((video, i) => !video.source.includes(`/showcase/${expected[i].src}`) ||
+      Math.abs(video.duration - expected[i].seconds) > .1)) throw new Error("Film metadata differs from recipe.");
   await page.screenshot({ path: join(review, "gallery-desktop.png"), fullPage: true });
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.setViewportSize({ width: 390, height: 844 });

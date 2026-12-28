@@ -157,7 +157,15 @@ $("copyCommand").addEventListener("click", async () => {
   try { await navigator.clipboard.writeText($("connectCommand").textContent); $("copyStatus").textContent = "Copied. Review before running; adding a server changes your client configuration."; }
   catch (error) { $("copyStatus").textContent = `Clipboard unavailable: ${error.message}. Select and copy the command manually.`; }
 });
-const showcaseVideos = [...document.querySelectorAll("#showcase video")];
+const filmTabs = [...document.querySelectorAll("#films [data-film]")];
+for (const tab of filmTabs) tab.addEventListener("click", () => {
+  for (const other of filmTabs) other.setAttribute("aria-pressed", String(other === tab));
+  for (const panel of document.querySelectorAll("#films [data-film-panel]")) {
+    panel.hidden = panel.dataset.filmPanel !== tab.dataset.film;
+    if (panel.hidden) panel.querySelector("video").pause();
+  }
+});
+const showcaseVideos = [...document.querySelectorAll("#films video, #showcase video")];
 for (const video of showcaseVideos) video.addEventListener("play", () => {
   stopPreview();
   for (const other of showcaseVideos) if (other !== video) other.pause();

@@ -8,6 +8,7 @@ import { composePerformance, createPerformanceRenderer, performanceContinuity } 
 import { buildKeyPoseClip, keyPoseGates } from "../motions/keypose.mjs";
 import { engineSampledFrame } from "../motions/review-renderer.mjs";
 import { videoRecipes } from "../site/story-films.mjs";
+import { renderTemplateFilms } from "../site/template-films.mjs";
 import { createStoryRenderer, encodeVideo, loadShowcaseResources } from "../film/runtime.mjs";
 import { repo, readMotion } from "../site/catalogue.mjs";
 
@@ -193,7 +194,8 @@ export async function buildNativeShowcase(output) {
       seconds: timeline.seconds, frames: timeline.frames, sha256, provenance, sources: recipe.sources });
   }
   const manifest = { slide: { title: "Native Stickman workload comparison", src: "on-prem-to-cloud.html",
-    seconds: native.seconds, runtime: "stickman-native", continuity: native.continuity, contacts: native.contacts }, videos };
+    seconds: native.seconds, runtime: "stickman-native", continuity: native.continuity, contacts: native.contacts }, videos,
+    films: await renderTemplateFilms(directory) };
   await writeFile(join(directory, "manifest.json"), JSON.stringify(manifest, null, 2), { flag: "wx" });
   return manifest;
 }

@@ -1,5 +1,3 @@
-![Stickman MCP multi-actor scene](docs/hero-banner.svg)
-
 # Stickman MCP
 
 [![Release v0.5.3](https://img.shields.io/badge/release-v0.5.3-c3ff00?labelColor=09090b)](https://github.com/vallahrich/stickman-mcp/releases/tag/v0.5.3)
@@ -7,6 +5,12 @@
 [![Node.js 20+](https://img.shields.io/badge/node-20%2B-16a34a)](package.json)
 [![Live Gallery](https://img.shields.io/badge/live_gallery-GitHub_Pages-0078d4)](https://vallahrich.github.io/stickman-mcp/)
 [![203 Motions · 55 Props](https://img.shields.io/badge/runtime-203_motions_%C2%B7_55_props-5c5c5c)](https://vallahrich.github.io/stickman-mcp/#catalogue)
+
+**Turn one sentence into a short animated film.** Your AI agent fills in the story, and Stickman MCP renders it on your own machine. No video AI, no cloud.
+
+![An onboarding film made from the request "Make an onboarding film for Priya joining Fabrikam": a new hire says hello, gets help with a first task, ships a first deploy and gets a high-five](docs/film-preview.gif)
+
+**[Watch all three films](https://vallahrich.github.io/stickman-mcp/#films)** · [Install in one line](#quick-start)
 
 **Stickman MCP** is a deterministic local 2D stick-figure animation and multi-scene movie engine with a 21-tool stdio and Streamable HTTP MCP server on Node.js 20+.
 
@@ -73,7 +77,7 @@ See [docs/mcp-setup.md](docs/mcp-setup.md) for Streamable HTTP, multi-root confi
 
 ## Make a short film
 
-Three templates turn a few names and lines into a multi-character movie with four scenes, captions and an auto camera (about 35–50 seconds):
+Three templates turn a few names and lines into a multi-character movie with four scenes, captions and an auto camera (about 35–50 seconds). [Watch them](https://vallahrich.github.io/stickman-mcp/#films).
 
 | Template | Story |
 |---|---|

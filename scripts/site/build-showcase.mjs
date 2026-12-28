@@ -5,6 +5,7 @@ import { pathToFileURL } from "node:url";
 import { repo } from "./catalogue.mjs";
 import { videoRecipes } from "./story-films.mjs";
 export { videoRecipes } from "./story-films.mjs";
+import { renderTemplateFilms } from "./template-films.mjs";
 import { encodeVideo, loadShowcaseResources, createStoryRenderer } from "../film/runtime.mjs";
 export { composeFilm, createStoryRenderer, loadShowcaseResources } from "../film/runtime.mjs";
 
@@ -96,7 +97,8 @@ export async function buildShowcase(slidePath) {
       src: `${recipe.id}.mp4`, poster: `${recipe.id}.png`, captions: `${recipe.id}.vtt` });
   }
   await fs.writeFile(path.join(output, "on-prem-to-cloud.html"), slide);
-  const manifest = { slide: { title: "On-premises to cloud", src: "on-prem-to-cloud.html", ...slideMetadata }, videos };
+  const films = await renderTemplateFilms(output);
+  const manifest = { slide: { title: "On-premises to cloud", src: "on-prem-to-cloud.html", ...slideMetadata }, videos, films };
   await fs.writeFile(path.join(output, "manifest.json"), JSON.stringify(manifest, null, 2));
   for (const id of ["it-workplace", "expressive"]) for (const extension of ["mp4", "png", "vtt"]) await fs.rm(path.join(output, `${id}.${extension}`), { force: true });
   console.log(JSON.stringify({ output, ...manifest }));

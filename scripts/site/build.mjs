@@ -1,12 +1,13 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 import { COMPACT_CLIENT_RENDERER_JS, composeMovie, renderMovieSvgFrame } from "../../dist/index.js";
+import { RELEASE_TARBALL_URL } from "../../dist/connect.js";
 import { blueprintSection } from "./blueprint-section.mjs";
 import { buildCatalogue, repo } from "./catalogue.mjs";
 import { buildHeadMetadata, generateDiscoveryFiles } from "./discovery.mjs";
 import { buildStories } from "./stories.mjs";
 import { removeRetiredPresentationAssets } from "./retired-presentations.mjs";
-import { showcaseSection } from "./showcase-section.mjs";
+import { filmsSection, showcaseSection } from "./showcase-section.mjs";
 import { studioSection } from "./studio-section.mjs";
 
 const args = process.argv.slice(2);
@@ -24,6 +25,7 @@ if (candidate) {
 }
 const stories = await buildStories(output);
 const showcase = await showcaseSection(output);
+const films = await filmsSection(output, RELEASE_TARBALL_URL);
 const studio = await studioSection(repo);
 const blueprint = await blueprintSection(repo);
 const css = await fs.readFile(path.join(repo, "site", "styles.css"), "utf8");
@@ -51,6 +53,7 @@ if (candidate) {
 html = html.replace("<!-- DISCOVERY_HEAD -->", discoveryHead)
   .replace('<link rel="stylesheet" href="styles.css"><script src="catalogue.js" defer></script><script src="app.js" defer></script>', `<style>${css}</style>`)
   .replace("__CATALOGUE_DATA__", encode(catalogue))
+  .replace("__FILMS_SECTION__", films)
   .replace("__SHOWCASE_SECTION__", showcase)
   .replace("__STUDIO_SECTION__", studio)
   .replace("__BLUEPRINT_SECTION__", blueprint)

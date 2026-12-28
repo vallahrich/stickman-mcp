@@ -7,6 +7,36 @@ const slideApprovalByHash = new Map([
   ["083ffe6915a0f3e59c26c630fe6ecb93e0d7d610a18f1bfa9b6528b8479e40d0", "integration-preview-unapproved"]
 ]);
 
+const heading = '<div class="section-heading"><div><p class="eyebrow">Films From One Sentence</p><h2>Say it. Watch it.</h2></div><p class="quiet">Your agent fills a film template with your names and lines. No video AI, no cloud.</p></div>';
+
+export async function filmsSection(output, tarballUrl) {
+  let films;
+  try { films = JSON.parse(await fs.readFile(path.join(output, "showcase", "manifest.json"), "utf8")).films; }
+  catch (error) { if (error.code !== "ENOENT") throw error; }
+  if (!films?.length) {
+    return `<section class="section" id="films">${heading}<p class="quiet">Film assets have not been generated. Run site:showcase, then rebuild the site.</p></section>`;
+  }
+  for (const film of films) {
+    if (!/^[a-z-]+$/.test(film.id) || film.src !== `${film.id}.mp4` || film.poster !== `${film.id}.svg`) {
+      throw new Error("Film assets must be named after their template.");
+    }
+    for (const asset of [film.src, film.poster]) await fs.access(path.join(output, "showcase", asset));
+  }
+  const version = film => `?v=${xml(film.sha256 ?? "local")}`;
+  return `<section class="section" id="films">
+    ${heading}
+    <div class="film-tabs" role="group" aria-label="Choose a film">${films.map((film, index) =>
+      `<button type="button" data-film="${film.id}" aria-pressed="${index === 0}">${xml(film.label)}</button>`).join("")}</div>
+    ${films.map((film, index) => `<article class="film-panel" data-film-panel="${film.id}"${index ? " hidden" : ""}>
+      <p class="film-prompt"><span>You ask</span> &ldquo;${xml(film.prompt)}&rdquo;</p>
+      <video controls playsinline preload="none" poster="showcase/${film.poster}${version(film)}" aria-label="${xml(film.label)} film, ${Math.round(film.seconds)} seconds">
+        <source src="showcase/${film.src}${version(film)}" type="video/mp4">
+      </video>
+    </article>`).join("")}
+    <p class="quiet film-try">Try it: <code>copilot mcp add stickman -- npx -y --package=${xml(tarballUrl)} stickman-mcp --root ./stickman-output</code> <a href="#connect">Other clients &rarr;</a></p>
+  </section>`;
+}
+
 export async function showcaseSection(output) {
   let manifest;
   try { manifest = JSON.parse(await fs.readFile(path.join(output, "showcase", "manifest.json"), "utf8")); }

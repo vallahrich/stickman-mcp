@@ -180,6 +180,14 @@ video{display:block;width:100%;max-height:680px;border-radius:6px;background:var
 .showcase-videos article{min-width:0;padding:16px;border:1px solid var(--cp-border);border-radius:6px;background:var(--cp-surface);box-shadow:var(--cp-card-shadow)}
 .showcase-videos h3{font-size:16px;margin:0 0 12px}
 .showcase-videos video{aspect-ratio:16/9}
+.film-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.film-tabs button{font-family:var(--font-mono);font-size:12.5px;font-weight:700;padding:8px 14px;border:1px solid var(--cp-border-strong);border-radius:4px;background:var(--cp-surface);color:var(--cp-text-muted)}
+.film-tabs button[aria-pressed="true"]{background:var(--cp-accent);border-color:var(--cp-accent);color:var(--cp-accent-fg)}
+.film-panel video{aspect-ratio:16/9;background:#fff}
+.film-prompt{margin:0 0 12px;font-size:17px;line-height:1.5}
+.film-prompt span{font-family:var(--font-mono);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--cp-accent);margin-right:8px}
+.film-try{margin:14px 0 0}
+.film-try code{display:block;margin:6px 0;padding:10px 12px;border:1px solid var(--cp-border);border-radius:4px;background:var(--cp-surface-soft);font-size:12px;white-space:normal;overflow-wrap:anywhere}
 
 /* Motion Catalogue */
 .filters{display:flex;gap:16px;align-items:end;margin:24px 0 12px}

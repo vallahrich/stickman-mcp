@@ -236,6 +236,20 @@ test("client commands quote paths, do not invent endpoints and never install set
   await expect(page.locator("#connectCommand")).toContainText("--root");
 });
 
+test("film tabs show one film at a time and pause the hidden one", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.locator("#films video")).toHaveCount(3);
+  const onboarding = page.locator('#films [data-film-panel="onboarding-film"] video');
+  await onboarding.evaluate(async el => { await el.play(); });
+  await page.locator('#films [data-film="incident-film"]').click();
+  await expect(page.locator('#films [data-film="incident-film"]')).toHaveAttribute("aria-pressed", "true");
+  await expect(onboarding).toBeHidden();
+  await expect.poll(() => onboarding.evaluate(el => el.paused)).toBe(true);
+  const incident = page.locator('#films [data-film-panel="incident-film"] video');
+  await incident.evaluate(async el => { await el.play(); });
+  await expect.poll(() => incident.evaluate(el => el.currentTime)).toBeGreaterThan(.1);
+});
+
 test("only the cloud slide and two playable videos remain, each under one minute", async ({ page, request }) => {
   const errors = [];
   page.on("pageerror", error => errors.push(error.message));

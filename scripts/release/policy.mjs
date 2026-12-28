@@ -14,7 +14,7 @@ export const runtimeScripts = Object.freeze([
 ]);
 export const siteInputs = Object.freeze([
   "scripts/site/build.mjs", "scripts/site/discovery.mjs", "scripts/site/blueprint-section.mjs", "scripts/site/studio-section.mjs", "scripts/site/stories.mjs", "scripts/site/showcase-section.mjs",
-  "scripts/site/retired-presentations.mjs", "scripts/release/native-showcase.mjs",
+  "scripts/site/retired-presentations.mjs", "scripts/site/template-films.mjs", "scripts/release/native-showcase.mjs",
   "site/index.html", "site/styles.css", "site/catalogue.js", "site/app.js", "site/scene-player.html",
   "docs/mcp-setup.md", "docs/agent-integration.md", "docs/showcase-sources.md"
 ]);
