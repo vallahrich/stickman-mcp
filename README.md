@@ -2,7 +2,7 @@
 
 # Stickman MCP
 
-[![Release v0.5.2](https://img.shields.io/badge/release-v0.5.2-c3ff00?labelColor=09090b)](https://github.com/vallahrich/stickman-mcp/releases/tag/v0.5.2)
+[![Release v0.5.3](https://img.shields.io/badge/release-v0.5.3-c3ff00?labelColor=09090b)](https://github.com/vallahrich/stickman-mcp/releases/tag/v0.5.3)
 [![License: MIT + NOTICE](https://img.shields.io/badge/license-MIT%20%2B%20NOTICE-242424)](LICENSE)
 [![Node.js 20+](https://img.shields.io/badge/node-20%2B-16a34a)](package.json)
 [![Live Gallery](https://img.shields.io/badge/live_gallery-GitHub_Pages-0078d4)](https://vallahrich.github.io/stickman-mcp/)
@@ -17,26 +17,26 @@
 
 ## Quick Start
 
-You need [Node.js 20+](https://nodejs.org). There is nothing to clone, build or download: `npx` runs the server straight from the [v0.5.2 release](https://github.com/vallahrich/stickman-mcp/releases/tag/v0.5.2). The first start takes about 20 seconds.
+You need [Node.js 20+](https://nodejs.org). There is nothing to clone, build or download: `npx` runs the server straight from the [v0.5.3 release](https://github.com/vallahrich/stickman-mcp/releases/tag/v0.5.3). The first start takes about 20 seconds.
 
-[![Install in VS Code](https://img.shields.io/badge/Install_in-VS_Code-0078d4?style=for-the-badge)](https://vscode.dev/redirect?url=vscode%3Amcp%2Finstall%3F%257B%2522name%2522%253A%2522stickman%2522%252C%2522command%2522%253A%2522npx%2522%252C%2522args%2522%253A%255B%2522-y%2522%252C%2522--package%253Dhttps%253A%252F%252Fgithub.com%252Fvallahrich%252Fstickman-mcp%252Freleases%252Fdownload%252Fv0.5.2%252Fvallahrich-stickman-mcp-0.5.2.tgz%2522%252C%2522stickman-mcp%2522%252C%2522--root%2522%252C%2522.%252Fstickman-output%2522%255D%257D)
+[![Install in VS Code](https://img.shields.io/badge/Install_in-VS_Code-0078d4?style=for-the-badge)](https://vscode.dev/redirect?url=vscode%3Amcp%2Finstall%3F%257B%2522name%2522%253A%2522stickman%2522%252C%2522command%2522%253A%2522npx%2522%252C%2522args%2522%253A%255B%2522-y%2522%252C%2522--package%253Dhttps%253A%252F%252Fgithub.com%252Fvallahrich%252Fstickman-mcp%252Freleases%252Fdownload%252Fv0.5.3%252Fvallahrich-stickman-mcp-0.5.3.tgz%2522%252C%2522stickman-mcp%2522%252C%2522--root%2522%252C%2522.%252Fstickman-output%2522%255D%257D)
 
 **GitHub Copilot CLI**
 
 ```sh
-copilot mcp add stickman -- npx -y --package=https://github.com/vallahrich/stickman-mcp/releases/download/v0.5.2/vallahrich-stickman-mcp-0.5.2.tgz stickman-mcp --root ./stickman-output
+copilot mcp add stickman -- npx -y --package=https://github.com/vallahrich/stickman-mcp/releases/download/v0.5.3/vallahrich-stickman-mcp-0.5.3.tgz stickman-mcp --root ./stickman-output
 ```
 
 **Claude Code**
 
 ```sh
-claude mcp add --transport stdio stickman -- npx -y --package=https://github.com/vallahrich/stickman-mcp/releases/download/v0.5.2/vallahrich-stickman-mcp-0.5.2.tgz stickman-mcp --root ./stickman-output
+claude mcp add --transport stdio stickman -- npx -y --package=https://github.com/vallahrich/stickman-mcp/releases/download/v0.5.3/vallahrich-stickman-mcp-0.5.3.tgz stickman-mcp --root ./stickman-output
 ```
 
 **OpenAI Codex CLI**
 
 ```sh
-codex mcp add stickman -- npx -y --package=https://github.com/vallahrich/stickman-mcp/releases/download/v0.5.2/vallahrich-stickman-mcp-0.5.2.tgz stickman-mcp --root ./stickman-output
+codex mcp add stickman -- npx -y --package=https://github.com/vallahrich/stickman-mcp/releases/download/v0.5.3/vallahrich-stickman-mcp-0.5.3.tgz stickman-mcp --root ./stickman-output
 ```
 
 **VS Code (`.mcp.json`), Claude Desktop, Cursor and other clients**
@@ -49,7 +49,7 @@ codex mcp add stickman -- npx -y --package=https://github.com/vallahrich/stickma
       "command": "npx",
       "args": [
         "-y",
-        "--package=https://github.com/vallahrich/stickman-mcp/releases/download/v0.5.2/vallahrich-stickman-mcp-0.5.2.tgz",
+        "--package=https://github.com/vallahrich/stickman-mcp/releases/download/v0.5.3/vallahrich-stickman-mcp-0.5.3.tgz",
         "stickman-mcp",
         "--root",
         "./stickman-output"
@@ -66,7 +66,7 @@ Then ask your agent:
 Files are written to `./stickman-output`. To check your setup, run:
 
 ```sh
-npx -y --package=https://github.com/vallahrich/stickman-mcp/releases/download/v0.5.2/vallahrich-stickman-mcp-0.5.2.tgz stickman doctor
+npx -y --package=https://github.com/vallahrich/stickman-mcp/releases/download/v0.5.3/vallahrich-stickman-mcp-0.5.3.tgz stickman doctor
 ```
 
 See [docs/mcp-setup.md](docs/mcp-setup.md) for Streamable HTTP, multi-root confinement and verification.
@@ -85,7 +85,7 @@ Ask your agent:
 
 > Make an onboarding film for Priya joining Fabrikam and export it as MP4.
 
-The agent calls `stickman_story` with `{"id":"onboarding-film","fields":{"company":"Fabrikam","newHire":"Priya"}}`, changes lines or moves if you ask, and exports the returned `movie`. The templates are not in the v0.5.2 release yet, so [run from source](#run-from-source) to use them. MP4 export needs FFmpeg.
+The agent calls `stickman_story` with `{"id":"onboarding-film","fields":{"company":"Fabrikam","newHire":"Priya"}}`, changes lines or moves if you ask, and exports the returned `movie`. MP4 export needs FFmpeg.
 
 ## Run from source
 

@@ -63,6 +63,13 @@ export const MCP_PROMPTS = Object.freeze([
 
 const RELEASE_HISTORY = Object.freeze([
   {
+    version: "0.5.3",
+    updated: "2026-12-28T17:00:00Z",
+    title: "Stickman MCP v0.5.3 — Fill-In Films, Planted Feet & One-Line Install",
+    summary:
+      "Adds fill-in film templates (incident, launch, onboarding) to stickman_story; keeps feet planted in v2 walk, run, jump, stop, wave, point and present with a calmer walk; stops travel moves stretching over long distances; keeps posture, furniture and partner contact consistent across story scenes; keeps everyone taking part in frame with the auto-director camera; adds moonwalk, dab and rage-type (203 runtime actions); and makes install a one-line npx from the GitHub release."
+  },
+  {
     version: "0.5.2",
     updated: "2026-12-07T13:25:00Z",
     title: "Stickman MCP v0.5.2 — Sub-Pixel Camera Zoom, Ground-Anchored Auto-Director & Smooth Contact Transitions",
