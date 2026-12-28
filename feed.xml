@@ -3,13 +3,20 @@
   <id>https://vallahrich.github.io/stickman-mcp/feed.xml</id>
   <title>Stickman MCP Releases</title>
   <subtitle>Deterministic 2D stick-figure Living Motion animation and multi-scene movie engine with a local stdio &amp; Streamable HTTP MCP server.</subtitle>
-  <updated>2026-12-07T13:25:00Z</updated>
+  <updated>2026-12-28T17:00:00Z</updated>
   <link rel="self" type="application/atom+xml" href="https://vallahrich.github.io/stickman-mcp/feed.xml"/>
   <link rel="alternate" type="text/html" href="https://vallahrich.github.io/stickman-mcp/"/>
   <author>
     <name>Stickman MCP Maintainers</name>
     <uri>https://github.com/vallahrich/stickman-mcp</uri>
   </author>
+  <entry>
+    <id>https://github.com/vallahrich/stickman-mcp/releases/tag/v0.5.3</id>
+    <title>Stickman MCP v0.5.3 — Fill-In Films, Planted Feet &amp; One-Line Install</title>
+    <updated>2026-12-28T17:00:00Z</updated>
+    <link rel="alternate" type="text/html" href="https://github.com/vallahrich/stickman-mcp/releases/tag/v0.5.3"/>
+    <summary>Adds fill-in film templates (incident, launch, onboarding) to stickman_story; keeps feet planted in v2 walk, run, jump, stop, wave, point and present with a calmer walk; stops travel moves stretching over long distances; keeps posture, furniture and partner contact consistent across story scenes; keeps everyone taking part in frame with the auto-director camera; adds moonwalk, dab and rage-type (203 runtime actions); and makes install a one-line npx from the GitHub release.</summary>
+  </entry>
   <entry>
     <id>https://github.com/vallahrich/stickman-mcp/releases/tag/v0.5.2</id>
     <title>Stickman MCP v0.5.2 — Sub-Pixel Camera Zoom, Ground-Anchored Auto-Director &amp; Smooth Contact Transitions</title>

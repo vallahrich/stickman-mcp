@@ -1,11 +1,11 @@
-# Stickman MCP — Complete LLM & Developer Reference (v0.5.2)
+# Stickman MCP — Complete LLM & Developer Reference (v0.5.3)
 
 > Deterministic local 2D stick-figure Living Motion animation and multi-scene movie engine with a 21-tool stdio & Streamable HTTP MCP server. Zero AI video API cost; zero-binary SVG, HTML, Lottie, SVG sprite-sheet, and Motion JSON exports plus optional GIF, MP4, and transparent VP9 WebM on Node.js 20+.
 
 - **Live site:** https://vallahrich.github.io/stickman-mcp/
 - **Repository:** https://github.com/vallahrich/stickman-mcp
-- **Release:** https://github.com/vallahrich/stickman-mcp/releases/tag/v0.5.2
-- **Runtime catalog:** 200 deterministic actions, 55 geometric vector props/add-ons, 3 strict JSON contracts (`stickman.animation/v1`, `stickman.animation/v2`, `stickman.movie/v1`).
+- **Release:** https://github.com/vallahrich/stickman-mcp/releases/tag/v0.5.3
+- **Runtime catalog:** 203 deterministic actions, 55 geometric vector props/add-ons, 3 strict JSON contracts (`stickman.animation/v1`, `stickman.animation/v2`, `stickman.movie/v1`).
 
 ## What Stickman MCP Solves
 
@@ -21,7 +21,7 @@ AI coding and presentation assistants struggle to produce repeatable, lightweigh
 ### Option 1 — GitHub Release Tarball (No Build Needed)
 
 ```sh
-npm install ./vallahrich-stickman-mcp-0.5.2.tgz
+npm install ./vallahrich-stickman-mcp-0.5.3.tgz
 npx stickman doctor
 npx stickman discover
 npx stickman-mcp --root ./stickman-output
@@ -96,7 +96,7 @@ Exposes `/mcp` (Streamable HTTP MCP endpoint) and `/health` (readiness probe), w
 | `stickman_discover` | Discovery & Schema | Read-only | Discover supported runtime actions with optional category, tag, prop, kind, travel, or search filters. |
 | `stickman_describe` | Discovery & Schema | Read-only | Describe one action by bare name (e.g. 'idea') or versioned ID (e.g. 'idea@1.1.0'). |
 | `stickman_schema` | Discovery & Schema | Read-only | Return the strict JSON Schema for stickman.animation/v1, stickman.animation/v2, or stickman.movie/v1. |
-| `stickman_story` | Discovery & Schema | Read-only | List combined IT story recipes or fetch an executable multi-action animation plus synchronized host cues. |
+| `stickman_story` | Discovery & Schema | Read-only | List story recipes and film templates, or fetch one: an executable animation plus host cues, or a multi-character movie filled with your names and lines. |
 | `stickman_validate` | Choreography & Movies | Read-only | Validate a v1, v2, or movie/v1 document and return path-specific diagnostics. |
 | `stickman_compile` | Choreography & Movies | Read-only | Validate and compile a v1, v2, or movie/v1 document into a canonical deterministic program. |
 | `stickman_choreograph` | Choreography & Movies | Read-only | Auto-choreograph single- or multi-actor v2 beats using semantic anchors, natural timing, auto-props, and cues. |
