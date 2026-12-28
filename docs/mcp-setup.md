@@ -303,6 +303,11 @@ presentation-host metadata, not extra animation fields. Unknown story IDs
 produce actionable execution errors. This read-only tool does not promote
 unavailable catalogue motions or change the existing animation contract.
 
+The same tool returns film templates: `{"id":"onboarding-film","fields":{"newHire":"Priya"}}`
+(also `incident-film`, `launch-film`) gives a filled `stickman.movie/v1` document
+in `movie`, ready for `stickman_movie` or `stickman_export`. Unknown field names
+are rejected, and omitted fields keep their defaults.
+
 The [official MCP Inspector](https://github.com/modelcontextprotocol/inspector)
 is an optional additional diagnostic client. Review its version, Node
 requirements, and installation instructions before installing it; it is not a

@@ -1,6 +1,28 @@
 import { describe, expect, it } from "vitest";
 import { compileAnimation, sampleAnimation } from "../src/compiler.js";
 import { composeStory, getStory, storyCatalog, storyState } from "../src/stories.js";
+import { filmCatalog, getFilm } from "../src/film-templates.js";
+import { composeMovie } from "../src/movie.js";
+
+describe("film templates", () => {
+  it.each(filmCatalog().map((film) => film.id))("%s composes a valid movie from its defaults", (id) => {
+    const result = composeMovie(getFilm(id).movie);
+    expect(result.diagnostics).toEqual([]);
+    expect(result.movie!.durationMs).toBeGreaterThan(20000);
+  });
+
+  it("fills the given fields, defaults the rest and rejects bad input", () => {
+    const film = getFilm("onboarding-film", { company: " Fabrikam ", newHire: "Priya" });
+    const text = JSON.stringify(film.movie);
+    expect(text).toContain("Priya's first day at Fabrikam.");
+    expect(text).toContain("Great first week, Priya!");
+    expect(text).not.toContain("Contoso");
+    expect(() => getFilm("onboarding-film", { newhire: "Priya" })).toThrow("Unknown field");
+    expect(() => getFilm("onboarding-film", { company: " " })).toThrow("characters");
+    expect(() => getFilm("onboarding-film", { company: "x".repeat(25) })).toThrow("characters");
+    expect(() => getFilm("missing")).toThrow("Unknown film template");
+  });
+});
 
 describe("combined story scenes", () => {
   it("composes cumulative actions and cues without mutating the input", () => {

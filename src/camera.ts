@@ -446,6 +446,39 @@ export function buildAutoDirectorKeyframes(program: CompiledAnimation): CameraKe
   return keyframes;
 }
 
+// The auto director never crops someone taking part: it zooms out just enough to keep them all in shot.
+function fitCast(
+  spec: AnimationSpecV2,
+  timeMs: number,
+  frame: SampledFrame | undefined,
+  pose: { x: number; y: number; zoom: number },
+  width: number,
+  height: number
+): { x: number; y: number; zoom: number } {
+  let left = Infinity;
+  let right = -Infinity;
+  for (const actor of spec.actors) {
+    const metrics = resolveActorMetrics(spec, actor.id, timeMs, frame);
+    const moves = actor.actions.filter((a) => !PASSIVE_ACTIONS.has(a.action));
+    if (!metrics || !moves.length) continue;
+    // Actors count from their first move on, and walkers more the further they are on stage.
+    // Both ramp, so the view eases instead of jumping.
+    const from = Math.min(...moves.map((a) => a.startMs ?? 0));
+    const inside = metrics.x < 0 ? 1 + metrics.x / 120 : metrics.x > width ? 1 - (metrics.x - width) / 120 : 1;
+    const weight = clamp01(Math.min(inside, 1 + (timeMs - from) / 400));
+    if (weight <= 0) continue;
+    const x = width / 2 + (clamp(metrics.x, 0, width) - width / 2) * weight;
+    left = Math.min(left, x - 60 * metrics.scale);
+    right = Math.max(right, x + 60 * metrics.scale);
+  }
+  if (right < left) return pose;
+  const zoom = Math.max(1, Math.min(pose.zoom, width / (right - left)));
+  const vw = width / zoom;
+  const vh = height / zoom;
+  const x = zoom <= 1 ? width / 2 : clamp(clamp(pose.x, right - vw / 2, left + vw / 2), vw / 2, width - vw / 2);
+  return { x, y: clamp(pose.y, vh / 2, Math.max(vh / 2, height - vh / 2)), zoom };
+}
+
 export function sampleCamera(
   program: CompiledAnimation,
   timeMs: number,
@@ -520,15 +553,20 @@ export function sampleCamera(
     };
   };
 
+  const finish = (pose: { x: number; y: number; zoom: number }, activeActorId?: string): SampledCamera => {
+    const fitted = spec.camera === "auto-director" ? fitCast(spec, clampedT, frame, pose, width, height) : pose;
+    return makeSampledCamera(fitted.x, fitted.y, fitted.zoom, width, height, activeActorId);
+  };
+
   if (resolved.length === 1 || clampedT <= resolved[0]!.timeMs) {
     const p = evalKeyframe(resolved[0]!, clampedT);
-    return makeSampledCamera(p.x, p.y, p.zoom, width, height, p.activeActorId);
+    return finish(p, p.activeActorId);
   }
 
   const last = resolved[resolved.length - 1]!;
   if (clampedT >= last.timeMs) {
     const p = evalKeyframe(last, clampedT);
-    return makeSampledCamera(p.x, p.y, p.zoom, width, height, p.activeActorId);
+    return finish(p, p.activeActorId);
   }
 
   // Locate surrounding keyframes prev <= clampedT < next
@@ -547,7 +585,7 @@ export function sampleCamera(
 
   if (clampedT <= holdEnd || ease === "cut") {
     const p = evalKeyframe(prev, clampedT);
-    return makeSampledCamera(p.x, p.y, p.zoom, width, height, p.activeActorId);
+    return finish(p, p.activeActorId);
   }
 
   const span = Math.max(1e-6, next.timeMs - holdEnd);
@@ -563,5 +601,5 @@ export function sampleCamera(
   const focalActor = w < 0.5 ? a.actor : b.actor;
   const clamped = clampCameraPose(interpX, interpY, interpZoom, width, height, focalActor);
 
-  return makeSampledCamera(clamped.x, clamped.y, clamped.zoom, width, height, activeActorId);
+  return finish(clamped, activeActorId);
 }

@@ -1386,22 +1386,25 @@ function partnerReach(library: MotionClipLibrary, action: string): number {
   return Math.max(...pose.segments!.filter((s) => s.id.endsWith("-forearm")).map((s) => s.x2));
 }
 
-// Turns partners toward each other and moves where their walks end, so their hands meet.
+// Turns partners toward each other, moves where their walks end so their hands meet, and
+// makes the earlier one wait so both start together. Returns whether timing changed.
 function alignPartners(
   actors: readonly { x: number; groundY: number; scale: number; nodes: PendingActionNode[] }[],
   width: number,
-  library: MotionClipLibrary
-): void {
+  library: MotionClipLibrary,
+  syncStarts: boolean
+): boolean {
   const xBefore = (actor: (typeof actors)[number], index: number): number =>
     actor.nodes.slice(0, index).reduce((x, node) => (isTravelActionName(node.action, library) && node.to ? node.to.x : x), actor.x);
   const scaleOf = (actor: (typeof actors)[number]): number =>
     Math.max(0.2, actorRigBaseScale(width, actor.groundY, actor.nodes) * actor.scale);
   const paired = new Set<PendingActionNode>();
+  let delayed = false;
   for (const [i, first] of actors.entries()) {
     for (const [k, a] of first.nodes.entries()) {
       if (!PARTNER_CONTACT[a.action] || paired.has(a)) continue;
       for (const second of actors.slice(i + 1)) {
-        const m = second.nodes.findIndex((b) => b.action === a.action && !paired.has(b) && b.startMs < a.endMs && a.startMs < b.endMs);
+        const m = second.nodes.findIndex((b) => b.action === a.action && !paired.has(b) && Math.abs(b.startMs - a.startMs) <= 4000);
         if (m < 0 || first.groundY !== second.groundY) continue;
         const b = second.nodes[m]!;
         const xa = xBefore(first, k);
@@ -1420,10 +1423,17 @@ function alignPartners(
         a.to = { x: newB, y: first.groundY };
         b.to = { x: newA, y: second.groundY };
         paired.add(a).add(b);
+        const [early, owner] = a.startMs <= b.startMs ? [a, first] : [b, second];
+        const wait = Math.abs(a.startMs - b.startMs);
+        if (syncStarts && wait > 0 && owner.nodes.slice(owner.nodes.indexOf(early)).every((n) => n.rawStartMs === undefined)) {
+          early.delayMs += wait;
+          delayed = true;
+        }
         break;
       }
     }
   }
+  return delayed;
 }
 
 export function choreographAnimation(input: unknown): ChoreographResult {
@@ -2731,7 +2741,13 @@ export function choreographAnimation(input: unknown): ChoreographResult {
     for (const node of allNodes) {
       visit(node, []);
     }
-    alignPartners(compiledActorsDraft, width, effectiveLibrary);
+    // A fixed scene length leaves no room to make anyone wait.
+    if (alignPartners(compiledActorsDraft, width, effectiveLibrary, input.durationMs === undefined)) {
+      state.clear();
+      for (const node of allNodes) {
+        visit(node, []);
+      }
+    }
   }
 
   // Validate optional camera track / auto-director
@@ -4715,15 +4731,17 @@ export function sampleAnimationV2(
         );
         actorAddons.push(...sampled);
       }
-    } else if (blended.prevCompletedIndex >= 0 && blended.nextPendingIndex >= 0) {
-      // Bridge shared stage props seamlessly across short idle gaps at the same stage spot
+    } else if (blended.prevCompletedIndex >= 0) {
+      // Bridge stage props across idle gaps at the same spot: shared ones between actions, and
+      // all of them while the actor stays seated (or kneeling or lying) and waits.
       const prevTraj = trajectories[blended.prevCompletedIndex]!;
-      const nextTraj = trajectories[blended.nextPendingIndex]!;
-      if (prevTraj.addonEnabled && nextTraj.addonEnabled && Math.abs(prevTraj.endX - nextTraj.startX) < 1e-3) {
-        const prevIds = extractStageIdsForTrajectory(prevTraj);
-        const nextIds = extractStageIdsForTrajectory(nextTraj);
-        const sharedIds = [...prevIds].filter((id) => nextIds.has(id));
-        if (sharedIds.length > 0) {
+      const nextTraj = blended.nextPendingIndex >= 0 ? trajectories[blended.nextPendingIndex]! : undefined;
+      const held = endPosture(prevTraj.item.action) !== "stand";
+      const sameSpot = nextTraj?.addonEnabled && Math.abs(prevTraj.endX - nextTraj.startX) < 1e-3;
+      if (prevTraj.addonEnabled && (held || sameSpot)) {
+        const nextIds = nextTraj ? extractStageIdsForTrajectory(nextTraj) : new Set<string>();
+        const keptIds = [...extractStageIdsForTrajectory(prevTraj)].filter((id) => held || nextIds.has(id));
+        if (keptIds.length > 0) {
           const sampled = filterActorAddons(
             actorIndex,
             blended.prevCompletedIndex,
@@ -4746,7 +4764,7 @@ export function sampleAnimationV2(
             activeSpanSuppressIds
           );
           for (const addon of sampled) {
-            if (sharedIds.includes(addon.id)) actorAddons.push(addon);
+            if (keptIds.includes(addon.id)) actorAddons.push(addon);
           }
         }
       }

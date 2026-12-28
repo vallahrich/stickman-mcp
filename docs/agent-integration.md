@@ -52,6 +52,14 @@ then with `{"id": "cloud-journey"}` (or `incident-resolution`,
 and keep its separate `cues` in the presentation host (`composeStory` /
 `storyState` in the library handle custom steps and bidirectional seeking).
 
+For a full multi-character film, call `stickman_story` with `incident-film`,
+`launch-film` or `onboarding-film` and optional `fields` for names and lines
+(the call without an ID lists them). The returned `movie` is a complete
+`stickman.movie/v1` document with four captioned scenes, three characters, fades
+and the auto camera. Change lines, moves or scenes as needed, then pass it to
+`stickman_movie`, `stickman_critique` or `stickman_export`. The library exposes
+the same templates as `filmCatalog` and `getFilm`.
+
 ## Multi-root workspaces & Streamable HTTP
 
 - **Multi-root confinement:** Pass `--root <dir>` plus repeatable
@@ -88,10 +96,12 @@ and keep its separate `cues` in the presentation host (`composeStory` /
   seated actor stays seated while waiting for a cue. Actions with an explicit
   `startMs` are left as written.
 - When two actors do `high-five`, `handshake` or `fist-bump` at the same time
-  close to each other, they face each other and their walks end where the hands
-  meet.
+  close to each other, they face each other, start together and their walks end
+  where the hands meet.
 - For films, set `"camera": "auto-director"` on each movie scene; without it the
-  camera shows the whole stage and figures are small.
+  camera shows the whole stage and figures are small. The auto camera never cuts
+  off an actor who has started moving in the scene, so close-ups happen while the
+  others have not joined yet.
 - Only actions returned by `stickman_discover` on the running server are valid
   runtime verbs; catalogue approval alone does not promote a motion into MCP,
   and a matching ID does not guarantee an identical reviewed revision.

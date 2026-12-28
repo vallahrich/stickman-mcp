@@ -16,7 +16,7 @@ export const MCP_TOOLS = Object.freeze([
   { name: "stickman_discover", group: "Discovery & Schema", readOnly: true, summary: "Discover supported runtime actions with optional category, tag, prop, kind, travel, or search filters." },
   { name: "stickman_describe", group: "Discovery & Schema", readOnly: true, summary: "Describe one action by bare name (e.g. 'idea') or versioned ID (e.g. 'idea@1.1.0')." },
   { name: "stickman_schema", group: "Discovery & Schema", readOnly: true, summary: "Return the strict JSON Schema for stickman.animation/v1, stickman.animation/v2, or stickman.movie/v1." },
-  { name: "stickman_story", group: "Discovery & Schema", readOnly: true, summary: "List combined IT story recipes or fetch an executable multi-action animation plus synchronized host cues." },
+  { name: "stickman_story", group: "Discovery & Schema", readOnly: true, summary: "List story recipes and film templates, or fetch one: an executable animation plus host cues, or a multi-character movie filled with your names and lines." },
   { name: "stickman_validate", group: "Choreography & Movies", readOnly: true, summary: "Validate a v1, v2, or movie/v1 document and return path-specific diagnostics." },
   { name: "stickman_compile", group: "Choreography & Movies", readOnly: true, summary: "Validate and compile a v1, v2, or movie/v1 document into a canonical deterministic program." },
   { name: "stickman_choreograph", group: "Choreography & Movies", readOnly: true, summary: "Auto-choreograph single- or multi-actor v2 beats using semantic anchors, natural timing, auto-props, and cues." },

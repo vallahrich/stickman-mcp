@@ -71,6 +71,22 @@ npx -y --package=https://github.com/vallahrich/stickman-mcp/releases/download/v0
 
 See [docs/mcp-setup.md](docs/mcp-setup.md) for Streamable HTTP, multi-root confinement and verification.
 
+## Make a short film
+
+Three templates turn a few names and lines into a multi-character movie with four scenes, captions and an auto camera (about 35–50 seconds):
+
+| Template | Story |
+|---|---|
+| `incident-film` | Alert, war room, fix, all clear |
+| `launch-film` | Problem, idea, launch day, happy user |
+| `onboarding-film` | First day to first win |
+
+Ask your agent:
+
+> Make an onboarding film for Priya joining Fabrikam and export it as MP4.
+
+The agent calls `stickman_story` with `{"id":"onboarding-film","fields":{"company":"Fabrikam","newHire":"Priya"}}`, changes lines or moves if you ask, and exports the returned `movie`. The templates are not in the v0.5.2 release yet, so [run from source](#run-from-source) to use them. MP4 export needs FFmpeg.
+
 ## Run from source
 
 ```sh

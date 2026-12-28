@@ -70,6 +70,7 @@ export * from "./props.js";
 export * from "./render.js";
 export * from "./secondary-motion.js";
 export * from "./stories.js";
+export * from "./film-templates.js";
 export * from "./storyboard.js";
 export {
   createIsometricRoom,

@@ -96,6 +96,7 @@ import {
 import type { LivingMotionOption } from "./secondary-motion.js";
 import { rasterizeStoryboardPng, renderStoryboardSvg } from "./storyboard.js";
 import { getStory, storyCatalog } from "./stories.js";
+import { filmCatalog, getFilm, isFilmTemplate } from "./film-templates.js";
 import { filmRecipeSchema } from "./film-schema.js";
 import { composeFilmRecipe, renderFilmRecipe, listFilmAssets, checkFilmJoin } from "./film.js";
 import { authorMotionDraft, previewMotionStrip } from "./motion-authoring.js";
@@ -997,11 +998,14 @@ const toolDefinitions: DefinedTool[] = [
   ),
   defineTool(
     "stickman_story",
-    "Discover combined IT story recipes (no id), or get an executable multi-action animation and synchronized host content cues by story id. Pass result.animation to validate/compile/preview/export; result.cues are for the presentation host, not animation-contract fields.",
+    "Discover story recipes and film templates (no id). Film templates (incident-film, launch-film, onboarding-film) take `fields` such as names and lines and return result.movie, a ready multi-character stickman.movie/v1 document: adapt lines or moves, then pass it to stickman_movie or stickman_export. Other ids return result.animation plus host content cues (cues are not animation-contract fields).",
     {
       type: "object",
       additionalProperties: false,
-      properties: { id: { type: "string", minLength: 1 } }
+      properties: {
+        id: { type: "string", minLength: 1 },
+        fields: { type: "object", additionalProperties: { type: "string" } }
+      }
     },
     {
       anyOf: [
@@ -1011,7 +1015,19 @@ const toolDefinitions: DefinedTool[] = [
             type: "object",
             additionalProperties: false,
             required: ["id", "title", "summary"],
-            properties: { id: { type: "string" }, title: { type: "string" }, summary: { type: "string" } }
+            properties: { id: { type: "string" }, title: { type: "string" }, summary: { type: "string" }, fields: { type: "array" } }
+          }
+        },
+        {
+          type: "object",
+          additionalProperties: false,
+          required: ["id", "title", "summary", "fields", "movie"],
+          properties: {
+            id: { type: "string" },
+            title: { type: "string" },
+            summary: { type: "string" },
+            fields: { type: "object" },
+            movie: { type: "object" }
           }
         },
         {
@@ -1972,6 +1988,7 @@ function buildPromptResult(name: string, promptArgs: Record<string, string> | un
             text:
               `Create a polished multi-scene stickman movie illustrating "${topic}".${scenesLine}\n\n` +
               `Follow this exact closed-loop workflow:\n` +
+              `0. For an incident, product launch or onboarding story, call \`stickman_story\` with \`id\` \`"incident-film"\`, \`"launch-film"\` or \`"onboarding-film"\` and \`fields\` holding the real names and lines, then start from \`result.movie\` and adapt it.\n` +
               `1. Read \`stickman://schema/movie-v1\`, \`stickman://rubric/human-critique\`, and \`stickman://templates/incident-warroom-movie\` to review multi-scene structure, backdrop presets, transitions, and the 6-axis perceptual quality bar.\n` +
               `2. Author a \`stickman.movie/v1\` document with contextual \`backdrop\`, purposeful \`transition\` (\`fade\` / \`wipe\` / \`cut\`), \`camera: "auto-director"\`, \`spotlight: "auto"\` on multi-actor scenes, and \`trimIdleTails: true\`, then call \`stickman_movie\` to compose and verify the timeline.\n` +
               `3. Call \`stickman_critique\` on the movie to obtain BOTH Tier A (\`report.overallScore\`, 6-axis \`dimensions\`, \`issues\`, \`suggestions\`) AND Tier B (annotated PNG contact sheet). Inspect the PNG against \`rubric.vlmSelfCritiqueChecklist\`.\n` +
@@ -2282,11 +2299,18 @@ export function createMcpServer(
             )
           );
         }
-        case "stickman_story":
-          return finalizeResponse(
-            name,
-            result(args.id === undefined ? storyCatalog() : getStory(stringArgument(args, "id")))
-          );
+        case "stickman_story": {
+          if (args.id === undefined) {
+            if (args.fields !== undefined) throw new Error("fields needs a film template id.");
+            return finalizeResponse(name, result([...storyCatalog(), ...filmCatalog()]));
+          }
+          const storyId = stringArgument(args, "id");
+          if (isFilmTemplate(storyId)) {
+            return finalizeResponse(name, result(getFilm(storyId, (args.fields ?? {}) as Record<string, unknown>)));
+          }
+          if (args.fields !== undefined) throw new Error(`Story "${storyId}" takes no fields.`);
+          return finalizeResponse(name, result(getStory(storyId)));
+        }
         case "stickman_discover": {
           const filter: ActionCatalogFilter = {
             ...(typeof args.category === "string" ? { category: args.category } : {}),

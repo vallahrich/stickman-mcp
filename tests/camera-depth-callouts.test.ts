@@ -201,6 +201,28 @@ describe("v03-r3: 2D virtual camera track & auto-director", () => {
     // Hero beat (`idea` / `write-board`) should punch in close to 1.28
     expect(peakZoom).toBeGreaterThanOrEqual(1.24);
   });
+
+  it("zooms out auto-director framing to keep everyone taking part in shot", () => {
+    const res = choreographAnimation({
+      version: CONTRACT_VERSION_V2,
+      canvas: { width: 1280, height: 720, fps: 30 },
+      camera: "auto-director",
+      actors: [
+        { id: "a", x: 150, actions: [{ action: "idea", durationMs: 2000, say: "Got it!" }] },
+        { id: "b", x: 640, actions: [{ action: "think", durationMs: 2000 }] },
+        { id: "c", x: 1130, actions: [{ action: "nod", durationMs: 2000 }] }
+      ]
+    });
+    const program = res.program!;
+    for (let t = 0; t <= 2000; t += 100) {
+      const frame = sampleAnimation(program, t);
+      const view = cameraFrustum(frame.camera!, 1280, 720);
+      for (const actor of frame.actors!) {
+        expect(actor.x).toBeGreaterThanOrEqual(view.x);
+        expect(actor.x).toBeLessThanOrEqual(view.x + view.width);
+      }
+    }
+  });
 });
 
 describe("v03-r3: 2.5D depth horizon & active-actor spotlight", () => {

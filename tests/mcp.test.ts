@@ -15,6 +15,7 @@ import type { AnimationSpec } from "../src/contract.js";
 import { ADDON_TYPES } from "../src/props.js";
 import { actionCatalog } from "../src/catalog.js";
 import { getStory, storyCatalog } from "../src/stories.js";
+import { filmCatalog, getFilm } from "../src/film-templates.js";
 
 const connections: { client: Client; root: string }[] = [];
 type ToolResponse = Awaited<ReturnType<Client["callTool"]>>;
@@ -163,7 +164,11 @@ describe("stdio MCP protocol", () => {
 
   it("discovers executable stories and previews them through the same MCP compiler", async () => {
     const { client, stderr } = await connect();
-    expectResult(await client.callTool({ name: "stickman_story" }), storyCatalog());
+    expectResult(await client.callTool({ name: "stickman_story" }), [...storyCatalog(), ...filmCatalog()]);
+    const film = getFilm("launch-film", { product: "Orbit" });
+    expectResult(await client.callTool({ name: "stickman_story", arguments: { id: "launch-film", fields: { product: "Orbit" } } }), film);
+    const misplaced = await client.callTool({ name: "stickman_story", arguments: { id: storyCatalog()[0].id, fields: { product: "Orbit" } } });
+    expect(misplaced.isError).toBe(true);
     for (const { id } of storyCatalog()) {
       const story = getStory(id);
       expectResult(await client.callTool({ name: "stickman_story", arguments: { id } }), story);
