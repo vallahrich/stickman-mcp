@@ -130,10 +130,39 @@ const ACCESSORY_SET = new Set<string>(ACTOR_ACCESSORIES);
 const ENTRANCE_EXIT_SET = new Set<string>(ENTRANCE_EXIT_ACTIONS);
 const PURE_LOCOMOTION_SET = new Set<string>(["walk", "run", "jog", "sneak", "walk-backwards", "moonwalk"]);
 const ELEVATED_STAGE_ANCHORS = new Set<string>(["board", "hoop", "goal"]);
+
+type Posture = "stand" | "seated" | "kneel" | "floor";
+// Posture each built-in action starts and ends in; every other action starts and ends standing.
+const ACTION_POSTURE: Readonly<Record<string, readonly [Posture, Posture]>> = {
+  "frustrated-pc": ["seated", "seated"], "rage-type": ["seated", "seated"], "seated-idle": ["seated", "seated"],
+  "type-at-desk": ["seated", "seated"], "video-call": ["seated", "seated"],
+  "sit-down": ["stand", "seated"], "stand-up": ["seated", "stand"],
+  "kneel-down": ["stand", "kneel"], "kneel-up": ["kneel", "stand"],
+  "lie-down": ["stand", "floor"], "sit-floor": ["stand", "floor"], "get-up": ["floor", "stand"]
+};
+const RISE_FROM: Readonly<Record<Exclude<Posture, "stand">, string>> = { seated: "stand-up", kneel: "kneel-up", floor: "get-up" };
+const startPosture = (action: string): Posture => ACTION_POSTURE[action]?.[0] ?? "stand";
+const endPosture = (action: string): Posture => ACTION_POSTURE[action]?.[1] ?? "stand";
+
+// The action to play from this posture, and the moves needed first to get there.
+function fitPosture(action: string, posture: Posture): { action: string; before: string[] } {
+  const need = startPosture(action);
+  if (need === posture) return { action, before: [] };
+  if (action === "sit-down" && posture === "seated") return { action: "seated-idle", before: [] };
+  const before = posture === "stand" ? [] : [RISE_FROM[posture]];
+  // Already on their feet: there is nothing left to rise from.
+  if (Object.values(RISE_FROM).includes(action)) return { action: "idle", before };
+  if (need === "seated") before.push("sit-down");
+  return { action, before };
+}
 const HOLD_OR_SEATED_FINAL_ACTIONS = new Set<string>([
   "sit-down",
   "type-at-desk",
   "rage-type",
+  "seated-idle",
+  "video-call",
+  "frustrated-pc",
+  "lie-down",
   "sit-floor",
   "kneel-down",
   "crouch",
@@ -1341,11 +1370,61 @@ interface PendingActionNode {
   endMs: number;
 }
 
-const CAMERA_FRAMING_SET = new Set<string>(["center", "thirds-left", "thirds-right"]);
-const CAMERA_EASE_SET = new Set<string>(["inOut", "linear", "cut"]);
+const CAMERA_FRAMING_SET = new Set<string>(["center", "thirds-left", "thirds-right"]);const CAMERA_EASE_SET = new Set<string>(["inOut", "linear", "cut"]);
 const CALLOUT_KIND_SET = new Set<string>(["speech", "thought", "status", "caption"]);
 const CALLOUT_TONE_SET = new Set<string>(["neutral", "accent", "success", "warning", "danger"]);
 const CALLOUT_ICON_SET = new Set<string>(["alert", "check", "info", "spark", "metric"]);
+
+// Two-person moves where the hands should meet, and the marker at which they do.
+const PARTNER_CONTACT: Readonly<Record<string, string>> = { "fist-bump": "bump", handshake: "pump1", "high-five": "slap" };
+
+// How far in front of the actor the hand is at the moment of contact, in unscaled units.
+function partnerReach(library: MotionClipLibrary, action: string): number {
+  const clip = getClipFromLibrary(library, action)!;
+  const progress = (clip.markers[PARTNER_CONTACT[action]!] ?? clip.frames.length / 2) / (clip.frames.length - 1);
+  const pose = sampleClipMotion(library, { action, clipId: action, progress, startX: 0, endX: 0, groundY: 0, facing: 1, scale: 1 });
+  return Math.max(...pose.segments!.filter((s) => s.id.endsWith("-forearm")).map((s) => s.x2));
+}
+
+// Turns partners toward each other and moves where their walks end, so their hands meet.
+function alignPartners(
+  actors: readonly { x: number; groundY: number; scale: number; nodes: PendingActionNode[] }[],
+  width: number,
+  library: MotionClipLibrary
+): void {
+  const xBefore = (actor: (typeof actors)[number], index: number): number =>
+    actor.nodes.slice(0, index).reduce((x, node) => (isTravelActionName(node.action, library) && node.to ? node.to.x : x), actor.x);
+  const scaleOf = (actor: (typeof actors)[number]): number =>
+    Math.max(0.2, actorRigBaseScale(width, actor.groundY, actor.nodes) * actor.scale);
+  const paired = new Set<PendingActionNode>();
+  for (const [i, first] of actors.entries()) {
+    for (const [k, a] of first.nodes.entries()) {
+      if (!PARTNER_CONTACT[a.action] || paired.has(a)) continue;
+      for (const second of actors.slice(i + 1)) {
+        const m = second.nodes.findIndex((b) => b.action === a.action && !paired.has(b) && b.startMs < a.endMs && a.startMs < b.endMs);
+        if (m < 0 || first.groundY !== second.groundY) continue;
+        const b = second.nodes[m]!;
+        const xa = xBefore(first, k);
+        const xb = xBefore(second, m);
+        const side = Math.sign(xb - xa) || 1;
+        const gap = partnerReach(library, a.action) * (scaleOf(first) + scaleOf(second));
+        // Only people who already meet up; far-apart ones are not high-fiving each other.
+        if (Math.abs(xb - xa) > 130 * (scaleOf(first) + scaleOf(second))) continue;
+        const walks = [first.nodes[k - 1], second.nodes[m - 1]].map((node) => (node && isTravelActionName(node.action, library) && node.to ? node : undefined));
+        const [walkA, walkB] = walks;
+        const middle = walkA && walkB ? (xa + xb) / 2 : walkA ? xb - (side * gap) / 2 : xa + (side * gap) / 2;
+        const newA = walkA ? middle - (side * gap) / 2 : xa;
+        const newB = walkB ? middle + (side * gap) / 2 : xb;
+        if (walkA) walkA.to = { ...walkA.to!, x: newA };
+        if (walkB) walkB.to = { ...walkB.to!, x: newB };
+        a.to = { x: newB, y: first.groundY };
+        b.to = { x: newA, y: second.groundY };
+        paired.add(a).add(b);
+        break;
+      }
+    }
+  }
+}
 
 export function choreographAnimation(input: unknown): ChoreographResult {
   const diagnostics: Diagnostic[] = [];
@@ -2093,6 +2172,8 @@ export function choreographAnimation(input: unknown): ChoreographResult {
 
     let curX = initialX;
     let curFacing: -1 | 1 = initialFacing;
+    // Unset until the first action, which decides whether the actor starts seated.
+    let posture: Posture | undefined;
     const actorNodes: PendingActionNode[] = [];
 
     for (let i = 0; i < rawActionsList.length; i++) {
@@ -2134,7 +2215,7 @@ export function choreographAnimation(input: unknown): ChoreographResult {
       );
 
       const rawName = typeof rawAct.action === "string" ? rawAct.action : "";
-      const actionName = normalizeActionName(rawName);
+      let actionName = normalizeActionName(rawName);
       if (!rawName || (!Object.hasOwn(customClips, actionName) && !ACTION_NAME_SET.has(actionName))) {
         diagnostics.push({
           path: `${actionPath}.action`,
@@ -2143,6 +2224,14 @@ export function choreographAnimation(input: unknown): ChoreographResult {
         });
         continue;
       }
+      // Explicit start times are left exactly as written.
+      let riseFirst: string[] = [];
+      if (rawAct.startMs === undefined && !Object.hasOwn(customClips, actionName)) {
+        const fitted = fitPosture(actionName, posture ?? startPosture(actionName));
+        actionName = fitted.action;
+        riseFirst = fitted.before;
+      }
+      posture = Object.hasOwn(customClips, actionName) ? "stand" : endPosture(actionName);
 
       let speed: number | undefined;
       if (rawAct.speed !== undefined) {
@@ -2328,11 +2417,15 @@ export function choreographAnimation(input: unknown): ChoreographResult {
       const pacedAs = stretched && CARRY_ACTIONS.has(actionName) ? "walk-backwards"
         : stretched && actionName !== "jog" ? GAIT_ALIASES[actionName] ?? actionName : actionName;
       let durationMs = explicitDurationMs ?? computeNaturalDurationMs(pacedAs, playedDistance, effectiveScale, effectiveSpeed, effectiveLibrary);
+      // With a fixed scene length, added moves must fit inside the action's own time.
+      const fixedLength = input.durationMs !== undefined;
       let approachMs = 0;
       if (approach > 0) {
         const walkMs = Math.max(500, Math.round(approach / (115 * Math.max(0.25, effectiveScale) * effectiveSpeed) * 1000));
-        approachMs = explicitDurationMs === undefined ? walkMs : Math.round(explicitDurationMs * walkMs / (walkMs + computeNaturalDurationMs(actionName, playedDistance, effectiveScale, effectiveSpeed, effectiveLibrary)));
-        if (explicitDurationMs !== undefined) durationMs = Math.max(100, explicitDurationMs - approachMs);
+        const split = explicitDurationMs ?? (fixedLength || rawStartMs !== undefined
+          ? computeNaturalDurationMs(actionName, playedDistance, effectiveScale, effectiveSpeed, effectiveLibrary) : undefined);
+        approachMs = split === undefined ? walkMs : Math.round(split * walkMs / (walkMs + computeNaturalDurationMs(actionName, playedDistance, effectiveScale, effectiveSpeed, effectiveLibrary)));
+        if (split !== undefined) durationMs = Math.max(100, split - approachMs);
       }
 
       let direction: -1 | 1 = curFacing;
@@ -2461,36 +2554,54 @@ export function choreographAnimation(input: unknown): ChoreographResult {
         endMs: 0
       };
 
-      if (approach > 0) {
-        // The walk up takes over the original start timing; the move follows straight after it.
-        const walk: PendingActionNode = {
+      // Standing up, sitting down and walking up take over the original start timing;
+      // the action follows straight after them.
+      const addFirst = (lead: { action: string; durationMs: number; from?: Point2D; to?: Point2D }): void => {
+        const first: PendingActionNode = {
           actorIdx: node.actorIdx,
           actionIdx: node.actionIdx,
           path: actionPath,
-          action: "walk",
-          ...(rawStartMs !== undefined ? { rawStartMs } : {}),
-          durationMs: approachMs,
-          delayMs,
-          ...(resolvedFrom ? { from: resolvedFrom } : {}),
-          to: { x: startX + Math.sign(endX - startX) * approach, y: actorGroundY },
+          action: lead.action,
+          ...(node.rawStartMs !== undefined ? { rawStartMs: node.rawStartMs } : {}),
+          durationMs: lead.durationMs,
+          delayMs: node.delayMs,
+          ...(lead.from ? { from: lead.from } : {}),
+          ...(lead.to ? { to: lead.to } : {}),
           ...(actionGaze !== undefined ? { gaze: actionGaze } : {}),
           ...(speed !== undefined ? { speed } : {}),
-          ...(blendMs !== undefined ? { blendMs } : {}),
+          ...(node.blendMs !== undefined ? { blendMs: node.blendMs } : {}),
           ...(actionTransitionMode !== undefined ? { transitionMode: actionTransitionMode } : {}),
           ...(actionLookAt !== undefined ? { lookAt: actionLookAt } : {}),
-          ...(afterCue !== undefined ? { afterCue } : {}),
-          cueOffsetMs: approachMs,
+          ...(node.afterCue !== undefined ? { afterCue: node.afterCue } : {}),
+          cueOffsetMs: lead.durationMs,
           startMs: 0,
           endMs: 0
         };
-        actorNodes.push(walk);
-        allNodes.push(walk);
+        actorNodes.push(first);
+        allNodes.push(first);
         node.actionIdx += 1;
         node.delayMs = 0;
         delete node.rawStartMs;
         delete node.from;
         delete node.afterCue;
         delete node.blendMs;
+      };
+      for (const move of riseFirst) {
+        const moveMs = computeNaturalDurationMs(move, 0, effectiveScale, effectiveSpeed, effectiveLibrary);
+        if (fixedLength) {
+          if (node.durationMs - moveMs < 500) break;
+          node.durationMs -= moveMs;
+          node.cueOffsetMs = Math.min(node.cueOffsetMs, node.durationMs);
+        }
+        addFirst({ action: move, durationMs: moveMs });
+      }
+      if (approach > 0) {
+        addFirst({
+          action: "walk",
+          durationMs: approachMs,
+          ...(resolvedFrom ? { from: resolvedFrom } : {}),
+          to: { x: startX + Math.sign(endX - startX) * approach, y: actorGroundY }
+        });
       }
 
       actorNodes.push(node);
@@ -2620,6 +2731,7 @@ export function choreographAnimation(input: unknown): ChoreographResult {
     for (const node of allNodes) {
       visit(node, []);
     }
+    alignPartners(compiledActorsDraft, width, effectiveLibrary);
   }
 
   // Validate optional camera track / auto-director
@@ -4080,10 +4192,13 @@ export function sampleAnimationV2(
         prevCompletedIndex = i;
       }
 
-      // Keeping v1's stance avoids sliding the feet into the idle clip's stance.
-      const settled = settledV1(prevCompletedIndex);
-      const pose: RawActorPose = settled
-        ? { ...sampleTrajectoryClip(settled, 1), action: "idle", activeIndex: -1 }
+      // Keeping v1's stance avoids sliding the feet into the idle clip's stance. Someone
+      // sitting, kneeling or lying stays that way while they wait.
+      const previous = trajectories[prevCompletedIndex];
+      const held = settledV1(prevCompletedIndex)
+        ?? (previous && endPosture(previous.item.action) !== "stand" ? previous : undefined);
+      const pose: RawActorPose = held
+        ? { ...sampleTrajectoryClip(held, 1), action: "idle", activeIndex: -1 }
         : sampleIdleClip(idleX, idleFacing, ((t / 1000) % 2) / 2, idleElevationY);
       pose.prevCompletedIndex = prevCompletedIndex;
       pose.nextPendingIndex = nextPendingIndex;

@@ -51,10 +51,15 @@ const stop: PoseKeyFrame[] = STOP_KEYS.map(([frame, lean, neck, dx, knee, front,
   ...(ease ? { ease } : {})
 }));
 
-// The library's timing, with head movements large enough to read at slide size.
-const exaggerate = (id: string, change: (pose: PoseKeyFrame["pose"]) => Partial<PoseKeyFrame["pose"]>) => {
+// The library's timing, with movements changed so they read at slide size.
+const reshape = (id: string, change: (pose: PoseKeyFrame["pose"], frame: number) => Partial<PoseKeyFrame["pose"]>) => {
   const clip = RUNTIME_MOTION_LIBRARY.clips[id]!;
-  return { ...clip, poseKeys: clip.poseKeys!.map((key) => ({ ...key, pose: { ...key.pose, ...change(key.pose) } })) };
+  return { ...clip, poseKeys: clip.poseKeys!.map((key) => ({ ...key, pose: { ...key.pose, ...change(key.pose, key.frame) } })) };
+};
+
+// The library slap goes almost straight up, so partners would have to stand nose to nose.
+const HIGH_FIVE_SLAP: Readonly<Record<number, { shoulder: number; elbow: number }>> = {
+  25: { shoulder: 126, elbow: 28 }, 28: { shoulder: 122, elbow: 16 }, 36: { shoulder: 122, elbow: 18 }, 39: { shoulder: 116, elbow: 22 }
 };
 
 // Chat scenes (v2) sample from this. Films and v1 keep the library clips.
@@ -65,7 +70,8 @@ export const CHAT_MOTION_LIBRARY: MotionClipLibrary = {
     present: { ...RUNTIME_MOTION_LIBRARY.clips.present!, poseKeys: present },
     stop: { ...RUNTIME_MOTION_LIBRARY.clips.stop!, poseKeys: stop },
     // Side-on, so the head travels down and forward where you can see it.
-    nod: exaggerate("nod", (pose) => ({ facing: 1, neck: pose.neck * 1.5, lean: pose.lean * 1.2, bob: Math.min(0, pose.bob) * 3 })),
-    "head-shake": exaggerate("head-shake", (pose) => ({ headShift: (pose.headShift ?? 0) * 2, neck: pose.neck * 1.5 }))
+    nod: reshape("nod", (pose) => ({ facing: 1, neck: pose.neck * 1.5, lean: pose.lean * 1.2, bob: Math.min(0, pose.bob) * 3 })),
+    "head-shake": reshape("head-shake", (pose) => ({ headShift: (pose.headShift ?? 0) * 2, neck: pose.neck * 1.5 })),
+    "high-five": reshape("high-five", (pose, frame) => (HIGH_FIVE_SLAP[frame] ? { rArm: { ...pose.rArm, ...HIGH_FIVE_SLAP[frame] } } : {}))
   }
 };

@@ -83,6 +83,15 @@ and keep its separate `cues` in the presentation host (`composeStory` /
   upper body; other moves, such as `vault` or `enter-door`, get a `walk` action
   first that ends where the move's own distance reaches the destination. Feet
   step, rather than slide, between stances.
+- The engine tracks each actor's posture. A standing move after a seated one
+  gets `stand-up` first (seated moves such as `rage-type` get `sit-down`), and a
+  seated actor stays seated while waiting for a cue. Actions with an explicit
+  `startMs` are left as written.
+- When two actors do `high-five`, `handshake` or `fist-bump` at the same time
+  close to each other, they face each other and their walks end where the hands
+  meet.
+- For films, set `"camera": "auto-director"` on each movie scene; without it the
+  camera shows the whole stage and figures are small.
 - Only actions returned by `stickman_discover` on the running server are valid
   runtime verbs; catalogue approval alone does not promote a motion into MCP,
   and a matching ID does not guarantee an identical reviewed revision.
