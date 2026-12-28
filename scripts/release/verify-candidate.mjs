@@ -59,7 +59,7 @@ try {
   await page.goto(base);
   await page.locator(".motion-card").first().waitFor();
   if (await page.locator("meta[name=robots]").getAttribute("content") !== "index,follow") throw new Error("Candidate indexing metadata missing.");
-  if (!await page.locator("#connect").textContent().then(text => text.includes(`vallahrich-stickman-mcp-${provenance.version}.tgz`))) throw new Error("Wrong installation version.");
+  if (!await page.locator("#connect").textContent().then(text => text.includes(`stickman-mcp@${provenance.version}`))) throw new Error("Wrong installation version.");
   await page.locator("#category").selectOption("");
   if (await page.locator(".motion-card").count() !== catalogue.motionCount) throw new Error("Gallery inventory mismatch.");
   await page.locator("#search").fill("cloud");

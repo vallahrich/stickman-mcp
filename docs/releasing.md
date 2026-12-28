@@ -48,12 +48,17 @@ names, never copies an existing `dist`, review deck or screenshot, and writes:
 Existing version directories are refused. Failure removes only that attempt's
 new output directory and temporary workspace; it never overwrites a candidate.
 No command uploads anything. Root `npm pack` is guarded; use the isolated
-builder, not a private-checkout pack. Main package and candidate stay
-`private: true` until a separate, explicitly authorized publication change.
+builder, not a private-checkout pack. The checkout stays `private: true`.
+
+On 2026-12-28 the owner authorized publishing to npm and the MCP Registry. The
+candidate package is therefore publishable (`stickman-mcp`, with `mcpName`):
+publish only the verified `.release-local/<version>/stickman-mcp-<version>.tgz`
+with `npm publish <tarball>`, then run `mcp-publisher publish` from the repo root
+(`server.json`). Update install commands only for versions that are on npm.
 
 ### Package
 
-One package, **@vallahrich/stickman-mcp**, contains:
+One package, **stickman-mcp**, contains:
 
 - compiled engine/library and declarations; `/browser`, `/room`, `/keyboard`;
 - `stickman` CLI and `stickman-mcp` stdio server;

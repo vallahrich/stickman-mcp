@@ -206,7 +206,7 @@ describe("MCP v0.4 tools, portable exports, resources, prompts, and CLI args", (
     expect(reactData.framework).toBe("react");
     expect(reactData.filenameHint).toBe("HeroWave.tsx");
     expect(reactData.code).toContain("registerStickmanPlayerElement");
-    expect(reactData.installHint).toContain("@vallahrich/stickman-mcp");
+    expect(reactData.installHint).toContain("npm install stickman-mcp");
 
     // Mismatched kind/target returns clean execution_error
     const mismatchRes = await client.callTool({

@@ -83,12 +83,13 @@ describe("connected private release preparation", () => {
   }, 120_000);
   it("installs the full product outside the checkout and exercises every connected runtime", async () => {
     const supplied = process.env.STICKMAN_CANDIDATE_TARBALL;
-    const candidateVersion = supplied ? basename(supplied).replace(/^vallahrich-stickman-mcp-/, "").replace(/\.tgz$/, "") : undefined;
+    const candidateVersion = supplied ? basename(supplied).replace(/^stickman-mcp-/, "").replace(/\.tgz$/, "") : undefined;
     const report = await audit(root, candidateVersion), stage = await temp();
     const expected = await stageCandidate(root, stage, report);
     const pkg = JSON.parse(await readFile(join(stage, "package.json"), "utf8"));
-    expect(pkg.name).toBe("@vallahrich/stickman-mcp");
-    expect(pkg.private).toBe(true);
+    expect(pkg.name).toBe("stickman-mcp");
+    expect(pkg.private).toBeUndefined();
+    expect(pkg.mcpName).toBe(JSON.parse(await readFile(join(root, "server.json"), "utf8")).name);
     expect(pkg.bin["stickman-mcp"]).toBe("./dist/mcp.js");
     expect(await readdir(stage)).not.toContain("node_modules");
     await writeFile(join(stage, ".env"), "TEST_ONLY=excluded");
@@ -118,7 +119,7 @@ describe("connected private release preparation", () => {
     // bundled binary. A normal npm installation runs ffmpeg-static's installer.
     const binary = process.platform === "win32" ? "ffmpeg.exe" : "ffmpeg";
     await copyFile(join(root, "node_modules/ffmpeg-static", binary), join(install, "node_modules/ffmpeg-static", binary));
-    const installed = join(install, "node_modules/@vallahrich/stickman-mcp");
+    const installed = join(install, "node_modules/stickman-mcp");
     const manifest = JSON.parse(await readFile(join(installed, "release-manifest.json"), "utf8"));
     expect(manifest.inputs).toEqual(report.files);
     for (const file of manifest.files) {
@@ -130,7 +131,7 @@ describe("connected private release preparation", () => {
       "--input", join(installed, "examples/wave.json"), "--format", "svg"], { cwd: install, encoding: "utf8" });
     expect(svg).toContain("<svg");
     expect(execFileSync(process.execPath, ["--input-type=module", "-e",
-      'const core=await import("@vallahrich/stickman-mcp");await Promise.all(["browser","room","keyboard","film","motion-authoring","connect","mcp-http","export-portable"].map(e=>import("@vallahrich/stickman-mcp/"+e)));console.log(typeof core.compileAnimation);'
+      'const core=await import("stickman-mcp");await Promise.all(["browser","room","keyboard","film","motion-authoring","connect","mcp-http","export-portable"].map(e=>import("stickman-mcp/"+e)));console.log(typeof core.compileAnimation);'
     ], { cwd: install, encoding: "utf8" }).trim()).toBe("function");
     const client = new Client({ name: "installed-product-test", version: "1.0.0" });
     const recipe = { id: "installed-preview", title: "Installed product", performance: [{ motion: "nod", root: 400, hold: 39, beat: "first" }],

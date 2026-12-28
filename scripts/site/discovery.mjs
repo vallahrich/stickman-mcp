@@ -63,6 +63,13 @@ export const MCP_PROMPTS = Object.freeze([
 
 const RELEASE_HISTORY = Object.freeze([
   {
+    version: "0.5.5",
+    updated: "2026-12-28T23:00:00Z",
+    title: "Stickman MCP v0.5.5 — On npm and the MCP Registry",
+    summary:
+      "Published to npm as stickman-mcp and listed in the MCP Registry, so install is npx -y stickman-mcp."
+  },
+  {
     version: "0.5.4",
     updated: "2026-12-28T21:00:00Z",
     title: "Stickman MCP v0.5.4 — Readable Bubbles & Relaxed Waiting",
@@ -436,7 +443,7 @@ Stickman MCP v${version} compiles strict JSON contracts (\`stickman.animation/v1
 ## Source & Releases
 
 - [GitHub Repository](${cleanRepoUrl}): Source code, CLI, TypeScript library, and stdio + Streamable HTTP MCP server (branch \`${DEFAULT_BRANCH}\`).
-- [Releases (v${version})](${cleanRepoUrl}/releases/tag/v${version}): Verified tarball (\`vallahrich-stickman-mcp-${version}.tgz\`) and offline site archive.
+- [Releases (v${version})](${cleanRepoUrl}/releases/tag/v${version}): Verified tarball (\`stickman-mcp-${version}.tgz\`, also on npm) and offline site archive.
 - [README](${blobBase}/README.md): Quick start, copy-paste MCP configs, capability summary, and honest positioning.
 
 ## Documentation
@@ -506,13 +513,13 @@ AI coding and presentation assistants struggle to produce repeatable, lightweigh
 
 ## Quick Install
 
-### Option 1 — GitHub Release Tarball (No Build Needed)
+### Option 1 — npm (No Build Needed)
 
 \`\`\`sh
-npm install ./vallahrich-stickman-mcp-${version}.tgz
+npx -y stickman-mcp@${version} --root ./stickman-output
+npm install stickman-mcp@${version}
 npx stickman doctor
 npx stickman discover
-npx stickman-mcp --root ./stickman-output
 \`\`\`
 
 ### Option 2 — Build From Source (Node.js 20+)

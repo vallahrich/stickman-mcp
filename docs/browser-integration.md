@@ -32,7 +32,7 @@ development preview, not a production HTTP MCP endpoint (see
 
 ## Browser-only entry
 
-Import from `@vallahrich/stickman-mcp/browser` in browser bundles (not the root
+Import from `stickman-mcp/browser` in browser bundles (not the root
 entry, which includes Node filesystem and encoder helpers):
 
 ```typescript
@@ -40,7 +40,7 @@ import {
   createBrowserScene, measureHostViewport, mapElementAnchor,
   viewportToScene, projectTravelAnchor, mountBrowserAnimation,
   registerStickmanPlayerElement
-} from "@vallahrich/stickman-mcp/browser";
+} from "stickman-mcp/browser";
 
 const projection = createBrowserScene(measureHostViewport(host), 64);
 const target = mapElementAnchor(projection, targetElement);
@@ -95,7 +95,7 @@ node dist/cli.js connect <target>
 ```
 
 - `react`, `vue`, `svelte`, `nextjs`, `vanilla`, and `web-component` wrap
-  `<stickman-player>` from `@vallahrich/stickman-mcp/browser`.
+  `<stickman-player>` from `stickman-mcp/browser`.
 - `lottie-react` wires exported `.lottie.json` files into `lottie-react`.
 - `css-sprite` pairs `.spritesheet.svg` with zero-JS CSS `steps()` keyframes.
 
@@ -156,7 +156,7 @@ canvas for the host (ceiling/letterboxing makes rendered height approximate).
 
 ## Keyboard testbed (experimental diagnostic)
 
-Keyboard steering (`@vallahrich/stickman-mcp/keyboard`:
+Keyboard steering (`stickman-mcp/keyboard`:
 `createKeyboardController`, `bindFocusedKeyboard`) tests responsiveness,
 locomotion, and state hand-offs using the shared skeletal kernel and
 `createSvgPainter`. Controls (arrows/A/D, Shift, Space, point trigger) are
