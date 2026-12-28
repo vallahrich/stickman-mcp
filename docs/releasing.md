@@ -489,6 +489,25 @@ Verified with `npm run build`, `npm run typecheck`, `npm run design:check` (`val
 `noExternalRequests: true`, `errors: []`, `failed: []`), and all 6 outside-checkout
 install/MCP/CLI tests in `tests/release.test.ts` via
 `STICKMAN_CANDIDATE_TARBALL=.release-local/0.5.3/vallahrich-stickman-mcp-0.5.3.tgz`.
+
+## Verified release: 0.5.4 (2026-12-28)
+
+Prepared and verified in `.release-local/0.5.4/`:
+
+| Artifact | Bytes | SHA-256 |
+| --- | ---: | --- |
+| `vallahrich-stickman-mcp-0.5.4.tgz` | 997,119 | `d376030910cb7b83e684447017f83ccfe305bad6472b6476414d7234437114f4` |
+| `stickman-source-0.5.4.zip` | 9,438,258 | `c66377800c333480b38b799fbeebac5e35efddf1c29c25aa35ccb782657a7164` |
+| `stickman-site-0.5.4.zip` | 82,249,005 | `4b6e2fd26b8ae3493eb8fe82984949e82c549d0a7f37d62517cd3929935ca98e` |
+| `provenance.json` | 136,566 | `09bf622f8c4fa93125fef712301fdf246350a00ea01f25b6a3ad594be1c4706f` |
+
+Verified with `npm run typecheck`, `npm run design:check`, `npm run motions:check`
+(201 clips), `npm run release:check`, the Vitest suite (56 files / 770 tests; two
+slow tests timed out under machine load and passed when rerun alone),
+`node scripts/release/verify-candidate.mjs .release-local/0.5.4`
+(`archiveChecksums: "passed"`, `siteFiles: 639`, `runtimeIds: 203`, five videos,
+`errors: []`, `failed: []`), and all 6 install/MCP/CLI tests via
+`STICKMAN_CANDIDATE_TARBALL=.release-local/0.5.4/vallahrich-stickman-mcp-0.5.4.tgz`.
 Known issue: in the site browser suite, `open-laptop` hand contact measures
 0.515 px against a 0.5 px limit.
 
