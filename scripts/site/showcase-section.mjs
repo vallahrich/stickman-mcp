@@ -9,7 +9,7 @@ const slideApprovalByHash = new Map([
 
 const heading = '<div class="section-heading"><div><p class="eyebrow">Films From One Sentence</p><h2>Say it. Watch it.</h2></div><p class="quiet">Your agent fills a film template with your names and lines. No video AI, no cloud.</p></div>';
 
-export async function filmsSection(output, tarballUrl) {
+export async function filmsSection(output, packageSpec) {
   let films;
   try { films = JSON.parse(await fs.readFile(path.join(output, "showcase", "manifest.json"), "utf8")).films; }
   catch (error) { if (error.code !== "ENOENT") throw error; }
@@ -33,7 +33,7 @@ export async function filmsSection(output, tarballUrl) {
         <source src="showcase/${film.src}${version(film)}" type="video/mp4">
       </video>
     </article>`).join("")}
-    <p class="quiet film-try">Try it: <code>copilot mcp add stickman -- npx -y --package=${xml(tarballUrl)} stickman-mcp --root ./stickman-output</code> <a href="#connect">Other clients &rarr;</a></p>
+    <p class="quiet film-try">Try it: <code>copilot mcp add stickman -- npx -y ${xml(packageSpec)} --root ./stickman-output</code> <a href="#connect">Other clients &rarr;</a></p>
   </section>`;
 }
 

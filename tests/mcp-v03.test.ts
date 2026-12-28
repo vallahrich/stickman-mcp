@@ -413,7 +413,7 @@ describe("MCP v0.3 Apps, Critique, Movie, Templates & Deck Integrations", () => 
     expect(embedRes.stdout).toContain("controls");
     expect(embedRes.stdout).toContain("scroll-scrub");
     expect(embedRes.stdout).toContain("blueprint");
-    expect(embedRes.stdout).toContain("@vallahrich/stickman-mcp/browser");
+    expect(embedRes.stdout).toContain('"stickman-mcp/browser"');
 
     const valMovie = invokeCli(["validate", "--input", moviePath]);
     expect(valMovie.status).toBe(0);

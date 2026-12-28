@@ -1,126 +1,63 @@
-# Stickman MCP and animation library
+# Stickman MCP
 
-Local deterministic stick-figure animation for presentations, explainers,
-websites and silent films. Node.js 20+.
+**Turn one sentence into a short animated film.** Your AI agent fills in the story, and Stickman MCP renders it on your own machine. No video AI, no cloud.
 
-This connected release candidate includes the library, CLI, stdio + Streamable
-HTTP MCP server, film composer/renderer, motion authoring, approved motion assets
-and pose library. The matching offline gallery is a separate site archive. It
-demonstrates motion previews, two original silent films and a native Stickman
-cloud story. No external presentation renderer, private history or dependency
-binaries ship.
+![An onboarding film made from one request: a new hire says hello, gets help with a first task, ships a first deploy and gets a high-five](https://raw.githubusercontent.com/vallahrich/stickman-mcp/vallahrich-stickman-mcp-engine/docs/film-preview.gif)
 
-## Install the reviewed local candidate
+[Watch all three films](https://vallahrich.github.io/stickman-mcp/#films) · [Source](https://github.com/vallahrich/stickman-mcp)
+
+## Install
+
+You need Node.js 20+.
 
 ```sh
-npm install ./vallahrich-stickman-mcp-0.4.0-rc.1.tgz
-npx stickman discover
-npx stickman schema
-npx stickman doctor
+copilot mcp add stickman -- npx -y stickman-mcp --root ./stickman-output
+claude mcp add --transport stdio stickman -- npx -y stickman-mcp --root ./stickman-output
+codex mcp add stickman -- npx -y stickman-mcp --root ./stickman-output
 ```
 
-Install dependencies normally for rendering: the optional SVG rasterizer and
-ffmpeg-static are needed for film/video and PNG strips. Their separate licenses
-apply; see NOTICE. SVG/HTML engine exports and zero-binary portable exports
-(`lottie`, `spritesheet-svg`, `motion-json`) do not need those renderers.
-No package is currently published on npm. The tarball retains `private: true`.
-
-## Library
-
-```js
-import { compileAnimation, choreographAnimation } from "@vallahrich/stickman-mcp";
-// Also available: /browser (<stickman-player>, bindScrollTimeline, overlay), /room (renderRoomBlueprintSvg), /keyboard, /film, /motion-authoring, /connect, /mcp-http, /export-portable.
-```
-
-Node-only `/film` and `/motion-authoring` entries expose the same packaged
-composer/render and draft/preview APIs used by the MCP server.
-
-Use `stickman discover`, `stickman schema --version v1|v2|movie-v1`, or MCP resources
-(`stickman://catalog`, `stickman://anchors`, `stickman://props`,
-`stickman://schema/v1`, `stickman://schema/v2`, `stickman://schema/movie-v1`,
-`stickman://rubric/human-critique`, `stickman://guides/v04-living-motion`,
-`ui://stickman/player`, and `stickman://templates/*`) to inspect the runtime
-contracts. The runtime exposes 106 deterministic actions and 55 geometric vector
-props/add-ons across single-actor `stickman.animation/v1`, multi-actor
-`stickman.animation/v2`, and multi-scene `stickman.movie/v1`, while the offline
-showcase gallery includes 97 mechanically qualified film/preview cards (from the
-100-entry ledger; `sneak`, `roll` and `dance` are excluded from the gallery).
-
-## Connect the local MCP (stdio & Streamable HTTP)
-
-Launch `node /path/to/node_modules/@vallahrich/stickman-mcp/dist/mcp.js
---root /path/to/output` from your client's stdio MCP configuration, or use the
-installed `stickman-mcp --root /path/to/output` executable. Generate client
-configs and framework embeds with `npx stickman connect <target>`.
+VS Code, Claude Desktop, Cursor and other clients:
 
 ```json
 {
   "mcpServers": {
     "stickman": {
-      "command": "node",
-      "args": ["./node_modules/@vallahrich/stickman-mcp/dist/mcp.js", "--root", "./stickman-output"]
+      "command": "npx",
+      "args": ["-y", "stickman-mcp", "--root", "./stickman-output"]
     }
   }
 }
 ```
 
-For Streamable HTTP transport, start the server with `--http` (loopback
-`127.0.0.1:3847` by default, exposing `/mcp` and `/health`):
+Then ask your agent:
 
-```sh
-npx stickman-mcp --http --root ./stickman-output --allow-root ./shared-exports --auth-token-env STICKMAN_MCP_TOKEN
+> Make an onboarding film for Priya joining Fabrikam and export it as MP4.
+
+Check your setup with `npx -y -p stickman-mcp stickman doctor`.
+
+## What you get
+
+- **Fill-in films:** `stickman_story` offers `incident-film`, `launch-film` and `onboarding-film`; add names and lines.
+- **203 motions and 55 props** for multi-character scenes and multi-scene movies with captions and an auto camera.
+- **21 MCP tools**, 15 resources and 4 prompts over stdio or Streamable HTTP (`--http`, listens on 127.0.0.1 by default; `--auth-token-env` adds a token).
+- **Exports:** HTML, SVG, Lottie, sprite sheet and motion JSON need nothing extra; GIF, MP4 and transparent WebM use the optional FFmpeg installed with the package.
+- **Deterministic:** the same input always gives the same frames.
+
+Files are only written to new paths inside `--root` (and any `--allow-root` folders).
+
+## Library
+
+```js
+import { getFilm, composeMovie, exportAnimation } from "stickman-mcp";
+
+const { movie } = composeMovie(getFilm("onboarding-film", { newHire: "Priya" }).movie);
+await exportAnimation(movie, "./stickman-output", "onboarding.html", "html");
 ```
 
-Resolve relative paths against the client's launch directory; absolute paths
-are more reliable. Stdio requires no network listener or credential; `--http`
-binds loopback by default and supports optional bearer auth (`--auth-token-env`)
-and multi-root confinement (`--allow-root`). File-writing tools stay strictly
-under the launch-time `--root` (and any configured `--allow-root`); review
-destinations.
+Also available: `/browser` (`<stickman-player>`), `/room`, `/keyboard`, `/film`, `/motion-authoring`, `/connect`, `/mcp-http` and `/export-portable`.
 
-Discover → choreograph / movie → enhance / critique / storyboard → compile → preview → export.
-Server surface: **21 MCP tools** (including `stickman_choreograph` for multi-actor
-`v2` scenes, `stickman_movie` for multi-scene `stickman.movie/v1`, `stickman_critique`
-for 6-axis perceptual quality scoring, `stickman_storyboard` for SVG/PNG
-contact sheets and spatial/seam lint, `stickman_enhance` for v0.4 `livingMotion`
-/ `transitionMode` / `motionAccents` upgrades and critic-driven fixes,
-`stickman_connect` for MCP client configs and framework embeds, `stickman_doctor`
-for capability checks, and `stickman_export` with zero-binary portable formats
-`lottie`, `spritesheet-svg`, and `motion-json`), **15 resources** (including
-`ui://stickman/player` and `stickman://guides/v04-living-motion`), and
-**4 MCP prompts** (`choreograph-slide`, `two-actor-dialogue`,
-`create-and-critique-movie`, `create-living-animation`). Film tools:
-`stickman_list_film_assets`, `stickman_compose_film`, `stickman_render_film`,
-`stickman_check_join`. Examples ship in `examples/` and `examples/films/`.
-Author with `stickman_author_motion`: the JSON draft and PNG strip go into a
-**new** outputDir under --root, never the installed library.
-Preview that draft using `stickman_preview_motion` with `draftDir` equal to
-the author's outputDir and a different new outputDir. Without draftDir, preview
-reads packaged motions. Drafts do not become approved film assets automatically.
-Continuity/anatomy checks are not a promise of arbitrary contact-safe actions.
+## License
 
-## Offline site and rights
+The code is MIT (see LICENSE). Motion data derived from the CMU mocap database has its own terms (NOTICE and docs/rights.md): don't resell it as a standalone dataset.
 
-Extract the matching site zip and serve its directory using a local static
-server; no build is required. It contains no analytics, remote renderer or
-tracking. Playback is optional and honors reduced-motion defaults.
-The separate curated source ZIP can rebuild the package and demos:
-
-```sh
-npm install
-npm run build
-npm run site:showcase -- ./local-site
-```
-
-Then set `STICKMAN_SITE_OUTPUT` to that fresh `local-site` directory and run
-`npm run site:build -- --release-candidate`. This builds locally only.
-For example in PowerShell: `$env:STICKMAN_SITE_OUTPUT = "$PWD/local-site"`.
-Do not run npm pack on the private development checkout or assume the source
-ZIP is the complete private repository.
-
-LICENSE covers original code and authored vector/key-pose work. CMU-derived
-motion data retains its own permission/restriction and attribution in NOTICE
-and docs/rights.md; it is not MIT and must not be resold as a standalone dataset.
-
-This is local preparation, **not approval for publication**. Final content,
-conversion notices, immutable checksums and destination need owner sign-off.
+Version {{VERSION}} · [Setup guide](https://github.com/vallahrich/stickman-mcp/blob/vallahrich-stickman-mcp-engine/docs/mcp-setup.md) · [Issues](https://github.com/vallahrich/stickman-mcp/issues)

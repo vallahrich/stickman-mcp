@@ -32,21 +32,21 @@ describe("private designer catalogue", () => {
     const { filmsSection } = await import("../scripts/site/showcase-section.mjs");
     const output = await fs.mkdtemp(path.join(os.tmpdir(), "stickman-films-"));
     try {
-      expect(await filmsSection(output, "https://example.test/pkg.tgz")).toContain("have not been generated");
+      expect(await filmsSection(output, "stickman-mcp@9.9.9")).toContain("have not been generated");
       const folder = path.join(output, "showcase");
       await fs.mkdir(folder);
       const films = ["onboarding-film", "launch-film"].map(id => ({ id, label: id, prompt: `Make <${id}>.`, seconds: 36, src: `${id}.mp4`, poster: `${id}.svg` }));
       for (const film of films) for (const asset of [film.src, film.poster]) await fs.writeFile(path.join(folder, asset), "fixture");
       const write = () => fs.writeFile(path.join(folder, "manifest.json"), JSON.stringify({ films }));
       await write();
-      const html = await filmsSection(output, "https://example.test/pkg.tgz");
+      const html = await filmsSection(output, "stickman-mcp@9.9.9");
       expect(html.match(/<video /g)).toHaveLength(2);
       expect(html.match(/data-film-panel="[a-z-]+" hidden/g)).toHaveLength(1);
       expect(html).toContain("Make &lt;launch-film&gt;.");
-      expect(html).toContain("--package=https://example.test/pkg.tgz");
+      expect(html).toContain("npx -y stickman-mcp@9.9.9 --root");
       films[0]!.src = "../../outside.mp4";
       await write();
-      await expect(filmsSection(output, "https://example.test/pkg.tgz")).rejects.toThrow("named after");
+      await expect(filmsSection(output, "stickman-mcp@9.9.9")).rejects.toThrow("named after");
     } finally {
       await fs.rm(output, { recursive: true });
     }

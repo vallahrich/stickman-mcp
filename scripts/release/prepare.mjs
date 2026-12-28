@@ -154,15 +154,7 @@ export async function stageCandidate(root, stage, report) {
   }
   const copyInputs = [...policy.sourceFiles, ...policy.runtimeScripts, ...policy.siteInputs,
     ...policy.licenseFiles, ...policy.supportFiles.filter(name => !["package.json", "scripts/release/README.md", "docs/motion-catalog-plan.md"].includes(name))];
-  const readme = inputs
-    .get("scripts/release/README.md")
-    .toString()
-    .replaceAll("{{VERSION}}", report.version)
-    .replace(
-      /vallahrich-stickman-mcp-(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)(?:-[0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*)?\.tgz/g,
-      `vallahrich-stickman-mcp-${report.version}.tgz`
-    )
-    .replaceAll("0.1.0-rc.1", report.version);
+  const readme = inputs.get("scripts/release/README.md").toString().replaceAll("{{VERSION}}", report.version);
   for (const name of copyInputs) {
     // Installed setup docs describe installation, not access to the private checkout.
     await put(stage, name, ["docs/mcp-setup.md", "docs/agent-integration.md"].includes(name) ? readme : inputs.get(name));
@@ -195,9 +187,12 @@ export async function stageCandidate(root, stage, report) {
     "examples/films/team-handoff.json", "examples/films/bridge-demo.json",
     "README.md", "package.json", "release-manifest.json"].sort();
   const pkg = {
-    name: "@vallahrich/stickman-mcp", version: report.version, private: true, type: "module",
-    description: original.description, license: "SEE LICENSE IN NOTICE", engines: original.engines,
-    repository: { type: "git", url: "https://github.com/vallahrich/stickman-mcp" },
+    name: "stickman-mcp", version: report.version, type: "module",
+    mcpName: original.mcpName, description: original.description, keywords: original.keywords,
+    license: "SEE LICENSE IN NOTICE", engines: original.engines,
+    homepage: "https://vallahrich.github.io/stickman-mcp/",
+    repository: { type: "git", url: "git+https://github.com/vallahrich/stickman-mcp.git" },
+    bugs: { url: "https://github.com/vallahrich/stickman-mcp/issues" },
     bin: original.bin, exports: original.exports,
     dependencies: original.dependencies, optionalDependencies: original.optionalDependencies,
     scripts: { start: "node dist/cli.js", mcp: "node dist/mcp.js", "mcp:http": "node dist/mcp.js --http" },

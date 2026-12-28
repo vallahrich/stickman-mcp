@@ -1,7 +1,7 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 import { COMPACT_CLIENT_RENDERER_JS, composeMovie, renderMovieSvgFrame } from "../../dist/index.js";
-import { RELEASE_TARBALL_URL } from "../../dist/connect.js";
+import { PACKAGE_SPEC } from "../../dist/connect.js";
 import { blueprintSection } from "./blueprint-section.mjs";
 import { buildCatalogue, repo } from "./catalogue.mjs";
 import { buildHeadMetadata, generateDiscoveryFiles } from "./discovery.mjs";
@@ -25,7 +25,7 @@ if (candidate) {
 }
 const stories = await buildStories(output);
 const showcase = await showcaseSection(output);
-const films = await filmsSection(output, RELEASE_TARBALL_URL);
+const films = await filmsSection(output, PACKAGE_SPEC);
 const studio = await studioSection(repo);
 const blueprint = await blueprintSection(repo);
 const css = await fs.readFile(path.join(repo, "site", "styles.css"), "utf8");
@@ -40,14 +40,14 @@ let html = (await fs.readFile(path.join(repo, "site", "index.html"), "utf8")).re
 if (candidate) {
   html = html.replace('<meta name="robots" content="noindex,nofollow">', '<meta name="robots" content="index,follow">')
     .replace('<span class="badge">v0.5 · Deterministic MCP</span>', `<span class="badge">v${version} · Local MCP</span>`)
-    .replace("Build the local checkout first. Review the setup command before adding the server to your agent.", "Install the matching reviewed tarball. Point your agent at the installed package directory.")
-    .replace('<h3>1. Build</h3><pre>npm ci\nnpm run build</pre>', `<h3>1. Install</h3><pre>npm install ./vallahrich-stickman-mcp-${version}.tgz\nnpx stickman discover</pre>`)
+    .replace("Build the local checkout first. Review the setup command before adding the server to your agent.", "Install from npm, or let your agent run it with npx. Review the setup command before adding the server.")
+    .replace('<h3>1. Build</h3><pre>npm ci\nnpm run build</pre>', `<h3>1. Install</h3><pre>npm install stickman-mcp@${version}\nnpx stickman discover</pre>`)
     .replace("Checkout path", "Installed package path")
-    .replace("C:\\Projects\\stickman-mcp", "C:\\Projects\\demo\\node_modules\\@vallahrich\\stickman-mcp")
+    .replace("C:\\Projects\\stickman-mcp", "C:\\Projects\\demo\\node_modules\\stickman-mcp")
     .replaceAll("0.1.0-rc.1", version);
   html = html.replace('href="source-notices.md">Sources &amp; notices</a>', 'href="source-notices.md">Sources &amp; notices</a><a href="NOTICE">Attribution</a><a href="rights.md">Rights</a><a href="LICENSE">MIT license</a>');
-  if (!html.includes(`vallahrich-stickman-mcp-${version}.tgz`)) {
-    throw new Error("Candidate installation snippet failed to inject tarball version.");
+  if (!html.includes(`stickman-mcp@${version}`)) {
+    throw new Error("Candidate installation snippet failed to inject the package version.");
   }
 }
 html = html.replace("<!-- DISCOVERY_HEAD -->", discoveryHead)
