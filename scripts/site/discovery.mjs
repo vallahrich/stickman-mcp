@@ -63,6 +63,13 @@ export const MCP_PROMPTS = Object.freeze([
 
 const RELEASE_HISTORY = Object.freeze([
   {
+    version: "0.5.4",
+    updated: "2026-12-28T21:00:00Z",
+    title: "Stickman MCP v0.5.4 — Readable Bubbles & Relaxed Waiting",
+    summary:
+      "Speech bubbles and captions grow on canvases larger than 800x450 (1.6x at 1280x720), waiting figures let their arms hang instead of holding them out, and the website shows the three fill-in films."
+  },
+  {
     version: "0.5.3",
     updated: "2026-12-28T17:00:00Z",
     title: "Stickman MCP v0.5.3 — Fill-In Films, Planted Feet & One-Line Install",

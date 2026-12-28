@@ -5,7 +5,7 @@ import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 export const PACKAGE_NAME = "@vallahrich/stickman-mcp";
-export const PACKAGE_VERSION = "0.5.3";
+export const PACKAGE_VERSION = "0.5.4";
 // Not on npm yet, so generated configs run the GitHub release tarball.
 export const RELEASE_TARBALL_URL = `https://github.com/vallahrich/stickman-mcp/releases/download/v${PACKAGE_VERSION}/vallahrich-stickman-mcp-${PACKAGE_VERSION}.tgz`;
 export const BROWSER_PACKAGE_ENTRY = "@vallahrich/stickman-mcp/browser";

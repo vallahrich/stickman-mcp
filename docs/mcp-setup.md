@@ -18,7 +18,7 @@ With Node.js 20+, any MCP client can run the server straight from the GitHub
 release; nothing to download or build first:
 
 ```powershell
-npx -y --package=https://github.com/vallahrich/stickman-mcp/releases/download/v0.5.3/vallahrich-stickman-mcp-0.5.3.tgz stickman-mcp --root ./stickman-output
+npx -y --package=https://github.com/vallahrich/stickman-mcp/releases/download/v0.5.4/vallahrich-stickman-mcp-0.5.4.tgz stickman-mcp --root ./stickman-output
 ```
 
 Use that `npx` command and its arguments wherever the examples below use
